@@ -3,24 +3,40 @@
 'use strict';
 const T = root.TG, { rng, clamp } = T;
 
-// nom, sigle, couleur A, couleur B, short, motif du maillot, forme et symbole du blason, stade, commanditaire, image du blason (img/blasons/NN.webp)
-// Villes réelles, noms, blasons et commanditaires inventés : aucun club réel n'est copié.
+// nom, sigle, couleur A, couleur B, short, motif du maillot, forme et symbole du blason, stade, commanditaire, image du blason (img/blasons/NN.webp), force
+// Clubs inspirés des vrais (ville, surnom, couleurs). Blasons et commanditaires inventés : aucun écusson réel n'est copié.
 const RAW = [
   [ // Division 3
-    ['Bordeaux Garonne', 'BGA', '#1c2347', '#f3e6cd', '#1c2347', 5, 0, 'grape', 3, 'CHAI', 29], ['Rouen Cent-Clochers', 'RCC', '#5b1f63', '#f1e4c8', '#f1e4c8', 1, 0, 'tower', 0, 'FAÏENCE', 7], ['Caen Bassin', 'CBA', '#2b62b5', '#b3202c', '#b3202c', 1, 0, 'bridge', 0, 'BOCAGE', 8], ['Concarneau Ville-Close', 'CVC', '#0f6f8c', '#f4f7f8', '#f4f7f8', 4, 0, 'wave', 1, 'MARÉE', 12], ['Martigues Canaux', 'MCX', '#c22a26', '#f2c53d', '#c22a26', 2, 0, 'boat', 1, 'CALANQUE', 11],
-    ['Sochaux Usines', 'SUS', '#f0c52e', '#17407a', '#17407a', 3, 0, 'wheel', 0, 'FRANCHE', 4], ['Le Puy Volcans', 'LPV', '#17181a', '#f1e4c8', '#17181a', 5, 0, 'peak', 2, 'LENTILLE', 6], ['Versailles Grand-Parc', 'VGP', '#28563f', '#d9c27a', '#28563f', 3, 0, 'tower', 0, 'ORANGERIE', 16], ['Aubagne Garrigue', 'AGA', '#7f6cc0', '#f3e7b3', '#f7f4ec', 5, 0, 'sun', 1, 'LAVANDE', 17], ['Orléans Loire', 'OLO', '#15181c', '#4a9ea6', '#15181c', 2, 0, 'wave', 0, 'VINAIGRE', 25]],
+    ['Bordeaux Marine', 'BXM', '#1c2347', '#f7f9fa', '#1c2347', 5, 0, 'grape', 3, 'CHAI', 29, 52], ['Rouen Diables', 'RDI', '#c4202b', '#f7f9fa', '#f7f9fa', 0, 0, 'tower', 0, 'FAÏENCE', 7, 46],
+    ['Caen Normandie', 'CNO', '#2b56a8', '#b3202c', '#2b56a8', 1, 0, 'bridge', 0, 'BOCAGE', 8, 49], ['Concarneau Thoniers', 'CTH', '#0f6f9c', '#f7f9fa', '#f7f9fa', 4, 0, 'wave', 1, 'MARÉE', 12, 44],
+    ['Martigues Sang et Or', 'MSO', '#c22a26', '#f2c53d', '#c22a26', 10, 0, 'boat', 1, 'CALANQUE', 11, 43], ['Sochaux Lionceaux', 'SLI', '#f0c52e', '#17407a', '#17407a', 0, 0, 'wheel', 0, 'FRANCHE', 4, 48],
+    ['Le Puy Auvergne', 'LPA', '#17181a', '#f1e4c8', '#17181a', 5, 0, 'peak', 2, 'LENTILLE', 6, 42], ['Versailles Royal', 'VRO', '#1f3f86', '#d9c27a', '#f7f9fa', 3, 0, 'tower', 0, 'ORANGERIE', 16, 45],
+    ['Aubagne Garlaban', 'AGA', '#7f6cc0', '#f3e7b3', '#f7f4ec', 5, 0, 'sun', 1, 'LAVANDE', 17, 40], ['Orléans Guêpes', 'OGU', '#f2c62a', '#17181a', '#17181a', 2, 0, 'wave', 0, 'VINAIGRE', 25, 47]
+  ],
   [ // Division 2
-    ['Saint-Étienne Forez', 'SEF', '#17804a', '#f7f4ec', '#f7f4ec', 6, 0, 'drop', 3, 'RUBAN', 0], ['Bastia Port-Vieux', 'BPV', '#1d4fa3', '#f7f4ec', '#1d4fa3', 0, 0, 'anchor', 1, 'MAQUIS', 1], ['Nancy Lorraine', 'NLO', '#c4201b', '#f7f4ec', '#c4201b', 4, 0, 'star', 3, 'MIRABELLE', 3], ['Montpellier Soleil', 'MSO', '#1f3f86', '#ee7b2c', '#1f3f86', 10, 0, 'sun', 3, 'PARASOL', 5], ['Clermont Couronne', 'CCO', '#a3203a', '#2c5fb3', '#2c5fb3', 3, 0, 'crown', 2, 'PUY VERT', 10],
-    ['Reims Beffroi', 'RBE', '#c0212b', '#f7f4ec', '#f7f4ec', 9, 0, 'tower', 3, 'BISCUIT', 14], ['Laval Vieux-Château', 'LVC', '#e8762b', '#17181a', '#17181a', 0, 0, 'tower', 0, 'TERROIR', 15], ['Grenoble Belledonne', 'GBE', '#1b459c', '#f7f4ec', '#f7f4ec', 11, 0, 'peak', 2, 'SOURCE', 18], ['Pau Béarn', 'PBE', '#f0c62f', '#23408e', '#23408e', 8, 0, 'rosace', 0, 'GAVE', 19], ['Annecy Lac', 'ALA', '#159aa4', '#0f2b33', '#0f2b33', 5, 0, 'peak', 2, 'RIVAGE', 24]],
+    ['Sainté Verts', 'STV', '#14854a', '#f7f9fa', '#f7f9fa', 0, 0, 'drop', 3, 'RUBAN', 0, 66], ['Bastia Corsica', 'BCO', '#1d4fa3', '#f7f9fa', '#1d4fa3', 0, 0, 'anchor', 1, 'MAQUIS', 1, 60],
+    ['Nancy Chardons', 'NCH', '#c4201b', '#f7f9fa', '#f7f9fa', 4, 0, 'star', 3, 'MIRABELLE', 3, 58], ['Montpellier Paillade', 'MPA', '#1f3163', '#ee7b2c', '#1f3163', 10, 0, 'sun', 3, 'PARASOL', 5, 64],
+    ['Clermont Volcans', 'CVO', '#b3202f', '#23408e', '#23408e', 3, 0, 'crown', 2, 'PUY VERT', 10, 62], ['Reims Champagne', 'RCH', '#c8202b', '#f7f9fa', '#f7f9fa', 9, 0, 'tower', 3, 'BISCUIT', 14, 65],
+    ['Laval Tango', 'LTA', '#ee7420', '#17181a', '#17181a', 0, 0, 'tower', 0, 'TERROIR', 15, 57], ['Grenoble Alpes', 'GAL', '#1b459c', '#f7f9fa', '#f7f9fa', 11, 0, 'peak', 2, 'SOURCE', 18, 59],
+    ['Pau Béarnais', 'PBE', '#f0c62f', '#23408e', '#23408e', 8, 0, 'rosace', 0, 'GAVE', 19, 56], ['Annecy Savoie', 'ASA', '#c8202b', '#f7f9fa', '#c8202b', 0, 0, 'peak', 2, 'RIVAGE', 35, 55]
+  ],
   [ // Division 1
-    ['Paris Rive Gauche', 'PRG', '#17305f', '#cf2030', '#17305f', 10, 0, 'tower', 3, 'LUMIÈRE', 20], ['Marseille Vieux-Port', 'MVP', '#f7f9fa', '#2f9bd6', '#f7f9fa', 9, 0, 'boat', 3, 'MISTRAL', 21], ['Lyon Confluence', 'LCO', '#f7f9fa', '#1b3f8f', '#f7f9fa', 11, 0, 'lion', 3, 'TRABOULE', 22], ['Lille Grand-Place', 'LGP', '#a81a2a', '#1b2b55', '#1b2b55', 9, 0, 'star', 3, 'BRADERIE', 23], ['Monaco Rocher', 'MRO', '#d01f2e', '#f7f9fa', '#d01f2e', 4, 0, 'crown', 1, 'RIVIERA', 35],
-    ['Nice Baie', 'NBA', '#c4201b', '#17130f', '#17130f', 1, 0, 'flame', 1, 'GALETS', 9], ['Rennes Armorique', 'REA', '#b21f1c', '#17181a', '#17181a', 3, 0, 'leaf', 3, 'KERMESSE', 26], ['Lens Bassin', 'LEB', '#f0b81e', '#a51f1a', '#a51f1a', 1, 0, 'flame', 3, 'HOUILLE', 27], ['Strasbourg Ill', 'STI', '#2f8fd6', '#f7f9fa', '#f7f9fa', 0, 0, 'bridge', 3, 'BRETZEL', 28], ['Nantes Erdre', 'NER', '#f2cf2a', '#1c6a35', '#1c6a35', 0, 0, 'leaf', 3, 'BEURRE', 2]],
+    ['Paris Club', 'PAC', '#14285a', '#d2202f', '#14285a', 10, 0, 'tower', 3, 'LUMIÈRE', 20, 82], ['Olympus Massilia', 'OMA', '#f7f9fa', '#2f9bd6', '#f7f9fa', 9, 0, 'boat', 3, 'MISTRAL', 21, 79],
+    ['Olympus Lyon', 'OLY', '#f7f9fa', '#1b3f8f', '#f7f9fa', 11, 0, 'lion', 3, 'TRABOULE', 22, 78], ['Lille Dogues', 'LDO', '#c4182a', '#1b2b55', '#1b2b55', 9, 0, 'star', 3, 'BRADERIE', 23, 77],
+    ['Royal Monaco', 'RMO', '#d3202c', '#f7f9fa', '#d3202c', 4, 0, 'crown', 1, 'RIVIERA', 24, 80], ['Nice Aiglons', 'NIA', '#c4201b', '#17130f', '#17130f', 1, 0, 'flame', 1, 'GALETS', 9, 75],
+    ['Rennes Hermines', 'RHE', '#c8201c', '#17181a', '#17181a', 3, 0, 'leaf', 3, 'KERMESSE', 26, 74], ['Lens Sang et Or', 'LSO', '#f2bd1c', '#c0201d', '#17181a', 1, 0, 'flame', 3, 'HOUILLE', 27, 76],
+    ['Racing Alsace', 'RAL', '#1f7fd0', '#f7f9fa', '#f7f9fa', 0, 0, 'bridge', 3, 'BRETZEL', 28, 72], ['Nantes Canaris', 'NCA', '#f6d82a', '#1c6a35', '#f6d82a', 0, 0, 'leaf', 3, 'BEURRE', 2, 70]
+  ],
   [ // Ligue d’Europe
-    ['Madrid Retiro', 'MRE', '#faf7ee', '#d99f2b', '#faf7ee', 9, 0, 'crown', 4, 'CASTIZO', 30], ['Barcelone Eixample', 'BEX', '#1c3f96', '#b3202c', '#1c3f96', 1, 0, 'sun', 4, 'RAMBLA', 31], ['Londres Tamise', 'LTH', '#2456a6', '#f6ead0', '#2456a6', 0, 0, 'bridge', 4, 'TOWPATH', 32], ['Manchester Canal', 'MCA', '#c0201d', '#17181a', '#f7f4ec', 9, 0, 'bee', 4, 'COTTON', 33], ['Liverpool Docks', 'LDO', '#b0131f', '#e6c15a', '#b0131f', 0, 0, 'anchor', 4, 'MERSEYSIDE', 34],
-    ['Munich Isar', 'MIS', '#c21f33', '#f7f9fa', '#c21f33', 7, 0, 'peak', 4, 'BIERGARTEN', 38], ['Milan Navigli', 'MNA', '#15181c', '#2b67c9', '#15181c', 1, 0, 'tower', 4, 'MODA', 36], ['Turin Mole', 'TMO', '#f7f9fa', '#15181c', '#15181c', 1, 0, 'tower', 4, 'OFFICINA', 37], ['Lisbonne Alfama', 'LAL', '#c0202c', '#f6ead0', '#f6ead0', 0, 0, 'wave', 4, 'AZULEJO', 13], ['Amsterdam Canaux', 'AMC', '#f7f4ec', '#d8341a', '#f7f4ec', 10, 0, 'tulip', 4, 'TULIP', 39]]
+    ['Royal Madrid', 'RMA', '#fbfbf8', '#d9a836', '#fbfbf8', 9, 0, 'crown', 4, 'CASTIZO', 30, 95], ['Barca Blaugrana', 'BCB', '#1b3f94', '#a8123e', '#1b3f94', 1, 0, 'sun', 4, 'RAMBLA', 31, 94],
+    ['London Gunners', 'LGU', '#d8182a', '#f7f9fa', '#f7f9fa', 9, 0, 'bridge', 4, 'TOWPATH', 13, 91], ['Manchester Devils', 'MDE', '#cc1c22', '#17181a', '#f7f9fa', 0, 0, 'bee', 4, 'COTTON', 33, 86],
+    ['Mersey Reds', 'MRE', '#c0101f', '#e6c15a', '#c0101f', 0, 0, 'anchor', 4, 'MERSEYSIDE', 34, 92], ['Bavaria Munich', 'BMU', '#d8152c', '#f7f9fa', '#d8152c', 7, 0, 'peak', 4, 'BIERGARTEN', 38, 93],
+    ['Milano Nerazzurra', 'MNZ', '#15181c', '#1f5fc4', '#15181c', 1, 0, 'tower', 4, 'MODA', 36, 90], ['Juve Torino', 'JUT', '#f7f9fa', '#15181c', '#f7f9fa', 1, 0, 'tower', 4, 'OFFICINA', 37, 88],
+    ['Napoletano', 'NAP', '#1b9ad8', '#f7f9fa', '#f7f9fa', 0, 0, 'wave', 4, 'AZULEJO', 32, 87], ['Amsterdam Lanciers', 'ALA', '#f7f9fa', '#d0202c', '#f7f9fa', 10, 0, 'tulip', 4, 'TULIP', 39, 84]
+  ]
 ];
 const DIVS = [{ n: 'Division 3', lo: 40, hi: 52 }, { n: 'Division 2', lo: 55, hi: 66 }, { n: 'Division 1', lo: 69, hi: 82 }, { n: 'Ligue d’Europe', lo: 84, hi: 95 }];
-const CLUBS = []; RAW.forEach((D, d) => D.forEach((c, i) => CLUBS.push({ id: d * 10 + i, n: c[0], s: c[1], a: c[2], b: c[3], sh: c[4], pt: c[5], cf: c[6], cs: c[7], v: c[8], sp: c[9], im: c[10], str: Math.round(DIVS[d].lo + (DIVS[d].hi - DIVS[d].lo) * ((i * 7 + 3) % 10) / 9) })));
+const CLUBS = []; RAW.forEach((D, d) => D.forEach((c, i) => CLUBS.push({ id: d * 10 + i, n: c[0], s: c[1], a: c[2], b: c[3], sh: c[4], pt: c[5], cf: c[6], cs: c[7], v: c[8], sp: c[9], im: c[10], str: c[11] })));
 const PATTERNS = ['Uni', 'Rayures', 'Cercles', 'Moitiés', 'Écharpe', 'Chevron', 'Fines rayures', 'Dégradé', 'Damier', 'Épaules', 'Bande centrale', 'Bande poitrine'];
 const SHAPES = ['Écu', 'Rond', 'Losange', 'Blason carré'];
 const SYM = {
@@ -84,9 +100,9 @@ const flagSvg = c => `<svg class="fl" viewBox="0 0 60 40" aria-hidden="true">${f
 function squadOf(c) { const r = rng(7001 + c.id * 131), N = (c.nm !== undefined ? NOMS[c.nm] : 'Diallo,Moreau,Benali,Lopes,Koné,Garnier,Traoré,Petit,Haddad,Silva,Roche,Mendy,Faure,Cissé,Lambert,Aït Omar,Perrin,Sow,Costa,Renaud,Belkacem,Marchal,Camara,Girard,Nkosi,Blanc,Ouali,Fernandes,Leroux,Baldé,Rossi,Guérin,Touré,Novak,Bouchard,Sané,Vidal,Meyer,Okoye,Da Costa,Lemaire,Zidi,Hansen,Pires,Bakri,Colin').split(','), k = [1, 7, 9, 11, 8, 6, 14, 20, 4, 5, 3, 2], o = []; const u = new Set(); for (let i = 0; i < 12; i++) { let n; do n = N[Math.floor(r() * N.length)]; while (u.has(n)); u.add(n); o.push({ n, k: k[i], s: Math.floor(r() * 1e6) }); } return o; }
 
 /* ---------- Joueur : qualités ---------- */
-const ATTR = [['tir', 'Frappe', 'Tirs plus rapides'], ['eff', 'Effet', 'Le ballon tourne plus en vol'], ['vis', 'Vision', 'Plus de temps pour dessiner'], ['vit', 'Vitesse', 'Appels et courses plus rapides'], ['enc', 'Encre', 'Des traits plus longs']];
+const ATTR = [['tir', 'Frappe', 'Tirs plus rapides'], ['eff', 'Effet', 'Le ballon tourne plus en vol'], ['vis', 'Vision', 'Plus de temps pour dessiner'], ['vit', 'Vitesse', 'Appels et courses plus rapides'], ['enc', 'Passe', 'Passes plus rapides']];
 const ovr = a => Math.round(48 + ATTR.reduce((s, k) => s + (a[k[0]] | 0), 0) * .94);
-const perks = a => ({ tir: .92 + .02 * a.tir, eff: 1.1 + .1 * a.eff, effv: 3.2 + .15 * a.eff, vis: 1.3 - .075 * a.vis, vit: .94 + .015 * a.vit, enc: .88 + .03 * a.enc });
+const perks = a => ({ tir: .92 + .02 * a.tir, eff: 1.1 + .1 * a.eff, effv: 3.2 + .15 * a.eff, vis: 1.3 - .075 * a.vis, vit: .94 + .015 * a.vit, enc: .94 + .02 * a.enc });
 
 /* ---------- Saison ---------- */
 const CAL = ['L', 'L', 'C', 'L', 'L', 'C', 'L', 'L', 'C', 'L', 'L', 'C', 'L'], CUPR = ['Huitième de finale', 'Quart de finale', 'Demi-finale', 'Finale'];

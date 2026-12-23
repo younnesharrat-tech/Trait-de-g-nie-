@@ -3,8 +3,7 @@ DRAG="""([from,pts,goal,high,rel])=>{const A=TG.api,s=TG.G.sim,cv=document.getEl
  const w=[[o.x,typeof from==='number'?1:0.2,o.z]];let px=o.x,pz=o.z;const all=pts.map(p=>[p[0],.2,p[1]]);if(goal)all.push([goal[0],goal[1],0]);
  for(const q of all){for(let i=1;i<=8;i++)w.push([px+(q[0]-px)*i/8,q[1]===.2?.2:(.2+(q[1]-.2)*i/8),pz+(q[2]-pz)*i/8]);px=q[0];pz=q[2]}
  const S=w.map(p=>A.toScreen(p[0],p[1],p[2]));const ev=(t,p)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:7,clientX:p.x,clientY:p.y,bubbles:true}));
- if(high&&!TG.G.high)document.getElementById('bHigh').click();
- ev('pointerdown',S[0]);for(const p of S.slice(1))ev('pointermove',p);window.__rel=()=>ev('pointerup',S[S.length-1]);if(rel)window.__rel();return [TG.G.draw&&TG.G.draw.k,TG.G.draw&&TG.G.draw.path&&TG.G.draw.path.len,TG.G.draw&&TG.G.draw.path&&TG.G.draw.path.shot]}"""
+ ev('pointerdown',S[0]);if(TG.G.draw)TG.G.draw.fs=high===false?.65:.5;for(const p of S.slice(1))ev('pointermove',p);window.__rel=()=>ev('pointerup',S[S.length-1]);if(rel)window.__rel();return [TG.G.draw&&TG.G.draw.k,TG.G.draw&&TG.G.draw.path&&TG.G.draw.path.len,TG.G.draw&&TG.G.draw.path&&TG.G.draw.path.shot]}"""
 ST="()=>({ph:TG.G.sim&&TG.G.sim.phase,why:TG.G.sim&&TG.G.sim.why,scr:TG.G.scr,ink:TG.G.ink,used:TG.G.used,ts:TG.G.ts,n:TG.G.n})"
 AUTO="""(lv)=>{const A=TG.api,G=TG.G;if(lv>=0)A.startLevel(lv);const D=1/30;const run=n=>{for(let i=0;i<n;i++)A.tick(D)};run(45);let log=[];
  for(let k=0;k<5;k++){const s=G.sim;if(s.phase!=='aim')break;const left=Math.min(3,5-k),think=(s.L.slow??G.L.slow)?.1:0;

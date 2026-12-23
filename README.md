@@ -5,7 +5,7 @@ Jeu de foot 3D pour téléphone : trace la trajectoire du ballon au doigt, marqu
 ## Contenu
 
 - `jeu/` : le jeu complet, prêt à ouvrir (site statique).
-- `sources/` : images d'origine, reçues de ChatGPT (lots 1 et 2) ou créées avec Canva (lot 3), et base de la tête 3D (`tete/`).
+- `sources/` : images d'origine, reçues de ChatGPT (lots 1 à 3) ou créées avec Canva (lot 3), et base de la tête 3D (`tete/`).
 - `outils/images/` : agrandissement, détourage, découpe, décors.
 - `outils/modele/` : fabrication du corps 3D des joueurs.
 - `tests/` : parties jouées automatiquement et captures d'écran.
@@ -35,13 +35,13 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 
 ## Reste à faire
 
-1. **Coiffures** : volumes encore un peu lisses. Vignettes de l'éditeur à refaire avec le nouveau visage.
+1. **Coiffures** : mi-long, dreads et afro encore un peu lisses.
 2. **Fluidité** : jamais mesurée sur un vrai téléphone. Les Réglages du jeu affichent les images par seconde.
 
 ## Fait
 
-- **Carrière** : clubs de villes réelles par division, départ en Division 2, nationalité sportive et Tournoi des nations.
-- **Réalisme** : une seule courbe par frappe, gardien plus fort, tirs au milieu presque toujours arrêtés.
+- **Carrière** : clubs inspirés des vrais (Royal Madrid, Paris Club, Olympus Massilia…), départ en Division 2, nationalité sportive et Tournoi des nations.
+- **Jeu** : tout se fait au trait (placée, puissante, enroulée, flottante, par-dessus). Frappes à vitesse réelle, gardien refait, plus de jauge.
 - **Têtes** : nouveau visage, d'après deux modèles CC-BY de Peter Charles (crédits dans `sources/tete/LISEZ-MOI.txt`).
 
 - **Décors** : les cinq sont en haute définition. Commandes utilisées :

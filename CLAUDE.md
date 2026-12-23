@@ -13,7 +13,7 @@ Three.js r160 (jsdelivr, secours unpkg) et Google Fonts (Kanit, Barlow, Barlow C
 | `js/sim.js` | Moteur pur, sans rendu : ballon, défenseurs, gardien, solveur `T.solve`. Hasard uniquement par `T.rng(seed)` |
 | `js/levels.js` | 25 niveaux, objectifs, mode sans fin `endless`, actions de match `action(h, seed, o)` |
 | `js/worker.js` | Calcule les actions de match hors du fil principal |
-| `js/club.js` | 40 clubs (table `RAW`, id = division × 10 + rang, dernière colonne = image du blason), 29 nations `NRAW` (id = 200 + rang), blasons `crest(c)`, maillots, saisons `Car`, Tournoi des nations |
+| `js/club.js` | 40 clubs (table `RAW`, id = division × 10 + rang, puis image du blason et force), clubs inspirés des vrais par la ville, le surnom et les couleurs, 29 nations `NRAW` (id = 200 + rang), blasons `crest(c)`, maillots, saisons `Car`, Tournoi des nations |
 | `js/avatar.js` | Joueurs 3D : squelette, animations, shaders du corps, coiffures `STYLES`, flocage |
 | `js/world.js` | Stades (table `V`), décor panoramique `wall()`, public `people()`, sol, but, lumière, effets |
 | `js/menus.js` | Accueil, carrière, éditeur d'avatar (dont la nationalité), réglages, feuilles de match |
@@ -28,12 +28,13 @@ Tout est rangé dans l'objet global `TG` (`T` dans les fichiers). Sauvegarde : `
 - `sol-0..3.webp` : textures répétables ; leur couleur moyenne est `V[i].tm`.
 - `public.webp` : 5 colonnes ; lignes 0-1 = personnes (calmes, bras levés), lignes 2-3 = masques (rouge = haut à teinter, vert = pantalon).
 - `blasons/NN.webp` : les 40 blasons. 24 viennent de la planche, 16 de `outils/images/blasons.py` (relancer avec les numéros à refaire). NN est le numéro d'image, pas l'id du club. Les nations sont dessinées en SVG (`flag`).
-- `tetes.webp` : 4 × 3 cases, même ordre que `STYLES`. `icones.webp` : 4 × 4, ordre dans `ic()` (`menus.js`).
+- `tetes.webp` : 4 × 3 cases carrées, même ordre que `STYLES`, tirées de `sources/chatgpt-lot-3`. `icones.webp` : 4 × 4, ordre dans `ic()` (`menus.js`).
 - `peau.webp` : relief et couleur de la peau du visage, multiplié par la teinte choisie (voir `sources/tete/`).
+- `cheveux.webp` : mèches (rouge = raides, vert = bouclées). `tatouages.webp` : rouge = vagues, vert = lion.
 - `plis.webp` : plis du maillot (gauche = devant, droite = dos). `accueil`, `logo`, `carte-0..3`, `trophee-0..4` : menus.
 
 Ajouter un décor : `cd outils/images && python3 decor.py ../../sources/…/image.png 1 --bas 780` (`--bas` = hauteur où commence le sol dans l'image ; `--gauche` = colonnes retirées, à compenser par un `rep` plus grand dans `world.js`).
-Refaire le corps : `python3 outils/modele/build.py` puis toujours `python3 outils/modele/tete.py` (gcc, numpy, scipy, scikit-image, fast-simplification, trimesh, embreex ; environ 20 s). La ligne de cheveux est écrite à trois endroits identiques : `hl` (`sdf.c`), `hln` (`avatar.js`), `hln` (`tete.py`).
+Refaire le corps : `python3 outils/modele/build.py` puis toujours `python3 outils/modele/tete.py` (gcc, numpy, scipy, scikit-image, fast-simplification, trimesh, embreex ; environ 20 s). La ligne de cheveux est écrite à trois endroits identiques : `hl` (`sdf.c`), `HLN` (`avatar.js`), `hln` (`tete.py`).
 
 ## Règles
 
@@ -47,6 +48,9 @@ Refaire le corps : `python3 outils/modele/build.py` puis toujours `python3 outil
 ## Difficulté
 
 - La carrière commence en Division 2 (ids 10 à 19). Pas de création de club ; l'id 99 reste lu pour les anciennes parties.
+- Le type de frappe se lit dans le trait (`geste()` dans `sim.js`) : sur un défenseur = ballon levé, doigt vif (`pw` > .6) = puissant et au sol, courbe = enroulé, trait tremblé = flottante. Pas de bouton Lobé, pas de jauge ni de limite d'encre : ne pas les remettre.
+- Le vol d'un tir se joue presque à vitesse réelle (`ts` dans `stepPlay`) ; ralenti seulement quand le doigt donne de l'effet.
+- Gardien : il part juste à temps et ses mains arrivent sur le ballon à `k.T` (`keeperShot`, `keeperBody`). Vérifier avec `film.py` qu'il plonge du bon côté.
 - Le ballon ne prend qu'une courbe, limitée par `arc()` dans `sim.js`. Gardien : `read`, `dive`, `reach`, `fast`, `hand`, `slip` (erreur), `fix` (correction en vol).
 - `node tests/difficulte.js` donne la part de tirs qui rentrent. Repère en Division 2 : 20 à 30 % dans les coins, moins de 5 % ailleurs, environ 50 % sur penalty.
 
@@ -61,7 +65,7 @@ python3 match.py                          # match de club complet
 python3 niveaux.py                        # les 25 niveaux ; `niveaux.py 1 7` pour en lancer des morceaux en parallèle
 ```
 
-Autres : `menus.py`, `var_editeur.py`, `tirs_au_but.py`, `gros_plans.py`, `parcours_reglages.py`, `stades_au_sol.py`, `blasons.py`, `palier_bas.py` (qualité « Fluide »), `visages.py` (planche de têtes), `difficulte.js`, `saison.js`. Chaque test écrit des captures PNG dans `tests/` : les regarder, pas seulement lire la sortie. Rendu logiciel : lent, les images par seconde n'y veulent rien dire.
+Autres : `menus.py`, `var_editeur.py`, `tirs_au_but.py`, `gros_plans.py`, `parcours_reglages.py`, `stades_au_sol.py`, `blasons.py`, `palier_bas.py` (qualité « Fluide »), `visages.py` (planche de têtes), `film.py` (tirs filmés image par image, à regarder après tout changement de jeu), `geste.py` (vitesse du doigt), `difficulte.js`, `saison.js`. Chaque test écrit des captures PNG dans `tests/` : les regarder, pas seulement lire la sortie. Rendu logiciel : lent, les images par seconde n'y veulent rien dire.
 
 ## Mettre en ligne
 

@@ -3,3 +3,4 @@ __pycache__/
 *.so
 tests/*.png
 outils/images/plate*.png
+tests/*.mp4
