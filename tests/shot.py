@@ -5,6 +5,7 @@ from playwright.async_api import async_playwright
 three=open(ICI+'/node_modules/three/build/three.min.js').read()
 CSS=''.join("@font-face{font-family:'%s';font-weight:%s;src:url(https://fonts.gstatic.com/%s-latin-%s-normal.woff2) format('woff2')}"%(f,w,f.lower().replace(' ','-'),w) for f,ws in (('Barlow',[500,600,700]),('Barlow Condensed',[600,700])) for w in ws)+"@font-face{font-family:'Kanit';font-style:italic;font-weight:800;src:url(https://fonts.gstatic.com/kanit-latin-800-italic.woff2) format('woff2')}"
 async def boot(p,w=390,h=780,dpr=1,storage=None):
+    storage=dict(storage or {}); storage['seen']=dict({'tuto':1},**storage.get('seen',{})) # pas de proposition de tutoriel pendant les tests
     b=await p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     c=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=dpr,has_touch=True)
     pg=await c.new_page()

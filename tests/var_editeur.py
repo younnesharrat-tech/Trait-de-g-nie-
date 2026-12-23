@@ -25,10 +25,10 @@ async def main():
             await pg.wait_for_timeout(10)
         print('fin match',s,'var',vr,await pg.evaluate("()=>JSON.stringify(TG.api.save.car.res)"))
         await pg.evaluate("()=>{TG.api.home();document.getElementById('bAv').click()}"); await pg.evaluate(STEP,50); await pg.wait_for_timeout(400); await shot('ed')
-        await pg.evaluate("()=>document.querySelector('[data-t=\"Fête\"]').click()"); await pg.evaluate(STEP,34); await shot('fete')
-        await pg.evaluate("()=>{TG.api.home();document.getElementById('bLock').click()}"); await pg.evaluate(STEP,10); await pg.wait_for_timeout(400); await shot('lock')
+        await pg.evaluate("()=>document.querySelector('[data-t=\"Tenue\"]').click()"); await pg.evaluate(STEP,34); await shot('fete')
+        await pg.evaluate("()=>{TG.api.home();TG.api.training();document.getElementById('tV').click()}"); await pg.evaluate(STEP,10); await pg.wait_for_timeout(400); await shot('lock')
         # temps réel, mode sans fin via le calcul en arrière-plan
-        await pg.evaluate("()=>{TG.api.home();window.__live=true;const q=window.__raf.splice(0);q.forEach(f=>window.requestAnimationFrame(f));document.getElementById('bEnd').click()}"); await pg.wait_for_timeout(6000)
+        await pg.evaluate("()=>{TG.api.home();window.__live=true;const q=window.__raf.splice(0);q.forEach(f=>window.requestAnimationFrame(f));TG.api.training();document.getElementById('tE').click()}"); await pg.wait_for_timeout(6000)
         print('live',await pg.evaluate("()=>[TG.G.scr,TG.G.sim&&TG.G.sim.phase,TG.api.Q,!!TG.G.nx]"), await pg.evaluate("()=>TG.G.nx.then(L=>L&&L.a.length)")); await shot('end')
         print('\n'.join(x[:700] for x in logs if 'GPU' not in x and 'deprec' not in x)); await b.close()
         b,pg,logs=await boot(p,w=844,h=390,storage=st); await pg.evaluate(STEP,60); await pg.wait_for_timeout(400); await pg.screenshot(path='y_0.png')

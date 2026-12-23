@@ -1,4 +1,4 @@
-# Choix du championnat, onglet Tournois, tirages au sort (Europe, espoirs, Coupe du monde), départ imposé et ancienne partie. Captures t_*.png
+# Choix du championnat, onglet Compétitions, tirages au sort (Europe, espoirs, Coupe du monde), départ imposé et ancienne partie. Captures t_*.png
 import asyncio,sys
 from shot import *
 ST={'seen':{'av':1},'av':{'name':'Génie','num':10,'hair':2,'hc':0,'skin':3,'nat':'ma'}}
@@ -10,9 +10,9 @@ async def main():
         ev=pg.evaluate
         await shot('home')
         await ev("()=>TG.UI.career()"); await shot('choix'); await ev("()=>document.querySelector('#chL [data-k=es]').click()"); await shot('choix_es')
-        await ev("()=>document.querySelector('#chL [data-k=ma]').click()"); await ev("()=>document.querySelector('.cl button').click()"); await ev("()=>{TG.api.save.car.seed=77;TG.Car.start(TG.api.save.car);TG.UI.hub('Tournois')}"); await shot('tournois')
+        await ev("()=>document.querySelector('#chL [data-k=ma]').click()"); await ev("()=>document.querySelector('.cl button').click()"); await ev("()=>{TG.api.save.car.seed=77;TG.Car.start(TG.api.save.car);TG.UI.hub('Compétitions')}"); await shot('tournois')
         for k in ('L','E1','Nesp','Nwc'):
-            await ev("k=>{TG.UI.hub('Tournois');document.querySelector(`.cp[data-k=${k}]`).click()}",k); await shot('vue_'+k)
+            await ev("k=>{TG.UI.hub('Compétitions');document.querySelector(`.cp[data-k=${k}]`).click()}",k); await shot('vue_'+k)
         await ev("()=>{const c=TG.api.save.car,K=TG.Car;let m;while((m=K.next(c))&&m.t!=='N')K.played(c,m,%s);c.nt=null;c.rep=40;TG.UI.hub('Match')}"%OK); await shot('hub_esp')
         async def draw(n,ms):
             await ev("()=>document.getElementById('cDr').click()"); await pg.wait_for_timeout(500)
@@ -23,10 +23,10 @@ async def main():
         await ev("()=>{const c=TG.api.save.car,K=TG.Car;TG.G.fly=0;c.season=2;c.age=18;c.rep=80;K.start(c);let m;while((m=K.next(c))&&m.t!=='N')K.played(c,m,%s);TG.UI.hub('Match')}"%OK); await shot('hub_wc')
         await draw('wc',[2600,5200])
         await ev("()=>document.getElementById('tS').click()"); await pg.wait_for_timeout(1200); await ev(STEP,10); await shot('wc_match')
-        await ev("()=>{const c=TG.api.save.car,K=TG.Car,G=TG.G;G.match=null;G.fly=0;G.flow=0;let m,i=0;while(i++<4&&(m=K.next(c)))K.played(c,m,%s);TG.UI.hub('Tournois');document.querySelector('.cp[data-k=Nwc]').click()}"%OK); await shot('wc_vue')
+        await ev("()=>{const c=TG.api.save.car,K=TG.Car,G=TG.G;G.match=null;G.fly=0;G.flow=0;let m,i=0;while(i++<4&&(m=K.next(c)))K.played(c,m,%s);TG.UI.hub('Compétitions');document.querySelector('.cp[data-k=Nwc]').click()}"%OK); await shot('wc_vue')
         # Europe
         await ev("()=>{const c=TG.api.save.car,K=TG.Car;c.club=30;c.season=5;c.age=21;K.start(c);let m;while((m=K.next(c))&&m.t!=='E')K.played(c,m,%s);TG.UI.hub('Match')}"%OK); await draw('eu',[2200]); await ev("()=>document.getElementById('tS').click()"); await pg.wait_for_timeout(900)
-        await ev("()=>{TG.G.match=null;TG.G.fly=0;TG.G.flow=0;TG.UI.hub('Tournois')}"); await shot('tournois_eu'); await ev("()=>document.querySelector('.cp[data-k=E1]').click()"); await shot('eu_vue')
+        await ev("()=>{TG.G.match=null;TG.G.fly=0;TG.G.flow=0;TG.UI.hub('Compétitions')}"); await shot('tournois_eu'); await ev("()=>document.querySelector('.cp[data-k=E1]').click()"); await shot('eu_vue')
         # Départs imposés
         for n,cl,age in (('eur',"TG.LG.ma.D[0].ids[2]",20),('ret','30',32),('stop',"TG.LG.sa.D[0].ids[0]",36)):
             await ev("([cl,age])=>{const c=TG.api.save.car,K=TG.Car;delete c.fin;c.club=eval(cl);c.season=age-16;c.age=age;K.start(c);let m;while(m=K.next(c))K.played(c,m,%s);TG.UI.hub('Match')}"%OK,[cl,age]); await shot('fin_'+n)

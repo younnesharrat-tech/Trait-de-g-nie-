@@ -212,8 +212,14 @@ class Sim {
     const k = this.P[this.k], b = this.b;
     const out = clamp(b.z * .1, .5, 2.2), d = hyp(b.x, b.z) || 1;
     let tx = clamp(b.x / d * (out + 1.4), -GW + 1, GW - 1), tz = clamp(b.z / d * out, .4, 2.4);
-    if (dt >= 1) { k.x = tx; k.z = tz; return; }
+    if (dt >= 1) { k.x = tx; k.z = tz; return; } tx = clamp(tx + (k.off || 0), -GW + .6, GW - .6);
     this.move(k, tx, tz, k.fast, dt); this.faceBall(k, dt);
+  }
+
+  // Pendant que le joueur réfléchit, le temps du jeu s'arrête mais pas le gardien : il se replace, glisse d'un pied sur l'autre et suit un peu la visée. dt : temps réel.
+  keeperLive(dt) {
+    const k = this.P[this.k], b = this.b; if (this.phase !== 'aim' || k.down > 0) return; k.lt = (k.lt || 0) + dt;
+    const g = this.aim.z < -.1 ? clamp(b.x - this.aim.x / this.aim.z * b.z, -GW, GW) : 0; k.off = Math.sin(k.lt * 1.3 + b.x) * .55 + (this.L.kind === 'pen' ? 0 : g * .04); this.placeKeeper(dt); k.ph += k.v * dt / stride(k.v);
   }
 
   setAim(x, z) { const d = hyp(x, z); if (d > .01) { this.aim.x = x / d; this.aim.z = z / d; } }

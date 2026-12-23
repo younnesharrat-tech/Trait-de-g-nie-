@@ -84,13 +84,23 @@ const LEVELS = [
 
 LEVELS.forEach((L, i) => { L.k.reach = L.k.reach ?? 2.7 + Math.min(1, i / 16) * .95; L.k.trick = L.k.trick ?? 1.15 - Math.min(1, i / 20) * .6; });
 
+/* ------------- Tutoriel : une étape = un geste. ok(S, fin, P) dit si le geste est réussi ; fin : 'recv', 'goal' ou 'fail', P : dernière trajectoire ------------- */
+const TUTO = [
+  { v: 0, n: 'Fais une passe', a: [[-3, 23], [4, 14]], d: [], tip: 'Pose le doigt sur le ballon et trace jusqu’à ton coéquipier.', no: 'Trace vers ton coéquipier, pas vers le but.', demo: { from: 'ball', pts: [[0, 19], [3.8, 14.3]] }, ok: (S, f) => f === 'recv' },
+  { v: 0, n: 'Tire au but', a: [[0, 16]], d: [], k: { read: .3, dive: 3.6, reach: 1.7 }, tip: 'Trace jusque dans le but. Vise un coin, loin du gardien.', no: 'Vise plus loin du gardien.', demo: { from: 'ball', pts: [[1, 9]], goal: [3.2, .8] }, ok: (S, f) => f === 'goal' },
+  { v: 0, n: 'Frappe fort', a: [[1, 19]], d: [], k: { read: .34, dive: 4, reach: 1.9 }, tip: 'Le même trait, mais d’un coup vif : la frappe est bien plus rapide.', no: 'Plus vite ! Trace d’un seul coup sec.', demo: { from: 'ball', pts: [[-1, 10]], goal: [-3.1, .8], fast: 1 }, ok: (S, f, P) => P && P.shot && P.pw > .6 },
+  { v: 0, n: 'Enroule', a: [[0, 20]], d: [[-.8, 12.5, 's'], [1.3, 12.5, 's']], react: .5, k: { read: .34, dive: 4 }, tip: 'Le ballon suit ta courbe. Contourne les défenseurs.', no: 'Fais une belle courbe qui passe à côté d’eux.', demo: { from: 'ball', pts: [[3.4, 17], [5.6, 12.5], [5, 6]], goal: [2.8, .9] }, ok: (S, f, P) => P && P.shot && Math.abs(P.curve) > 1.5 && (f === 'goal' || f === 'arret') },
+  { v: 0, n: 'Passe par-dessus', a: [[0, 27], [1, 11]], d: [[-2.6, 19, 's'], [0, 18.4, 's'], [2.6, 19, 's']], k: { read: .34, dive: 4 }, tip: 'Trace sur un défenseur, sans te presser : le ballon se lève.', no: 'Passe sur un défenseur, calmement, jusqu’à ton coéquipier.', demo: { from: 'lob', pts: [[.6, 19], [1, 12]] }, ok: (S, f) => f === 'recv' && S.lobs > 0 },
+  { v: 0, n: 'Lance un appel', a: [[4, 25], [-6.5, 22]], d: [[1.8, 17, 's'], [-3.4, 15.5, 'm', 1]], dsp: 4.5, k: { read: .36, dive: 4.2 }, run1: 1, tip: 'Glisse le doigt depuis ton coéquipier : il part en course. Puis passe-lui devant.', no: 'D’abord sa course, ensuite la passe devant lui.', demo: { from: 1, pts: [[-8.5, 17], [-7, 10.5]] }, ok: (S, f) => f === 'recv' && S.runs > 0 }
+].map(L => Object.assign({ slow: 0, o: 'side' }, L));
+
 /* ------------- Mode sans fin : une action générée, vérifiée gagnable ------------- */
 function endless(n, seed) { return action(1 - Math.exp(-n / 11), seed + n * 7919, { v: Math.floor(n / 4) % 5, n }); }
 // h : difficulté de 0 à 1. o : { v stade, n rang, kinds (phases arrêtées et contres), pk qualités du joueur, hero, kind imposé }
 function action(h, seed, o) {
   const r = rng(seed), R = (a, b) => a + (b - a) * r(), n = o.n ?? 9, pk = o.pk, vk = pk ? pk.vis : 1;
   const far = (o, x, z, m) => o.every(q => Math.hypot(q[0] - x, q[1] - z) > m);
-  const base = v => ({ v: o.v || 0, react: .33 - h * .13, dsp: 5.7 + h * 1.4, run: 4.2 + h, tight: 1.6, cover: 1, k: { read: .42 + h * .10, dive: 4.8 + h * 1.2, reach: 2.4 + h * .6, trick: .55 - h * .4, fast: 2.5 + h * .7, wait: .15 - h * .07, hand: 1.06 + h * .08, slip: .36 - h * .2, fix: .45 + h * .4 }, pk, endless: true });
+  const base = v => ({ v: o.v || 0, react: .20 - h * .08, dsp: 7.6 + h * 1.4, run: 5.8 + h, tight: 1.2, cover: 1, k: { read: .42 + h * .10, dive: 4.8 + h * 1.2, reach: 2.4 + h * .6, trick: .55 - h * .4, fast: 2.5 + h * .7, wait: .15 - h * .07, hand: 1.06 + h * .08, slip: .36 - h * .2, fix: .45 + h * .4 }, pk, endless: true });
   const u = r(); let kind = o.kind || (o.kinds ? (u < .10 ? 'cf' : u < .16 ? 'pen' : u < .32 ? 'contre' : '') : '');
   if (kind === 'pen') return Object.assign(base(), { a: [[0, 10.6]], d: [], free: 1, slow: 0, kind, label: 'Penalty', hero: 0, k: { read: .42 + h * .08, dive: 7 + h * 1.6, reach: 3.2 + h * .6, trick: .45, wait: .10, fast: 3 } });
   for (let t = 0; t < 14; t++) {
@@ -104,7 +114,7 @@ function action(h, seed, o) {
       for (let i = 1; i < a.length && d.length < nd; i++) if (r() < .3 + h * .45) { const m = a[i], l = Math.hypot(m[0], m[1]), k = R(2.6, 4); d.push([m[0] - m[0] / l * k, m[1] - m[1] / l * k, 'm', i]); }
       for (let g = 0; d.length < nd && g < 80; g++) { const z = R(6.5, a[0][1] - 4.5), x = clamp(a[0][0] * z / a[0][1] + R(-5, 5), -8, 8); if (!far(d, x, z, 2) || !far(a, x, z, 2.6)) continue; if (h > .3 && r() < .24) { const w = R(3, 6) * (x > 0 ? -1 : 1); d.push([x, z, 'r', x + w, z]); } else d.push([x, z, 's']); }
     }
-    const L = Object.assign(base(), { a, d, free: kind === 'cf' ? 1 : 0, slow: kind === 'cf' ? 0 : (n < 2 ? 0 : .06 + h * .2) * vk, kind, label: { cf: 'Coup franc', contre: 'Contre-attaque' }[kind] || 'Attaque placée' });
+    const L = Object.assign(base(), { a, d, free: kind === 'cf' ? 1 : 0, slow: kind === 'cf' ? 0 : (n < 2 ? .08 : .16 + h * .26) * vk, kind, label: { cf: 'Coup franc', contre: 'Contre-attaque' }[kind] || 'Attaque placée' });
     L.hero = o.hero ? (kind === 'cf' || r() < .74 ? 0 : 1 + Math.floor(r() * (a.length - 1))) : -1;
     const s = new Sim(L), res = solve(s, { depth: Math.min(3, a.length), first: true, max: 260, think: L.slow ? .25 : 0 });
     if (res.wins && (n < 3 || kind || !easy(L) || t > 6)) { L.sol = 1; return L; }
@@ -131,5 +141,5 @@ const WHY = {
   perdu: ['Ballon perdu', 'La défense a récupéré le ballon.']
 };
 
-Object.assign(T, { VENUES, GOALS, LEVELS, endless, action, RANKS, WHY });
+Object.assign(T, { VENUES, GOALS, TUTO, LEVELS, endless, action, RANKS, WHY });
 })(typeof window !== 'undefined' ? window : globalThis);
