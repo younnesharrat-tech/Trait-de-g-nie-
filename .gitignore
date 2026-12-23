@@ -1,0 +1,5 @@
+node_modules/
+__pycache__/
+*.so
+tests/*.png
+outils/images/plate*.png

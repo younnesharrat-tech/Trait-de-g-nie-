@@ -1,0 +1,66 @@
+# Trait de génie — consignes pour Claude Code
+
+Jeu de foot 3D pour téléphone : on trace la trajectoire du ballon au doigt, façon Score! Hero, avec carrière de club et avatar.
+Parler français à l'utilisateur, réponses courtes : il lit sur téléphone.
+
+## Ce qui tourne
+
+Site statique, sans étape de compilation. `jeu/index.html` charge `jeu/js/*` et `jeu/img/*`.
+Three.js r160 (jsdelivr, secours unpkg) et Google Fonts (Kanit, Barlow, Barlow Condensed). Aucun autre serveur externe.
+
+| Fichier | Rôle |
+|---|---|
+| `js/sim.js` | Moteur pur, sans rendu : ballon, défenseurs, gardien, solveur `T.solve`. Hasard uniquement par `T.rng(seed)` |
+| `js/levels.js` | 25 niveaux, objectifs, mode sans fin `endless`, actions de match `action(h, seed, o)` |
+| `js/worker.js` | Calcule les actions de match hors du fil principal |
+| `js/club.js` | 40 clubs (table `RAW`, id = division × 10 + rang), blasons `crest(c)`, maillots, saisons `Car` |
+| `js/avatar.js` | Joueurs 3D : squelette, animations, shaders du corps, coiffures `STYLES`, flocage |
+| `js/world.js` | Stades (table `V`), décor panoramique `wall()`, public `people()`, sol, but, lumière, effets |
+| `js/menus.js` | Accueil, carrière, éditeur d'avatar et de club, réglages, feuilles de match |
+| `js/game.js` | Boucle, caméra, tracé au doigt, paliers de qualité, ralenti, VAR |
+| `js/joueur.json` | Corps 3D généré par `outils/modele/build.py`. Ne pas éditer à la main |
+
+Tout est rangé dans l'objet global `TG` (`T` dans les fichiers). Sauvegarde : `localStorage`, clé `trait-de-genie-1`. Ne pas changer cette clé ni la forme des données sans migration : le joueur perdrait sa carrière.
+
+## Images (`jeu/img/`)
+
+- `decor-0..4.webp` : quartier, plage, station, stade de nuit, finale. Enroulées en miroir autour du terrain, `rep` doit rester pair. Le haut de l'image se fond dans le ciel : accorder `V[i].sky` avec les couleurs affichées par l'outil.
+- `sol-0..3.webp` : textures répétables ; leur couleur moyenne est `V[i].tm`.
+- `public.webp` : 5 colonnes ; lignes 0-1 = personnes (calmes, bras levés), lignes 2-3 = masques (rouge = haut à teinter, vert = pantalon).
+- `blasons/NN.webp` : 24 blasons, liste dans `PIC` (`club.js`). Les 16 autres sont dessinés en SVG dans le même style.
+- `tetes.webp` : 4 × 3 cases, même ordre que `STYLES`. `icones.webp` : 4 × 4, ordre dans `ic()` (`menus.js`).
+- `plis.webp` : plis du maillot (gauche = devant, droite = dos). `accueil`, `logo`, `carte-0..3`, `trophee-0..4` : menus.
+
+Ajouter un décor : `cd outils/images && python3 decor.py ../../sources/…/image.png 1 --bas 780` (`--bas` = hauteur où commence le sol dans l'image).
+Refaire le corps : `python3 outils/modele/build.py` (gcc, numpy, scipy, scikit-image, fast-simplification ; environ 10 s).
+
+## Règles
+
+- Fluidité d'abord : téléphone moyen, 30 000 à 70 000 triangles et une centaine d'appels de dessin par stade. Pas d'allocation dans la boucle.
+- Paliers de qualité 0/1/2 dans `game.js` ; tout effet coûteux doit s'éteindre au palier 0.
+- `world.ql` est la qualité, jamais `world.q` (collision avec un quaternion).
+- Tout niveau modifié doit rester gagnable : `node tests/niveaux_gagnables.js`.
+- Ne pas copier d'écusson, de joueur, de logo ou de personnage réel. Un blason avec la tour Eiffel a été écarté pour cette raison.
+- Texte du jeu en français, boutons d'au moins 44 px, écran de 360 px de large minimum, portrait et paysage.
+
+## Tests
+
+```bash
+cd tests && npm install && pip install playwright pillow
+python3 -m playwright install chromium   # si le téléchargement est refusé : voir README
+python3 serve.py &                        # http://127.0.0.1:8123
+python3 stades.py                         # 5 stades + une action jouée
+python3 match.py                          # match de club complet
+python3 niveaux.py                        # les 25 niveaux joués automatiquement (long)
+```
+
+Autres : `menus.py`, `var_editeur.py`, `tirs_au_but.py`, `gros_plans.py`, `parcours_reglages.py`, `stades_au_sol.py`, `blasons.py`, `palier_bas.py` (qualité « Fluide »), `saison.js`. Chaque test écrit des captures PNG dans `tests/` : les regarder, pas seulement lire la sortie. Rendu logiciel : lent, les images par seconde n'y veulent rien dire.
+
+## Mettre en ligne
+
+Le jeu est un artifact claude.ai privé : https://claude.ai/artifact/6MEo4HUVxUfry9W16cG8wJ
+Mettre à jour ce même artifact (ne pas en créer un second), avec `jeu/` comme racine : `index.html`, `js/…`, `img/…`. Relire la version en ligne avant d'écraser.
+
+## État et suite
+
+Voir `README.md`, section « Reste à faire ».
