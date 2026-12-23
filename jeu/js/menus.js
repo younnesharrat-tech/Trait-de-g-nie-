@@ -39,7 +39,8 @@ const sw = (k, L, cur) => `<div class="sw" data-k="${k}">${L.map((c, i) => `<but
 const chips = (k, L, cur) => `<div class="ch" data-k="${k}">${L.map((c, i) => c === null ? '' : `<button data-v="${i}" aria-pressed="${i === cur}">${c}</button>`).join('')}</div>`;
 const row = (t, h) => `<div><div class="lb">${t}</div>${h}</div>`, range = (k, t, v) => `<div><label for="r_${k}">${t}</label><input type="range" id="r_${k}" data-k="${k}" min="0" max="1" step=".02" value="${v}"></div>`;
 const BOOTS = [['#f4f4f0', '#d8341a'], ['#1b1f22', '#f4f4f0'], ['#ff5a2a', '#1b1f22'], ['#e8e337', '#1b1f22'], ['#2fb6e6', '#ffffff'], ['#d9438a', '#ffffff'], ['#2f9a55', '#ffffff'], ['#e2b23a', '#1b1f22'], ['#1b1f22', '#e2b23a']];
-const NAT = a => `<p>${C() && C().caps ? `Tu as déjà ${C().caps} sélection${s_(C().caps)} : ta nationalité sportive est définitive.` : 'Elle décide des championnats où tu peux débuter et de ta sélection : espoirs, tournoi continental, Coupe du monde.'}</p><div class="na" data-k="nat" data-s="1">${T.NATS.map(n => `<button data-v="${n.k}" aria-pressed="${n.k === a.nat}" ${C() && C().caps && n.k !== a.nat ? 'disabled' : ''}>${T.flagSvg(n)}${n.n}</button>`).join('')}</div>`;
+const capd = () => C() ? (C().caps || 0) + (C().ec || 0) : 0, setNat = () => { const c = C(); if (c && c.nat !== save.av.nat) { c.nat = save.av.nat; c.nt = null; } }; // un tournoi tiré pour l'ancien pays est annulé
+const NAT = a => `<p>${capd() ? `Tu as déjà ${capd()} sélection${s_(capd())} : ta nationalité sportive est définitive.` : 'Elle décide des championnats où tu peux débuter et de ta sélection : espoirs, tournoi continental, Coupe du monde.'}</p><div class="na" data-k="nat" data-s="1">${T.NATS.map(n => `<button data-v="${n.k}" aria-pressed="${n.k === a.nat}" ${capd() && n.k !== a.nat ? 'disabled' : ''}>${T.flagSvg(n)}${n.n}</button>`).join('')}</div>`;
 const TABS = {
   Nation: NAT,
   Visage: a => row('Peau', sw('skin', SKINS, a.skin)) + row('Yeux', sw('eye', EYES, a.eye)) + row('Sourcils', chips('brow', ['Fins', 'Naturels', 'Épais'], a.brow)) + `<div class="two">${range('jaw', 'Mâchoire', a.jaw)}${range('nose', 'Nez', a.nose)}</div>`,
@@ -50,7 +51,7 @@ const TABS = {
 };
 function editor(done, back) {
   A.homeScene({ v: 0 }); if (!save.av.nat) save.av.nat = 'fr'; ed = { kind: 'av', tab: done.nat ? 'Nation' : 'Visage' }; $('edt').lastChild.textContent = 'Mon avatar'; $('edf').innerHTML = `<button class="btn red" id="edS">${done.label || 'C’est bon'}</button>`; G.pv.part = done.nat ? 'corps' : 'tete'; redress(); A.show('ed'); tabs(Object.keys(TABS)); fill();
-  A.on('edS', () => { if (!String(save.av.name).trim()) save.av.name = 'Toi'; if (C()) C().nat = save.av.nat; A.keep(); done(); }); A.on('edb', () => { if (C()) C().nat = save.av.nat; A.keep(); back(); });
+  A.on('edS', () => { if (!String(save.av.name).trim()) save.av.name = 'Toi'; setNat(); A.keep(); done(); }); A.on('edb', () => { setNat(); A.keep(); back(); });
 }
 function tabs(L) { $('edn').innerHTML = L.map(t => `<button role="tab" data-t="${t}" aria-selected="${t === ed.tab}">${t}</button>`).join(''); $('edn').onclick = e => { const b = e.target.closest('button'); if (!b) return; A.snd.play('tap'); ed.tab = b.dataset.t; G.pv.part = /Visage|Cheveux/.test(ed.tab) ? 'tete' : 'corps'; G.pv.yaw = 0; G.pv.cel = ed.tab === 'Fête' ? CELEB[save.av.celi | 0][0] : null; tabs(L); redress(); fill(); }; }
 function fill() { const o = $('edo'), y = o.scrollTop; o.innerHTML = TABS[ed.tab](save.av); o.scrollTop = y; }
@@ -101,6 +102,7 @@ function comps(c) {
   const L = T.LG[c.lk], p = c.fix && c.tab[c.club].p, eu = L.co === 'eu', E = c.eu, o = [{ k: 'L', i: K.divn(c, c.club).includes('Division 3') ? 0 : K.divn(c, c.club).includes('Division 2') ? 1 : 2, n: 'Championnat', s: `${K.divn(c, c.club).replace('Championnat · ', '')} · ${p ? `${ord(posOf(c))} après ${p} journée${s_(p)}` : 'début de saison'}` }, { k: 'C', i: 4, n: 'Coupe nationale', s: c.cup.won ? 'Vainqueur !' : c.cup.out ? 'Éliminé' : T.CUPR[c.cup.r] }];
   if (!eu) o.push({ k: 'E0', i: 4, n: T.CONT[L.co].c, s: E ? koS(E.ko) : 'Finis dans les 3 premiers pour la jouer', lock: !E });
   o.push({ g: [3, 2, 1].map(l => ({ k: 'E' + l, i: l === 1 ? 3 : 4, n: `Europe ${l}`, s: eu && E && E.lv === l ? koS(E.ko) : 'Bloquée', lock: !(eu && E && E.lv === l) })) });
+  if (!T.natOf(c.nat)) { o.push({ k: 'nat', i: 3, n: 'Sélections', s: 'Choisis d’abord ta nationalité', lock: true }); return o; }
   for (const k of ['esp', 'cont', 'wc']) { const [s, lock] = natS(c, k); o.push({ k: 'N' + k, i: k === 'wc' ? 3 : 4, n: k === 'esp' ? `Espoirs · ${K.ntN(c, k).replace(' Espoirs', '')}` : k === 'cont' ? `Sélection A · ${K.ntN(c, k)}` : 'Coupe du monde', s, lock }); } return o;
 }
 const mini = c => c.fl ? T.flagSvg(c) : cr(c), koH = (c, Q, me) => Q.h.map((q, i) => q.length < 2 ? '' : `<div><h3>${q.length > 2 ? T.RN[q.length].replace(' de', 's de').replace('Demi-finale', 'Demi-finales') : 'Finale'}</h3><div class="br">${q.map((a, j) => { if (j % 2) return ''; const w = Q.h[i + 1] && Q.h[i + 1][j >> 1], t = x => `<span class="${x === me ? 'me' : ''} ${w !== undefined && w !== x ? 'no' : ''}">${mini(K.club(c, x))}${esc(K.club(c, x).n.replace(' Espoirs', ''))}</span>`; return `<div>${t(a)}${t(q[j + 1])}</div>`; }).join('')}</div></div>`).reverse().join('');
@@ -146,7 +148,7 @@ const HUB = {
 };
 const BIND = {
   Match: c => { A.on('cPl', kickoff); A.on('cDr', () => tirage(c, K.next(c))); },
-  Tournois: c => { const o = v => { cv = v; A.snd.play('tap'); hub('Tournois', 1); }; A.on('cAll', () => o(null)); A.on('cRe', () => tirage(c, null, cv)); if (!cv) for (const b of $('cbody').querySelectorAll('.cp')) b.onclick = () => o(b.dataset.k); },
+  Tournois: c => { const o = v => { if (v === 'nat') { const d = () => hub('Tournois'); d.nat = 1; return editor(d, d); } cv = v; A.snd.play('tap'); hub('Tournois', 1); }; A.on('cAll', () => o(null)); A.on('cRe', () => tirage(c, null, cv)); if (!cv) for (const b of $('cbody').querySelectorAll('.cp')) b.onclick = () => o(b.dataset.k); },
   Joueur: c => { A.on('cAv', () => { const d = () => hub('Joueur'); editor(d, d); }); $('cbody').querySelector('.at').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled || c.pts < 1) return; c.at[b.dataset.k]++; c.pts--; A.keep(); A.snd.play('star', 1); const y = $('cbody').scrollTop; hub('Joueur'); $('cbody').scrollTop = y; }; },
   Club: () => A.on('cQ', () => { A.card('<h2>Tout recommencer ?</h2><p>Ta carrière de club, ton palmarès et tes qualités seront effacés. Ton avatar et le Parcours restent.</p><div class="acts"><button class="btn" id="aN">Garder</button><button class="btn red" id="aY">Effacer</button></div>'); A.on('aN', () => hub('Club')); A.on('aY', () => { save.car = null; A.keep(); career(); }); })
 };
