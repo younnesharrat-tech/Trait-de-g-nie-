@@ -12,8 +12,9 @@ Three.js r160 (jsdelivr, secours unpkg) et Google Fonts (Kanit, Barlow, Barlow C
 |---|---|
 | `js/sim.js` | Moteur pur, sans rendu : ballon, défenseurs, gardien, solveur `T.solve`. Hasard uniquement par `T.rng(seed)` |
 | `js/levels.js` | 25 niveaux, objectifs, mode sans fin `endless`, actions de match `action(h, seed, o)` |
+| `js/ligues.js` | Données : 32 championnats (`LGD`), 3 championnats de départ par nationalité (`STARTS`), noms des tournois par continent (`CONT`) |
 | `js/worker.js` | Calcule les actions de match hors du fil principal |
-| `js/club.js` | 40 clubs (table `RAW`, id = division × 10 + rang, puis image du blason et force), clubs inspirés des vrais par la ville, le surnom et les couleurs, 29 nations `NRAW` (id = 200 + rang), blasons `crest(c)`, maillots, saisons `Car`, Tournoi des nations |
+| `js/club.js` | 380 clubs : 40 dans `RAW` (id 0 à 39, blason en image), les autres dans `ligues.js` (id = 1000 + ligue × 30 + division × 10 + rang, blason SVG), inspirés des vrais par la ville, le surnom et les couleurs ; 49 nations `NRAW` (id = 200 + rang, ajouter à la fin seulement), espoirs `ESP` (300 + rang), blasons `crest(c)`, maillots, saisons `Car` |
 | `js/avatar.js` | Joueurs 3D : squelette, animations, shaders du corps, coiffures `STYLES`, flocage |
 | `js/world.js` | Stades (table `V`), décor panoramique `wall()`, public `people()`, sol, but, lumière, effets |
 | `js/menus.js` | Accueil, carrière, éditeur d'avatar (dont la nationalité), réglages, feuilles de match |
@@ -47,12 +48,16 @@ Refaire le corps : `python3 outils/modele/build.py` puis toujours `python3 outil
 
 ## Difficulté
 
-- La carrière commence en Division 2 (ids 10 à 19). Pas de création de club ; l'id 99 reste lu pour les anciennes parties.
+- La carrière commence à 17 ans, dans un des trois championnats de `STARTS`. Europe obligatoire à 21 ans (`EUR`), Amérique du Nord ou Golfe à 33 ans (`FIN`), retraite possible à 36 ans (`STOP`). Pas de création de club ; l'id 99 reste lu pour les anciennes parties.
+- Une saison : championnat, coupe nationale, Coupe d'Europe 1, 2 ou 3 selon le rang (`lvOf`), puis sélection si la réputation suffit (`need`) : espoirs jusqu'à 21 ans, tournoi continental les saisons impaires, Coupe du monde les saisons paires. Tirage au sort animé : `tirage()` dans `menus.js`.
+- Sauvegarde de carrière `v: 2` ; `Car.migrate` convertit les parties v1 (copie de secours sous la clé `…-v1`).
+- VAR coupée à la demande de l'utilisateur : `T.VAR` dans `game.js`. Ne pas la remettre sans qu'il le demande.
+- Les défenseurs des matchs se placent mieux (`cover`) ; les 25 niveaux gardent l'ancien placement, sinon l'objectif du niveau 19 devient impossible.
 - Le type de frappe se lit dans le trait (`geste()` dans `sim.js`) : sur un défenseur = ballon levé, doigt vif (`pw` > .6) = puissant et au sol, courbe = enroulé, trait tremblé = flottante. Pas de bouton Lobé, pas de jauge ni de limite d'encre : ne pas les remettre.
 - Le vol d'un tir se joue presque à vitesse réelle (`ts` dans `stepPlay`) ; ralenti seulement quand le doigt donne de l'effet.
 - Gardien : il part juste à temps et ses mains arrivent sur le ballon à `k.T` (`keeperShot`, `keeperBody`). Vérifier avec `film.py` qu'il plonge du bon côté.
 - Le ballon ne prend qu'une courbe, limitée par `arc()` dans `sim.js`. Gardien : `read`, `dive`, `reach`, `fast`, `hand`, `slip` (erreur), `fix` (correction en vol).
-- `node tests/difficulte.js` donne la part de tirs qui rentrent. Repère en Division 2 : 20 à 30 % dans les coins, moins de 5 % ailleurs, environ 50 % sur penalty.
+- `node tests/difficulte.js` donne la part de tirs qui rentrent. Repère en Division 2 : 20 à 25 % dans les coins, moins de 5 % ailleurs, environ 40 % sur penalty.
 
 ## Tests
 
@@ -65,7 +70,7 @@ python3 match.py                          # match de club complet
 python3 niveaux.py                        # les 25 niveaux ; `niveaux.py 1 7` pour en lancer des morceaux en parallèle
 ```
 
-Autres : `menus.py`, `var_editeur.py`, `tirs_au_but.py`, `gros_plans.py`, `parcours_reglages.py`, `stades_au_sol.py`, `blasons.py`, `palier_bas.py` (qualité « Fluide »), `visages.py` (planche de têtes), `film.py` (tirs filmés image par image, à regarder après tout changement de jeu), `geste.py` (vitesse du doigt), `difficulte.js`, `saison.js`. Chaque test écrit des captures PNG dans `tests/` : les regarder, pas seulement lire la sortie. Rendu logiciel : lent, les images par seconde n'y veulent rien dire.
+Autres : `menus.py`, `tournois.py` (championnats, tirages, départs imposés, ancienne partie), `var_editeur.py`, `tirs_au_but.py`, `gros_plans.py`, `parcours_reglages.py`, `stades_au_sol.py`, `blasons.py`, `palier_bas.py` (qualité « Fluide »), `visages.py` (planche de têtes), `film.py` (tirs filmés image par image, à regarder après tout changement de jeu), `geste.py` (vitesse du doigt), `difficulte.js`, `saison.js`. Chaque test écrit des captures PNG dans `tests/` : les regarder, pas seulement lire la sortie. Rendu logiciel : lent, les images par seconde n'y veulent rien dire.
 
 ## Mettre en ligne
 

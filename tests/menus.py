@@ -12,7 +12,7 @@ async def main():
             await pg.evaluate("()=>document.getElementById('edS').click()"); await shot('choose')
             await pg.evaluate("()=>{if(document.getElementById('cOwn'))throw 'création de club encore là';document.querySelector('#cbody .cl button').click()}")
             await shot('hub')
-            for t in ('Tableau','Joueur','Club'):
+            for t in ('Tournois','Joueur','Club'):
                 await pg.evaluate(f"()=>document.querySelector('#ctab [data-t={t}]').click()"); await shot('hub_'+t)
         except Exception as e: print('EXC',e)
         print('\n'.join(x[:600] for x in logs if 'GPU' not in x and 'deprec' not in x)); await b.close()

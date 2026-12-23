@@ -136,7 +136,7 @@ function pathAt(p, t) {
 /* ------------------------------------------------------------------ */
 class Sim {
   constructor(L) {
-    this.L = { react: L.react ?? .34, dsp: L.dsp ?? 5.2, k: L.k || {}, free: !!L.free };
+    this.L = { react: L.react ?? .34, dsp: L.dsp ?? 5.2, k: L.k || {}, free: !!L.free, run: L.run ?? 3.4, tight: L.tight ?? 1.9, cover: !!L.cover };
     const k0 = L.pk || {}; this.pk = { tir: k0.tir || 1, eff: k0.eff || 1, effv: k0.effv || 3, vit: k0.vit || 1, enc: k0.enc || 1 }; this.hero = L.hero ?? -1;
     this.t = 0; this.phase = 'aim'; this.pt = 0; this.why = null;
     this.P = []; this.events = [];
@@ -327,11 +327,11 @@ class Sim {
       this.move(p, b.x, b.z, p.psp, dt, 0); this.faceMove(p, dt);
     } else if (p.type === 'm') {
       const m = this.P[p.mark], d = hyp(m.x, m.z) || 1;
-      this.move(p, m.x - m.x / d * 1.9, m.z - m.z / d * 1.9, L.dsp * .9, dt);
+      this.move(p, m.x - m.x / d * L.tight, m.z - m.z / d * L.tight, L.dsp * .9, dt);
       if (p.v > 2) this.faceMove(p, dt); else this.faceBall(p, dt);
     } else if (p.type === 'r') {
       const q = p.rk ? p.rb : p.ra;
-      this.move(p, q.x, q.z, 3.4, dt); this.faceMove(p, dt);
+      this.move(p, q.x, q.z, L.run, dt); this.faceMove(p, dt);
       if (hyp(q.x - p.x, q.z - p.z) < .4) p.rk = 1 - p.rk;
     } else { this.move(p, p.x, p.z, 0, dt); this.faceBall(p, dt); }
   }
@@ -363,6 +363,9 @@ class Sim {
     }
     return null;
   }
+
+  // Vrai si aucun autre défenseur n'est plus près de ce point.
+  closer(p, x, z) { const d = hyp(p.x - x, p.z - z); for (const q of this.P) if (q !== p && q.team === 1 && q.role === 'f' && q.type !== 'w' && hyp(q.x - x, q.z - z) < d) return false; return true; }
 
   flyStep(dt) {
     const a = this.path, b = this.b, px = b.x, pz = b.z, S = this.S;
@@ -401,8 +404,10 @@ class Sim {
       if (p.react <= 0) {
         if (p.tx === null) { const it = this.intercept(p); if (it) { p.tx = it.x; p.tz = it.z; p.hot = true; } else { p.tx = NaN; } }
         if (p.tx === p.tx) this.move(p, p.tx, p.tz, this.L.dsp * 1.05, dt);
-        else if (this.recv >= 0) { const r = this.P[this.recv], gd = hyp(a.ex, a.ez) || 1; this.move(p, a.ex - a.ex / gd * 2.2, a.ez - a.ez / gd * 2.2, this.L.dsp * .8, dt); }
-        else this.move(p, p.x, p.z, 0, dt);
+        else if (!this.L.cover) { if (this.recv >= 0) { const gd = hyp(a.ex, a.ez) || 1; this.move(p, a.ex - a.ex / gd * 2.2, a.ez - a.ez / gd * 2.2, this.L.dsp * .8, dt); } else this.move(p, p.x, p.z, 0, dt); } // niveaux d'entraînement : réglés sur ce placement simple
+        else if (this.recv >= 0) { // le plus proche sort sur le receveur, les autres ferment l'axe du but
+          const gd = hyp(a.ex, a.ez) || 1, c = this.closer(p, a.ex, a.ez), m = c ? 2 : 5, sx = c ? 0 : clamp(p.hx - a.ex, -2.4, 2.4) * .8; this.move(p, a.ex - a.ex / gd * m + sx, Math.max(3.2, a.ez - a.ez / gd * m), this.L.dsp * (c ? .95 : .8), dt);
+        } else { const m = clamp(b.z - 2, 2, p.hz), s = clamp(b.x * .55, -5, 5); this.move(p, p.x + clamp(s - p.x, -1.5, 1.5), Math.min(p.z, m), this.L.dsp * .75, dt); } // sur un tir, il se replie
         if (p.v > 1.5) this.faceMove(p, dt); else this.faceBall(p, dt);
       } else { this.move(p, p.x, p.z, 0, dt); this.faceBall(p, dt); }
       if (!p.nut && d < .85 && b.y < 2.05) {

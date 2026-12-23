@@ -1,3 +1,4 @@
+# La VAR est coupée dans le jeu (T.VAR) ; ce test la rallume pour que le code reste valable.
 import asyncio,time
 from shot import *
 from gestes import *
@@ -6,7 +7,7 @@ async def main():
         st={'seen':{'av':1},'av':{'name':'Génie','num':10,'hair':8,'skin':5,'beard':5,'foot':1,'cel':'spin','celi':5}}
         b,pg,logs=await boot(p,w=360,h=640,storage=st)
         async def shot(n): await pg.screenshot(path=f'x_{n}.png')
-        await pg.evaluate("()=>{const c=TG.Car.create(5);c.seed=31;TG.Car.start(c);c.day=2;TG.api.save.car=c;TG.UI.hub('Match');document.getElementById('cPl').click()}")
+        await pg.evaluate("()=>{TG.VAR=true;const c=TG.Car.create(5);c.seed=31;TG.Car.start(c);c.day=2;TG.api.save.car=c;TG.UI.hub('Match');document.getElementById('cPl').click()}")
         vr=0;t0=time.time();last=''
         await pg.evaluate("()=>{window.__bad=1}")
         rate=0

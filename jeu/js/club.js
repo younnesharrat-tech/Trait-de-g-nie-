@@ -35,8 +35,17 @@ const RAW = [
     ['Napoletano', 'NAP', '#1b9ad8', '#f7f9fa', '#f7f9fa', 0, 0, 'wave', 4, 'AZULEJO', 32, 87], ['Amsterdam Lanciers', 'ALA', '#f7f9fa', '#d0202c', '#f7f9fa', 10, 0, 'tulip', 4, 'TULIP', 39, 84]
   ]
 ];
-const DIVS = [{ n: 'Division 3', lo: 40, hi: 52 }, { n: 'Division 2', lo: 55, hi: 66 }, { n: 'Division 1', lo: 69, hi: 82 }, { n: 'Ligue d’Europe', lo: 84, hi: 95 }];
 const CLUBS = []; RAW.forEach((D, d) => D.forEach((c, i) => CLUBS.push({ id: d * 10 + i, n: c[0], s: c[1], a: c[2], b: c[3], sh: c[4], pt: c[5], cf: c[6], cs: c[7], v: c[8], sp: c[9], im: c[10], str: c[11] })));
+// Championnats (ligues.js) : les clubs nouveaux reçoivent l'id 1000 + ligue × 30 + division × 10 + rang.
+const BY = {}, LG = {}, c6 = q => '#' + (q.length === 3 ? q.replace(/./g, '$&$&') : q), SK = { s: 'star', a: 'anchor', l: 'leaf', d: 'drop', w: 'wheel', u: 'sun', p: 'peak', t: 'tower', b: 'bridge', f: 'flame', c: 'crown', v: 'wave', L: 'lion', B: 'bee', o: 'boat', g: 'grape', T: 'tulip', r: 'rosace' };
+const SPS = 'AZUR,COMÈTE,BOUSSOLE,CARAVELLE,TAMBOUR,GRANIT,HORIZON,PASTEL,FANAL,ORAGE,SAFRAN,ROCAILLE,TOUCAN,MÉTÉORE,VOILURE,BRASERO'.split(',');
+for (const c of CLUBS) BY[c.id] = c;
+T.LGD.forEach(([k, n, co, lv, D], L) => {
+  LG[k] = { k, n, co, lv, D: D.map(([lo, hi, list], t) => { const q = list.split(','), ids = q.map((z, i) => {
+    if (z[0] === '#') return parseInt(z.slice(1), 10); const [nm, a, b, pt, cs] = z.split(':'), id = 1000 + L * 30 + t * 10 + i, w = nm.split(' '), A = c6(a), B = c6(b), str = Math.round(hi - (hi - lo) * i / (q.length - 1));
+    const c = { id, n: nm, s: (w.length > 1 ? w[0].slice(0, 2) + w[w.length - 1][0] : nm.slice(0, 3)).toUpperCase(), a: A, b: B, sh: [B, A, '#f7f9fa'][(i + L) % 3], pt: +pt, cf: [0, 1, 3, 0, 2, 0, 3, 1][(i * 3 + L) % 8], cs: SK[cs], v: str >= 86 ? 4 : /[avob]/.test(cs) && str < 80 ? 1 : cs === 'p' ? 2 : str >= 66 ? 3 : 0, sp: SPS[(i * 7 + L * 3) % 16], str }; CLUBS.push(c); BY[id] = c; return id;
+  }); return { n: D.length === 1 ? 'Championnat' : `Division ${D.length - t}`, lo, hi, ids }; }) };
+});
 const PATTERNS = ['Uni', 'Rayures', 'Cercles', 'Moitiés', 'Écharpe', 'Chevron', 'Fines rayures', 'Dégradé', 'Damier', 'Épaules', 'Bande centrale', 'Bande poitrine'];
 const SHAPES = ['Écu', 'Rond', 'Losange', 'Blason carré'];
 const SYM = {
@@ -73,9 +82,16 @@ const NRAW = [['fr', 'France', 'FRA', 'v#23408e,#fff,#d2202f', '#1d3a86', '#f7f9
   ['pt', 'Portugal', 'POR', 'v#0a6a3a:2,#d2202f:3|rond:#f8d62f', '#b8202c', '#0a6a3a', '#0a6a3a', 91, 3], ['es', 'Espagne', 'ESP', 'h#c1272d,#f8c62f:2,#c1272d', '#c1272d', '#f2c230', '#1c2b57', 94, 4], ['it', 'Italie', 'ITA', 'v#0a8a45,#fff,#d2202f', '#1f5fb8', '#f7f9fa', '#f7f9fa', 87, 5], ['be', 'Belgique', 'BEL', 'v#17181a,#f8d62f,#d2202f', '#c1202c', '#17181a', '#c1202c', 86, 0],
   ['ch', 'Suisse', 'SUI', 'v#d2202f|croix:#fff', '#d2202f', '#f7f9fa', '#f7f9fa', 82, 6], ['de', 'Allemagne', 'GER', 'h#17181a,#d2202f,#f8c62f', '#f7f9fa', '#17181a', '#17181a', 89, 6], ['en', 'Angleterre', 'ENG', 'v#fff|george:#d2202f', '#f7f9fa', '#1c2b57', '#1c2b57', 91, 7], ['nl', 'Pays-Bas', 'NED', 'h#b8202c,#fff,#23408e', '#f07a2a', '#17181a', '#f07a2a', 88, 6],
   ['tr', 'Turquie', 'TUR', 'v#d2202f|lune:#fff', '#d2202f', '#f7f9fa', '#d2202f', 81, 1], ['pl', 'Pologne', 'POL', 'h#fff,#d2202f', '#f7f9fa', '#d2202f', '#d2202f', 78, 8], ['hr', 'Croatie', 'CRO', 'h#d2202f,#fff,#23408e|damier:#d2202f', '#d2202f', '#f7f9fa', '#f7f9fa', 85, 8], ['ro', 'Roumanie', 'ROU', 'v#23408e,#f8d62f,#d2202f', '#f2cf2a', '#23408e', '#f2cf2a', 75, 8],
-  ['br', 'Brésil', 'BRA', 'v#0a8a45|losange:#f8d62f|rond:#23408e', '#f4d52c', '#0a8a45', '#2456a6', 90, 3], ['ar', 'Argentine', 'ARG', 'h#6fb7e6,#fff,#6fb7e6|rond:#f2b632', '#8cc8ee', '#f7f9fa', '#17181a', 94, 4], ['co', 'Colombie', 'COL', 'h#f8d62f:2,#23408e,#d2202f', '#f2cf2a', '#23408e', '#23408e', 84, 4], ['us', 'États-Unis', 'USA', 'h#b8202c,#fff,#b8202c,#fff,#b8202c,#fff,#b8202c|canton:#23408e', '#f7f9fa', '#1c2b57', '#1c2b57', 79, 7], ['jp', 'Japon', 'JPN', 'v#fff|disque:#c1202c', '#1c3f96', '#f7f9fa', '#1c3f96', 82, 9]];
+  ['br', 'Brésil', 'BRA', 'v#0a8a45|losange:#f8d62f|rond:#23408e', '#f4d52c', '#0a8a45', '#2456a6', 90, 3], ['ar', 'Argentine', 'ARG', 'h#6fb7e6,#fff,#6fb7e6|rond:#f2b632', '#8cc8ee', '#f7f9fa', '#17181a', 94, 4], ['co', 'Colombie', 'COL', 'h#f8d62f:2,#23408e,#d2202f', '#f2cf2a', '#23408e', '#23408e', 84, 4], ['us', 'États-Unis', 'USA', 'h#b8202c,#fff,#b8202c,#fff,#b8202c,#fff,#b8202c|canton:#23408e', '#f7f9fa', '#1c2b57', '#1c2b57', 79, 7], ['jp', 'Japon', 'JPN', 'v#fff|disque:#c1202c', '#1c3f96', '#f7f9fa', '#1c3f96', 82, 9],
+  ['eg', 'Égypte', 'EGY', 'h#c1272d,#fff,#17181a|rond:#e2b23a', '#c1272d', '#17181a', '#f7f9fa', 81, 1], ['mx', 'Mexique', 'MEX', 'v#0a7a4a,#fff,#c1272d|rond:#8a6a3a', '#0a7a4a', '#f7f9fa', '#f7f9fa', 82, 4], ['ca', 'Canada', 'CAN', 'v#d2202f,#fff:2,#d2202f|feuille:#d2202f', '#d2202f', '#f7f9fa', '#d2202f', 78, 7], ['cr', 'Costa Rica', 'CRC', 'h#23408e,#fff,#d2202f:2,#fff,#23408e', '#d2202f', '#23408e', '#23408e', 74, 4],
+  ['gt', 'Guatemala', 'GUA', 'v#5aa9e0,#fff,#5aa9e0|rond:#0a7a4a', '#f7f9fa', '#5aa9e0', '#f7f9fa', 66, 4], ['hn', 'Honduras', 'HON', 'h#2f8fd6,#fff,#2f8fd6|etoile:#2f8fd6', '#f7f9fa', '#2f8fd6', '#f7f9fa', 69, 4], ['sv', 'Salvador', 'SLV', 'h#1f4fa8,#fff,#1f4fa8|rond:#e2b23a', '#1f4fa8', '#f7f9fa', '#1f4fa8', 65, 4], ['ht', 'Haïti', 'HAI', 'h#1f4fa8,#d2202f|rond:#fff', '#1f4fa8', '#d2202f', '#d2202f', 67, 2],
+  ['uy', 'Uruguay', 'URU', 'h#fff,#4a90d6,#fff,#4a90d6,#fff,#4a90d6,#fff|coin:#fff,#f2b632', '#7ab8e6', '#17181a', '#17181a', 86, 4], ['cl', 'Chili', 'CHI', 'h#fff,#d2202f|coin:#23408e,#fff', '#d2202f', '#23408e', '#23408e', 79, 4], ['ec', 'Équateur', 'ECU', 'h#f8d62f:2,#23408e,#d2202f|rond:#8a6a3a', '#f2cf2a', '#23408e', '#23408e', 81, 4], ['pe', 'Pérou', 'PER', 'v#d2202f,#fff,#d2202f', '#f7f9fa', '#d2202f', '#f7f9fa', 76, 4], ['py', 'Paraguay', 'PAR', 'h#d2202f,#fff,#23408e|rond:#e2b23a', '#d2202f', '#f7f9fa', '#23408e', 77, 4],
+  ['kr', 'Corée du Sud', 'KOR', 'v#fff|yin:#d2202f,#23408e', '#d2202f', '#17181a', '#17181a', 80, 9], ['sa', 'Arabie saoudite', 'KSA', 'v#0a7a3f|barre:#fff', '#0a7a3f', '#f7f9fa', '#f7f9fa', 73, 1], ['ir', 'Iran', 'IRN', 'h#1f9a4f,#fff,#d2202f|rond:#d2202f', '#f7f9fa', '#d2202f', '#f7f9fa', 78, 1], ['iq', 'Irak', 'IRQ', 'h#d2202f,#fff,#17181a', '#0a7a3f', '#f7f9fa', '#f7f9fa', 71, 1], ['qa', 'Qatar', 'QAT', 'v#fff,#7a1538:2', '#7a1538', '#f7f9fa', '#7a1538', 72, 1], ['ae', 'Émirats', 'UAE', 'h#0a8a45,#fff,#17181a|mat:#d2202f', '#f7f9fa', '#d2202f', '#f7f9fa', 70, 1], ['uz', 'Ouzbékistan', 'UZB', 'h#2f9bd6,#fff,#1f9a4f', '#2f9bd6', '#f7f9fa', '#2f9bd6', 72, 8]];
 const NOMS = ['Diallo,Moreau,Benali,Lopes,Koné,Garnier,Traoré,Petit,Haddad,Silva,Roche,Mendy,Faure,Cissé,Lambert,Perrin', 'Benali,Haddad,Belkacem,Mansouri,Zidi,Bakri,Ouali,Slimani,Hamdi,Kaya,Amrani,Demir,Saïdi,Trabelsi,Cherif', 'Diallo,Koné,Traoré,Cissé,Sow,Camara,Baldé,Touré,Sané,Okoye,Mendy,Keita,Mbemba,Owusu,Ndiaye', 'Silva,Lopes,Costa,Fernandes,Pires,Da Costa,Moreira,Rocha,Alves,Barros,Teixeira,Nunes,Ramos,Cardoso', 'Vidal,Romero,Ortega,Castro,Navarro,Molina,Herrera,Suárez,Vega,Ibarra,Peralta,Rojas,Campos,Luna', 'Rossi,Conti,Marino,Greco,Gallo,Ferri,Rinaldi,Moretti,Villa,Serra,Basile,Longo,Fabbri,Sala', 'Meyer,Keller,Vogel,Brandt,Hansen,De Boer,Weber,Krüger,Visser,Huber,Bakker,Lang,Smit,Frei', 'Walker,Hughes,Carter,Bennett,Foster,Harris,Cole,Turner,Parker,Reid,Ward,Mills,Shaw,Brooks', 'Novak,Kowal,Horvat,Marić,Popa,Zieliński,Kovač,Ionescu,Babić,Wójcik,Radu,Jurić,Nowak,Stan', 'Tanaka,Sato,Mori,Ito,Kato,Endo,Ueda,Hara,Ogawa,Abe,Kimura,Nakata,Ono,Sakai'];
 const NATS = NRAW.map((n, i) => ({ id: 200 + i, k: n[0], n: n[1], s: n[2], fl: n[3], a: n[4], b: n[5], sh: n[6], pt: 9, cf: 0, cs: 'star', v: 3, sp: '', str: n[7], nm: n[8] }));
+const ZONE = { eu: 'fr pt es it be ch de en nl tr pl hr ro', af: 'dz ma tn sn ci ml cm gn cd ng gh eg', na: 'us mx ca cr gt hn sv ht', sa: 'br ar co uy cl ec pe py', as: 'jp kr sa ir iq qa ae uz' }; for (const z in ZONE) for (const k of ZONE[z].split(' ')) NATS.find(n => n.k === k).co = z;
+// Équipes espoirs : id 300 + rang, même drapeau, effectif à part
+const ESP = NATS.map(n => Object.assign({}, n, { id: n.id + 100, n: n.n + ' Espoirs', str: n.str - 16 }));
 const natOf = k => NATS.find(n => n.k === k) || null;
 // drapeau dessiné dans une boîte w × h
 function flag(c, w, h) {
@@ -88,6 +104,8 @@ function flag(c, w, h) {
     else if (k === 'lune') o += `<path d="M${x + r * .55} ${y - r * .72}A${r} ${r} 0 1 0 ${x + r * .55} ${y + r * .72}A${r * .8} ${r * .8} 0 1 1 ${x + r * .55} ${y - r * .72}Z" fill="${p}"/><path d="${star(x + r * .55, y, r * .45)}" fill="${p}"/>`;
     else if (k === 'croix') o += `<path d="M${x - r * .3} ${y - r}h${r * .6}v${r * .7}h${r * .7}v${r * .6}h${-r * .7}v${r * .7}h${-r * .6}v${-r * .7}h${-r * .7}v${-r * .6}h${r * .7}Z" fill="${p}"/>`;
     else if (k === 'george') o += `<path d="M${x - r * .3} 0h${r * .6}v${h}h${-r * .6}ZM0 ${y - r * .3}h${w}v${r * .6}H0Z" fill="${p}"/>`; else if (k === 'losange') o += `<path d="M${x} ${h * .1}L${w * .92} ${y}L${x} ${h * .9}L${w * .08} ${y}Z" fill="${p}"/>`;
+    else if (k === 'feuille') o += `<g transform="translate(${x} ${y}) scale(${r / 20}) translate(-50 -46)" fill="${p}">${SYM.leaf}</g>`; else if (k === 'coin') o += `<rect width="${w * .34}" height="${h * .5}" fill="${p}"/><path d="${star(w * .17, h * .25, r * .5)}" fill="${q}"/>`;
+    else if (k === 'yin') o += `<path d="M${x - r} ${y}a${r} ${r} 0 0 1 ${2 * r} 0Z" fill="${p}"/><path d="M${x - r} ${y}a${r} ${r} 0 0 0 ${2 * r} 0Z" fill="${q}"/>`; else if (k === 'barre') o += `<rect x="${w * .25}" y="${h * .62}" width="${w * .5}" height="${h * .07}" fill="${p}"/>`; else if (k === 'mat') o += `<rect width="${w * .25}" height="${h}" fill="${p}"/>`;
     else if (k === 'bande') o += `<path d="M0 ${h}V${h * .66}L${w * .8} 0H${w}V${h * .34}L${w * .2} ${h}Z" fill="${p}"/><path d="M0 ${h}V${h * .76}L${w * .9} 0H${w}V${h * .24}L${w * .1} ${h}Z" fill="${q}"/>`;
     else if (k === 'canton') { o += `<rect width="${w * .44}" height="${h * .55}" fill="${p}"/>`; for (let i = 0; i < 9; i++) o += `<circle cx="${w * (.08 + i % 3 * .14)}" cy="${h * (.1 + Math.floor(i / 3) * .17)}" r="${r * .13}" fill="#fff"/>`; }
     else if (k === 'damier') { const u = r * .4; o += `<rect x="${x - u * 2}" y="${y - u * 2}" width="${u * 4}" height="${u * 4}" fill="#fff"/>`; for (let i = 0; i < 16; i++) if ((i + (i >> 2)) % 2 === 0) o += `<rect x="${x - u * 2 + i % 4 * u}" y="${y - u * 2 + (i >> 2) * u}" width="${u}" height="${u}" fill="${p}"/>`; }
@@ -104,34 +122,95 @@ const ATTR = [['tir', 'Frappe', 'Tirs plus rapides'], ['eff', 'Effet', 'Le ballo
 const ovr = a => Math.round(48 + ATTR.reduce((s, k) => s + (a[k[0]] | 0), 0) * .94);
 const perks = a => ({ tir: .92 + .02 * a.tir, eff: 1.1 + .1 * a.eff, effv: 3.2 + .15 * a.eff, vis: 1.3 - .075 * a.vis, vit: .94 + .015 * a.vit, enc: .94 + .02 * a.enc });
 
-/* ---------- Saison ---------- */
-const CAL = ['L', 'L', 'C', 'L', 'L', 'C', 'L', 'L', 'C', 'L', 'L', 'C', 'L'], CUPR = ['Huitième de finale', 'Quart de finale', 'Demi-finale', 'Finale'];
+/* ---------- Saison ----------
+   Une saison = une année d'âge. L championnat, C coupe nationale, E coupe d'Europe (ou du continent), puis la sélection : espoirs, tournoi continental ou Coupe du monde. */
+const CAL = ['L', 'L', 'C', 'E', 'L', 'L', 'C', 'E', 'L', 'L', 'C', 'E', 'L', 'L', 'C', 'E', 'L'], CUPR = ['Huitième de finale', 'Quart de finale', 'Demi-finale', 'Finale'];
+const AGE0 = 17, EUR = 21, FIN = 33, STOP = 36; // âge de départ, Europe obligatoire, fin de carrière en Amérique du Nord ou dans le Golfe, retraite possible
 const pois = (r, l) => { let k = 0, p = Math.exp(-l), s = p, u = r(); while (u > s && k < 9) { k++; p *= l / k; s += p; } return k; };
-const club = (C, id) => id === 99 ? C.own : id >= 200 ? NATS[id - 200] : CLUBS[id];
-// 99 : club créé dans une ancienne version, encore jouable. 200 et plus : équipes nationales.
-const SEL = 40, NROUND = ['Quart de finale', 'Demi-finale', 'Finale'], side = (C, m) => m.t === 'N' ? 200 + NATS.findIndex(n => n.k === C.nat) : C.club;
-const str = (C, id) => club(C, id).str + (C.form && C.form[id] || 0);
-function create(clubId, own, nat) { const C = { v: 1, club: own ? 99 : clubId, own: own ? Object.assign({ id: 99, str: 45, v: 0, sp: 'CRAIE' }, own) : null, divs: [0, 1, 2, 3].map(d => CLUBS.filter(c => Math.floor(c.id / 10) === d).map(c => c.id)), season: 1, nat: nat || null, caps: 0, ng: 0, rep: [8, 26, 48, 72][own ? 0 : Math.floor(clubId / 10)], pts: 2, at: { tir: 2, eff: 2, vis: 2, vit: 2, enc: 2 }, tot: { m: 0, g: 0, a: 0 }, pal: [], form: {}, seed: Math.floor(Math.random() * 1e9) }; if (own) C.divs[0][9] = 99; start(C); return C; }
-const divOf = (C, id) => C.divs.findIndex(d => d.includes(id));
+const club = (C, id) => id === 99 ? C.own : id >= 1000 || id < 100 ? BY[id] : id >= 300 ? ESP[id - 300] : NATS[id - 200];
+// 99 : club créé dans une ancienne version, encore jouable. 200 à 299 : équipes nationales, 300 à 399 : espoirs.
+const nid = C => 200 + NATS.findIndex(n => n.k === C.nat), side = (C, m) => m.t !== 'N' ? C.club : nid(C) + (m.k === 'esp' ? 100 : 0);
+const str = (C, id) => club(C, id).str + (C.form && C.form[id] || 0), age = C => C.age || AGE0;
+// Réputation demandée par la sélection : plus le pays est fort, plus c'est dur.
+const need = (C, k) => { const n = natOf(C.nat); if (!n) return 99; const s = Math.round(clamp(42 + (n.str - 70) * .8, 36, 62)); return k === 'esp' ? Math.max(14, s - 30) : s; };
+const world = () => { const o = {}; for (const k in LG) o[k] = LG[k].D.map(d => d.ids.slice()); return o; };
+const loc = (C, id) => { for (const k in C.lgs) { const t = C.lgs[k].findIndex(d => d.includes(id)); if (t >= 0) return { k, t }; } return null; };
+const divn = (C, id) => { const q = loc(C, id); return q ? LG[q.k].D.length > 1 ? `${LG[q.k].D[q.t].n} · ${LG[q.k].n}` : `Championnat · ${LG[q.k].n}` : ''; };
+const top = (C, k) => C.lgs[k][C.lgs[k].length - 1], ranked = (C, k) => top(C, k).slice().sort((a, b) => (C.pos && C.pos[a] || 50) - (C.pos && C.pos[b] || 50) || str(C, b) - str(C, a));
+function create(clubId, own, nat) {
+  const C = { v: 2, club: own ? 99 : clubId, own: own ? Object.assign({ id: 99, str: 45, v: 0, sp: 'CRAIE' }, own) : null, lgs: world(), season: 1, age: AGE0, nat: nat || null, caps: 0, ng: 0, ec: 0, rep: 14, pts: 2, at: { tir: 2, eff: 2, vis: 2, vit: 2, enc: 2 }, tot: { m: 0, g: 0, a: 0 }, pal: [], form: {}, seed: Math.floor(Math.random() * 1e9) };
+  if (own) C.lgs.fr[0][9] = 99; C.rep = clamp(Math.round((str(C, C.club) - 48) * 2.1), 14, 72); start(C); return C;
+}
+// Anciennes parties (v1, quatre divisions mélangées) : club, qualités, réputation et palmarès sont gardés, la saison en cours repart de zéro.
+function migrate(C) {
+  if (!C || C.v === 2) return C; const od = (C.divs || []).findIndex(d => d.includes(C.club)), end = !!C.fin; delete C.fin; C.v = 2; C.lgs = world(); C.form = {}; if (end) C.season++; C.age = Math.min(32, AGE0 + C.season - 1); C.ec = 0;
+  if (C.own || C.club < 30) { const F = C.lgs.fr, t = clamp(od < 0 ? 0 : od, 0, 2), at = F.findIndex(d => d.includes(C.club)); if (at !== t) { const x = F[t][9]; F[t][9] = C.club; if (at >= 0) F[at][F[at].indexOf(C.club)] = x; } const D = LG.fr.D[t]; C.form[C.club] = clamp(club(C, C.club).str, D.lo, D.hi) - club(C, C.club).str; }
+  delete C.divs; delete C.nt; start(C); return C;
+}
 function start(C) {
-  C.div = divOf(C, C.club); C.day = 0; const ids = C.divs[C.div].slice(), r = rng(C.seed + C.season * 97); for (let i = 9; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
+  const w = loc(C, C.club); C.lk = w.k; C.div = w.t; C.day = 0; const ids = C.lgs[w.k][w.t].slice(), r = rng(C.seed + C.season * 97), lo = LG[w.k].D[w.t].lo; for (let i = 9; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
   C.fix = []; for (let k = 0; k < 9; k++) { const o = []; const a = [ids[0]].concat(ids.slice(1).map((_, i) => ids[1 + (i + k) % 9])); for (let i = 0; i < 5; i++) o.push((k + i) % 2 ? [a[i], a[9 - i]] : [a[9 - i], a[i]]); C.fix.push(o); }
-  C.tab = {}; for (const i of ids) C.tab[i] = { p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 }; C.st = { m: 0, g: 0, a: 0, n: 0, best: 0 }; C.res = []; C.nt = null; C.sc = ids.filter(i => i !== C.club).map((i, k) => { const s = squadOf(club(C, i))[2]; return { n: s.n, c: i, g: 0, q: .25 + r() * .42 + (str(C, i) - DIVS[C.div].lo) * .018 }; }); C.cup = { r: 0, out: false, won: false, opp: null }; drawCup(C);
+  C.tab = {}; for (const i of ids) C.tab[i] = zero(); C.st = { m: 0, g: 0, a: 0, n: 0, best: 0 }; C.res = []; C.sc = ids.filter(i => i !== C.club).map(i => { const s = squadOf(club(C, i))[2]; return { n: s.n, c: i, g: 0, q: .25 + r() * .42 + (str(C, i) - lo) * .018 }; }); C.cup = { r: 0, out: false, won: false, opp: null }; drawCup(C); C.eu = euro(C); C.nt = null;
 }
-function drawCup(C) { const r = rng(C.seed + C.season * 313 + C.cup.r * 17), lv = clamp(C.div + (r() < [.2, .4, .55, .7][C.cup.r] ? 1 : 0) - (C.cup.r === 0 && r() < .35 ? 1 : 0), 0, 3); const p = C.divs[lv].filter(i => i !== C.club); C.cup.opp = p[Math.floor(r() * p.length)]; C.cup.home = r() < .5; }
-// Tournoi des nations, en fin de saison, si la réputation suffit
+const zero = () => ({ p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 });
+function drawCup(C) { const D = C.lgs[C.lk], r = rng(C.seed + C.season * 313 + C.cup.r * 17), lv = clamp(C.div + (r() < [.2, .4, .55, .7][C.cup.r] ? 1 : 0) - (C.cup.r === 0 && r() < .35 ? 1 : 0), 0, D.length - 1), p = D[lv].filter(i => i !== C.club); C.cup.opp = p[Math.floor(r() * p.length)]; C.cup.home = r() < .5; }
+
+/* ---------- Coupes d'Europe et des autres continents ---------- */
+// Niveau (1, 2, 3) joué selon le rang de la saison passée ; 0 = pas qualifié. Grands championnats : 1-3, 4-5, 6 ; autres : 1, 2, 3.
+const lvOf = (k, i) => LG[k].co !== 'eu' ? (i < (k === 'us' || k === 'mx' || LG[k].co === 'as' ? 4 : 3) ? 1 : 0) : LG[k].lv === 2 ? i < 3 ? 1 : i < 5 ? 2 : i < 6 ? 3 : 0 : i < 1 ? 1 : i < 2 ? 2 : i < 3 ? 3 : 0;
+function euro(C) {
+  const co = LG[C.lk].co, up = C.div === C.lgs[C.lk].length - 1, i = up ? ranked(C, C.lk).indexOf(C.club) : -1; let lv = up ? lvOf(C.lk, i) : 0; if (C.cq === C.club && co === 'eu' && (!lv || lv > 2)) lv = 2; if (!lv) return null;
+  const r = rng(C.seed + C.season * 1733), pool = []; for (const k in LG) if (LG[k].co === co) ranked(C, k).forEach((id, j) => { if (id !== C.club) pool.push({ id, s: str(C, id) + r() * 6 - (lvOf(k, j) === lv ? 0 : 60 + Math.abs((lvOf(k, j) || 4) - lv) * 20 + j) }); });
+  const ids = pool.sort((a, b) => b.s - a.s).slice(0, 15).map(q => q.id).concat(C.club); return { lv, co, ko: ko(ids, r, C) };
+}
+const euN = E => E.co === 'eu' ? `Coupe d’Europe ${E.lv}` : T.CONT[E.co].c;
+// Tableau à élimination directe : h garde chaque tour, les adversaires sont voisins deux à deux.
+function ko(ids, r, C) { // les plus forts sont répartis dans le tableau
+  const s = ids.slice().sort((a, b) => str(C, b) - str(C, a)), n = s.length / 2, a = s.slice(0, n), b = s.slice(n), sh = q => { for (let i = q.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [q[i], q[j]] = [q[j], q[i]]; } return q; }; sh(a); sh(b); return { h: [a.flatMap((x, i) => [x, b[i]])], r: 0, out: false, won: false };
+}
+const koRow = K => K.h[K.h.length - 1], koOpp = (K, me) => koRow(K)[koRow(K).indexOf(me) ^ 1], duel = (C, a, b, r) => r() < 1 / (1 + Math.exp((str(C, b) - str(C, a)) / 9)) ? a : b;
+function koPlay(C, K, me, win, r) {
+  const step = () => { const q = koRow(K), o = []; for (let i = 0; i < q.length; i += 2) o.push(!K.out && (q[i] === me || q[i + 1] === me) ? win ? me : q[i] === me ? q[i + 1] : q[i] : duel(C, q[i], q[i + 1], r)); K.h.push(o); };
+  step(); K.r++; if (!win) { K.out = true; while (koRow(K).length > 1) step(); } else if (koRow(K).length === 1) { K.won = true; K.out = true; }
+}
+
+/* ---------- Sélections ---------- */
+// Coupe du monde une saison sur deux, tournoi continental l'autre ; espoirs chaque année jusqu'à 21 ans tant que l'équipe A n'appelle pas.
+const kindA = s => s % 2 ? 'cont' : 'wc', ntN = (C, k) => { const c = T.CONT[natOf(C.nat).co]; return k === 'wc' ? 'Coupe du monde' : k === 'esp' ? c.esp : c.cup; };
+const called = C => !natOf(C.nat) ? null : C.rep >= need(C, 'A') ? kindA(C.season) : age(C) <= 21 && C.rep >= need(C, 'esp') ? 'esp' : null;
+function tour(C, k) {
+  const r = rng(C.seed + C.season * 631), me = nid(C), z = natOf(C.nat).co, n = k === 'wc' ? 32 : 8, all = NATS.filter(q => q.id !== me && (k === 'wc' || q.co === z)).map(q => ({ id: q.id, s: q.str + r() * 9 })).sort((a, b) => b.s - a.s); let ids = [];
+  if (k === 'wc') { const mn = { eu: 10, af: 5, sa: 4, na: 3, as: 4 }; for (const c in mn) ids.push(...all.filter(q => NATS[q.id - 200].co === c).slice(0, mn[c])); for (const q of all) if (ids.length < n - 1 && !ids.includes(q)) ids.push(q); } else ids = all.slice(0, n - 1); ids = ids.map(q => q.id).concat(me);
+  if (k === 'esp') return { k, ko: ko(ids.map(i => i + 100), r, C), out: false, won: false };
+  // tirage : chapeaux par niveau, un pays de chaque chapeau par groupe
+  const s = ids.sort((a, b) => str(C, b) - str(C, a)), G = n / 4, g = Array.from({ length: G }, () => []), ord = []; for (let p = 0; p < 4; p++) { const pot = s.slice(p * G, p * G + G); for (let i = 0; i < G; i++) { const x = pot.splice(Math.floor(r() * pot.length), 1)[0]; g[i].push(x); ord.push([i, x]); } }
+  const tab = {}; ids.forEach(i => { tab[i] = zero(); }); return { k, g, ord, gi: g.findIndex(q => q.includes(me)), j: 0, tab, ko: null, out: false, won: false };
+}
+const GF = [[[0, 1], [2, 3]], [[0, 2], [3, 1]], [[3, 0], [1, 2]]], gRank = (C, N, i) => N.g[i].slice().sort((a, b) => { const p = N.tab[a], q = N.tab[b]; return q.pts - p.pts || (q.gf - q.ga) - (p.gf - p.ga) || q.gf - p.gf || str(C, b) - str(C, a); });
+const RN = { 16: 'Huitième de finale', 8: 'Quart de finale', 4: 'Demi-finale', 2: 'Finale' };
 function nation(C) {
-  if (!C.nat || !natOf(C.nat)) return null; if (!C.nt) { const r = rng(C.seed + C.season * 631), o = NATS.filter(n => n.k !== C.nat).sort((a, b) => a.str + r() * 26 - b.str - r() * 26), pk = [o[4 + Math.floor(r() * 6)], o[14 + Math.floor(r() * 5)], o[22 + Math.floor(r() * 5)]]; C.nt = { r: 0, out: C.rep < SEL, sel: C.rep >= SEL, won: false, opp: pk.map(n => n.id) }; }
-  return C.nt.out ? null : { t: 'N', opp: C.nt.opp[C.nt.r], home: true, label: 'Tournoi des nations', sub: NROUND[C.nt.r], fin: C.nt.r === 2 };
+  if (!C.nt) { const k = called(C); C.nt = k ? tour(C, k) : { k: null, out: true }; } const N = C.nt; if (N.out) return null; const me = nid(C) + (N.k === 'esp' ? 100 : 0), m = { t: 'N', k: N.k, home: true, label: ntN(C, N.k) };
+  if (N.g && !N.ko) { const q = N.g[N.gi], f = GF[N.j].find(p => q[p[0]] === me || q[p[1]] === me); return Object.assign(m, { opp: q[f[0]] === me ? q[f[1]] : q[f[0]], sub: `Groupe ${'ABCDEFGH'[N.gi]}, match ${N.j + 1}` }); }
+  const n = koRow(N.ko).length; return Object.assign(m, { opp: koOpp(N.ko, me), sub: RN[n], ko: 1, fin: n === 2 });
 }
+function natPlayed(C, m, x, win, r) {
+  const N = C.nt, me = side(C, m); if (m.k === 'esp') C.ec = (C.ec || 0) + 1; else C.caps = (C.caps || 0) + 1; C.ng = (C.ng || 0) + (m.k === 'esp' ? 0 : x.g);
+  if (N.ko) { koPlay(C, N.ko, me, win, r); N.out = N.ko.out; N.won = N.ko.won; return; }
+  N.g.forEach(q => { for (const [a, b] of GF[N.j]) { let ga, gb; if (q[a] === me) { ga = x.us; gb = x.them; } else if (q[b] === me) { ga = x.them; gb = x.us; } else { ga = goals(r, str(C, q[a]), str(C, q[b]), 0); gb = goals(r, str(C, q[b]), str(C, q[a]), 0); } add(N.tab[q[a]], ga, gb); add(N.tab[q[b]], gb, ga); } });
+  if (++N.j < 3) return; const R = N.g.map((_, i) => gRank(C, N, i)), row = []; for (let i = 0; i < R.length; i += 2) row.push(R[i][0], R[i + 1][1]); for (let i = 0; i < R.length; i += 2) row.push(R[i + 1][0], R[i][1]);
+  N.ko = { h: [row], r: 0, out: false, won: false }; if (!row.includes(me)) { N.ko.out = true; while (koRow(N.ko).length > 1) { const q = koRow(N.ko), o = []; for (let i = 0; i < q.length; i += 2) o.push(duel(C, q[i], q[i + 1], r)); N.ko.h.push(o); } N.out = true; }
+}
+
 function next(C) {
-  while (C.day < CAL.length && CAL[C.day] === 'C' && C.cup.out) C.day++; if (C.day >= CAL.length) return nation(C);
-  if (CAL[C.day] === 'C') return { t: 'C', opp: C.cup.opp, home: C.cup.home, label: 'Coupe', sub: CUPR[C.cup.r], fin: C.cup.r === 3 };
-  const j = CAL.slice(0, C.day).filter(x => x === 'L').length, f = C.fix[j].find(m => m.includes(C.club)); return { t: 'L', j, opp: f[0] === C.club ? f[1] : f[0], home: f[0] === C.club, label: DIVS[C.div].n, sub: `${j + 1}${j ? 'e' : 're'} journée` };
+  while (C.day < CAL.length && (CAL[C.day] === 'C' && C.cup.out || CAL[C.day] === 'E' && (!C.eu || C.eu.ko.out))) C.day++; if (C.day >= CAL.length) return nation(C);
+  if (CAL[C.day] === 'C') return { t: 'C', opp: C.cup.opp, home: C.cup.home, label: 'Coupe nationale', sub: CUPR[C.cup.r], ko: 1, fin: C.cup.r === 3 };
+  if (CAL[C.day] === 'E') { const K = C.eu.ko, i = koRow(K).indexOf(C.club); return { t: 'E', opp: koOpp(K, C.club), home: i % 2 === 0, label: euN(C.eu), sub: RN[koRow(K).length], ko: 1, fin: koRow(K).length === 2 }; }
+  const j = CAL.slice(0, C.day).filter(x => x === 'L').length, f = C.fix[j].find(m => m.includes(C.club)); return { t: 'L', j, opp: f[0] === C.club ? f[1] : f[0], home: f[0] === C.club, label: divn(C, C.club), sub: `${j + 1}${j ? 'e' : 're'} journée` };
 }
 const goals = (r, a, b, h) => pois(r, clamp(1.28 * Math.exp((a - b) / 26) + (h ? .18 : 0), .15, 4.5));
+const dayKey = C => C.day + (C.nt && C.nt.g ? C.nt.j * 40 : 0);
 function plan(C, m) { // déroulé d'un match : occasions du joueur, buts adverses, buts des coéquipiers
-  const r = rng(C.seed + C.season * 1009 + C.day * 53 + 5), us = str(C, side(C, m)), op = str(C, m.opp), n = m.fin ? 5 : 4, mins = []; for (let i = 0; i < n; i++) mins.push(Math.round(6 + (i + .15 + r() * .7) * 82 / n));
+  const r = rng(C.seed + C.season * 1009 + dayKey(C) * 53 + 5), us = str(C, side(C, m)), op = str(C, m.opp), n = m.fin ? 5 : 4, mins = []; for (let i = 0; i < n; i++) mins.push(Math.round(6 + (i + .15 + r() * .7) * 82 / n));
   const ev = []; const oppG = pois(r, clamp(1.15 * Math.exp((op - us) / 24) + (m.home ? -.12 : .12), .25, 3.2)), usG = pois(r, clamp(.62 * Math.exp((us - op) / 24), .1, 1.6)); const free = () => { let q; do q = 3 + Math.floor(r() * 86); while (mins.some(z => Math.abs(z - q) < 2) || ev.some(z => z.m === q)); return q; };
   const so = squadOf(club(C, m.opp)), su = squadOf(club(C, side(C, m))); for (let i = 0; i < oppG; i++) ev.push({ m: free(), k: 'them', n: so[1 + Math.floor(r() * 6)].n }); for (let i = 0; i < usG; i++) ev.push({ m: free(), k: 'us', n: su[1 + Math.floor(r() * 6)].n });
   const tx = ['Frappe de {} au-dessus', 'Corner bien repoussé', '{} touche le poteau', 'Belle parade du gardien', 'Carton jaune pour {}', 'Le pressing est intense', '{} manque le cadre', 'Le public pousse']; for (let i = 0; i < 4; i++) ev.push({ m: free(), k: 'txt', n: tx[Math.floor(r() * tx.length)].replace('{}', (r() < .5 ? so : su)[1 + Math.floor(r() * 7)].n) });
@@ -142,22 +221,27 @@ function add(t, a, b) { t.p++; t.gf += a; t.ga += b; if (a > b) { t.w++; t.pts +
 // x : { us, them, g, a, style, miss, pen } → bilan
 function played(C, m, x) {
   const note = Math.round(rate(x) * 10) / 10, win = x.us > x.them || !!x.pen && x.pen > 0; x.note = note; C.st.m++; C.st.g += x.g; C.st.a += x.a; C.st.n += note; C.st.best = Math.max(C.st.best, note); C.tot.m++; C.tot.g += x.g; C.tot.a += x.a; const p = note >= 8.5 ? 2 : note >= 6.8 ? 1 : 0; C.pts += p; const dr = Math.round(.55 * ((note - 6.2) * 1.5 + (win ? 1 : x.us === x.them ? .2 : -.7) + (m.t !== 'L' && win ? 1 : 0)) * 10) / 10; C.rep = clamp(C.rep + dr, 0, 100); C.res.push({ t: m.t, o: m.opp, h: m.home, us: x.us, th: x.them, pen: x.pen || 0, n: note });
-  const r = rng(C.seed + C.season * 77 + C.day * 1931); if (m.t === 'L') { for (const [a, b] of C.fix[m.j]) { let ga, gb; if (a === C.club || b === C.club) { ga = a === C.club ? x.us : x.them; gb = a === C.club ? x.them : x.us; } else { ga = goals(r, str(C, a), str(C, b), 1); gb = goals(r, str(C, b), str(C, a), 0); } add(C.tab[a], ga, gb); add(C.tab[b], gb, ga); } for (const s of C.sc) s.g += pois(r, s.q); }
-  else if (m.t === 'N') { C.caps = (C.caps || 0) + 1; C.ng = (C.ng || 0) + x.g; if (win) { if (C.nt.r === 2) { C.nt.won = C.nt.out = true; } else C.nt.r++; } else C.nt.out = true; }
+  const r = rng(C.seed + C.season * 77 + dayKey(C) * 1931); if (m.t === 'L') { for (const [a, b] of C.fix[m.j]) { let ga, gb; if (a === C.club || b === C.club) { ga = a === C.club ? x.us : x.them; gb = a === C.club ? x.them : x.us; } else { ga = goals(r, str(C, a), str(C, b), 1); gb = goals(r, str(C, b), str(C, a), 0); } add(C.tab[a], ga, gb); add(C.tab[b], gb, ga); } for (const s of C.sc) s.g += pois(r, s.q); }
+  else if (m.t === 'N') natPlayed(C, m, x, win, r); else if (m.t === 'E') koPlay(C, C.eu.ko, C.club, win, r);
   else { if (win) { if (C.cup.r === 3) { C.cup.won = true; C.cup.out = true; } else { C.cup.r++; drawCup(C); } } else C.cup.out = true; }
   C.day++; return { note, p, dr, win };
 }
 const table = (C) => Object.keys(C.tab).map(i => Object.assign({ id: +i }, C.tab[i])).sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf || str(C, b.id) - str(C, a.id));
 const scorers = (C, name) => C.sc.map(s => ({ n: s.n, c: s.c, g: s.g })).concat({ n: name, c: C.club, g: C.st.g, me: 1 }).sort((a, b) => b.g - a.g || (a.me ? -1 : 1)).slice(0, 5);
 function finish(C, name) {
-  const t = table(C), pos = t.findIndex(q => q.id === C.club) + 1, D = C.div, up = D < 3 && pos <= 2, dn = D > 0 && pos >= 9, tr = []; if (pos === 1) tr.push(`Champion · ${DIVS[D].n}`); if (C.cup.won) tr.push('Vainqueur de la Coupe'); if (C.nt && C.nt.won) tr.push(`Tournoi des nations · ${natOf(C.nat).n}`); if (scorers(C, name)[0].me && C.st.g) tr.push(`Meilleur buteur · ${DIVS[D].n}`); if (C.st.m && C.st.n / C.st.m >= 8) tr.push('Joueur de la saison'); tr.forEach(q => C.pal.push({ s: C.season, t: q, c: C.club })); C.rep = clamp(C.rep + (pos === 1 ? 6 : pos <= 2 ? 4 : 0) + (C.cup.won ? 4 : 0) + (tr.length > 1 ? 2 : 0), 0, 100);
-  const r = rng(C.seed + C.season * 4099); // montées et descentes dans toutes les divisions
-  const rk = C.divs.map((d, i) => i === D ? t.map(q => q.id) : d.slice().sort((a, b) => str(C, b) + r() * 9 - str(C, a) - r() * 9)); for (let i = 0; i < 3; i++) { const lo = rk[i].slice(0, 2), hi = rk[i + 1].slice(8); C.divs[i] = C.divs[i].filter(q => !lo.includes(q)).concat(hi); C.divs[i + 1] = C.divs[i + 1].filter(q => !hi.includes(q)).concat(lo); }
-  for (const c of CLUBS) { const d = divOf(C, c.id); if (d < 0) continue; const mid = (DIVS[d].lo + DIVS[d].hi) / 2; C.form[c.id] = Math.round(((C.form[c.id] || 0) * .5 + (mid - c.str) * .35 + (r() - .5) * 6) * 10) / 10; } if (C.own) { const d = divOf(C, 99); C.own.str = Math.round(clamp(C.own.str + (up ? 9 : pos <= 5 ? 3 : 0), DIVS[d].lo, DIVS[d].hi)); }
-  const want = 41 + C.rep * .56, cur = str(C, C.club), off = CLUBS.filter(c => c.id !== C.club && divOf(C, c.id) >= 0 && divOf(C, c.id) <= D + 1).map(c => ({ id: c.id, s: str(C, c.id), k: Math.abs(str(C, c.id) - want) + r() * 7 })).filter(o => o.s <= want + 7 && o.s >= Math.min(cur - 4, want - 10)).sort((a, b) => a.k - b.k).slice(0, 3).map(o => o.id);
-  return { pos, up, dn, tr, off, avg: C.st.m ? Math.round(C.st.n / C.st.m * 10) / 10 : 0, div: D };
+  const t = table(C), pos = t.findIndex(q => q.id === C.club) + 1, L = LG[C.lk], T_ = C.lgs[C.lk], D = C.div, H = T_.length - 1, up = D < H && pos <= 2, dn = D > 0 && pos >= 9, tr = [], dv = divn(C, C.club);
+  if (pos === 1) tr.push(`Champion · ${dv.replace('Championnat · ', '')}`); if (C.cup.won) tr.push(`Coupe nationale · ${L.n}`); if (C.eu && C.eu.ko.won) tr.push(euN(C.eu)); if (C.nt && C.nt.won) tr.push(`${ntN(C, C.nt.k)} · ${natOf(C.nat).n}`); if (scorers(C, name)[0].me && C.st.g) tr.push('Meilleur buteur'); if (C.st.m && C.st.n / C.st.m >= 8) tr.push('Joueur de la saison'); tr.forEach(q => C.pal.push({ s: C.season, t: q, c: C.club })); C.rep = clamp(C.rep + (pos === 1 ? 6 : pos <= 2 ? 4 : 0) + (C.cup.won ? 3 : 0) + (C.eu && C.eu.ko.won ? 6 : 0) + (C.nt && C.nt.won ? 5 : 0), 0, 100);
+  const r = rng(C.seed + C.season * 4099); C.pos = {}; t.forEach((q, i) => { C.pos[q.id] = i + 1; }); C.cq = C.cup.won ? C.club : 0;
+  for (const k in C.lgs) { const Q = C.lgs[k], rk = Q.map((d, i) => k === C.lk && i === D ? t.map(q => q.id) : d.slice().sort((a, b) => str(C, b) + r() * 9 - str(C, a) - r() * 9)); for (let i = 0; i < Q.length - 1; i++) { const lo = rk[i].slice(0, 2), hi = rk[i + 1].slice(8); Q[i] = Q[i].filter(q => !lo.includes(q)).concat(hi); Q[i + 1] = Q[i + 1].filter(q => !hi.includes(q)).concat(lo); hi.forEach(q => { delete C.pos[q]; }); lo.forEach(q => { C.pos[q] = 20; }); } }
+  for (const k in C.lgs) C.lgs[k].forEach((d, i) => { const { lo, hi } = LG[k].D[i]; for (const id of d) { if (id === 99) continue; const s = BY[id].str; C.form[id] = Math.round(((C.form[id] || 0) * .5 + (clamp(s, lo, hi) - s) * .5 + (r() - .5) * 4) * 10) / 10; } });
+  if (C.own) { const q = loc(C, 99), d = LG[q.k].D[q.t]; C.own.str = Math.round(clamp(C.own.str + (up ? 9 : pos <= 5 ? 3 : 0), d.lo, d.hi)); }
+  // Parcours imposé : l'Europe à 21 ans, puis l'Amérique du Nord ou le Golfe à 33 ans.
+  const a = age(C) + 1, co = L.co, ret = k => k === 'us' || k === 'mx' || k === 'sa', must = a >= FIN ? ret(C.lk) ? null : 'ret' : a >= EUR && co !== 'eu' ? 'eu' : null, ok = k => a >= FIN ? ret(k) : co === 'eu' || a >= EUR ? LG[k].co === 'eu' : LG[k].co === 'eu' || LG[k].co === co;
+  const want = 41 + C.rep * .56, cur = str(C, C.club), O = []; for (const k in C.lgs) if (ok(k)) C.lgs[k].forEach(d => d.forEach(id => { if (id !== C.club && id !== 99) O.push({ id, k, s: str(C, id), d: Math.abs(str(C, id) - want) + r() * 6 - (T.STARTS[C.nat] || '').includes(k) * 2 }); }));
+  O.sort((x, y) => x.d - y.d); const L1 = must ? O : O.filter(o => o.s <= want + 7 && o.s >= Math.min(cur - 4, want - 10)), off = [], seen = {}; for (const o of L1) { if (off.length >= (must ? 5 : 4)) break; if ((seen[o.k] = (seen[o.k] || 0) + 1) > 2) continue; off.push(o.id); }
+  return { pos, up, dn, tr, off, must, stop: a >= STOP, avg: C.st.m ? Math.round(C.st.n / C.st.m * 10) / 10 : 0, dv, age: a };
 }
-function sign(C, id) { C.club = id; C.season++; start(C); }
+function sign(C, id) { C.club = id; C.season++; C.age = age(C) + 1; start(C); }
 
-Object.assign(T, { NATS, natOf, flagSvg, SEL, CLUBS, DIVS, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, squadOf, ATTR, ovr, perks, CAL, CUPR, cdist, lum, Car: { create, start, next, plan, played, table, scorers, finish, sign, club, str, divOf, side } });
+Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, squadOf, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
 })(typeof window !== 'undefined' ? window : globalThis);

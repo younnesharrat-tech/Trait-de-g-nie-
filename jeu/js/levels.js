@@ -90,9 +90,9 @@ function endless(n, seed) { return action(1 - Math.exp(-n / 11), seed + n * 7919
 function action(h, seed, o) {
   const r = rng(seed), R = (a, b) => a + (b - a) * r(), n = o.n ?? 9, pk = o.pk, vk = pk ? pk.vis : 1;
   const far = (o, x, z, m) => o.every(q => Math.hypot(q[0] - x, q[1] - z) > m);
-  const base = v => ({ v: o.v || 0, react: .42 - h * .14, dsp: 4.9 + h * 1.2, k: { read: .39 + h * .10, dive: 4.5 + h * 1.2, reach: 2.25 + h * .6, trick: .7 - h * .4, fast: 2 + h * .6, wait: .18 - h * .08, hand: 1 + h * .08, slip: .45 - h * .2, fix: .25 + h * .3 }, pk, endless: true });
+  const base = v => ({ v: o.v || 0, react: .33 - h * .13, dsp: 5.7 + h * 1.4, run: 4.2 + h, tight: 1.6, cover: 1, k: { read: .42 + h * .10, dive: 4.8 + h * 1.2, reach: 2.4 + h * .6, trick: .55 - h * .4, fast: 2.5 + h * .7, wait: .15 - h * .07, hand: 1.06 + h * .08, slip: .36 - h * .2, fix: .45 + h * .4 }, pk, endless: true });
   const u = r(); let kind = o.kind || (o.kinds ? (u < .10 ? 'cf' : u < .16 ? 'pen' : u < .32 ? 'contre' : '') : '');
-  if (kind === 'pen') return Object.assign(base(), { a: [[0, 10.6]], d: [], free: 1, slow: 0, kind, label: 'Penalty', hero: 0, k: { read: .40 + h * .08, dive: 6.6 + h * 1.6, reach: 3.1 + h * .6, trick: .5, wait: .10, fast: 3 } });
+  if (kind === 'pen') return Object.assign(base(), { a: [[0, 10.6]], d: [], free: 1, slow: 0, kind, label: 'Penalty', hero: 0, k: { read: .42 + h * .08, dive: 7 + h * 1.6, reach: 3.2 + h * .6, trick: .45, wait: .10, fast: 3 } });
   for (let t = 0; t < 14; t++) {
     const ease = t > 9 ? .5 : 1, ct = kind === 'contre'; let a, d = [];
     if (kind === 'cf') {
@@ -100,7 +100,7 @@ function action(h, seed, o) {
     } else {
       const na = 1 + Math.floor(R(1, 2.2 + h * 1.6)), nd = ct ? Math.round(1 + h * 1.6 + R(0, .8)) : Math.round((1 + h * 4.4 + R(0, 1)) * ease);
       a = [[R(-6, 6), ct ? R(26, 30) : R(19, 21 + h * 7)]]; for (let i = 0, g = 0; i < na && g < 60; g++) { const x = R(-8, 8), z = R(ct ? 14 : 9, a[0][1] - 1); if (far(a, x, z, 6)) { a.push(ct ? [x, z, [x * .8, Math.max(8, z - 7)]] : [x, z]); i++; } }
-      if ((h > .22 && r() < .28 + h * .3) || ct) { const x = a[0][0] * .6 + R(-1.5, 1.5); d.push([x, a[0][1] - R(5.5, 7.5), 'p', 2 + h * 1.6]); }
+      if ((h > .22 && r() < .28 + h * .3) || ct) { const x = a[0][0] * .6 + R(-1.5, 1.5); d.push([x, a[0][1] - R(5.5, 7.5), 'p', 2.6 + h * 1.8]); }
       for (let i = 1; i < a.length && d.length < nd; i++) if (r() < .3 + h * .45) { const m = a[i], l = Math.hypot(m[0], m[1]), k = R(2.6, 4); d.push([m[0] - m[0] / l * k, m[1] - m[1] / l * k, 'm', i]); }
       for (let g = 0; d.length < nd && g < 80; g++) { const z = R(6.5, a[0][1] - 4.5), x = clamp(a[0][0] * z / a[0][1] + R(-5, 5), -8, 8); if (!far(d, x, z, 2) || !far(a, x, z, 2.6)) continue; if (h > .3 && r() < .24) { const w = R(3, 6) * (x > 0 ? -1 : 1); d.push([x, z, 'r', x + w, z]); } else d.push([x, z, 's']); }
     }
