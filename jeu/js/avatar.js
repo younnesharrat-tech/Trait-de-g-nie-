@@ -42,6 +42,7 @@ const VS = s => '#ifdef BODY\nattribute float part;varying float vP;\n#endif\nat
 #else
   float jw=1.0-smoothstep(1.60,1.672,position.y);float nk=smoothstep(1.52,1.57,position.y);transformed.x*=1.0+uS.y*jw*nk;
   float ns=(1.0-smoothstep(.016,.030,abs(position.x)))*smoothstep(.074,.086,position.z)*smoothstep(1.632,1.642,position.y)*(1.0-smoothstep(1.668,1.700,position.y));transformed.x*=1.0+uS.z*ns;transformed.z+=.004*uS.z*ns;
+  float ml=abs(position.x)/.024;transformed.y+=.0052*min(ml*ml,1.3)*(1.0-smoothstep(1.3,2.2,ml))*(1.0-smoothstep(.006,.022,abs(position.y-1.6165)))*smoothstep(.045,.065,position.z);
 #endif`);
 const COMMON = `varying vec3 vR;varying float vAo;float gR;
 float h31(vec3 p){p=fract(p*.3183099+.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}

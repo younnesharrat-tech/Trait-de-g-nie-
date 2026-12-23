@@ -27,11 +27,11 @@ Tout est rangé dans l'objet global `TG` (`T` dans les fichiers). Sauvegarde : `
 - `decor-0..4.webp` : quartier, plage, station, stade de nuit, finale. Enroulées en miroir autour du terrain, `rep` doit rester pair. Le haut de l'image se fond dans le ciel : accorder `V[i].sky` avec les couleurs affichées par l'outil.
 - `sol-0..3.webp` : textures répétables ; leur couleur moyenne est `V[i].tm`.
 - `public.webp` : 5 colonnes ; lignes 0-1 = personnes (calmes, bras levés), lignes 2-3 = masques (rouge = haut à teinter, vert = pantalon).
-- `blasons/NN.webp` : 24 blasons, liste dans `PIC` (`club.js`). Les 16 autres sont dessinés en SVG dans le même style.
+- `blasons/NN.webp` : les 40 blasons. 24 viennent de la planche, 16 de `outils/images/blasons.py` (relancer avec les numéros à refaire). Les clubs créés par le joueur sont dessinés en SVG.
 - `tetes.webp` : 4 × 3 cases, même ordre que `STYLES`. `icones.webp` : 4 × 4, ordre dans `ic()` (`menus.js`).
 - `plis.webp` : plis du maillot (gauche = devant, droite = dos). `accueil`, `logo`, `carte-0..3`, `trophee-0..4` : menus.
 
-Ajouter un décor : `cd outils/images && python3 decor.py ../../sources/…/image.png 1 --bas 780` (`--bas` = hauteur où commence le sol dans l'image).
+Ajouter un décor : `cd outils/images && python3 decor.py ../../sources/…/image.png 1 --bas 780` (`--bas` = hauteur où commence le sol dans l'image ; `--gauche` = colonnes retirées, à compenser par un `rep` plus grand dans `world.js`).
 Refaire le corps : `python3 outils/modele/build.py` (gcc, numpy, scipy, scikit-image, fast-simplification ; environ 10 s).
 
 ## Règles

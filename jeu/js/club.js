@@ -32,8 +32,8 @@ const SHP = ['M50 4C62 12 78 14 94 14V56C94 84 76 102 50 113C24 102 6 84 6 56V14
 const hex = c => { const n = parseInt(c.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; }, lum = c => { const [r, g, b] = hex(c).map(v => Math.pow(v / 255, 2.2)); return .21 * r + .72 * g + .07 * b; };
 const cdist = (a, b) => { const p = hex(a), q = hex(b); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) / 441; };
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-// Blasons découpés dans les planches reçues ; les autres clubs, et ceux que l'on crée, sont dessinés dans le même style.
-const PIC = new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 18, 20, 22, 23, 24, 25, 26, 30, 31, 32, 33, 38]);
+// Les 40 clubs ont une image (planche reçue ou outils/images/blasons.py) ; ceux que l'on crée sont dessinés dans le même style.
+const PIC = new Set(Array.from({ length: 40 }, (_, i) => i));
 const shade = (h, k) => '#' + hex(h).map(v => Math.max(0, Math.min(255, Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k))).toString(16).padStart(2, '0')).join('');
 function crest(c) {
   if (PIC.has(c.id)) return `img/blasons/${String(c.id).padStart(2, '0')}.webp`; const key = c.id + c.a + c.b + c.cf + c.cs, k = CR.get(key); if (k) return k;

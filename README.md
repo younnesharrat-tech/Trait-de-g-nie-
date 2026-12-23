@@ -5,7 +5,7 @@ Jeu de foot 3D pour téléphone : trace la trajectoire du ballon au doigt, marqu
 ## Contenu
 
 - `jeu/` : le jeu complet, prêt à ouvrir (site statique).
-- `sources/` : images reçues de ChatGPT, dans leur état d'origine.
+- `sources/` : images d'origine, reçues de ChatGPT (lots 1 et 2) ou créées avec Canva (lot 3).
 - `outils/images/` : agrandissement, détourage, découpe, décors.
 - `outils/modele/` : fabrication du corps 3D des joueurs.
 - `tests/` : parties jouées automatiquement et captures d'écran.
@@ -35,10 +35,22 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 
 ## Reste à faire
 
-1. **Décors** : le quartier est fait en haute définition. Remplacer plage (1), station (2), stade de nuit (3) et finale (4), encore issus de petites vignettes agrandies. Images attendues : paysage 1536 × 1024, sans joueur ni texte. Commande : `outils/images/decor.py`.
-2. **Joueurs** : remplacer les corps et visages par un modèle 3D importé (`.glb` avec squelette). Il faudra relier son squelette aux animations de `avatar.js`, garder une version légère pour les joueurs éloignés et conserver maillots, numéros et teintes de peau réglables.
-3. **Blasons** : 16 clubs sur 40 ont un blason dessiné en SVG. Une image les remplacerait : la poser dans `jeu/img/blasons/` et ajouter l'id dans `PIC`.
-4. **Fluidité** : jamais mesurée sur un vrai téléphone. Les Réglages du jeu affichent les images par seconde.
+1. **Joueurs** : remplacer les corps et visages par un modèle 3D importé (`.glb` avec squelette). Le fichier reste à fournir, avec une licence qui permet de l'utiliser. Il faudra relier son squelette aux animations de `avatar.js`, garder une version légère pour les joueurs éloignés et conserver maillots, numéros et teintes de peau réglables.
+2. **Fluidité** : jamais mesurée sur un vrai téléphone. Les Réglages du jeu affichent les images par seconde.
+
+## Fait
+
+- **Décors** : les cinq sont en haute définition. Commandes utilisées :
+
+```bash
+cd outils/images
+python3 decor.py ../../sources/canva-lot-3/01-plage.jpg 1 --bas 1215 --gauche 1066 --largeur 1560
+python3 decor.py ../../sources/canva-lot-3/02-station.jpg 2 --bas 1135
+python3 decor.py ../../sources/canva-lot-3/03-stade-nuit.jpg 3 --bas 1200
+python3 decor.py ../../sources/canva-lot-3/04-finale.jpg 4 --bas 1130
+```
+
+- **Blasons** : les 40 clubs ont une image. 24 viennent de la planche reçue, 16 de `outils/images/blasons.py`.
 
 Le niveau 23 « Labyrinthe » a été assoupli : le joueur automatique marque maintenant dans les 25 niveaux.
 

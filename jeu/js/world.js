@@ -7,9 +7,9 @@ const { clamp, lerp, GW, GH, BR, rng } = T;
 const V = [
   { sky: ['#38406a', '#4e5471', '#6c5e6d', '#b87052'], fog: '#b87650', fd: [55, 190], hemi: ['#ffd9b8', '#5d6b55', 1.55], sun: ['#ffc080', 3.3, [-17, 17, 13]], turf: ['#47703a', '#527e42'], tm: '#21403a', line: '#f6eedd', out: '#445c30', led: ['#b5260f', '#fff3df'], fans: ['#c9381c', '#f3ead6', '#2a5d63', '#d8973c', '#39434a'] },
   { sky: ['#2c86d2', '#4aa6e2', '#9fd4ee', '#d9f0f2'], fog: '#cfe6e6', fd: [80, 240], hemi: ['#eaf7ff', '#d9b98a', 1.6], sun: ['#fff0d2', 3.3, [14, 26, 12]], turf: ['#e7bf88', '#dfb67d'], tm: '#ecb87d', line: '#1c6fa8', out: '#e6bf8b', led: ['#0f6f8c', '#fff6df'], fans: ['#e85f3f', '#fff6df', '#1295a5', '#f0c044', '#d8477a'] },
-  { sky: ['#8f7cc8', '#ad8be1', '#dcb8e2', '#ffdbe6'], fog: '#d9cfe6', fd: [60, 200], hemi: ['#f3ecff', '#b9c4e2', 1.65], sun: ['#ffe0d6', 2.7, [-16, 17, 12]], turf: ['#dfe6f5', '#d2dcef'], tm: '#cad7ee', line: '#c9301a', out: '#e6e8f4', led: ['#21586f', '#ffffff'], fans: ['#c9381c', '#21586f', '#e0a530', '#ffffff', '#4d7f55'] },
-  { sky: ['#00102a', '#00275b', '#0d3a70', '#1d4f86'], fog: '#17304a', fd: [70, 190], hemi: ['#d3e4ff', '#3d5a30', 1.35], sun: ['#f6fbff', 3.1, [10, 30, 14]], turf: ['#355f33', '#3f6e3b'], tm: '#346e02', line: '#ffffff', out: '#244a1c', led: ['#071a2e', '#bfe6ff'], fans: ['#c9381c', '#f3ead6', '#b23020', '#2f6d86', '#d8933b'], night: 1 },
-  { sky: ['#4c1c2c', '#903832', '#d0532f', '#ffa050'], fog: '#a84a34', fd: [70, 200], hemi: ['#ffc9a4', '#4d5a2c', 1.45], sun: ['#ffc48a', 3.5, [-16, 20, 14]], turf: ['#37702f', '#418038'], tm: '#346e02', line: '#fff4e2', out: '#2c4a1c', led: ['#fff3df', '#b5260f'], fans: ['#c9301a', '#fff0d8', '#c9301a', '#fff0d8', '#8e1a12'], night: 1, final: 1 }
+  { sky: ['#9488e2', '#b9aef5', '#dcb4ec', '#ffdbe6'], fog: '#d9cfe6', fd: [60, 200], hemi: ['#f3ecff', '#b9c4e2', 1.65], sun: ['#ffe0d6', 2.7, [-16, 17, 12]], turf: ['#dfe6f5', '#d2dcef'], tm: '#cad7ee', line: '#c9301a', out: '#e6e8f4', led: ['#21586f', '#ffffff'], fans: ['#c9381c', '#21586f', '#e0a530', '#ffffff', '#4d7f55'] },
+  { sky: ['#00091c', '#000c26', '#00102e', '#16324e'], fog: '#17304a', fd: [70, 190], hemi: ['#d3e4ff', '#3d5a30', 1.35], sun: ['#f6fbff', 3.1, [10, 30, 14]], turf: ['#355f33', '#3f6e3b'], tm: '#346e02', line: '#ffffff', out: '#244a1c', led: ['#071a2e', '#bfe6ff'], fans: ['#c9381c', '#f3ead6', '#b23020', '#2f6d86', '#d8933b'], night: 1 },
+  { sky: ['#4c1c2c', '#8d323c', '#a8342e', '#ffa050'], fog: '#a84a34', fd: [70, 200], hemi: ['#ffc9a4', '#4d5a2c', 1.45], sun: ['#ffc48a', 3.5, [-16, 20, 14]], turf: ['#37702f', '#418038'], tm: '#346e02', line: '#fff4e2', out: '#2c4a1c', led: ['#fff3df', '#b5260f'], fans: ['#c9301a', '#fff0d8', '#c9301a', '#fff0d8', '#8e1a12'], night: 1, final: 1 }
 ];
 // Images découpées dans les planches reçues : décors, public, sols, plis de tissu
 const TX = {};
@@ -281,9 +281,9 @@ class World {
   }
 
   plage(g, C, r) {
-    this.wall(g, 1, { y: -1.2, r: 62, rep: 6 });
+    this.wall(g, 1, { y: -1.2, r: 62, rep: 10 });
     const leaf = new THREE.PlaneGeometry(.95, 4.2, 2, 7); { const p = leaf.attributes.position; for (let i = 0; i < p.count; i++) { const v = (p.getY(i) + 2.1) / 4.2, w = Math.sin(Math.min(1, v * 1.15 + .08) * Math.PI) * .95 + .05; p.setXYZ(i, p.getX(i) * w, .9 * v - 2.3 * v * v - Math.abs(p.getX(i)) * .35, v * 4); } leaf.computeVertexNormals(); }
-    const tr = [], pos = [[-21, -10, 9, .3], [22, -10.5, 10, 2.6], [-38, 8, 10, 0], [38, 12, 11, 3], [-38, 34, 11, .4], [38, 38, 10, 2.8]], lv = new THREE.InstancedMesh(leaf, new THREE.MeshLambertMaterial({ color: '#3b7d2c', side: THREE.DoubleSide }), pos.length * 11), o = new THREE.Object3D(); o.rotation.order = 'YXZ';
+    const tr = [], pos = [[-38, 8, 10, 0], [38, 12, 11, 3], [-38, 34, 11, .4], [38, 38, 10, 2.8]], lv = new THREE.InstancedMesh(leaf, new THREE.MeshLambertMaterial({ color: '#3b7d2c', side: THREE.DoubleSide }), pos.length * 11), o = new THREE.Object3D(); o.rotation.order = 'YXZ';
     pos.forEach(([px, pz, h, ry], k) => { const cs = Math.cos(ry), sn = Math.sin(ry), P = new THREE.CatmullRomCurve3([[0, 0], [.4, h * .4], [1.5, h * .8], [2.4, h]].map(q => new THREE.Vector3(px + q[0] * cs, q[1], pz - q[0] * sn))); tr.push(new THREE.TubeGeometry(P, 10, .2, 7)); for (let i = 0; i < 11; i++) { o.position.set(px + 2.4 * cs, h, pz - 2.4 * sn); o.rotation.set(-.1 + r() * .3, i / 11 * 6.283 + r() * .3, 0); o.scale.setScalar(.95 + r() * .35); o.updateMatrix(); lv.setMatrixAt(k * 11 + i, o.matrix); } }); lv.castShadow = true; lv.computeBoundingSphere(); const tk = new THREE.Mesh(T.mergeGeo(tr), lam('#7d5a3a')); tk.castShadow = true; g.add(lv, tk);
     this.edge(g, C, r, 56, 44);
   }
@@ -291,7 +291,7 @@ class World {
   station(g, C, r) {
     this.wall(g, 2, { y: -3, r: 62, rep: 6 });
     const fir = T.mergeGeo([[2.1, 3, 2.3], [1.65, 2.7, 4], [1.15, 2.3, 5.6]].map(a => { const q = new THREE.ConeGeometry(a[0], a[1], 10); q.translate(0, a[2], 0); return q; })), cap = T.mergeGeo([[1.75, 1.5, 3.12], [1.3, 1.35, 4.75], [.82, 1.2, 6.22]].map(a => { const q = new THREE.ConeGeometry(a[0] * .98, a[1], 10); q.translate(0, a[2], 0); return q; })), tk = new THREE.CylinderGeometry(.25, .32, 1.4, 6); tk.translate(0, .6, 0);
-    const F = []; for (let i = 0; i < 34; i++) { const s = i % 2 ? 1 : -1; F.push(i < 16 ? [s * (15 + r() * 22), -13 - r() * 7, .7 + r() * .6] : [s * (40 + r() * 8), r() * 62 - 8, .8 + r() * .7]); } const add = (geo, col) => { const m = new THREE.InstancedMesh(geo, lam(col), F.length), o = new THREE.Object3D(); F.forEach((f, i) => { o.position.set(f[0], 0, f[1]); o.scale.setScalar(f[2]); o.rotation.y = i; o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.computeBoundingSphere(); g.add(m); }; add(fir, '#24493f'); add(cap, '#eef2fb'); add(tk, '#54392b');
+    const F = []; for (let i = 0; i < 18; i++) { const s = i % 2 ? 1 : -1; F.push([s * (40 + r() * 8), r() * 62 - 8, .8 + r() * .7]); } const add = (geo, col) => { const m = new THREE.InstancedMesh(geo, lam(col), F.length), o = new THREE.Object3D(); F.forEach((f, i) => { o.position.set(f[0], 0, f[1]); o.scale.setScalar(f[2]); o.rotation.y = i; o.updateMatrix(); m.setMatrixAt(i, o.matrix); }); m.computeBoundingSphere(); g.add(m); }; add(fir, '#24493f'); add(cap, '#eef2fb'); add(tk, '#54392b');
     const bk = []; for (let i = 0; i < 24; i++) { const s = i % 2 ? 1 : -1, b = i < 12; const q = new THREE.SphereGeometry(1, 12, 7); q.scale(2 + r() * 3, .8 + r() * .8, 1.4 + r()); q.translate(b ? s * (6 + r() * 30) : s * (36 + r() * 2), -.2, b ? -9 - r() * 3 : r() * 48); bk.push(q); } g.add(new THREE.Mesh(T.mergeGeo(bk), lam('#eaeefa')));
     this.edge(g, C, r, 62, 44);
     const n = 300, P = new Float32Array(n * 3); for (let i = 0; i < n; i++) { P[i * 3] = (r() - .5) * 60; P[i * 3 + 1] = r() * 26; P[i * 3 + 2] = r() * 66 - 16; } const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(P, 3)); const sn = new THREE.Points(pg, new THREE.PointsMaterial({ map: this.glow, color: '#ffffff', size: .3, transparent: true, depthWrite: false, opacity: .95 })); sn.frustumCulled = false; g.add(sn);
@@ -300,7 +300,7 @@ class World {
 
   stade(g, C, r) {
     const fin = C.final, red = '#c9301a', wh = '#fff0d8', col = fin ? '#4f2a26' : '#25323a', seat = fin ? '#8e1a12' : '#27566b'; const tifo = (x, y) => { const k = Math.floor((x + 60) / 3.4) + Math.floor(y / 1.45); return k % 2 ? red : wh; };
-    this.wall(g, fin ? 4 : 3, { y: 4, r: 54, rep: 6, br: fin ? 1 : 1.15 });
+    this.wall(g, fin ? 4 : 3, { y: 6, r: 54, rep: 6, br: fin ? 1 : 1.15 });
     this.stand(g, C, { x: 0, z: -9.6, w: 62, rows: 10, ry: 0, y: .9, seed: 5, col, seat, block: fin ? tifo : null });
     for (const s of [-1, 1]) this.stand(g, C, { x: s * 36, z: 21, w: 62, rows: 8, ry: -s * Math.PI / 2, y: .9, seed: 11 + s, col, seat, fill: .85, gap: .8 });
     this.stand(g, C, { x: 0, z: 62, w: 62, rows: 7, ry: Math.PI, y: .9, seed: 17, col, seat, fill: .7, gap: .95 });
