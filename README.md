@@ -5,7 +5,7 @@ Jeu de foot 3D pour téléphone : trace la trajectoire du ballon au doigt, marqu
 ## Contenu
 
 - `jeu/` : le jeu complet, prêt à ouvrir (site statique).
-- `sources/` : images d'origine, reçues de ChatGPT (lots 1 et 2) ou créées avec Canva (lot 3).
+- `sources/` : images d'origine, reçues de ChatGPT (lots 1 et 2) ou créées avec Canva (lot 3), et base de la tête 3D (`tete/`).
 - `outils/images/` : agrandissement, détourage, découpe, décors.
 - `outils/modele/` : fabrication du corps 3D des joueurs.
 - `tests/` : parties jouées automatiquement et captures d'écran.
@@ -35,10 +35,14 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 
 ## Reste à faire
 
-1. **Joueurs** : remplacer les corps et visages par un modèle 3D importé (`.glb` avec squelette). Le fichier reste à fournir, avec une licence qui permet de l'utiliser. Il faudra relier son squelette aux animations de `avatar.js`, garder une version légère pour les joueurs éloignés et conserver maillots, numéros et teintes de peau réglables.
+1. **Coiffures** : volumes encore un peu lisses. Vignettes de l'éditeur à refaire avec le nouveau visage.
 2. **Fluidité** : jamais mesurée sur un vrai téléphone. Les Réglages du jeu affichent les images par seconde.
 
 ## Fait
+
+- **Carrière** : clubs de villes réelles par division, départ en Division 2, nationalité sportive et Tournoi des nations.
+- **Réalisme** : une seule courbe par frappe, gardien plus fort, tirs au milieu presque toujours arrêtés.
+- **Têtes** : nouveau visage, d'après deux modèles CC-BY de Peter Charles (crédits dans `sources/tete/LISEZ-MOI.txt`).
 
 - **Décors** : les cinq sont en haute définition. Commandes utilisées :
 
@@ -52,6 +56,6 @@ python3 decor.py ../../sources/canva-lot-3/04-finale.jpg 4 --bas 1130
 
 - **Blasons** : les 40 clubs ont une image. 24 viennent de la planche reçue, 16 de `outils/images/blasons.py`.
 
-Le niveau 23 « Labyrinthe » a été assoupli : le joueur automatique marque maintenant dans les 25 niveaux.
+Les niveaux 23 « Labyrinthe » et 25 ont été assouplis : le joueur automatique marque maintenant dans les 25 niveaux.
 
 `sources/chatgpt-lot-1` est une planche unique : `outils/images/cut.py` en a tiré les blasons, icônes, coiffures, trophées et public. Son agrandissement ×4 (`plate4.png`, 27 Mo) n'est pas fourni ; `up.py` le refait avec le modèle Real-ESRGAN x4plus (ncnn).

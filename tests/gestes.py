@@ -7,9 +7,9 @@ DRAG="""([from,pts,goal,high,rel])=>{const A=TG.api,s=TG.G.sim,cv=document.getEl
  ev('pointerdown',S[0]);for(const p of S.slice(1))ev('pointermove',p);window.__rel=()=>ev('pointerup',S[S.length-1]);if(rel)window.__rel();return [TG.G.draw&&TG.G.draw.k,TG.G.draw&&TG.G.draw.path&&TG.G.draw.path.len,TG.G.draw&&TG.G.draw.path&&TG.G.draw.path.shot]}"""
 ST="()=>({ph:TG.G.sim&&TG.G.sim.phase,why:TG.G.sim&&TG.G.sim.why,scr:TG.G.scr,ink:TG.G.ink,used:TG.G.used,ts:TG.G.ts,n:TG.G.n})"
 AUTO="""(lv)=>{const A=TG.api,G=TG.G;if(lv>=0)A.startLevel(lv);const D=1/30;const run=n=>{for(let i=0;i<n;i++)A.tick(D)};run(45);let log=[];
- for(let k=0;k<5;k++){const s=G.sim;if(s.phase!=='aim')break;const r=TG.solve(s,{depth:3,first:true,max:500});if(!r.best){log.push('none');break}
+ for(let k=0;k<5;k++){const s=G.sim;if(s.phase!=='aim')break;const left=Math.min(3,5-k),think=(s.L.slow??G.L.slow)?.1:0;
   // retrouve le premier geste gagnant
-  const os=TG.options(s);let ok=null;for(const o of os){const c=s.clone();c.kick(o.path);const ph=TG.runOut(c);if(ph==='goal'){ok=o;break}if(ph==='aim'&&o.k==='passe'){const q=TG.solve(c,{depth:2,first:true,max:200});if(q.wins){ok=o;break}}}
+  const os=TG.options(s);let ok=null;for(const o of os){const c=s.clone();c.kick(o.path);const ph=TG.runOut(c);if(ph==='goal'){ok=o;break}if(ph==='aim'&&o.k==='passe'){if(left<2)continue;const q=TG.solve(c,{depth:left-1,first:true,max:left>2?600:300,think});if(q.wins){ok=o;break}}}
   if(!ok){log.push('no');break}
   s.kick(ok.path);G.acted=true;if(!ok.path.shot)G.cam={p:G.cp.clone(),l:G.cl.clone()};log.push(ok.k);let g=0;while((s.phase==='fly'||s.phase==='loose')&&g++<400)A.tick(D);run(12)}
  return [G.sim.phase,G.sim.why,log.join('>'),G.used|0,G.n]}"""

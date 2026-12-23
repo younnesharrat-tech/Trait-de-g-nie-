@@ -1,0 +1,8 @@
+base.npz : maillage de tête générique (sommets, coordonnées de texture, faces).
+Il vient de la moyenne de deux avatars de Peter Charles (https://sketchfab.com/dk3510329), licence CC-BY 4.0
+(http://creativecommons.org/licenses/by/4.0/) :
+  https://sketchfab.com/3d-models/lionel-messi-2014-barcelona-3d-model-d545b2024e504fa2a6df17b4cac390f6
+  https://sketchfab.com/3d-models/cristiano-ronaldo-3d-model-94b54aedd12b4cfb90cd972277997025
+Modifications : moyenne des deux, crâne, nez, menton et cou remodelés, peau neutralisée et rendue symétrique.
+Le jeu ne représente aucun des deux joueurs : ne pas mettre leurs visages d'origine dans le jeu ni dans le dépôt.
+moyenne.py et peau.py : scripts qui ont produit base.npz et jeu/img/peau.webp à partir des deux .glb (non fournis ici).

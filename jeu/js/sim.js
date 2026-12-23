@@ -51,6 +51,16 @@ function smooth(P, it) {
   return P;
 }
 
+// Un ballon frappé ne prend qu'une seule courbe : on garde le côté et l'ampleur du trait, dans la limite `max` (flèche / distance).
+function arc(P, max) {
+  const a = P[0], b = P[P.length - 1], dx = b.x - a.x, dz = b.z - a.z, c = hyp(dx, dz); if (c < 1.5) return null;
+  const nx = -dz / c, nz = dx / c; let k = 0, q = 0;
+  for (const p of P) { const u = clamp(((p.x - a.x) * dx + (p.z - a.z) * dz) / (c * c), 0, 1), w = 4 * u * (1 - u); k += ((p.x - a.x) * nx + (p.z - a.z) * nz) * w; q += w * w; }
+  k = q ? clamp(k / q, -max * c, max * c) : 0; const o = [];
+  for (let i = 0; i < 25; i++) { const u = i / 24, w = 4 * u * (1 - u) * k; o.push({ x: a.x + dx * u + nx * w, z: a.z + dz * u + nz * w }); }
+  const R = resample(o, N); R.cur = Math.abs(k) / c; return R;
+}
+
 // Transforme un trait dessiné en trajectoire de ballon.
 // o : { x, y, z, pts:[{x,z}], goal:{x,y}|null, high, volley }
 const N = 49;
@@ -60,11 +70,12 @@ function makePath(o) {
   if (P.length < 2) return null;
   P = resample(P, 18);
   if (P.length < 3) return null;
-  P = resample(smooth(P, 5), N);
-  const len = plen(P);
+  const shot = !!o.goal; P = arc(P, shot ? (o.volley ? .09 : o.high ? .08 : .15) : o.high ? .10 : .19);
+  if (!P) return null;
+  const len = plen(P), cur = P.cur;
   if (len < 1.5) return null;
-  const shot = !!o.goal, y0 = Math.max(BR, o.y || BR);
-  const v0 = shot ? (o.volley ? SPD.volley : o.high ? SPD.loft : SPD.shot) * (o.k || 1) : o.high ? SPD.lob : SPD.ground;
+  const y0 = Math.max(BR, o.y || BR);
+  const v0 = shot ? (o.volley ? SPD.volley : o.high ? SPD.loft : SPD.shot) * (o.k || 1) * (1 - 1.1 * cur) : o.high ? SPD.lob : SPD.ground;
   const T = [0], X = [], Y = [], Z = [];
   const peak = o.high ? (shot ? clamp(len * .13, 1.6, 3.6) : clamp(len * .22, 2.6, 6)) : (shot ? .2 + len * .012 : 0);
   let s = 0;
@@ -103,7 +114,7 @@ function pathAt(p, t) {
 class Sim {
   constructor(L) {
     this.L = { react: L.react ?? .34, dsp: L.dsp ?? 5.2, k: L.k || {}, free: !!L.free };
-    const k0 = L.pk || {}; this.pk = { tir: k0.tir || 1, eff: k0.eff || 1.5, effv: k0.effv || 3.8, vit: k0.vit || 1 }; this.hero = L.hero ?? -1;
+    const k0 = L.pk || {}; this.pk = { tir: k0.tir || 1, eff: k0.eff || 1, effv: k0.effv || 3, vit: k0.vit || 1 }; this.hero = L.hero ?? -1;
     this.t = 0; this.phase = 'aim'; this.pt = 0; this.why = null;
     this.P = []; this.events = [];
     this.path = null; this.ft = 0; this.off = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -116,7 +127,7 @@ class Sim {
       if (q[2]) p.auto = { x: q[2][0], z: q[2][1] };
     });
     const k = this.add(1, 'k', 0, 1.4);
-    k.reach = this.L.k.reach ?? 3.2; k.dive = this.L.k.dive ?? 5.6; k.read = this.L.k.read ?? .46; k.far = 1; k.fast = this.L.k.fast ?? 3.1; k.trick = this.L.k.trick ?? .8;
+    k.reach = this.L.k.reach ?? 3.2; k.dive = this.L.k.dive ?? 5.6; k.read = this.L.k.read ?? .46; k.far = 1; k.fast = this.L.k.fast ?? 2.5; k.trick = this.L.k.trick ?? .8; k.wait = this.L.k.wait ?? .1; k.hand = this.L.k.hand ?? 1; k.slip = this.L.k.slip ?? .3; k.err = 0; k.fix = this.L.k.fix ?? .2;
     this.k = k.i;
     (L.d || []).forEach(q => {
       const p = this.add(1, 'f', q[0], q[1]);
@@ -212,7 +223,8 @@ class Sim {
       p.react = this.L.react * (p.type === 'w' ? 1.6 : 1);
       if (p.team === 0 && p.auto && p.i !== this.c) { p.run = [p.auto]; p.ri = 0; p.auto = null; }
     }
-    const k = this.P[this.k]; k.commit = false; k.done = false; k.guess = null; k.down = 0;
+    const k = this.P[this.k]; k.commit = false; k.done = false; k.err = Math.sin(path.ex * 91.7 + path.ey * 57.3 + path.len * 33.1) * k.slip; // petite erreur de lecture, la même pour un même tir
+    k.guess = null; k.down = 0;
     // de loin, le gardien a le temps de lire la frappe
     k.far = 1 + clamp((hyp(path.X[0], path.Z[0]) - 13) * .055, 0, .75);
     this.recv = path.shot ? -1 : this.findReceiver(path);
@@ -397,8 +409,8 @@ class Sim {
     if (!k.commit) {
       // lit la trajectoire : se laisse tromper par la courbe et par l'effet donné ensuite
       let j = N - 1; while (j > 0 && a.Z[j] < k.z) j--; // là où le ballon passera devant lui
-      const gx = a.X[j] + o.x - clamp(a.curve * .3, -k.trick, k.trick);
-      if (this.ft > .12) { this.move(k, clamp(gx, -GW + .5, GW - .5), a.high ? .45 : k.z, k.fast * (a.high ? 1 : .7), dt); } else this.move(k, k.x, k.z, 0, dt);
+      const gx = a.X[j] + o.x - clamp(a.curve * .22, -k.trick, k.trick) + k.err;
+      if (this.ft > k.wait) { this.move(k, clamp(gx, -GW + .5, GW - .5), a.high ? .45 : k.z, k.fast * (a.high ? 1.1 : .7), dt); } else this.move(k, k.x, k.z, 0, dt);
       this.faceBall(k, dt);
       if (rem <= k.read * k.far) {
         k.commit = true;
@@ -410,6 +422,10 @@ class Sim {
         k.vx = k.vz = 0; k.v = 0; k.down = 1.5;
       }
     } else {
+      if (!k.done) { // en plein vol, il corrige encore un peu : l'effet tardif ne suffit plus à le battre
+        let j = N - 1; while (j > 0 && a.Z[j] < k.z) j--; const c = k.fix * dt, w = a.X[j] + o.x - k.x0;
+        if (Math.abs(k.d) > .3 && Math.sign(w) === Math.sign(k.d)) k.d += clamp(clamp(w, -k.reach - .4, k.reach + .4) - k.d, -c, c); k.guess.y += clamp(clamp(a.Y[j] + o.y, .2, 3.25) - k.guess.y, -c, c); k.ax = k.d; k.ay = k.guess.y;
+      }
       const u = clamp(k.at / k.T, 0, 1.25), e = u < 1 ? 1 - (1 - u) * (1 - u) : 1;
       k.x = k.x0 + k.d * .6 * e;
       this.face(k, 0, dt, 12);
@@ -420,11 +436,11 @@ class Sim {
         const vx = x2 - x1, vy = y2 - y1, m = vx * vx + vy * vy || 1, s = clamp(((b.x - x1) * vx + (b.y - y1) * vy) / m, 0, 1);
         const d = hyp(b.x - (x1 + vx * s), b.y - (y1 + vy * s));
         k.miss = d;
-        if (d < .3) { this.held = true; return this.fail('arret', k.i); }
-        if (d < .56) {
+        if (d < .33 * k.hand) { this.held = true; return this.fail('arret', k.i); }
+        if (d < .62 * k.hand) {
           const side = Math.sign(b.x - k.x0) || 1;
           this.ev('parry', { i: k.i }); S_reb(this);
-          this.loose(side * 5.5, 4, 6.5);
+          this.loose(side * 7.5, 3.5, 5);
         }
       }
     }
@@ -560,13 +576,13 @@ function options(s, wide) {
     if (p) o.push(Object.assign({ path: p }, extra));
   };
   if (b.z < 30) {
-    for (const x of [-3.9, 3.9, -2.4, 2.4]) for (const y of [.45, 2.5]) for (const c of [0, .13, -.13, .25, -.25]) mk(x, 0, y, c, false, { k: 'tir' });
-    for (const x of [-3.7, 3.7, 0]) for (const c of [0, .15, -.15]) mk(x, 0, 2.3, c, true, { k: 'louche' });
+    for (const x of [-3.9, 3.9, -2.4, 2.4]) for (const y of [.45, 2.5]) for (const c of [0, .07, -.07, .14, -.14]) mk(x, 0, y, c, false, { k: 'tir' });
+    for (const x of [-3.7, 3.7, 0]) for (const c of [0, .08, -.08]) mk(x, 0, 2.3, c, true, { k: 'louche' });
   }
   for (const p of s.P) {
     if (p.team !== 0 || p.i === s.c) continue;
     for (const [ox, oz] of wide ? [[0, 0], [0, -4], [3, -3], [-3, -3], [0, -8]] : [[0, 0], [0, -4]])
-      for (const h of [false, true]) for (const c of h ? [0] : [0, .14, -.14, .28, -.28]) {
+      for (const h of [false, true]) for (const c of h ? [0] : [0, .09, -.09, .18, -.18]) {
         const x = p.x + ox, z = p.z + oz; if (z < 2) continue;
         mk(x, z, null, c, h, { k: 'passe', to: p.i });
       }

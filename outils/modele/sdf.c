@@ -135,11 +135,11 @@ static double head(V p,int lids){
   return d;
 }
 static double hl(V p){double th=atan2(p.z-.0,fabs(p.x))*57.2958;// ligne d'implantation
-  double Y;if(th>62)Y=mix(1.7445,1.7535,(th-62)/28);else if(th>38)Y=mix(1.722,1.7445,(th-38)/24);else if(th>10)Y=mix(1.690,1.722,ss(10,38,th));else if(th>-12)Y=mix(1.7065,1.690,ss(-12,10,th));else if(th>-40)Y=mix(1.640,1.7065,ss(-40,-12,th));else Y=mix(1.598,1.640,ss(-90,-40,th));return p.y-Y;}
+  double Y;if(th>62)Y=mix(1.7445,1.7535,(th-62)/28);else if(th>38)Y=mix(1.722,1.7445,(th-38)/24);else if(th>10)Y=mix(1.672,1.722,ss(6,40,th));else if(th>-12)Y=mix(1.688,1.672,ss(-12,10,th));else if(th>-40)Y=mix(1.632,1.688,ss(-40,-12,th));else Y=mix(1.598,1.632,ss(-90,-40,th));return p.y-Y;}
 static double hsh(int i,int k){double s=sin(i*127.1+k*311.7)*43758.5453;return s-floor(s);}
 static double hair(V p,int m){
   double S=skull(p),h=hl(p),y=p.y,ax=fabs(p.x);double d;
-  if(m==1){double th=-.004+.0200*ss(1.695,1.768,y);th+=.0014*sin(p.x*190+p.z*70)*sin(p.z*160-p.x*50);d=smax(S-th,-(h-.004),.006);return d;}
+  if(m==1){double th=-.004+.0200*ss(1.676,1.750,y);th+=.0014*sin(p.x*190+p.z*70)*sin(p.z*160-p.x*50);d=smax(S-th,-(h-.004),.006);return d;}
   if(m==2){double th=(.0085+.004*ss(1.72,1.78,y))*(.2+.8*ss(0,.026,h))+.0012*sin(p.x*170+p.z*90)*sin(p.z*210);return smax(S-th,-h,.007);}
   if(m==3){double b=sin(p.x*165+1)*sin(y*170)*sin(p.z*160+.5);double th=(.0115+.020*ss(1.70,1.775,y))*(.35+.65*ss(0,.03,h))+.0062*b;return smax(S-th,-(h-.001),.008);}
   if(m==4){double b=sin(p.x*120+1)*sin(y*125)*sin(p.z*118+.5);double a=ell(p,v(0,1.742,-.022),v(.128,.122,.128))-.003*b;return smax(a,-(h+.001),.016);}

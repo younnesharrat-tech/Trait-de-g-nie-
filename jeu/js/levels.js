@@ -79,7 +79,7 @@ const LEVELS = [
   { v: 4, n: 'Contre-pied', a: [[0, 18], [8, 17]], d: [[-1.6, 12, 's'], [1.6, 12, 's'], [5.4, 11, 'm', 1]], dsp: 5.8, react: .32, k: { read: .56, dive: 6.6 }, slow: .06, ink: 85, inkS: 32, o: 'bend' },
   { v: 4, n: 'Labyrinthe', a: [[-7, 27], [1, 23], [7, 16], [-4, 11]], d: [[-3.6, 24, 's'], [4.2, 19.4, 'm', 1], [4.8, 12, 'm', 2], [-1.8, 7.2, 'm', 3], [-1.6, 16.5, 'r', 2.6, 16.5]], dsp: 5.6, react: .34, k: { read: .44, dive: 5.3 }, slow: .16, ink: 120, inkS: 62, o: 'ground' },
   { v: 4, n: 'Dernière minute', a: [[0, 27], [-7, 20], [7, 19], [0, 11]], d: [[0, 21, 'p', 3.6], [-4.6, 14.6, 'm', 1], [4.6, 13.8, 'm', 2], [-1.2, 8, 'm', 3], [1.6, 14.6, 's']], dsp: 6, react: .28, k: { read: .5, dive: 5.8 }, slow: .3, ink: 115, inkS: 54, o: 'one' },
-  { v: 4, n: 'Le trait de génie', a: [[-4, 27], [6, 22], [-7, 15], [3, 10.5]], d: [[-1.4, 22, 'p', 2.6], [3.6, 17.2, 'm', 1], [-4.6, 10.6, 'm', 2], [1.6, 7.4, 'm', 3], [-2.4, 18, 'r', 2.4, 18], [-.4, 12.8, 's']], dsp: 6.1, react: .28, k: { read: .52, dive: 6 }, slow: .22, ink: 120, inkS: 60, o: 'lucarne' }
+  { v: 4, n: 'Le trait de génie', a: [[-4, 27], [6, 22], [-7, 15], [3, 10.5]], d: [[-1.4, 22, 'p', 2.6], [3.6, 17.2, 'm', 1], [-4.6, 10.6, 'm', 2], [1.6, 7.4, 'm', 3], [-2.4, 18, 'r', 2.4, 18], [-.4, 12.8, 's']], dsp: 5.7, react: .32, k: { read: .42, dive: 5 }, slow: .22, ink: 120, inkS: 60, o: 'lucarne' }
 ];
 
 LEVELS.forEach((L, i) => { L.k.reach = L.k.reach ?? 2.7 + Math.min(1, i / 16) * .95; L.k.trick = L.k.trick ?? 1.15 - Math.min(1, i / 20) * .6; });
@@ -90,9 +90,9 @@ function endless(n, seed) { return action(1 - Math.exp(-n / 11), seed + n * 7919
 function action(h, seed, o) {
   const r = rng(seed), R = (a, b) => a + (b - a) * r(), n = o.n ?? 9, pk = o.pk, ik = pk ? pk.enc : 1, vk = pk ? pk.vis : 1;
   const far = (o, x, z, m) => o.every(q => Math.hypot(q[0] - x, q[1] - z) > m);
-  const base = v => ({ v: o.v || 0, react: .42 - h * .14, dsp: 4.9 + h * 1.2, k: { read: .36 + h * .15, dive: 4.2 + h * 2, reach: 2.5 + h * 1.1, trick: 1.1 - h * .6 }, pk, endless: true });
+  const base = v => ({ v: o.v || 0, react: .42 - h * .14, dsp: 4.9 + h * 1.2, k: { read: .39 + h * .10, dive: 4.5 + h * 1.2, reach: 2.25 + h * .6, trick: .7 - h * .4, fast: 2 + h * .6, wait: .18 - h * .08, hand: 1 + h * .08, slip: .45 - h * .2, fix: .25 + h * .3 }, pk, endless: true });
   const u = r(); let kind = o.kind || (o.kinds ? (u < .10 ? 'cf' : u < .16 ? 'pen' : u < .32 ? 'contre' : '') : '');
-  if (kind === 'pen') return Object.assign(base(), { a: [[0, 10.6]], d: [], free: 1, slow: 0, ink: 40, kind, label: 'Penalty', hero: 0, k: { read: .30 + h * .12, dive: 4.6 + h * 1.6, reach: 2.6 + h * .7, trick: .8 } });
+  if (kind === 'pen') return Object.assign(base(), { a: [[0, 10.6]], d: [], free: 1, slow: 0, ink: 40, kind, label: 'Penalty', hero: 0, k: { read: .33 + h * .10, dive: 5 + h * 1.4, reach: 2.8 + h * .7, trick: .5, wait: .16 } });
   for (let t = 0; t < 14; t++) {
     const ease = t > 9 ? .5 : 1, ct = kind === 'contre'; let a, d = [];
     if (kind === 'cf') {

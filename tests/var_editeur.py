@@ -9,8 +9,10 @@ async def main():
         await pg.evaluate("()=>{const c=TG.Car.create(5);c.seed=31;TG.Car.start(c);c.day=2;TG.api.save.car=c;TG.UI.hub('Match');document.getElementById('cPl').click()}")
         vr=0;t0=time.time();last=''
         await pg.evaluate("()=>{window.__bad=1}")
+        rate=0
         while time.time()-t0<200:
             s=await pg.evaluate(DRV)
+            if not rate and s.startswith('hud aim'): rate=1; await pg.evaluate("()=>TG.G.sim.fail('acote',-1)") # une occasion manquée, pour voir la VAR
             if s.startswith('sheet'):
                 await pg.wait_for_timeout(450)
                 if await pg.evaluate("()=>!!document.getElementById('aC')"): await shot('full'); break
