@@ -45,7 +45,8 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Matchs** : onze contre onze organisé (4-3-3 contre 4-4-2, blocs qui bougent avec le ballon), 2 à 7 occasions, hors-jeu, longues actions, débordements, jeu qui continue sur ballon repoussé, penaltys à tirer et à défendre (hors championnat), cage et ballon plus proches des vraies tailles.
 - **Ton gardien** : il a son nom et son maillot. Quand tu perds le ballon, l'adversaire peut partir en contre et tu traces son plongeon. Un arrêt net te rend une contre-attaque.
 - **Mouvements** : gardiens vivants (petits pas, plongeon, relevé, relance à la main), gestes différents pour la passe, la frappe placée et la frappe puissante, défenseurs qui reculent face au jeu.
-- **Caméra** : vues télé, épaule et tactique, zoom à deux doigts.
+- **Caméra** : vues télé, épaule et tactique, zoom à deux doigts ; elle voyage avec le ballon sur les passes et les tirs, sans à-coup.
+- **Entre les occasions** : les deux équipes jouent au milieu du terrain, au lieu d'un stade vide.
 - **Prise en main** : tutoriel en 6 leçons, menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
 - **Têtes** : nouveau visage, d'après deux modèles CC-BY de Peter Charles (crédits dans `sources/tete/LISEZ-MOI.txt`).
 

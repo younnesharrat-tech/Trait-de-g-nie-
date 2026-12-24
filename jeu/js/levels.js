@@ -94,6 +94,13 @@ const TUTO = [
   { v: 0, n: 'Lance un appel', a: [[4, 25], [-6.5, 22]], d: [[1.8, 17, 's'], [-3.4, 15.5, 'm', 1]], dsp: 4.5, k: { read: .36, dive: 4.2 }, run1: 1, tip: 'Glisse le doigt depuis ton coéquipier : il part en course. Puis passe-lui devant.', no: 'D’abord sa course, ensuite la passe devant lui.', demo: { from: 1, pts: [[-8.5, 17], [-7, 10.5]] }, ok: (S, f) => f === 'recv' && S.runs > 0 }
 ].map(L => Object.assign({ slow: 0, o: 'side' }, L));
 
+// Les vingt-deux joueurs à leur poste, pour les images entre deux occasions (Sim.vie) : aucun calcul, rien à gagner
+function decor(v) {
+  const B = [-1.5, -.5, .5, 1.5], p = (l, u) => { const q = l > 0 ? T.placeAtt(l, u, 0, 33, 20) : T.placeDef(-l, u, 0, 33); return [q.x, q.z]; };
+  return { v, a: [[0, 33, 0, { l: 2, u: 0 }], ...[0, -1, 1].map(u => [...p(3, u), 0, { l: 3, u }])], xa: [...[-1, 1].map(u => [...p(2, u), { l: 2, u }]), ...B.map(u => [...p(1, u), { l: 1, u }])],
+    d: B.map(u => [...p(-1, u), 't', { l: 1, u }]), xd: [...B.map(u => [...p(-2, u), { l: 2, u }]), ...[-.6, .6].map(u => [...p(-3, u), { l: 3, u }])], tac: 1, cover: 1, hot: .3, react: .2, dsp: 7.6, run: 6, slow: 1, k: {}, kind: '', hero: 0 };
+}
+
 /* ------------- Mode sans fin : une action générée, vérifiée gagnable ------------- */
 function endless(n, seed) { return action(1 - Math.exp(-n / 11), seed + n * 7919, { v: Math.floor(n / 4) % 5, n }); }
 // h : difficulté de 0 à 1. o : { v stade, n rang, kinds (phases arrêtées et contres), pk qualités du joueur, hero, kind imposé }
@@ -182,5 +189,5 @@ const WHY = {
   perdu: ['Ballon perdu', 'La défense a récupéré le ballon.']
 };
 
-Object.assign(T, { VENUES, GOALS, TUTO, LEVELS, endless, action, penDef, contre, RANKS, WHY });
+Object.assign(T, { VENUES, GOALS, TUTO, LEVELS, endless, action, decor, penDef, contre, RANKS, WHY });
 })(typeof window !== 'undefined' ? window : globalThis);

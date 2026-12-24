@@ -187,11 +187,13 @@ const cyc = K => u => { u -= Math.floor(u); const n = K.length; let i = 0; while
 const RUN = { h: cyc([[0, 33], [.15, 12], [.31, -21], [.42, -16], [.56, 18], [.72, 57], [.88, 48]]), k: cyc([[0, 17], [.12, 38], [.31, 17], [.44, 66], [.58, 112], [.74, 84], [.90, 26]]), a: cyc([[0, 2], [.14, -19], [.31, 27], [.44, 24], [.66, 4], [.88, -6]]) };
 const WALK = { h: cyc([[0, 24], [.28, 4], [.52, -13], [.66, 4], [.84, 28]]), k: cyc([[0, 5], [.14, 17], [.38, 5], [.58, 34], [.71, 60], [.88, 14]]), a: cyc([[0, -3], [.10, 6], [.44, -11], [.61, 17], [.78, 0]]) };
 const NP = 28, Z28 = () => new Array(NP).fill(0);
+// Poses de travail recyclées : rien n'est créé pendant le jeu (une vingtaine par joueur au plus, le tour en compte 160)
+const POOL = Array.from({ length: 160 }, Z28); let pi = 0; const neuf = () => POOL[pi = (pi + 1) % 160], zero = () => neuf().fill(0), copie = a => { const r = neuf(); for (let i = 0; i < NP; i++) r[i] = a[i]; return r; };
 // Clé d'animation → tableau complet
 const IX = { hy: 0, rx: 1, rz: 2, py: 3, up: 4, sx: 5, sy: 6, sz: 7, nx: 8, ny: 9, lax: 10, laz: 11, lay: 12, le: 13, rax: 14, raz: 15, ray: 16, re: 17, lhx: 18, lhz: 19, lk: 20, lf: 21, rhx: 22, rhz: 23, rk: 24, rf: 25, px: 26, g: 27 };
 const K = o => { const a = Z28(); a[27] = 1; a[11] = .12; a[15] = -.12; a[13] = a[17] = -.25; for (const k in o) a[IX[k]] = o[k]; return a; };
-const clip = (keys, loop) => { const k = keys.map(([t, o]) => [t, K(o)]), end = k[k.length - 1][0]; return t => { if (loop) t = loop[0] + ((t - loop[0]) % (loop[1] - loop[0]) + (loop[1] - loop[0])) % (loop[1] - loop[0]) * (t > loop[0] ? 1 : 0) + (t <= loop[0] ? t - loop[0] : 0); t = clamp(t, k[0][0], end); let i = 0; while (i < k.length - 2 && k[i + 1][0] <= t) i++; const a = k[i], b = k[Math.min(k.length - 1, i + 1)], h = b[0] - a[0] || 1, u = clamp((t - a[0]) / h, 0, 1), s = u * u * (3 - 2 * u), r = Z28(); for (let j = 0; j < NP; j++) r[j] = lerp(a[1][j], b[1][j], s); return r; }; };
-const mirror = a => { const r = a.slice(); for (let j = 0; j < 4; j++) { const s = j === 1 || j === 2 ? -1 : 1; r[10 + j] = a[14 + j] * s; r[14 + j] = a[10 + j] * s; } for (let j = 0; j < 4; j++) { const s = j === 1 ? -1 : 1; r[18 + j] = a[22 + j] * s; r[22 + j] = a[18 + j] * s; } for (const j of [2, 3, 6, 7, 9]) r[j] = -a[j]; return r; };
+const clip = (keys, loop) => { const k = keys.map(([t, o]) => [t, K(o)]), end = k[k.length - 1][0]; return t => { if (loop) t = loop[0] + ((t - loop[0]) % (loop[1] - loop[0]) + (loop[1] - loop[0])) % (loop[1] - loop[0]) * (t > loop[0] ? 1 : 0) + (t <= loop[0] ? t - loop[0] : 0); t = clamp(t, k[0][0], end); let i = 0; while (i < k.length - 2 && k[i + 1][0] <= t) i++; const a = k[i], b = k[Math.min(k.length - 1, i + 1)], h = b[0] - a[0] || 1, u = clamp((t - a[0]) / h, 0, 1), s = u * u * (3 - 2 * u), r = neuf(); for (let j = 0; j < NP; j++) r[j] = lerp(a[1][j], b[1][j], s); return r; }; };
+const mirror = a => { const r = copie(a); for (let j = 0; j < 4; j++) { const s = j === 1 || j === 2 ? -1 : 1; r[10 + j] = a[14 + j] * s; r[14 + j] = a[10 + j] * s; } for (let j = 0; j < 4; j++) { const s = j === 1 ? -1 : 1; r[18 + j] = a[22 + j] * s; r[22 + j] = a[18 + j] * s; } for (const j of [2, 3, 6, 7, 9]) r[j] = -a[j]; return r; };
 const W0 = { py: -.62, px: .10, sx: .16, sy: .62, sz: -.10, nx: .28, ny: .0, lax: -1.0, laz: .95, le: -.35, rax: .72, raz: -.55, re: -.55, lhx: -.38, lhz: .06, lk: .52, lf: -.18, rhx: .62, rhz: -.10, rk: 1.75, rf: .55 };
 const HIT = { py: .02, px: .02, sx: .20, sy: .16, sz: -.16, nx: .34, lax: -.35, laz: 1.05, le: -.4, rax: .12, raz: -.72, re: -.4, lhx: -.12, lhz: .08, lk: .34, lf: -.14, rhx: -.34, rhz: -.05, rk: .52, rf: .62 };
 const THR = { py: .55, px: -.12, sx: .10, sy: -.50, sz: -.06, nx: .06, lax: .55, laz: .72, le: -.5, rax: -.82, raz: -.42, re: -.45, lhx: .08, lhz: .04, lk: .12, lf: .24, rhx: -1.22, rhz: .10, rk: .18, rf: .55, up: .02 };
@@ -231,6 +233,7 @@ const CL = {
   cross: clip([[0, { lax: -.3, rax: -.3 }], [.35, { sx: -.10, nx: -.12, lax: -.30, laz: .02, lay: -1.18, le: -1.72, rax: -.48, raz: -.02, ray: 1.18, re: -1.62, lhz: .13, rhz: -.13, lk: .04, rk: .04 }], [3, { sx: -.12, nx: -.16, ny: .25, lax: -.30, laz: .02, lay: -1.18, le: -1.72, rax: -.48, raz: -.02, ray: 1.18, re: -1.62, lhz: .13, rhz: -.13, lk: .04, rk: .04 }]]),
   ear: clip([[0, {}], [.3, { sx: .14, sz: -.12, nx: .05, ny: -.45, lax: .2, laz: .4, le: -.8, rax: -1.9, raz: -.98, re: -2.05, lhx: -.25, lk: .3, rhx: .1, rk: .1, lhz: .06, rhz: -.1 }], [1.2, { sx: .2, sz: -.2, ny: -.6, lax: .25, laz: .4, le: -.8, rax: -1.92, raz: -1.0, re: -2.1, lhx: -.3, lk: .35, rhx: .1, rk: .1, lhz: .06, rhz: -.1 }], [2.4, { sx: .14, sz: .16, ny: .5, lax: -1.9, laz: .98, le: -2.1, rax: .2, raz: -.4, re: -.8, lhx: .1, lk: .1, rhx: -.3, rk: .35, lhz: .1, rhz: -.06 }]]),
   point: clip([[0, {}], [.3, { sx: -.14, nx: -.55, lax: -2.7, laz: .28, le: -.10, rax: -2.7, raz: -.28, re: -.10, lhz: .05, rhz: -.05 }], [1.4, { sx: -.18, nx: -.62, lax: -2.85, laz: .22, le: -.06, rax: -2.85, raz: -.22, re: -.06, lhz: .05, rhz: -.05 }], [2.6, { sx: .05, nx: .1, lax: -1.7, laz: -.2, le: -1.7, rax: -.2, re: -.4 }]]),
+  las: clip([[0, {}], [.6, { sx: .16, nx: .34, lax: .1, rax: .1, lhx: -.04, lk: .08 }], [1.6, { sx: .24, nx: .52, lax: .16, rax: .16, lhx: -.08, lk: .14, rhx: .03, rk: .08 }]]),
   sad: clip([[0, {}], [.45, { sx: .12, nx: .12, lax: -2.0, laz: .95, le: -2.25, rax: -2.0, raz: -.95, re: -2.25, lhx: -.05, lk: .1, rhx: .05, rk: .06 }], [1.5, { sx: .34, nx: .35, lax: -1.9, laz: .9, le: -2.3, rax: -1.9, raz: -.9, re: -2.3, lhx: -.12, lk: .2, rhx: 0, rk: .1 }]]),
   pose: K({ py: -.10, sx: -.03, sy: .08, nx: .02, lax: -.30, laz: .02, lay: -1.18, le: -1.72, rax: -.48, raz: -.02, ray: 1.18, re: -1.62, lhx: .03, lhz: .10, lk: .02, rhx: -1.02, rhz: -.02, rk: 1.12, rf: -.12 }),
   idleA: K({ sx: .06, nx: .05, lax: .02, laz: .11, le: -.34, rax: .04, raz: -.11, re: -.38, lhx: -.11, lhz: .02, lk: .19, lf: -.08, rhx: -.03, rhz: -.04, rk: .12, rf: -.09 }),
@@ -240,10 +243,10 @@ const CL = {
   gkset: K({ sx: .50, nx: -.34, lax: -.72, laz: .82, le: -.62, rax: -.72, raz: -.82, re: -.62, lhx: -.98, lhz: .30, lk: 1.52, lf: -.54, rhx: -.98, rhz: -.30, rk: 1.52, rf: -.54 }),
   stand: K({ sx: .0, nx: 0, lax: .04, laz: .07, le: -.24, rax: .05, raz: -.07, re: -.28, lhx: -.03, lhz: .0, lk: .05, lf: -.02, rhx: -.02, rhz: -.02, rk: .06, rf: -.04 })
 };
-const mixP = (a, b, t) => { if (t <= 0) return a; const r = a.slice(); for (let i = 0; i < NP; i++) r[i] = lerp(a[i], b[i], t); return r; };
+const mixP = (a, b, t) => { if (t <= 0) return a; const r = neuf(); for (let i = 0; i < NP; i++) r[i] = lerp(a[i], b[i], t); return r; };
 
 function gait(ph, v, armB) {
-  const r = clamp((v - 1.8) / 2.2, 0, 1), s = r * clamp(.62 + (v - 3) * .1, .62, 1), P = Z28(), uL = ph, uR = ph + .5; P[27] = 1;
+  const r = clamp((v - 1.8) / 2.2, 0, 1), s = r * clamp(.62 + (v - 3) * .1, .62, 1), P = zero(), uL = ph, uR = ph + .5; P[27] = 1;
   const f = (u, o) => { P[o] = -(lerp(WALK.h(u), RUN.h(u) * lerp(.72, 1, s), r)); P[o + 2] = Math.max(.03, lerp(WALK.k(u), RUN.k(u) * lerp(.70, 1, s), r)); P[o + 3] = lerp(WALK.a(u), RUN.a(u), r); };
   f(uL, 18); f(uR, 22); P[19] = .03; P[23] = -.03; const c = Math.cos(2 * Math.PI * (ph - .02)), sn = Math.sin(2 * Math.PI * ph);
   // épaules et bassin en opposition
@@ -255,7 +258,7 @@ function gait(ph, v, armB) {
 
 // Pas chassés : la jambe du côté où il va s'écarte, l'autre la rejoint, le buste reste face au ballon. s : 1 vers sa gauche, -1 vers sa droite.
 function shuffle(ph, v, s, st) {
-  const P = st.slice(), u = ph * 1.7, a = Math.sin(2 * Math.PI * u), l = Math.max(0, a), t = Math.max(0, -a), w = .5 + .5 * Math.sin(2 * Math.PI * u - 1.2), k = clamp(v / 2.2, .35, 1), A = s > 0 ? 18 : 22, B = s > 0 ? 22 : 18;
+  const P = copie(st), u = ph * 1.7, a = Math.sin(2 * Math.PI * u), l = Math.max(0, a), t = Math.max(0, -a), w = .5 + .5 * Math.sin(2 * Math.PI * u - 1.2), k = clamp(v / 2.2, .35, 1), A = s > 0 ? 18 : 22, B = s > 0 ? 22 : 18;
   P[A + 1] = s * (.10 + .34 * w * k); P[B + 1] = -s * (.08 + .30 * w * k); P[A + 2] += l * .55 * k; P[A] -= l * .30 * k; P[B + 2] += t * .55 * k; P[B] -= t * .26 * k;
   P[4] = (l + t) * .025 * k; P[2] = -s * .05 * k; P[7] = s * .05 * k; P[10] += a * .10; P[14] -= a * .10; return P;
 }
@@ -270,7 +273,7 @@ function walk(f, st) {
 
 function target(f, t) {
   const v = f.v, at = f.at, an = f.anim, i = f.i, br = Math.sin(t * 1.9 + i * 1.7), st = f.gk ? CL.gk : f.team === 1 && f.def !== 0 ? CL.ready : f.calm ? CL.stand : CL.idleA;
-  let P; if (v < .25) { P = st.slice(); P[5] += br * .018; P[10] += br * .02; P[14] -= br * .02; if (f.gk || f.team) P[18] += Math.sin(t * 3.1 + i) * .02; }
+  let P; if (v < .25) { P = copie(st); P[5] += br * .018; P[10] += br * .02; P[14] -= br * .02; if (f.gk || f.team) P[18] += Math.sin(t * 3.1 + i) * .02; }
   else { P = walk(f, st); if (f.gk || (f.team && v < 3.4)) P = mixP(P, st, .35); if (v < 1) P = mixP(st, P, v); }
   if (f.gk && an === 'move' || an === 'clap' || an === 'call') { const b = Math.abs(Math.sin(t * 4.6 + i)); P[4] += b * .018; P[20] += (1 - b) * .10; P[24] += (1 - b) * .10; P[18] -= (1 - b) * .05; P[22] -= (1 - b) * .05; } // il rebondit sur ses appuis
   if (f.wind > .01) P = mixP(P, f.gk ? CL.gkset : f.lf ? mirror(CL.wind) : CL.wind, f.wind);
@@ -282,14 +285,14 @@ function target(f, t) {
     case 'dive': { const c = f.ay > .95 ? CL.diveH : CL.diveL, p = c(at); P = f.ax < 0 ? mirror(p) : p; break; }
     case 'jump': P = (f.gk ? CL.gkjump : CL.jump)(at); break;
     case 'catch': P = mixP(CL.catch(at), CL.catchM(at), clamp((f.ay - .55) / .5, 0, 1)); break;
-    case 'up': if (at < .72) P = f.ax < 0 ? mirror(CL.up(at)) : CL.up(at); break; case 'hold': P = CL.hold.slice(); P[5] += br * .02; break; case 'throw': if (at < .85) P = CL.throw(at); break; case 'beat': P = f.ax < 0 ? mirror(CL.beat(at)) : CL.beat(at); break;
+    case 'up': if (at < .72) P = f.ax < 0 ? mirror(CL.up(at)) : CL.up(at); break; case 'hold': P = copie(CL.hold); P[5] += br * .02; break; case 'throw': if (at < .85) P = CL.throw(at); break; case 'beat': P = f.ax < 0 ? mirror(CL.beat(at)) : CL.beat(at); break;
     case 'clap': if (at < .9) P = mixP(P, CL.clap(at), clamp(at / .15, 0, 1) * clamp((.9 - at) / .2, 0, 1)); break; case 'call': if (at < .95) { const c = CL.call(at); P = mixP(P, f.ax < 0 ? mirror(c) : c, clamp(at / .12, 0, 1) * clamp((.95 - at) / .2, 0, 1)); } break; case 'slide': if (at < 2.4) P = CL.slide(at); break; case 'fall': P = CL.fall(at); break;
     case 'plane': { P[10] = .05; P[14] = .05; P[11] = 1.42 + Math.sin(t * 4) * .14; P[15] = -1.42 + Math.sin(t * 4) * .14; P[13] = P[17] = -.10; P[12] = P[16] = 0; P[7] = Math.sin(t * 4) * .13; P[8] = -.25; break; }
     case 'knees': P = CL.knees(at); break; case 'cross': P = CL.cross(at); break; case 'ear': P = CL.ear(at); break; case 'point': P = CL.point(at); break;
     case 'cheer': { const h = (at * 1.75 + i * .23) % 1, j = Math.sin(Math.PI * clamp(h / .62, 0, 1)), l = h > .62 ? Math.sin(Math.PI * (h - .62) / .38) : 0; P = K({ up: j * .30, sx: -.06 + l * .15, nx: -.25, lax: -2.55 + l * .5, laz: .30 + .12 * Math.sin(at * 9), le: -.55 - l * .5, rax: -2.65 + l * .5, raz: -.30, re: -.45 - l * .5, lhx: -.15 - l * .35, rhx: .05 - l * .35, lk: .30 + j * .45 + l * .5, rk: .25 + j * .7 + l * .5, lf: j * .5 - l * .25, rf: j * .5 - l * .25 }); break; }
     case 'spin': { const j = clamp((at - .25) / .55, 0, 1), up = Math.sin(Math.PI * j), a = clamp((at - .85) / .2, 0, 1); P = K({ py: j * Math.PI * 2, up: up * .55, sx: at < .25 ? .3 : -.06, nx: -.1, lax: lerp(-2.4 * Math.min(1, at * 4), .35, a), laz: lerp(.35, .62, a), le: -.15, rax: lerp(-2.4 * Math.min(1, at * 4), .35, a), raz: lerp(-.35, -.62, a), re: -.15, lhx: at < .25 ? -.7 : -.05, rhx: at < .25 ? -.7 : -.05, lk: at < .25 ? 1.2 : .1 + up * .5, rk: at < .25 ? 1.2 : .1 + up * .5, lhz: .08 + .2 * a, rhz: -.08 - .2 * a }); break; }
     case 'dance': { const s = Math.sin(at * 7), c = Math.cos(at * 7), d = Math.abs(s); P = K({ hy: 0, py: s * .28, rz: s * .07, sx: .08, sy: -s * .42, sz: -s * .12, nx: .05, ny: s * .2, lax: -1.0 + s * .55, laz: .55, le: -1.55 - c * .3, rax: -1.0 - s * .55, raz: -.55, re: -1.55 + c * .3, lhx: -.32 - Math.max(0, s) * .5, lk: .55 + Math.max(0, s) * .75, rhx: -.32 - Math.max(0, -s) * .5, rk: .55 + Math.max(0, -s) * .75, lhz: .12, rhz: -.12, lf: -.2, rf: -.2 }); P[27] = 1; void d; break; }
-    case 'sad': P = CL.sad(at); break; case 'pose': P = CL.pose.slice(); P[5] += br * .015; break;
+    case 'sad': P = (f.ax ? CL.las : CL.sad)(at); break; case 'pose': P = copie(CL.pose); P[5] += br * .015; break;
   }
   return P;
 }
@@ -332,7 +335,7 @@ class Squad {
       // regard vers le ballon, inclinaison dans les virages
       if (ball) { let a = Math.atan2(ball.x - f.x, ball.z - f.z) - f.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); const d = Math.hypot(ball.x - f.x, ball.z - f.z), w = /move|kick|pass|ctrl|jump|slide|clap|call|hold/.test(f.anim) ? 1 : 0; h.look = lerp(h.look || 0, clamp(a, -1.15, 1.15) * w * (Math.abs(a) > 2.3 ? .3 : 1), Math.min(1, dt * 8)); P[9] += h.look * .85; if (w) P[8] += clamp(.42 - d * .045, 0, .42) + (ball.y > 1.6 ? -.25 : 0); }
       if (h.py !== undefined && dt > 0) { let w = f.yaw - h.py; w = Math.atan2(Math.sin(w), Math.cos(w)) / Math.max(dt, .008); h.lean += (clamp(-w * f.v * .012, -.3, .3) - h.lean) * Math.min(1, dt * 7); const ac = (f.v - (h.pv || 0)) / Math.max(dt, .008); h.acc = lerp(h.acc || 0, clamp(ac * .012, -.22, .2), Math.min(1, dt * 6)); if (f.anim === 'move' || f.anim === 'kick') { P[2] += h.lean; P[26] += h.acc; } } h.py = f.yaw; h.pv = f.v;
-      const k = 1 - Math.exp(-dt * (f.at < .7 && FAST[f.anim] || 15)); if (!h.pose) h.pose = P; else for (let j = 0; j < NP; j++) h.pose[j] += (P[j] - h.pose[j]) * k; h.apply(h.pose, f);
+      const k = 1 - Math.exp(-dt * (f.at < .7 && FAST[f.anim] || 15)); if (!h.pose) h.pose = P.slice(); else for (let j = 0; j < NP; j++) h.pose[j] += (P[j] - h.pose[j]) * k; h.apply(h.pose, f);
       let hi = 0, xs = 0; if (cam) { const e = h.b.chest.matrixWorld.elements, d = Math.hypot(e[12] - cam.position.x, e[13] - cam.position.y, e[14] - cam.position.z); hi = d < this.lodD * (h.lod === 'hi' ? 1.12 : 1); xs = d > 21 * (h.lod === 'xs' ? .92 : 1); } h.setLod(hi ? 'hi' : xs ? 'xs' : 'lo'); if (this.sv) { const c = !h.bg && (h.gk || !ball || Math.hypot(ball.x - f.x, ball.z - f.z) < 7); if (h.body.castShadow !== c) h.body.castShadow = h.head.castShadow = h.hair.castShadow = c; } // seuls les joueurs près du ballon ont une vraie ombre
       const e = h.b.hips.matrixWorld.elements, down = clamp(1.25 - e[13], 0, 1), w = 1.05 + down * 1.1; m.makeScale(w, 1, w).setPosition(e[12], .028, e[14]); this.sh.setMatrixAt(nb++, m);
       for (const s of ['anL', 'anR']) { const q = h.b[s].matrixWorld.elements, y = q[13] - .1; if (y < .35) { const z = .52 * (1 - y * 2); m.makeScale(z, 1, z).setPosition(q[12], .03, q[14]); this.sh.setMatrixAt(nb++, m); } }
