@@ -1,5 +1,5 @@
 // Carrières entières jouées sans rendu : championnats, coupes, sélections, parcours imposé, anciennes parties.
-require('../jeu/js/sim.js');require('../jeu/js/levels.js');require('../jeu/js/ligues.js');require('../jeu/js/club.js');const T=TG,K=T.Car,err=(...a)=>{console.log('ERR',...a);process.exitCode=1};
+require('../jeu/js/sim.js');require('../jeu/js/levels.js');require('../jeu/js/ligues.js');require('../jeu/js/club.js');require('../jeu/js/vie.js');const T=TG,K=T.Car,err=(...a)=>{console.log('ERR',...a);process.exitCode=1};
 const ids=new Set(T.CLUBS.map(c=>c.id));if(ids.size!==T.CLUBS.length)err('ids en double');const names={};for(const c of T.CLUBS){if(names[c.n])err('nom en double',c.n);names[c.n]=1;if(!c.cs||!/^#[0-9a-f]{6}$/i.test(c.a)||!/^#[0-9a-f]{6}$/i.test(c.b)||c.pt>11||!(c.str>0))err('club',c)}
 for(const k in T.LG)for(const d of T.LG[k].D)if(d.ids.length!==10||d.ids.some(i=>!ids.has(i)))err('ligue',k,d.ids.length);
 for(const n of T.NATS){if(!T.STARTS[n.k]||T.STARTS[n.k].split(' ').some(k=>!T.LG[k])||!n.co)err('départ',n.k);for(const q of [n,T.ESP[n.id-200]])if(!T.crest(q).includes('</svg>')||T.crest(q).includes('NaN')||T.crest(q).includes('undefined')||new Set(T.squadOf(q).map(z=>z.n)).size!==12)err('nation',n.n)}

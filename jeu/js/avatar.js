@@ -91,7 +91,7 @@ vec3 kitc(vec3 p){float m=0.0,k=uO.x;
  return mix(cA,cB,m);}
 vec3 bodyc(vec3 p){float ax=abs(p.x);gR=.82;gC=0.0;vec3 skin=cSk*(.93+.10*ns3(p*26.0));
  if(vP<.5||(vP>1.5&&p.y>.75)){if(vP>1.5||(ax>.200&&ax>.075+(1.418-p.y)*.839)){float t=(ax-.170)*.6428-(p.y-1.418)*.766;
-  if(vP<.5){gC=1.0;vec3 c=uO.y>.5?cSl:kitc(p);c=mix(c,uO.y>.5?cA:cB,aa(.161-t)*step(.5,uO2.w));if(uO2.x>.5&&p.x>0.0)c=mix(c,vec3(.95,.93,.86),aa(abs(t-.105)-.026));return c;}
+  if(vP<.5){gC=1.0;vec3 c=uO.y>.5?cSl:kitc(p);c=mix(c,uO.y>.5?cA:cB,aa(.161-t)*step(.5,uO2.w));if(uO2.x>.5&&p.x>0.0){vec3 br=dot(c,vec3(.3,.6,.1))>.34?vec3(.62,.03,.03):vec3(.95,.90,.74);c=mix(c,br,aa(abs(t-.105)-.027));c=mix(c,vec3(.02,.03,.04),aa(abs(abs(t-.105)-.027)-.0028));}return c;}
   if(t>.545){if(uO.w>.5){gR=.75;return cG;}gR=.55;return skin*vec3(1.03,.97,.95);}
   if(uO2.y>.5&&t>.475&&t<.522){return vec3(.95);}
   if(uO.z>.5){gR=.7;gC=.4;return (uO.y>.5?cSl:cA)*.94;}

@@ -9,7 +9,8 @@ const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 /* ---------------- Sauvegarde (sur cet appareil) ---------------- */
 const KEY = 'trait-de-genie-1';
 const save = Object.assign({ st: {}, best: { g: 0, s: 0 }, day: { d: '', g: 0 }, kit: 0, ink: 0, snd: true, seen: {}, av: null, car: null, useClub: true, q: 'auto' }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
-if (save.car && save.car.v !== 2) { try { localStorage.setItem(KEY + '-v1', JSON.stringify(save.car)); } catch (e) {} T.Car.migrate(save.car); } // copie de secours, puis passage aux championnats par pays
+if (save.car) { if (save.car.v !== 2) try { localStorage.setItem(KEY + '-v1', JSON.stringify(save.car)); } catch (e) {} T.Car.migrate(save.car); } // copie de secours des anciennes parties, puis mise à niveau
+const tenue = n => { const V = save.car && save.car.vi; return V && V.cap && !save.av.cap && !(n && n.t === 'N') ? Object.assign({}, save.av, { cap: 1 }) : save.av; }; // le capitaine porte le brassard
 save.av = Object.assign({}, T.DEF_AV, save.av || {}); const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
 const bits = m => (m & 1) + (m >> 1 & 1) + (m >> 2 & 1);
 const stars = () => Object.values(save.st).reduce((a, b) => a + bits(b), 0);
@@ -135,7 +136,7 @@ function toScreen(x, y, z) { v3.set(x, y, z).project(cam); return { x: (v3.x + 1
 /* ---------------- Lancement d'une action ---------------- */
 const isEnd = () => G.mode === 'end' || G.mode === 'day', isM = () => G.mode === 'match';
 // Tenues, noms et visages des deux équipes
-function habille(s, L) { const M = G.mode === 'match' && G.match, c0 = save.car, kt = M ? M.kits : kits(L.v); if (L.hero !== undefined && s.hero === undefined) s.hero = L.hero >= 0 ? L.hero : 0; squad.setup(s.P, kt, M ? M.seed : 11 + (G.mode === 'career' || G.mode === 'tuto' ? G.lv * 13 : G.seed + G.n * 5), { hero: s.hero, av: save.av, us: M ? T.squadOf(M.usC) : c0 && save.useClub ? T.squadOf(myClub()) : null, them: M ? T.squadOf(M.oppC) : null }); if (M && M.g % 2 && s.P[s.hero]) s.P[s.hero].cel = T.CELEB[(M.seed + M.g * 3 + (M.n.j || 0)) % T.CELEB.length][0]; /* sa fête à lui au premier but, puis ça change */ }
+function habille(s, L) { const M = G.mode === 'match' && G.match, c0 = save.car, kt = M ? M.kits : kits(L.v); if (L.hero !== undefined && s.hero === undefined) s.hero = L.hero >= 0 ? L.hero : 0; squad.setup(s.P, kt, M ? M.seed : 11 + (G.mode === 'career' || G.mode === 'tuto' ? G.lv * 13 : G.seed + G.n * 5), { hero: s.hero, av: tenue(M && M.n), us: M ? T.squadOf(M.usC) : c0 && save.useClub ? T.squadOf(myClub()) : null, them: M ? T.squadOf(M.oppC) : null }); if (M && M.g % 2 && s.P[s.hero]) s.P[s.hero].cel = T.CELEB[(M.seed + M.g * 3 + (M.n.j || 0)) % T.CELEB.length][0]; /* sa fête à lui au premier but, puis ça change */ }
 function begin(L, opt) {
   opt = opt || {}; if (G.qNext !== undefined) { const q = G.qNext; G.qNext = undefined; if (q !== Q) { quality(q, true); save.qa = q; keep(); } } G.L = L; const s = G.sim = new Sim(L); G.draw = G.pend = null; G.rec = []; G.recT = 0; G.over = false; G.playT = 0; G.tm = 0; G.replay = null; G.rew = null; G.lastRun = null; G.acted = false; G.settle = 0; G.wind = 0; G.cz = 0; G.slowTold = false;
   G.fly = 0; squad.group.visible = world.ballM.visible = world.shade.visible = true; fingers.clear(); G.pz = null; stage(L.v); const M = G.mode === 'match' && G.match; s.hero = L.hero >= 0 && L.hero !== undefined ? L.hero : 0; 
@@ -490,7 +491,7 @@ function homeScene(k) {
   const P = makePath({ x: .1, y: BR, z: 14.7, pts: [{ x: .9, z: 13.2 }, { x: 3.2, z: 10 }, { x: 2.8, z: 5 }], goal: { x: -2.9, y: 2.3 } }), q = []; for (let i = 0; i < N; i++) q.push(P.X[i], P.Y[i] + .03, P.Z[i]); G.homeL = q; world.hype = .3; line.hide(); line.w = .2; G.bg = true; G.pv = { k: k ? 'av' : 'home', yaw: 0, zoom: 0, part: 'corps' };
   const port = W < H; G.cp.set(port ? 1.6 : -1.4, 1.5, port ? 21.6 : 20.5); G.cl.set(port ? .1 : -2, port ? 1.05 : 1.2, 14);
 }
-function dressHome(kit) { const k = kits(0); if (kit) k.us = kit; squad.setup(homeP, k, 23, { hero: 0, av: save.av }); if (squad.env) for (const h of squad.h) if (h.mB.envMap !== squad.env) squad.setEnv(squad.env, h); }
+function dressHome(kit) { const k = kits(0); if (kit) k.us = kit; squad.setup(homeP, k, 23, { hero: 0, av: tenue() }); if (squad.env) for (const h of squad.h) if (h.mB.envMap !== squad.env) squad.setEnv(squad.env, h); }
 function stepHome(dt) {
   const h = homeP[0], av = G.pv.k === 'av'; h.at += dt; h.yaw = av ? G.pv.yaw + (G.pv.part === 'tete' ? .22 : .30) : .12; if (av && G.pv.cel) { h.anim = G.pv.cel; if (h.at > 3.2) h.at = 0; } else h.anim = av ? 'move' : 'pose'; squad.update(homeP, dt, null, cam); world.putMarks(world.mMate, []); world.putMarks(world.mDef, []); world.focus(0, 12); demoL.hide(); mains(0); $('fx').classList.remove('slow');
   const port = W < H, foot = squad.h[0].b[save.av.foot ? 'anL' : 'anR'].matrixWorld.elements; if (av) { world.setBall(h.x + (port ? .62 : .8), BR, h.z - .25, dt, cam.position, false); line.hide(); } else { world.setBall(foot[12] + .02, BR, foot[14] + .10, dt, cam.position, false); line.set(G.homeL, N, cam.position, u => u < .02 ? 0 : 1); }

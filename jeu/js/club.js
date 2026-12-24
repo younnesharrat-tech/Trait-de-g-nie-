@@ -146,18 +146,21 @@ const divn = (C, id) => { const q = loc(C, id); return q ? LG[q.k].D.length > 1 
 const top = (C, k) => C.lgs[k][C.lgs[k].length - 1], ranked = (C, k) => top(C, k).slice().sort((a, b) => (C.pos && C.pos[a] || 50) - (C.pos && C.pos[b] || 50) || str(C, b) - str(C, a));
 function create(clubId, own, nat) {
   const C = { v: 2, club: own ? 99 : clubId, own: own ? Object.assign({ id: 99, str: 45, v: 0, sp: 'CRAIE' }, own) : null, lgs: world(), season: 1, age: AGE0, nat: nat || null, caps: 0, ng: 0, ec: 0, rep: 14, pts: 2, at: { tir: 2, eff: 2, vis: 2, vit: 2, enc: 2 }, tot: { m: 0, g: 0, a: 0 }, pal: [], form: {}, seed: Math.floor(Math.random() * 1e9) };
-  if (own) C.lgs.fr[0][9] = 99; C.rep = clamp(Math.round((str(C, C.club) - 48) * 2.1), 14, 72); start(C); return C;
+  if (own) C.lgs.fr[0][9] = 99; C.rep = clamp(Math.round((str(C, C.club) - 48) * 2.1), 14, 72); start(C); if (T.Vie) T.Vie.vie(C); return C;
 }
 // Anciennes parties (v1, quatre divisions mélangées) : club, qualités, réputation et palmarès sont gardés, la saison en cours repart de zéro.
 function migrate(C) {
-  if (!C || C.v === 2) return C; const od = (C.divs || []).findIndex(d => d.includes(C.club)), end = !!C.fin; delete C.fin; C.v = 2; C.lgs = world(); C.form = {}; if (end) C.season++; C.age = Math.min(32, AGE0 + C.season - 1); C.ec = 0;
+  if (!C) return C; if (C.v === 2) return C.fin || ['en', 'it', 'de'].includes(C.lk) ? C : repare(C); const od = (C.divs || []).findIndex(d => d.includes(C.club)), end = !!C.fin; delete C.fin; C.v = 2; C.lgs = world(); C.form = {}; if (end) C.season++; C.age = Math.min(32, AGE0 + C.season - 1); C.ec = 0;
   if (C.own || C.club < 30) { const F = C.lgs.fr, t = clamp(od < 0 ? 0 : od, 0, 2), at = F.findIndex(d => d.includes(C.club)); if (at !== t) { const x = F[t][9]; F[t][9] = C.club; if (at >= 0) F[at][F[at].indexOf(C.club)] = x; } const D = LG.fr.D[t]; C.form[C.club] = clamp(club(C, C.club).str, D.lo, D.hi) - club(C, C.club).str; }
   delete C.divs; delete C.nt; start(C); return C;
 }
+// Trois clubs ont été rangés dans le mauvais pays jusqu'en décembre 2026 (Londres, Naples, Munich) : on les remet en place entre deux saisons, ou tout de suite si le championnat du joueur n'est pas concerné.
+function repare(C) { for (const [k, a, b] of [['de', 38, 35], ['it', 32, 38], ['en', 13, 32]]) { if (!C.lgs || !C.lgs[k]) continue; const d = C.lgs[k].find(q => q.includes(a)); if (d && !C.lgs[k].some(q => q.includes(b))) d[d.indexOf(a)] = b; } return C; }
 function start(C) {
+  repare(C);
   const w = loc(C, C.club); C.lk = w.k; C.div = w.t; C.day = 0; const ids = C.lgs[w.k][w.t].slice(), r = rng(C.seed + C.season * 97), lo = LG[w.k].D[w.t].lo; for (let i = 9; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
   C.fix = []; for (let k = 0; k < 9; k++) { const o = []; const a = [ids[0]].concat(ids.slice(1).map((_, i) => ids[1 + (i + k) % 9])); for (let i = 0; i < 5; i++) o.push((k + i) % 2 ? [a[i], a[9 - i]] : [a[9 - i], a[i]]); C.fix.push(o); }
-  C.tab = {}; for (const i of ids) C.tab[i] = zero(); C.st = { m: 0, g: 0, a: 0, n: 0, best: 0 }; C.res = []; C.sc = ids.filter(i => i !== C.club).map(i => { const s = squadOf(club(C, i))[2]; return { n: s.n, c: i, g: 0, q: .25 + r() * .42 + (str(C, i) - lo) * .018 }; }); C.cup = { r: 0, out: false, won: false, opp: null }; drawCup(C); C.eu = euro(C); C.nt = null;
+  C.tab = {}; for (const i of ids) C.tab[i] = zero(); C.st = { m: 0, g: 0, a: 0, n: 0, best: 0 }; C.res = []; C.sc = ids.filter(i => i !== C.club).map(i => { const s = squadOf(club(C, i))[2]; return { n: s.n, c: i, g: 0, q: .25 + r() * .42 + (str(C, i) - lo) * .018 }; }); C.cup = { r: 0, out: false, won: false, opp: null }; drawCup(C); C.eu = euro(C); C.nt = null; if (T.Vie) T.Vie.debut(C);
 }
 const zero = () => ({ p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 });
 function drawCup(C) { const D = C.lgs[C.lk], r = rng(C.seed + C.season * 313 + C.cup.r * 17), lv = clamp(C.div + (r() < [.2, .4, .55, .7][C.cup.r] ? 1 : 0) - (C.cup.r === 0 && r() < .35 ? 1 : 0), 0, D.length - 1), p = D[lv].filter(i => i !== C.club); C.cup.opp = p[Math.floor(r() * p.length)]; C.cup.home = r() < .5; }
@@ -228,18 +231,19 @@ function plan(C, m) { // déroulé d'un match : occasions du joueur, buts advers
   // Vie du match : {} = un joueur, [1] eux, [0] nous. Jamais deux fois la même phrase, ni la même que les derniers buts racontés.
   const tx = VIE.slice(); for (let i = 0; i < 4; i++) { const m0 = free(), [k, t] = tx.splice(Math.floor(r() * tx.length), 1)[0], z = r(), q = (k ? so : su)[1 + Math.floor(z * 8)].n; ev.push({ m: m0, k: 'txt', n: t.replace('{}', q).replace('<g>', (k ? su : so)[0].n).replace('<e>', club(C, k ? m.opp : side(C, m)).s) }); }
   mins.forEach((q, i) => ev.push({ m: q, k: 'act', i }));
-  ev.sort((a, b) => a.m - b.m); const base = clamp((op - 38) / 62, .04, .96), rk = rng(C.seed + C.season * 313 + dayKey(C) * 71 + 9); return { ev, n, k: T.tirer(rk, n, C.km, m.t !== 'L') /* situation de chaque occasion : toutes différentes, et pas celles du match d'avant */, h: mins.map((_, i) => clamp(base + (i / (n - 1) - .5) * .09 + (r() - .5) * .1, .03, .97)), seed: Math.floor(r() * 1e8) };
+  ev.sort((a, b) => a.m - b.m); const base = clamp((op - 38) / 62, .04, .96), rk = rng(C.seed + C.season * 313 + dayKey(C) * 71 + 9); const P = { ev, n, k: T.tirer(rk, n, C.km, m.t !== 'L') /* situation de chaque occasion : toutes différentes, et pas celles du match d'avant */, h: mins.map((_, i) => clamp(base + (i / (n - 1) - .5) * .09 + (r() - .5) * .1, .03, .97)), seed: Math.floor(r() * 1e8) }; return T.Vie ? T.Vie.dresse(C, m, P) : P;
 }
 function rate(x) { return clamp(5.4 + x.g * 1.05 + x.a * .75 + (x.o || 0) * .5 + Math.min(1.2, x.style * .16) - x.miss * .32 + (x.us > x.them ? .5 : x.us < x.them ? -.35 : 0), 3, 10); }
 function add(t, a, b) { t.p++; t.gf += a; t.ga += b; if (a > b) { t.w++; t.pts += 3; } else if (a === b) { t.d++; t.pts++; } else t.l++; }
 // x : { us, them, g, a, style, miss, pen } → bilan
 function played(C, m, x) {
   const note = Math.round(rate(x) * 10) / 10, win = x.us > x.them || !!x.pen && x.pen > 0; x.note = note; if (x.k) C.km = x.k; C.st.m++; C.st.g += x.g; C.st.a += x.a; C.st.n += note; C.st.best = Math.max(C.st.best, note); C.tot.m++; C.tot.g += x.g; C.tot.a += x.a; const p = note >= 8.5 ? 2 : note >= 6.8 ? 1 : 0; C.pts += p; const dr = Math.round(.55 * ((note - 6.2) * 1.5 + (win ? 1 : x.us === x.them ? .2 : -.7) + (m.t !== 'L' && win ? 1 : 0)) * 10) / 10; C.rep = clamp(C.rep + dr, 0, 100); C.res.push({ t: m.t, o: m.opp, h: m.home, us: x.us, th: x.them, pen: x.pen || 0, n: note, g: x.g, a: x.a });
-  const r = rng(C.seed + C.season * 77 + dayKey(C) * 1931); if (m.t === 'L') { for (const [a, b] of C.fix[m.j]) { let ga, gb; if (a === C.club || b === C.club) { ga = a === C.club ? x.us : x.them; gb = a === C.club ? x.them : x.us; } else { ga = goals(r, str(C, a), str(C, b), 1); gb = goals(r, str(C, b), str(C, a), 0); } add(C.tab[a], ga, gb); add(C.tab[b], gb, ga); } for (const s of C.sc) s.g += pois(r, s.q); }
+  const r = rng(C.seed + C.season * 77 + dayKey(C) * 1931); if (m.t === 'L') { for (const [a, b] of C.fix[m.j]) { let ga, gb; if (a === C.club || b === C.club) { ga = a === C.club ? x.us : x.them; gb = a === C.club ? x.them : x.us; } else { ga = goals(r, str(C, a), str(C, b), 1); gb = goals(r, str(C, b), str(C, a), 0); } add(C.tab[a], ga, gb); add(C.tab[b], gb, ga); } for (const s of C.sc) { const q = pois(r, s.q); if (!s.r || s.c !== m.opp) s.g += q; } }
   else if (m.t === 'N') natPlayed(C, m, x, win, r); else if (m.t === 'E') koPlay(C, C.eu.ko, C.club, win, r);
   else { if (win) { if (C.cup.r === 3) { C.cup.won = true; C.cup.out = true; } else { C.cup.r++; drawCup(C); } } else C.cup.out = true; }
   let cf = 0; if (x.co !== undefined) { C.kc = x.ck; if (x.co) { C.cf = (C.cf || 0) + 1; if (C.cf > 3) { C.cf = 0; cf = 1; C.pts++; C.rep = clamp(C.rep + 2, 0, 100); } } } // consigne du coach : quatre réussies = 1 point et 2 de réputation
-  C.day++; return { note, p, dr, win, cf, jal: jalons(C, m, x) };
+  const J = jalons(C, m, x), vi = T.Vie ? T.Vie.apres(C, m, x, win) : null; if (vi) { C.rep = clamp(C.rep + vi.rep, 0, 100); J.push(...vi.l); }
+  C.day++; return { note, p, dr: Math.round((dr + (vi ? vi.rep : 0)) * 10) / 10, win, cf, jal: J, vi };
 }
 /* ---------- Vie de la carrière : consigne du coach, objectif du club, faits marquants, journal ---------- */
 // Consigne : [texte, réussie ?, possible ?]. x = bilan du match (us, them, pen, g, a, miss, n, gl = nos buts), P = plan du match, d = écart de niveau.
@@ -287,11 +291,12 @@ function jalons(C, m, x) {
 const UNES = {
   tri: ['{n} intenable : {g} buts à lui seul', 'Le festival de {n}', '{o} n’a rien pu faire contre {n}'], dou: ['Doublé de {n}, {c} s’impose', '{n} frappe deux fois', 'Deux buts de {n}, {c} jubile'],
   win: ['{n} offre la victoire', '{c} gagne grâce à {n}', '{n} fait plier {o}'], pas: ['{n}, le passeur décisif', '{n} régale ses coéquipiers', '{c} gagne, {n} à la baguette'], seu: ['{c} gagne sans éclat de {n}', '{c} fait le travail', 'Victoire de {c}, {n} discret'],
-  nul: ['{c} et {o} dos à dos', 'Partage des points', 'Un nul qui laisse des regrets'], nub: ['{n} sauve un point', '{n} marque, {c} n’en garde qu’un point', 'Un but de {n}, un nul'], per: ['{c} tombe contre {o}', 'Soirée à oublier pour {c}', '{o} trop fort'], pbu: ['Le but de {n} ne suffit pas', '{n} marque, {c} s’incline', '{n} bien seul face à {o}'], tab: ['{c} passe aux tirs au but', 'Du sang-froid : {c} qualifié'], tap: ['Cruels tirs au but pour {c}', '{c} craque aux tirs au but']
+  nul: ['{c} et {o} dos à dos', 'Partage des points', 'Un nul qui laisse des regrets'], nub: ['{n} sauve un point', '{n} marque, {c} n’en garde qu’un point', 'Un but de {n}, un nul'], per: ['{c} tombe contre {o}', 'Soirée à oublier pour {c}', '{o} trop fort'], pbu: ['Le but de {n} ne suffit pas', '{n} marque, {c} s’incline', '{n} bien seul face à {o}'], tab: ['{c} passe aux tirs au but', 'Du sang-froid : {c} qualifié'], tap: ['Cruels tirs au but pour {c}', '{c} craque aux tirs au but'],
+  dew: ['Le derby est pour {c}', '{c} fait chavirer la ville', 'Derby : {n} et les siens au paradis'], del: ['Derby perdu, {c} rentre la tête basse', 'La ville a changé de couleur'], duw: ['{n} gagne son duel contre {r}', '{r} muet, {n} sourit'], dul: ['{r} prend le dessus sur {n}', 'Cette fois, {r} rit le dernier']
 };
 function une(C, nom) {
-  const R = C.res, q = R[R.length - 1]; if (!q) return null; const g = q.g || 0, w = q.us > q.th, d = q.us === q.th, k = q.pen > 0 ? 'tab' : q.pen < 0 ? 'tap' : w ? g > 2 ? 'tri' : g > 1 ? 'dou' : g ? 'win' : q.a ? 'pas' : 'seu' : d ? g ? 'nub' : 'nul' : g ? 'pbu' : 'per', L = UNES[k].filter(t => q.t !== 'N' || !t.includes('{o}')), me = q.t === 'N' ? 'ta sélection' : club(C, C.club).n, op = club(C, q.o).n;
-  const t = L[(C.seed + R.length * 7 + C.season) % L.length].replace('{n}', nom).replace(/^\{c\}/, me[0].toUpperCase() + me.slice(1)).replace('{c}', me).replace('{o}', op).replace('{g}', g), W = q.t === 'L' ? null : { C: 'Coupe nationale', E: C.eu ? euN(C.eu) : 'Europe', N: 'Sélection' }[q.t]; let s = `${q.us}–${q.th} contre ${op}`;
+  const R = C.res, q = R[R.length - 1]; if (!q) return null; const g = q.g || 0, w = q.us > q.th, d = q.us === q.th, k = q.pen > 0 ? 'tab' : q.pen < 0 ? 'tap' : q.d && w && g < 3 ? 'dew' : q.d && !d ? 'del' : q.u && w && g < 3 ? 'duw' : q.u && !d && !g ? 'dul' : w ? g > 2 ? 'tri' : g > 1 ? 'dou' : g ? 'win' : q.a ? 'pas' : 'seu' : d ? g ? 'nub' : 'nul' : g ? 'pbu' : 'per', L = UNES[k].filter(t => q.t !== 'N' || !t.includes('{o}')), me = q.t === 'N' ? 'ta sélection' : club(C, C.club).n, op = club(C, q.o).n;
+  const t = L[(C.seed + R.length * 7 + C.season) % L.length].replace('{n}', nom).replace(/^\{c\}/, me[0].toUpperCase() + me.slice(1)).replace('{c}', me).replace('{o}', op).replace('{g}', g).replace('{r}', C.vi ? C.vi.ri.n : ''), W = q.t === 'L' ? null : { C: 'Coupe nationale', E: C.eu ? euN(C.eu) : 'Europe', N: 'Sélection' }[q.t]; let s = `${q.us}–${q.th} contre ${op}`;
   if (W) s += ` · ${W}`; else { const p = table(C).findIndex(z => z.id === C.club) + 1; s += ` · ${p}${p > 1 ? 'e' : 'er'} du championnat`; } if (C.sg > 2) s += ` · ${C.sg} matchs de suite avec un but`; return { t, s, v: w || q.pen > 0 ? 1 : d ? 0 : -1 };
 }
 const table = (C) => Object.keys(C.tab).map(i => Object.assign({ id: +i }, C.tab[i])).sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf || str(C, b.id) - str(C, a.id));
@@ -307,11 +312,11 @@ function finish(C, name) {
   // Parcours imposé : l'Europe à 21 ans, puis l'Amérique du Nord ou le Golfe à 33 ans.
   const a = age(C) + 1, co = L.co, ret = k => k === 'us' || k === 'mx' || k === 'sa', must = a >= FIN ? ret(C.lk) ? null : 'ret' : a >= EUR && co !== 'eu' ? 'eu' : null, ok = k => a >= FIN ? ret(k) : co === 'eu' || a >= EUR ? LG[k].co === 'eu' : LG[k].co === 'eu' || LG[k].co === co;
   const want = 41 + C.rep * .56, cur = str(C, C.club), O = []; for (const k in C.lgs) if (ok(k)) C.lgs[k].forEach(d => d.forEach(id => { if (id !== C.club && id !== 99) O.push({ id, k, s: str(C, id), d: Math.abs(str(C, id) - want) + r() * 6 - (T.STARTS[C.nat] || '').includes(k) * 2 }); }));
-  O.sort((x, y) => x.d - y.d); const L1 = must ? O : O.filter(o => o.s <= want + 7 && o.s >= Math.min(cur - 4, want - 10)), off = [], seen = {}; for (const o of L1) { if (off.length >= (must ? 5 : 4)) break; if ((seen[o.k] = (seen[o.k] || 0) + 1) > 2) continue; off.push(o.id); }
+  O.sort((x, y) => x.d - y.d); const L1 = must ? O : O.filter(o => o.s <= want + 7 && o.s >= Math.min(cur - 4, want - 10)), off = [], seen = {}; for (const o of L1) { if (off.length >= (must ? 5 : 4) + (C.vi && C.vi.en.ag ? 1 : 0)) break; if ((seen[o.k] = (seen[o.k] || 0) + 1) > 2) continue; off.push(o.id); }
   const obk = pos <= ob.n; if (obk) { C.pts += 2; C.rep = clamp(C.rep + 2, 0, 100); }
-  return { ob: ob.t, obk, pos, up, dn, tr, off, must, stop: a >= STOP, avg: C.st.m ? Math.round(C.st.n / C.st.m * 10) / 10 : 0, dv, age: a };
+  const f = { ob: ob.t, obk, pos, up, dn, tr, off, must, stop: a >= STOP, avg: C.st.m ? Math.round(C.st.n / C.st.m * 10) / 10 : 0, dv, age: a }; if (T.Vie) T.Vie.bilan(C, name || 'Toi', f); return f;
 }
-function sign(C, id) { C.club = id; C.season++; C.age = age(C) + 1; start(C); }
+function sign(C, id, sal) { C.club = id; C.season++; C.age = age(C) + 1; start(C); if (sal && C.vi) C.vi.sal = sal; }
 
 Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, clash, squadOf, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { meteo, consigne, consOk, objectif, suite, une, create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
 })(typeof window !== 'undefined' ? window : globalThis);
