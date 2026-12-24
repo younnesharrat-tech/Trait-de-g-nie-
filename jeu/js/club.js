@@ -209,14 +209,16 @@ function next(C) {
 }
 const goals = (r, a, b, h) => pois(r, clamp(1.28 * Math.exp((a - b) / 26) + (h ? .18 : 0), .15, 4.5));
 const dayKey = C => C.day + (C.nt && C.nt.g ? C.nt.j * 40 : 0);
-function plan(C, m) { // déroulé d'un match : occasions du joueur, buts adverses, buts des coéquipiers
+function plan(C, m) { // déroulé d'un match : occasions du joueur, buts adverses, vie du match
   const r = rng(C.seed + C.season * 1009 + dayKey(C) * 53 + 5), us = str(C, side(C, m)), op = str(C, m.opp), n = [2, 3, 3, 4, 4, 4, 5, 5, 6, 7][Math.floor(r() * 10)], mins = []; for (let i = 0; i < n; i++) mins.push(Math.round(6 + (i + .15 + r() * .7) * 82 / n));
-  // Tous les buts se jouent dans les occasions (2 à 7 par match) : on marque, ou on risque un contre si on la perd (ct) : il se joue, notre gardien plonge au doigt.
-  const ev = [], pc = clamp(.42 * Math.exp((op - us) / 24) + (m.home ? -.04 : .04), .14, .72), ct = mins.map(() => r() < Math.min(.85, pc * 1.6)); const free = () => { let q; do q = 3 + Math.floor(r() * 86); while (mins.some(z => Math.abs(z - q) < 2) || ev.some(z => z.m === q)); return q; };
+  const ev = [], free = () => { let q; do q = 3 + Math.floor(r() * 86); while (mins.some(z => Math.abs(z - q) < 2) || ev.some(z => z.m === q)); return q; };
   const so = squadOf(club(C, m.opp)), su = squadOf(club(C, side(C, m)));
+  // Leurs buts sont écrits d'avance (k: 'them') : un au plus avant chacune de nos occasions, et toujours moins que d'occasions, donc on peut toujours revenir. Les nôtres se jouent tous dans les occasions.
+  const pc = clamp(.25 * Math.exp((op - us) / 24) + (m.home ? -.03 : .03), .08, .6), how = ['de la tête sur corner', 'd’une frappe de loin', 'en contre', 'au bout d’une belle action', 'd’un tir croisé', 'sur un ballon relâché', m.t === 'L' ? 'à bout portant' : 'sur penalty']; let nb = 0; // jamais de penalty en championnat
+  mins.forEach((q, i) => { const a = i ? mins[i - 1] + 1 : 2, x = r(), z = r(), w = r(), c = r(); if (x < pc && nb < Math.min(n - 1, 4)) { nb++; ev.push({ m: a + Math.floor(z * (q - a)), k: 'them', n: so[1 + Math.floor(w * w * 9)].n, c: how[Math.floor(c * how.length)] }); } });
   const tx = ['Frappe de {} au-dessus', 'Corner bien repoussé', '{} touche le poteau', 'Belle parade du gardien', 'Carton jaune pour {}', 'Le pressing est intense', '{} manque le cadre', 'Le public pousse']; for (let i = 0; i < 4; i++) ev.push({ m: free(), k: 'txt', n: tx[Math.floor(r() * tx.length)].replace('{}', (r() < .5 ? so : su)[1 + Math.floor(r() * 7)].n) });
-  mins.forEach((q, i) => ev.push({ m: q, k: 'act', i })); if (m.t !== 'L' && r() < .24) ev.push({ m: free(), k: 'pdef' }); // jamais de penalty en championnat
-  ev.sort((a, b) => a.m - b.m); const base = clamp((op - 38) / 62, .04, .96); return { ev, n, ct, h: mins.map((_, i) => clamp(base + (i / (n - 1) - .5) * .09 + (r() - .5) * .1, .03, .97)), seed: Math.floor(r() * 1e8) };
+  mins.forEach((q, i) => ev.push({ m: q, k: 'act', i }));
+  ev.sort((a, b) => a.m - b.m); const base = clamp((op - 38) / 62, .04, .96); return { ev, n, h: mins.map((_, i) => clamp(base + (i / (n - 1) - .5) * .09 + (r() - .5) * .1, .03, .97)), seed: Math.floor(r() * 1e8) };
 }
 function rate(x) { return clamp(5.4 + x.g * 1.05 + x.a * .75 + (x.o || 0) * .5 + Math.min(1.2, x.style * .16) - x.miss * .32 + (x.us > x.them ? .5 : x.us < x.them ? -.35 : 0), 3, 10); }
 function add(t, a, b) { t.p++; t.gf += a; t.ga += b; if (a > b) { t.w++; t.pts += 3; } else if (a === b) { t.d++; t.pts++; } else t.l++; }
@@ -245,7 +247,5 @@ function finish(C, name) {
 }
 function sign(C, id) { C.club = id; C.season++; C.age = age(C) + 1; start(C); }
 
-// Tenue de notre gardien : différente des deux équipes et de l'autre gardien
-const gkKit = k => { const g = ['#ff7a1a', '#f2c230', '#8d5bd6', '#e66a9c', '#35b6c9'].map(a => [a, Math.min(cdist(a, k.us.shirt), cdist(a, k.them.shirt), cdist(a, k.gk.shirt))]).sort((a, b) => b[1] - a[1])[0][0]; return Object.assign({}, k.gk, { shirt: g, socks: g, crest: k.us.crest, sp: k.us.sp }); };
-Object.assign(T, { gkKit, NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, squadOf, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
+Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, squadOf, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
 })(typeof window !== 'undefined' ? window : globalThis);

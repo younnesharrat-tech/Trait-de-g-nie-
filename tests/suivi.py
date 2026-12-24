@@ -27,7 +27,7 @@ JS="""([kinds,seeds,vue])=>{const A=TG.api,G=TG.G,cv=document.getElementById('cv
   G.over=false}
  return O}"""
 GO="""()=>{const c=TG.Car.create(5);c.seed=31;TG.Car.start(c);TG.api.save.car=c;const n=TG.Car.next(c),A=TG.api,K=TG.Car,us=K.club(c,c.club),op=K.club(c,n.opp);
- window.go=L=>{TG.G.bg=false;TG.G.fly=0;TG.G.flow=0;TG.G.mode='match';TG.G.match={n,P:{seed:5,ev:[{i:0}],ct:[0]},i:1,us:0,them:0,g:0,a:0,miss:0,style:0,vars:0,usC:us,oppC:op,v:3,kits:TG.kits(us,op),seed:900,min:12,log:[],pk:TG.perks(c.at)};A.show('hud');A.begin(L)}}"""
+ window.go=L=>{TG.G.bg=false;TG.G.fly=0;TG.G.flow=0;TG.G.mode='match';TG.G.match={n,P:{seed:5,n:1,h:[.4],ev:[{m:12,k:'act',i:0}]},oc:[],i:1,us:0,them:0,g:0,a:0,miss:0,style:0,vars:0,usC:us,oppC:op,v:3,kits:TG.kits(us,op),seed:900,min:12,log:[],pk:TG.perks(c.at)};A.show('hud');A.begin(L)}}"""
 async def lot(p,w,h,vue,kinds,seeds):
     b,pg,logs=await boot(p,w,h,storage={'seen':{'av':1}}); await pg.evaluate(GO); r=await pg.evaluate(JS,[kinds,seeds,vue]); await b.close()
     return r,[x[:300] for x in logs if x.startswith('ERR')]

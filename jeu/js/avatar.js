@@ -182,10 +182,6 @@ class Human {
 }
 
 /* ================= Animations ================= */
-// Courbes périodiques (0 = contact du pied), en degrés
-const cyc = K => u => { u -= Math.floor(u); const n = K.length; let i = 0; while (i < n - 1 && K[i + 1][0] <= u) i++; const a = K[i], b = K[(i + 1) % n], z = K[(i + n - 1) % n], c = K[(i + 2) % n], tb = b[0] + (i + 1 >= n ? 1 : 0), ta = a[0], tz = z[0] - (i === 0 ? 1 : 0), tc = c[0] + (i + 2 >= n ? 1 : 0), h = tb - ta, t = (u - ta) / h, m0 = (b[1] - z[1]) / (tb - tz) * h, m1 = (c[1] - a[1]) / (tc - ta) * h, t2 = t * t, t3 = t2 * t; return ((2 * t3 - 3 * t2 + 1) * a[1] + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * b[1] + (t3 - t2) * m1) * D; };
-const RUN = { h: cyc([[0, 33], [.15, 12], [.31, -21], [.42, -16], [.56, 18], [.72, 57], [.88, 48]]), k: cyc([[0, 17], [.12, 38], [.31, 17], [.44, 66], [.58, 112], [.74, 84], [.90, 26]]), a: cyc([[0, 2], [.14, -19], [.31, 27], [.44, 24], [.66, 4], [.88, -6]]) };
-const WALK = { h: cyc([[0, 24], [.28, 4], [.52, -13], [.66, 4], [.84, 28]]), k: cyc([[0, 5], [.14, 17], [.38, 5], [.58, 34], [.71, 60], [.88, 14]]), a: cyc([[0, -3], [.10, 6], [.44, -11], [.61, 17], [.78, 0]]) };
 const NP = 28, Z28 = () => new Array(NP).fill(0);
 // Poses de travail recyclées : rien n'est créé pendant le jeu (une vingtaine par joueur au plus, le tour en compte 160)
 const POOL = Array.from({ length: 160 }, Z28); let pi = 0; const neuf = () => POOL[pi = (pi + 1) % 160], zero = () => neuf().fill(0), copie = a => { const r = neuf(); for (let i = 0; i < NP; i++) r[i] = a[i]; return r; };
@@ -245,39 +241,68 @@ const CL = {
 };
 const mixP = (a, b, t) => { if (t <= 0) return a; const r = neuf(); for (let i = 0; i < NP; i++) r[i] = lerp(a[i], b[i], t); return r; };
 
-function gait(ph, v, armB) {
-  const r = clamp((v - 1.8) / 2.2, 0, 1), s = r * clamp(.62 + (v - 3) * .1, .62, 1), P = zero(), uL = ph, uR = ph + .5; P[27] = 1;
-  const f = (u, o) => { P[o] = -(lerp(WALK.h(u), RUN.h(u) * lerp(.72, 1, s), r)); P[o + 2] = Math.max(.03, lerp(WALK.k(u), RUN.k(u) * lerp(.70, 1, s), r)); P[o + 3] = lerp(WALK.a(u), RUN.a(u), r); };
-  f(uL, 18); f(uR, 22); P[19] = .03; P[23] = -.03; const c = Math.cos(2 * Math.PI * (ph - .02)), sn = Math.sin(2 * Math.PI * ph);
-  // épaules et bassin en opposition
-  P[3] = c * lerp(.09, .17, r); P[6] = -c * lerp(.16, .34, r); P[7] = -sn * .035; P[2] = sn * .03 * r; P[26] = lerp(.03, .10, r); P[5] = lerp(.05, .13 + .07 * s, r); P[8] = -lerp(.03, .13, r);
-  const sw = lerp(.42, .85, r) * lerp(.85, 1.15, s); P[10] = c * sw + lerp(.02, .12, r); P[14] = -c * sw + lerp(.02, .12, r); P[11] = lerp(.12, .20, r); P[15] = -P[11]; P[12] = .25 * r; P[16] = -.25 * r;
-  P[13] = -lerp(.30, 1.50, r) - .28 * c * r * -1; P[17] = -lerp(.30, 1.50, r) - .28 * c * r;
-  const fl = Math.max(0, Math.sin(2 * Math.PI * ((ph * 2 - .66) % 1))); P[4] = fl * .055 * s; return P;
+/* Foulée. Les jambes ne suivent pas des courbes toutes faites : on place les pieds, puis on plie la jambe pour les atteindre.
+   Un pied posé recule exactement à la vitesse du corps, donc il ne glisse pas. Le cycle avance avec la distance vraiment parcourue (Squad.update).
+   q : sens du déplacement par rapport au regard (0 devant, π à reculons, ±π/2 de côté). Longueurs en unités du corps (divisées par sa taille). */
+const AL = { L: 1, b: .5, sw: .7, F: .3, H: .9, a: 0, r: 0, sp: 0, sd: 0, bk: 0, up: .2, g: .8 };
+const doux = (x, a, b) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+function allure(v, q, cr) { // réglages de la foulée pour cette vitesse et ce sens
+  const A = AL, c = Math.cos(q), n = Math.abs(Math.sin(q)); A.r = doux(v, 1.5, 2.7); A.sp = clamp((v - 3.2) / 3.4, 0, 1); A.bk = doux(-c, .1, .7); A.sd = doux(n, .45, .85) * (1 - doux(v, 2.7, 3.8));
+  A.L = (v < 1.8 ? .75 + .5 * v : 1.65 + .355 * (v - 1.8)) * (1 - .42 * A.sd) * (1 - .28 * A.bk); A.sw = Math.min(lerp(lerp(.76, .74 + .13 * A.sp, A.r), .36, Math.max(A.sd, A.bk * .7)), .6 * A.L); A.b = A.sw / A.L;
+  A.F = A.sw * lerp(lerp(.43, .36, A.r), .5, Math.max(A.sd, A.bk)); A.H = lerp(.905, lerp(.885, .862, A.sp), A.r) - .055 * (cr || 0) - .07 * A.sd - .03 * A.bk; A.a = lerp(.014, -.032, A.r) * (1 - .4 * A.sd);
+  A.up = lerp(lerp(.11, lerp(.24, .50, A.sp), A.r), .10 + .05 * A.r, Math.max(A.sd, A.bk * .8)); A.g = lerp(.85, .98, A.r) * (1 - A.sd) * (1 - A.bk); return A;
+}
+let PZ = 0, PY = 0, PG = 0; // pied : avance par rapport au bassin, hauteur de la cheville, inclinaison (positif = pointe en bas)
+function pied(u, A) {
+  u -= Math.floor(u); const w0 = lerp(.52, .46, A.r);
+  if (u < A.b) { const w = u / A.b, e = clamp((w - w0) / (1 - w0), 0, 1), g = A.g * Math.pow(e, 1.35), h = (1 - A.r) * (1 - A.sd) * (1 - A.bk) * Math.max(0, 1 - w * 6) * -.26; PZ = A.F - A.sw * w + .107 * (1 - Math.cos(g)) + .058 * Math.sin(g); PY = .03 + .107 * Math.sin(g) + .058 * Math.cos(g); PG = g + h; return; }
+  const w = (u - A.b) / (1 - A.b), z0 = A.F - A.sw + .107 * (1 - Math.cos(A.g)) + .058 * Math.sin(A.g), y0 = .03 + .107 * Math.sin(A.g) + .058 * Math.cos(A.g), k = A.L * (1 - A.b), m0 = -k * lerp(.35, .20, A.r), m1 = -k * lerp(.25, .13, A.r), w2 = w * w, w3 = w2 * w;
+  PZ = (2 * w3 - 3 * w2 + 1) * z0 + (w3 - 2 * w2 + w) * m0 + (3 * w2 - 2 * w3) * A.F + (w3 - w2) * m1;
+  const s = Math.sin(Math.PI * Math.pow(w, lerp(.80, .66, A.r))); PY = lerp(y0, .088, doux(w, 0, .8)) + A.up * Math.pow(Math.max(0, s), lerp(1, 1.25, A.sp)); // le talon remonte tôt, le genou passe devant, puis la jambe se déplie
+  PG = w < .34 ? lerp(A.g, lerp(.45, .95 + .35 * A.sp, A.r) * (1 - A.sd) * (1 - A.bk), doux(w, 0, .34)) : lerp(lerp(.45, .95 + .35 * A.sp, A.r) * (1 - A.sd) * (1 - A.bk), lerp(-.26, -.10, A.r) * (1 - A.sd) * (1 - A.bk), doux(w, .34, 1));
+}
+// Plie chaque jambe pour que la cheville arrive sur le pied voulu, en tenant compte de l'inclinaison du bassin. w : part de foulée dans la pose.
+const LA = .4251, LB = .4183;
+// H, f, dt : le pied posé reste cloué là où il a touché l'herbe, même si le corps tourne ; au-delà de 24 cm il suit.
+function jambes(P, ph, q, A, w, dec, H, f, dt) {
+  const cq = Math.cos(q), sq = Math.sin(q), y = P[3], p = P[1] + P[26], r = P[2], cy = Math.cos(y), sy = Math.sin(y), cp = Math.cos(p), sp = Math.sin(p), cr = Math.cos(r), sr = Math.sin(r), by = .95 + lerp(P[0], A.H + A.a * Math.cos(4 * Math.PI * (ph - A.b / 2)) - .93, w);
+  P[0] = by - .95; P[27] *= 1 - w;
+  for (let i = 0; i < 2; i++) {
+    const S = i ? -1 : 1, l = 18 + i * 4; pied(ph + i * .5, A); const av = PZ + dec, y0 = PY - by; let x0 = S * lerp(lerp(.115, .075, A.r), .205, A.sd) + sq * av, z0 = cq * av - .012;
+    if (H) {
+      const k = H.lk[i], c = Math.cos(f.yaw) * H.scale, s = Math.sin(f.yaw) * H.scale, u = ph + i * .5; let ox = k.ox, oz = k.oz;
+      if (u - Math.floor(u) < A.b) {
+        if (!k.on) { k.on = true; k.x = f.x + c * (x0 + ox) + s * (z0 + oz); k.z = f.z - s * (x0 + ox) + c * (z0 + oz); }
+        const s2 = H.scale * H.scale, dx = k.x - f.x, dz = k.z - f.z; ox = (c * dx - s * dz) / s2 - x0; oz = (s * dx + c * dz) / s2 - z0; const m = Math.sqrt(ox * ox + oz * oz); if (m > .24) { ox *= .24 / m; oz *= .24 / m; k.x = f.x + c * (x0 + ox) + s * (z0 + oz); k.z = f.z - s * (x0 + ox) + c * (z0 + oz); }
+      } else { k.on = false; const e = Math.exp(-dt * 13); ox *= e; oz *= e; }
+      k.ox = ox; k.oz = oz; x0 += ox; z0 += oz;
+    }
+    const x1 = cy * x0 - sy * z0, z1 = sy * x0 + cy * z0, y2 = cp * y0 + sp * z1, z2 = -sp * y0 + cp * z1; let x = cr * x1 + sr * y2 - S * .125, Y = -sr * x1 + cr * y2 + .02, z = z2 + .012; // dans le repère du bassin
+    let d = Math.sqrt(x * x + Y * Y + z * z); const k = d > .838 ? .838 / d : 1; x *= k; Y *= k; z *= k; d *= k;
+    const ck = clamp((d * d - LA * LA - LB * LB) / (2 * LA * LB), -.95, 1), kn = Math.acos(ck), e1 = LA + LB * ck, e2 = LB * Math.sin(kn), ab = Math.asin(clamp(x / Math.max(.1, e1), -.8, .8)), h = Math.atan2(z, -Y) + Math.atan2(e2, e1 * Math.cos(ab));
+    P[l] = lerp(P[l], -h, w); P[l + 1] = lerp(P[l + 1], ab, w); P[l + 2] = lerp(P[l + 2], kn, w); P[l + 3] = lerp(P[l + 3], clamp(PG - (p - h + kn), -.55, .85), w);
+  }
+}
+// Buste et bras d'un joueur qui se déplace, jambes comprises. st : attitude de repos (en garde pour un défenseur ou un gardien).
+function gait(f, st) {
+  const v = f.v / (f.s || 1), ph = f.ph, q = f.q || 0, cr = f.gk ? 1 : f.team && f.def !== 0 ? 1 - doux(f.v, 2.4, 4.4) : 0, A = allure(v, q, cr), P = zero(), r = A.r * (1 - A.sd * .6) * (1 - A.bk * .5), sp = A.sp;
+  const c = Math.cos(2 * Math.PI * (ph + .04)), sn = Math.sin(2 * Math.PI * ph), hb = A.bk > .5 ? q - Math.sign(q) * Math.PI : q, h = clamp(hb, -1, 1) * (1 - A.sd) * (f.v > .4 ? 1 : 0);
+  P[3] = c * lerp(.09, .20, r); P[6] = -c * lerp(.16, .40 + .08 * sp, r); P[7] = -sn * .035; P[2] = sn * .035 * r; P[26] = lerp(.02, lerp(.10, .25, sp), r) * (1 - A.bk * 1.3) * (1 - A.sd * .5); P[5] = lerp(.05, lerp(.14, .27, sp), r); P[8] = -lerp(.03, lerp(.18, .42, sp), r); // un sprinteur se penche, un trotteur presque pas
+  const sw = lerp(.40, lerp(.70, 1.10, sp), r) * (1 - A.sd * .7); P[10] = c * sw + lerp(.02, .10, r); P[14] = -c * sw + lerp(.02, .10, r); P[11] = lerp(.12, .20, r) + .25 * A.sd; P[15] = -P[11]; P[12] = .25 * r; P[16] = -.25 * r;
+  P[13] = -lerp(.30, 1.52, r) + .34 * c * r; P[17] = -lerp(.30, 1.52, r) - .34 * c * r;
+  P[3] += h; P[6] -= h * .85; P[9] -= h * .1; // les hanches suivent la course, les épaules restent face au jeu
+  if (cr > 0) for (let j = 5; j < 18; j++) if (j !== 6 && j !== 9) P[j] = lerp(P[j], st[j], cr * (.55 - .25 * r));
+  P[27] = 1; jambes(P, ph, q, A, 1, 0); return P;
 }
 
-// Pas chassés : la jambe du côté où il va s'écarte, l'autre la rejoint, le buste reste face au ballon. s : 1 vers sa gauche, -1 vers sa droite.
-function shuffle(ph, v, s, st) {
-  const P = copie(st), u = ph * 1.7, a = Math.sin(2 * Math.PI * u), l = Math.max(0, a), t = Math.max(0, -a), w = .5 + .5 * Math.sin(2 * Math.PI * u - 1.2), k = clamp(v / 2.2, .35, 1), A = s > 0 ? 18 : 22, B = s > 0 ? 22 : 18;
-  P[A + 1] = s * (.10 + .34 * w * k); P[B + 1] = -s * (.08 + .30 * w * k); P[A + 2] += l * .55 * k; P[A] -= l * .30 * k; P[B + 2] += t * .55 * k; P[B] -= t * .26 * k;
-  P[4] = (l + t) * .025 * k; P[2] = -s * .05 * k; P[7] = s * .05 * k; P[10] += a * .10; P[14] -= a * .10; return P;
-}
-// Déplacement selon le sens de la course par rapport au regard : devant, à reculons, de côté.
-function walk(f, st) {
-  const v = f.v; if (f.vx === undefined || v < .3) return gait(f.ph, v); let q = Math.atan2(f.vx, f.vz) - f.yaw; q = Math.atan2(Math.sin(q), Math.cos(q)); const m = Math.abs(q); if (m < .45) return gait(f.ph, v);
-  const back = m > 1.75, s = Math.sign(q), sd = clamp((Math.abs(Math.sin(q)) - .45) / .4, 0, 1) * clamp((4.6 - v) / 1.4, 0, 1); let G = gait(back ? -f.ph : f.ph, back ? v * .8 : v);
-  if (back) { G[5] = .10; G[26] = -.03; G[18] = G[18] * .75 - .22; G[22] = G[22] * .75 - .22; } // à reculons : petits pas, buste droit
-  const h = clamp(back ? q - s * Math.PI : q, -1, 1) * (1 - sd); G[3] += h; G[6] -= h * .85; G[9] -= h * .1; // les hanches suivent la course, les épaules restent face au jeu
-  return sd > 0 ? mixP(G, shuffle(f.ph, v, s, st), sd) : G;
-}
-
+let act = 0; // part du geste (frappe, contrôle, plongeon…) dans la pose : le reste est de la foulée
 function target(f, t) {
   const v = f.v, at = f.at, an = f.anim, i = f.i, br = Math.sin(t * 1.9 + i * 1.7), st = f.gk ? CL.gk : f.team === 1 && f.def !== 0 ? CL.ready : f.calm ? CL.stand : CL.idleA;
-  let P; if (v < .25) { P = copie(st); P[5] += br * .018; P[10] += br * .02; P[14] -= br * .02; if (f.gk || f.team) P[18] += Math.sin(t * 3.1 + i) * .02; }
-  else { P = walk(f, st); if (f.gk || (f.team && v < 3.4)) P = mixP(P, st, .35); if (v < 1) P = mixP(st, P, v); }
+  let P; act = 0; if (v < .25) { P = copie(st); P[5] += br * .018; P[10] += br * .02; P[14] -= br * .02; if (f.gk || f.team) P[18] += Math.sin(t * 3.1 + i) * .02; }
+  else { P = gait(f, st); if (v < .7) P = mixP(st, P, doux(v, .2, .7)); }
   if (f.gk && an === 'move' || an === 'clap' || an === 'call') { const b = Math.abs(Math.sin(t * 4.6 + i)); P[4] += b * .018; P[20] += (1 - b) * .10; P[24] += (1 - b) * .10; P[18] -= (1 - b) * .05; P[22] -= (1 - b) * .05; } // il rebondit sur ses appuis
   if (f.wind > .01) P = mixP(P, f.gk ? CL.gkset : f.lf ? mirror(CL.wind) : CL.wind, f.wind);
-  const m = (p, k) => { P = mixP(P, f.lf ? mirror(p) : p, k); };
+  const m = (p, k) => { act = Math.max(act, k); P = mixP(P, f.lf ? mirror(p) : p, k); }; if (!COURT.test(an)) act = 1; if (f.wind > .01) act = Math.max(act, f.wind);
   switch (an) {
     case 'kick': { const c = f.ay === 1 ? CL.volley : f.ax ? CL.lofted : f.ay === 2 ? CL.power : CL.kick, e = f.ay === 2 ? .68 : f.ax ? .62 : .56; if (at < e) m(c(at), 1 - clamp((at - e + .24) / .24, 0, 1)); break; }
     case 'pass': if (at < .42) m(CL.pass(at), 1 - clamp((at - .20) / .22, 0, 1)); break;
@@ -296,6 +321,7 @@ function target(f, t) {
   }
   return P;
 }
+const COURT = /^(move|kick|pass|ctrl|clap|call|plane|sad)$/; // gestes qui laissent les jambes courir
 const FAST = { kick: 52, pass: 46, throw: 24, up: 16, beat: 14, hold: 12, dive: 26, jump: 26, slide: 22, catch: 22, ctrl: 24, fall: 18, spin: 26 };
 
 /* ================= Équipe à l'écran ================= */
@@ -329,13 +355,18 @@ class Squad {
       const f = F[i], h = this.h[i];
       if (cam) { // hors champ, ou collé devant la caméra : ni calcul ni dessin
         const dx = f.x - cam.position.x, dz = f.z - cam.position.z, fl = Math.hypot(this.cd.x, this.cd.z) || 1, w = (dx * this.cd.x + dz * this.cd.z) / fl, l = Math.abs(dx * this.cd.z - dz * this.cd.x) / fl, w3 = w * fl + (f.y + 1 - cam.position.y) * this.cd.y, tv = Math.tan(cam.fov * Math.PI / 360), off = w < (h.bg ? cam.position.y > 8 ? 1 : 9 : -2) || w3 > 3 && (l > w3 * tv * cam.aspect * 1.06 + 1.1 || Math.abs((f.y + 1 - cam.position.y) * fl - w * this.cd.y) > w3 * tv * 1.06 + 1.3);
-        if (off !== h.off) { h.off = off; h.show(!off); h.pose = null; } if (off) continue;
+        if (off !== h.off) { h.off = off; h.show(!off); h.pose = null; } if (off) { h.px = undefined; continue; }
       }
-      f.gk = h.gk; h.throwing = f.anim === 'throw'; if (f.lf === undefined) f.lf = h.a.foot ? 1 : 0; const P = target(f, t);
+      // sens et distance vraiment parcourus depuis l'image précédente : ce sont eux qui font tourner les jambes
+      f.gk = h.gk; f.s = h.scale; { const ex = f.x - h.px, ez = f.z - h.pz; let dl = Math.sqrt(ex * ex + ez * ez); if (!h.lk) h.lk = [{ on: false, x: 0, z: 0, ox: 0, oz: 0 }, { on: false, x: 0, z: 0, ox: 0, oz: 0 }]; if (!(dl < 1.5)) { dl = 0; for (const k of h.lk) { k.on = false; k.ox = k.oz = 0; } } h.px = f.x; h.pz = f.z; if (f.vx !== undefined && f.v > .3) { let q = Math.atan2(f.vx, f.vz) - f.yaw - (h.q || 0); q = Math.atan2(Math.sin(q), Math.cos(q)); q = (h.q || 0) + q * (h.lw > .1 ? Math.min(1, dt * 12) : 1); h.q = Math.atan2(Math.sin(q), Math.cos(q)); if (ex * f.vx + ez * f.vz < 0) dl = -dl; } if (h.ph === undefined) h.ph = i * .37; h.ph += dl / (h.scale * allure(f.v / h.scale, h.q || 0).L); f.ph = h.ph; f.q = h.q || 0; }
+      h.throwing = f.anim === 'throw'; if (f.lf === undefined) f.lf = h.a.foot ? 1 : 0; const P = target(f, t);
       // regard vers le ballon, inclinaison dans les virages
       if (ball) { let a = Math.atan2(ball.x - f.x, ball.z - f.z) - f.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); const d = Math.hypot(ball.x - f.x, ball.z - f.z), w = /move|kick|pass|ctrl|jump|slide|clap|call|hold/.test(f.anim) ? 1 : 0; h.look = lerp(h.look || 0, clamp(a, -1.15, 1.15) * w * (Math.abs(a) > 2.3 ? .3 : 1), Math.min(1, dt * 8)); P[9] += h.look * .85; if (w) P[8] += clamp(.42 - d * .045, 0, .42) + (ball.y > 1.6 ? -.25 : 0); }
-      if (h.py !== undefined && dt > 0) { let w = f.yaw - h.py; w = Math.atan2(Math.sin(w), Math.cos(w)) / Math.max(dt, .008); h.lean += (clamp(-w * f.v * .012, -.3, .3) - h.lean) * Math.min(1, dt * 7); const ac = (f.v - (h.pv || 0)) / Math.max(dt, .008); h.acc = lerp(h.acc || 0, clamp(ac * .012, -.22, .2), Math.min(1, dt * 6)); if (f.anim === 'move' || f.anim === 'kick') { P[2] += h.lean; P[26] += h.acc; } } h.py = f.yaw; h.pv = f.v;
-      const k = 1 - Math.exp(-dt * (f.at < .7 && FAST[f.anim] || 15)); if (!h.pose) h.pose = P.slice(); else for (let j = 0; j < NP; j++) h.pose[j] += (P[j] - h.pose[j]) * k; h.apply(h.pose, f);
+      if (h.py !== undefined && dt > 0) { let w = f.yaw - h.py; w = Math.atan2(Math.sin(w), Math.cos(w)) / Math.max(dt, .008); h.lean += (clamp(-w * f.v * .012, -.3, .3) - h.lean) * Math.min(1, dt * 7); const ac = (f.v - (h.pv || 0)) / Math.max(dt, .008); h.acc = lerp(h.acc || 0, clamp(ac * .016, -.26, .26), Math.min(1, dt * 7)); if (f.anim === 'move' || f.anim === 'kick') { P[2] += h.lean; P[26] += h.acc * Math.cos(h.q || 0); }
+        if (f.v < .5 && !act && Math.abs(w) > .7) { h.tp = (h.tp || 0) + Math.abs(w) * dt * .55; const a = Math.sin(2 * Math.PI * h.tp), k = clamp(Math.abs(w) / 3, .2, 1), l = Math.max(0, a) * k, m = Math.max(0, -a) * k; P[20] += l * .75; P[18] -= l * .42; P[24] += m * .75; P[22] -= m * .42; } } // il pivote en petits pas, pas comme une toupie
+      h.py = f.yaw; h.pv = f.v;
+      const lw = f.v > .25 ? (1 - act) * doux(f.v, .25, .9) : 0; h.lw = lerp(h.lw || 0, lw, 1 - Math.exp(-dt * 16)); const k = 1 - Math.exp(-dt * (f.at < .7 && FAST[f.anim] || lerp(15, 30, h.lw))); if (!h.pose) h.pose = P.slice(); else for (let j = 0; j < NP; j++) h.pose[j] += (P[j] - h.pose[j]) * k;
+      if (h.lw > .02) { const Q = copie(h.pose), cr = f.gk ? 1 : f.team && f.def !== 0 ? 1 - doux(f.v, 2.4, 4.4) : 0; jambes(Q, h.ph, h.q || 0, allure(f.v / h.scale, h.q || 0, cr), h.lw, -(h.acc || 0) * .5, h, f, dt); h.apply(Q, f); } else { h.lk[0].on = h.lk[1].on = false; h.apply(h.pose, f); } // les pieds sont replacés après l'adoucissement de la pose
       let hi = 0, xs = 0; if (cam) { const e = h.b.chest.matrixWorld.elements, d = Math.hypot(e[12] - cam.position.x, e[13] - cam.position.y, e[14] - cam.position.z); hi = d < this.lodD * (h.lod === 'hi' ? 1.12 : 1); xs = d > 21 * (h.lod === 'xs' ? .92 : 1); } h.setLod(hi ? 'hi' : xs ? 'xs' : 'lo'); if (this.sv) { const c = !h.bg && (h.gk || !ball || Math.hypot(ball.x - f.x, ball.z - f.z) < 7); if (h.body.castShadow !== c) h.body.castShadow = h.head.castShadow = h.hair.castShadow = c; } // seuls les joueurs près du ballon ont une vraie ombre
       const e = h.b.hips.matrixWorld.elements, down = clamp(1.25 - e[13], 0, 1), w = 1.05 + down * 1.1; m.makeScale(w, 1, w).setPosition(e[12], .028, e[14]); this.sh.setMatrixAt(nb++, m);
       for (const s of ['anL', 'anR']) { const q = h.b[s].matrixWorld.elements, y = q[13] - .1; if (y < .35) { const z = .52 * (1 - y * 2); m.makeScale(z, 1, z).setPosition(q[12], .03, q[14]); this.sh.setMatrixAt(nb++, m); } }

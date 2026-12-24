@@ -8,7 +8,7 @@ async def main():
         b,pg,logs=await boot(p,w,h,storage={'seen':{'av':1}}); ev=pg.evaluate
         async def shot(n): await pg.wait_for_timeout(60); await pg.screenshot(path=tag+n+'.png')
         await ev("""()=>{const c=TG.Car.create(5);c.seed=31;TG.Car.start(c);TG.api.save.car=c;const n=TG.Car.next(c),A=TG.api,K=TG.Car,us=K.club(c,c.club),op=K.club(c,n.opp);
-          window.go=L=>{TG.G.bg=false;TG.G.fly=0;TG.G.flow=0;TG.G.mode='match';const k=TG.kits(us,op);TG.G.match={n,P:{seed:5,ev:[{i:0}],ct:[0]},i:1,us:0,them:0,g:0,a:0,miss:0,style:0,vars:0,usC:us,oppC:op,v:3,kits:k,dk:{us:k.them,them:k.us,gk:k.gk},seed:900,min:12,log:[],pk:TG.perks(c.at)};A.show('hud');const t=performance.now();A.begin(L);return performance.now()-t}
+          window.go=L=>{TG.G.bg=false;TG.G.fly=0;TG.G.flow=0;TG.G.mode='match';const k=TG.kits(us,op);TG.G.match={n,P:{seed:5,n:1,h:[.4],ev:[{m:12,k:'act',i:0}]},oc:[],i:1,us:0,them:0,g:0,a:0,miss:0,style:0,vars:0,usC:us,oppC:op,v:3,kits:k,seed:900,min:12,log:[],pk:TG.perks(c.at)};A.show('hud');const t=performance.now();A.begin(L);return performance.now()-t}
           window.act=(lab,h,s0)=>{for(let s=s0;s<s0+400;s++){const L=TG.action(h,s*31,{v:3,kinds:1,pen:1,hero:1,pk:TG.perks(c.at)});if(L.label===lab)return L}}}""")
         for n,l,hh in (('longue','Longue action',.4),('attaque','Attaque placée',.5),('contre','Contre-attaque',.4),('cf','Coup franc',.4)):
             t=await ev("([l,h])=>go(act(l,h,3))",[l,hh]); await ev(STEP,60); await shot(n)
@@ -19,17 +19,5 @@ async def main():
         # hors-jeu : un coéquipier placé derrière la ligne
         await ev("()=>{const L=act('Attaque placée',.3,9);go(L)}"); await ev(STEP,50)
         print('hors-jeu',await ev("()=>{const s=TG.G.sim,p=s.P[1];p.x=5;p.z=Math.max(2.5,s.offLine()-2);for(const q of s.P)if(q.team===1&&q.role!=='k'&&q.x>1)q.x-=9;TG.api.render();s.kick(TG.geste(s,{pts:[{x:p.x*.5+s.b.x*.5,z:(p.z+s.b.z)/2},{x:p.x,z:p.z}],pw:.8}));for(let i=0;i<90;i++)TG.api.tick(1/60);TG.api.render();return [s.phase,s.why]}")); await shot('horsjeu')
-        r=[]
-        for i,(dx,dy) in enumerate(((120,-60),(-120,-60),(120,10),(-120,10))):
-            await ev("s=>go(TG.penDef(.4,s,{v:3}))",50+i*7); await ev(STEP,60)
-            if i==0: await shot('def1')
-            c=await ev("()=>{const s=TG.G.sim,k=s.P[s.k],q=TG.api.toScreen(k.x,1.1,k.z);return [q.x,q.y]}"); f="([t,x,y])=>document.getElementById('cv').dispatchEvent(new PointerEvent(t,{pointerId:7,clientX:x,clientY:y,bubbles:true}))"
-            await ev(f,['pointerdown',*c]); 
-            for q in range(1,7): await ev(f,['pointermove',c[0]+dx*q/6*w/360*.6,c[1]+dy*q/6*.6])
-            await ev(STEP,4)
-            if i==0: await shot('def2')
-            await ev(f,['pointerup',c[0]+dx*.6,c[1]+dy*.6]); await ev(STEP,15)
-            if i<2: await shot(f'def{3+i}')
-            await ev(STEP,30); r.append(await ev("()=>[TG.G.sim.phase,TG.G.sim.why,TG.G.sim.L.shot.x.toFixed(1),TG.G.sim.dv]"))
-        print('défense',r); await b.close(); print('\n'.join(x[:500] for x in logs if 'GPU' not in x and 'deprec' not in x))
+        await b.close(); print('\n'.join(x[:500] for x in logs if 'GPU' not in x and 'deprec' not in x))
 asyncio.run(main())

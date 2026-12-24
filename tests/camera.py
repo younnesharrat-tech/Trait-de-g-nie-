@@ -8,7 +8,7 @@ async def main():
         w,h=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (360,740); tag='v_' if w<h else 'vp_'
         b,pg,logs=await boot(p,w,h,storage={'seen':{'av':1}}); ev=pg.evaluate
         await ev("""()=>{const c=TG.Car.create(5);c.seed=31;TG.Car.start(c);TG.api.save.car=c;const n=TG.Car.next(c),A=TG.api,K=TG.Car,us=K.club(c,c.club),op=K.club(c,n.opp);
-          window.go=(lab,h)=>{let L;for(let s=3;s<400;s++){L=TG.action(h,s*31,{v:3,kinds:1,hero:1,pk:TG.perks(c.at)});if(L.label===lab)break}TG.G.bg=false;TG.G.fly=0;TG.G.flow=0;TG.G.mode='match';TG.G.match={n,P:{seed:5,ev:[{i:0}],ct:[0]},i:1,us:0,them:0,g:0,a:0,miss:0,style:0,vars:0,usC:us,oppC:op,v:3,kits:TG.kits(us,op),seed:900,min:12,log:[],pk:TG.perks(c.at)};A.show('hud');A.begin(L)}}""")
+          window.go=(lab,h)=>{let L;for(let s=3;s<400;s++){L=TG.action(h,s*31,{v:3,kinds:1,hero:1,pk:TG.perks(c.at)});if(L.label===lab)break}TG.G.bg=false;TG.G.fly=0;TG.G.flow=0;TG.G.mode='match';TG.G.match={n,P:{seed:5,n:1,h:[.4],ev:[{m:12,k:'act',i:0}]},oc:[],i:1,us:0,them:0,g:0,a:0,miss:0,style:0,vars:0,usC:us,oppC:op,v:3,kits:TG.kits(us,op),seed:900,min:12,log:[],pk:TG.perks(c.at)};A.show('hud');A.begin(L)}}""")
         async def shot(n): await pg.wait_for_timeout(60); await pg.screenshot(path=tag+n+'.png')
         BALL="()=>{const s=TG.G.sim,q=TG.api.toScreen(s.b.x,0,s.b.z);return [Math.round(q.x),Math.round(q.y)]}"
         for k,l in (('a','Attaque placée'),('l','Longue action'),('f','Coup franc')):

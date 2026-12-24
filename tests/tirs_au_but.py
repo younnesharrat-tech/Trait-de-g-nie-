@@ -4,7 +4,7 @@ from gestes import *
 async def main():
     async with async_playwright() as p:
         b,pg,logs=await boot(p,storage={'seen':{'av':1}})
-        await pg.evaluate("()=>{const c=TG.Car.create(5);c.seed=31;TG.Car.start(c);c.day=2;TG.api.save.car=c;TG.UI.hub('Match');const o=TG.Car.plan;TG.Car.plan=(a,b)=>{const P=o(a,b);P.ev=[{m:50,k:'us',n:'A'},{m:70,k:'them',n:'B'}];return P};document.getElementById('cPl').click()}")
+        await pg.evaluate("()=>{const c=TG.Car.create(5);c.seed=31;TG.Car.start(c);c.day=2;TG.api.save.car=c;TG.UI.hub('Match');const o=TG.Car.plan;TG.Car.plan=(a,b)=>{const P=o(a,b);P.ev=[];return P};document.getElementById('cPl').click()}")
         t0=time.time();n=0;last=''
         while time.time()-t0<150:
             s=await pg.evaluate(DRV); o=await pg.evaluate("()=>document.querySelector('#obj').textContent+' | '+JSON.stringify(TG.G.match&&TG.G.match.so)")

@@ -96,9 +96,7 @@ const TUTO = [
   { v: 0, n: 'Effet en plein vol', a: [[-2, 20]], d: [[-1.2, 11.5, 's']], o: 'bend', k: { read: .3, dive: 3.4, reach: 1.6 }, tip: 'Tire. Pendant que le ballon vole, glisse le doigt de côté : il tourne.', no: 'Tire, puis repose tout de suite le doigt et glisse de côté.', demo: { from: 'fly', pts: [[1, 14]], goal: [2.6, .9] }, ok: (S, f, P) => P && P.shot && S.bend > .6 },
   { v: 0, n: 'Zoome', cam: 'zoom', a: [[0, 23], [6, 14], [-7, 13]], d: [[-3, 15, 's'], [2.5, 12, 's']], tip: 'Pose deux doigts et écarte-les : tu te rapproches.', tip2: 'Maintenant, resserre les deux doigts : tu recules.', ok: () => true },
   { v: 0, n: 'Change de vue', cam: 'vue', a: [[0, 23], [6, 14], [-7, 13]], d: [[-3, 15, 's'], [2.5, 12, 's']], tip: 'Touche l’appareil photo, en haut à droite. Essaie les trois vues.', ok: () => true },
-  { mk: () => { const L = contre(.05, 11, { v: 0, gk: 1 }); L.ai.to = -1; return L; }, n: 'Arrête un contre', tip: 'Ici, tu diriges ton gardien. Quand ils frappent, trace son plongeon vers le ballon.', no: 'Attends la frappe, puis trace vite du côté du ballon.', ok: (S, f, P, s) => f !== 'goal' && !!s.dv },
-  { mk: () => penDef(.1, 28, { v: 0 }), n: 'Arrête un penalty', tip: 'Regarde le corps du tireur, puis trace le plongeon : à gauche ou à droite, en bas ou en haut.', no: 'Raté. Il va tirer au même endroit : plonge de ce côté.', ok: (S, f, P, s) => f !== 'goal' && !!s.dv },
-  { mk: () => action(0, 88, { v: 0, kinds: 0, n: 1, hero: 1 }), n: 'À toi de jouer', tip: 'Passe, approche-toi, puis tire. Au départ de la passe, ton coéquipier doit être devant la ligne jaune.', no: 'Presque ! Approche-toi du but avant de tirer.', ok: (S, f) => f === 'goal' }
+  { mk: () => action(0, 88, { v: 0, kinds: 0, n: 1, hero: 1 }), b: 11 /* rang dans save.seen.tl : deux leçons ont été retirées avant elle */, n: 'À toi de jouer', tip: 'Passe, approche-toi, puis tire. Au départ de la passe, ton coéquipier doit être devant la ligne jaune.', no: 'Presque ! Approche-toi du but avant de tirer.', ok: (S, f) => f === 'goal' }
 ].map(L => Object.assign({ slow: 0, o: 'side' }, L));
 
 // Les vingt-deux joueurs à leur poste, pour les images entre deux occasions (Sim.vie) : aucun calcul, rien à gagner
@@ -148,33 +146,6 @@ function action(h, seed, o) {
   }
   return Object.assign(base(), { a: [[R(-4, 4), 20], [R(-7, 7), 12]], d: [[0, 14, 's']], slow: .1 * vk, hero: o.hero ? 0 : -1, label: 'Attaque placée' });
 }
-// Contre adverse : ils attaquent notre but et tu diriges notre gardien. Équipe 0 = eux, équipe 1 = nous.
-// h : force de l'adversaire, o : { v stade, gk force de notre gardien de 0 à 1 }. La scène est jouée à blanc : elle doit aller jusqu'à une vraie frappe.
-function contre(h, seed, o) {
-  const r = rng(seed), R = (a, b) => a + (b - a) * r(), g = o.gk ?? .5; let L = null;
-  for (let t = 0; t < 18; t++) {
-    const bx = R(-7, 7), bz = R(27, 33), nb = h < .75 && r() < .6 ? 3 : 2, me = bx < -2.5 ? -1 : bx > 2.5 ? 1 : 0, on = T.lineOf(bz) + .7, J = (q, x, z) => [clamp(q.x + R(-x, x), -22, 22), clamp(q.z + R(-z, z), 3.5, 58)];
-    const a = [[bx, bz, 0, { l: 2, u: me }]], d = [], xa = [], xd = [], out = nb === 3 ? [r() < .5 ? 0 : 3] : [0, 3];
-    [-1.5, -.5, .5, 1.5].forEach((u, i) => { const q = J(T.placeDef(1, u, bx, bz), .9, .5); if (out.includes(i)) xd.push([q[0], bz + R(2, 6), { l: 1, u }]); else d.push([q[0], q[1], 't', { l: 1, u }]); });
-    for (const u of [0, -1, 1]) { const q = J(T.placeAtt(3, u, bx, bz, on), 1, .4); a.push([q[0], u ? bz + R(-7, -1) : Math.max(q[1], on), 0, { l: 3, u }]); }
-    for (const u of [-.7, .3, 1.2]) xd.push([clamp(bx + u * 9, -20, 20), bz + R(4, 10), { l: 2, u }]);
-    for (const u of [-.8, .8]) xa.push([clamp(bx + u * 9, -20, 20), bz + R(5, 9), { l: 2, u }]);
-    const s = []; for (let i = 0; i < 3; i++) { const sd = r() < .5 ? -1 : 1, x = r() < .14 ? R(-1, 1) : sd * R(1.5, GW - .45), y = r() < .42 ? R(1.35, GH - .4) : R(.25, .8); s.push({ x, y, pw: clamp(R(.15, .55) + h * .35, 0, 1), c: r() < .45 ? R(.05, .12) * (r() < .5 ? -1 : 1) : 0, hint: r() < .72 ? x : -x }); }
-    L = { v: o.v || 0, h, a, d, xa, xd, tac: 1, cover: 1, hot: .3, react: .24, dsp: 7.2 - h * .5, run: 6, slow: 1, kind: 'def', hero: -1, label: 'Contre adverse', endless: true,
-      k: { reach: 3 + g * .5, dive: 8.4 + g * 1.4, wait: .1, hand: 1.24 + g * .3 - h * .22, slip: .5, fix: 1.3, fast: 2.8 },
-      ai: { v: 5.5 + h * .9, z: R(13.5, 19), w: .46 - h * .08, max: 4.4, to: r() < .55 ? 1 + Math.floor(r() * 3) : -1, zp: R(21, 27), s },
-      tip: 'Contre adverse ! Trace le plongeon de ton gardien quand ils frappent.' };
-    const q = new Sim(L); let n = 0, tir = 0; while (n++ < 620 && !tir && ['aim', 'fly', 'loose'].includes(q.phase)) { q.step(1 / 60); if (q.phase === 'fly' && q.path.shot) tir = q.t; }
-    if (!tir || tir < 1.5 || tir > 6 || Math.hypot(q.path.X[0], q.path.Z[0]) < 9) continue; while (n++ < 900 && q.phase === 'fly' && !q.P[q.k].done) q.step(1 / 60); if (q.P[q.k].done || q.phase === 'goal') { L.sol = 1; return L; }
-  }
-  return L;
-}
-// Penalty adverse : le tireur choisit son coin et son corps le trahit une fois sur deux et demie.
-function penDef(h, seed, o) {
-  const r = rng(seed), s = r() < .5 ? -1 : 1, mid = r() < .12, hi = r() < .42, x = mid ? (r() - .5) * .8 : s * (GW - .45 - r() * 1.3), y = hi ? GH - .45 - r() * .5 : .3 + r() * .5;
-  return { v: o.v || 0, a: [[0, 10.6]], d: [], cover: 1, slow: 0, kind: 'pdef', kp: [0, .4], so: 1, hero: -1, label: 'Penalty adverse', endless: true, k: { reach: 4.4, dive: 9, wait: 0, hand: 1.75 - h * .45, slip: 0 },
-    shot: { x, y, pw: .35 + h * .5, hint: r() < .68 ? x : -x || s }, tip: 'Trace le plongeon de ton gardien : un côté, en bas ou en haut. Regarde le corps du tireur.' };
-}
 // Écarte les situations où un tir direct passe presque partout.
 function easy(L) {
   const r = solve(new Sim(L), { depth: 1, max: 200, think: .4 });
@@ -196,5 +167,5 @@ const WHY = {
   perdu: ['Ballon perdu', 'La défense a récupéré le ballon.']
 };
 
-Object.assign(T, { VENUES, GOALS, TUTO, LEVELS, endless, action, decor, penDef, contre, RANKS, WHY });
+Object.assign(T, { VENUES, GOALS, TUTO, LEVELS, endless, action, decor, RANKS, WHY });
 })(typeof window !== 'undefined' ? window : globalThis);
