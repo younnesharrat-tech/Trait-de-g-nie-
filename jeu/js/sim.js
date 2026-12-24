@@ -945,6 +945,14 @@ class Sim {
     b.x = lerp(b.x, lie ? k.x + s * 1.05 : k.x + Math.sin(k.yaw) * .35, q); b.z = lerp(b.z, lie ? k.z + .22 : k.z + Math.cos(k.yaw) * .35, q); b.y = lerp(b.y, lie ? Math.max(.34, k.y + Math.min(1.1, k.guess.y) - t * 2.6) : k.anim === 'up' ? .7 : 1.25, q);
   }
 
+  // Occasion ratée : chacun réagit à sa façon et à son moment. Le tireur se prend la tête, un ou deux l'encouragent, un défenseur souffle ou serre le poing, le reste se replace.
+  rate(p, dt) {
+    const t = this.pt - .30 - (p.i * 5 % 7) * .07, tireur = p.i === this.last, k = p.i * 7 % 10; if (t < 0) { this.move(p, p.x, p.z, 0, dt); return true; }
+    let a = ''; if (tireur) { if (p.anim !== 'kick' || p.at > (p.ax === 10 ? 1.8 : .55)) a = 'sad'; else { this.move(p, p.x, p.z, 0, dt); return true; } } else if (p.team === 0) a = k < 3 ? 'clap' : k < 5 ? 'sad' : ''; else if (this.why === 'acote' || this.held) a = k < 2 && p.z < 22 ? 'poing' : k < 4 && p.z < 22 ? 'clap' : '';
+    if (!a || a !== 'sad' && t > 1.3) { if (p.anim !== 'move' && p.anim !== 'kick') this.play(p, 'move'); this.move(p, p.x * .98, Math.min(LZ - 3, p.z + 7), p.team ? 2.6 : 2.2, dt); this.faceMove(p, dt); return true; }
+    this.move(p, p.x, p.z, 0, dt); if (tireur) this.face(p, Math.atan2(p.x - this.P[this.k].x * .4, Math.max(4, p.z)), dt, 4.5); else this.face(p, a === 'clap' && p.team === 0 ? Math.atan2(this.P[this.last].x - p.x, this.P[this.last].z - p.z) : p.yaw, dt, 5); if (p.anim !== a || a === 'clap' && p.at > .9) this.play(p, a, a === 'sad' ? p.i % 2 : 0); return true;
+  }
+
   failStep(dt) {
     const b = this.b;
     if (this.L.tac && (this.held || this.why === 'gardien')) this.relance(this.P[this.k], dt);
@@ -952,7 +960,8 @@ class Sim {
       const k = this.P[this.k], dv = k.anim === 'dive', q = Math.min(1, dt * 22); this.keeperBody(k, dt);
       const tx = dv ? k.x + Math.sign(k.d) * 1.05 : k.x + Math.sin(k.yaw) * .4, tz = dv ? k.z + .22 : k.z + Math.cos(k.yaw) * .4, ty = dv ? Math.max(.34, k.y + Math.min(1.1, k.guess.y) - this.pt * 2.6) : Math.max(1.15, k.guess.y - this.pt * 3);
       b.x = lerp(b.x, tx, q); b.y = lerp(b.y, ty, q); b.z = lerp(b.z, tz, q);
-    } else if (this.P[this.k].commit && this.P[this.k].anim !== 'up') this.keeperBody(this.P[this.k], dt); // déjà relevé : il ne revient pas en arrière
+    } else if (this.P[this.k].commit && this.P[this.k].anim !== 'up') { const k = this.P[this.k]; this.keeperBody(k, dt); if (k.anim === 'dive' && k.kt > k.T + .55) { k.y = 0; this.play(k, 'up', k.d); } else if (k.anim !== 'dive' && k.kt > k.T + .5) { k.y = 0; k.commit = false; this.play(k, 'move'); } } // il se relève tout de suite, puis ne revient pas en arrière
+    else if (this.L.tac && this.P[this.k].anim === 'up' && this.P[this.k].at > .7) { this.P[this.k].commit = false; this.play(this.P[this.k], 'move'); }
     if (this.held || this.L.tac && this.why === 'gardien') { /* tenu */ }
     else if (this.why === 'gardien') { const k = this.P[this.k]; b.x = lerp(b.x, k.x + Math.sin(k.yaw) * .45, dt * 14); b.z = lerp(b.z, k.z + Math.cos(k.yaw) * .45, dt * 14); b.y = lerp(b.y, 1.2, dt * 14); }
     else if (this.why === 'interception' || this.why === 'tacle' || this.why === 'perdu') {
@@ -964,6 +973,7 @@ class Sim {
     for (const p of this.P) {
       if (p.role === 'k') continue;
       p.y = Math.max(0, p.y - dt * 2);
+      if ((this.L.tac || this.L.kind === 'pen') && this.path && this.path.shot && p.anim !== 'fall' && (this.why === 'acote' || this.held || this.why === 'arret') && this.rate(p, dt)) continue;
       if (this.L.tac && p.sl && this.why !== 'acote' && this.why !== 'horsjeu' && this.why !== 'faute' && p.anim !== 'fall') { // le jeu bascule : ils remontent, on se replace
         if (this.pt < (p.i === this.win ? .3 : .25)) this.move(p, p.x, p.z, 0, dt); else { if ((p.anim === 'slide' || p.anim === 'pique') && p.i === this.win) this.play(p, 'move'); this.move(p, p.x * .97, Math.min(LZ - 3, p.z + 8), p.i === this.win ? 6 : p.team ? 5.6 : 5.2, dt); this.faceMove(p, dt); }
         continue;

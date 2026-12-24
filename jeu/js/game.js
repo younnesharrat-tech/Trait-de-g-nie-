@@ -369,7 +369,7 @@ function stepPlay(dt) {
     const kp = s.P[s.k], ho = s.L.tac && s.phase === 'fail' && !s.gone && (s.held || s.why === 'gardien'); G.hd = ho ? Math.min(1, (G.hd || 0) + dt * 9) : 0; if (ho && squad.hands(s.k, HB)) { s.b.x = lerp(s.b.x, HB.x, G.hd); s.b.y = lerp(s.b.y, Math.max(BR, HB.y), G.hd); s.b.z = lerp(s.b.z, HB.z, G.hd); } void kp; }
   world.spin = s.phase === 'fly' && s.path ? s.path.flot ? 0 : s.path.curve || .01 : null; world.sdt = dt * G.ts; world.setBall(s.b.x, s.b.y, s.b.z, dt, cam.position, s.phase === 'fly' || s.phase === 'loose'); marks(s); pastille(s); camera(s, dt); demo(s, dt); world.focus(clamp(s.b.x * .6, -8, 8), Math.max(6, s.b.z - 5));
   if (G.draw && G.draw.path && G.draw.k === 'ball' && s.phase === 'aim') preview(); if (G.draw && --G.draw.tick < 0) snd.pen(0);
-  if (G.over && !G.paused) { G.tm += dt; if (s.phase === 'goal' && G.tm > (G.mode === 'tuto' ? 1.6 : isEnd() ? 2.5 : isM() ? 3.1 : 3)) { G.over = false; ended(true); } else if (s.phase === 'fail' && G.tm > (s.L.tac && !s.tipped && (s.held || s.why === 'gardien') ? 2.5 : G.L.tac ? 1.5 : 1.05)) { G.over = false; ended(false); } }
+  if (G.over && !G.paused) { G.tm += dt; if (s.phase === 'goal' && G.tm > (G.mode === 'tuto' ? 1.6 : isEnd() ? 2.5 : isM() ? 3.1 : 3)) { G.over = false; ended(true); } else if (s.phase === 'fail' && G.tm > ((s.L.tac || s.L.kind === 'pen') && !s.tipped && (s.held || s.why === 'gardien' || s.why === 'acote' && s.path && s.path.shot) ? 2.5 : G.L.tac ? 1.5 : 1.05)) { G.over = false; ended(false); } }
 }
 function pastille(s) { const k = s.L.tac ? retrait() : null, e = $('gb'); if (!!k !== (G.gb || false)) { G.gb = !!k; e.classList.toggle('on', G.gb); e.classList.toggle('haut', G.mode === 'tuto'); } if (k) { const x = clamp(W / 2 + (k.x - s.b.x) / 30 * W * .5, 74, W - 74) | 0; if (x !== G.gx) { G.gx = x; e.style.left = x + 'px'; } } }
 function marks(s) {
@@ -379,6 +379,11 @@ function marks(s) {
   if (aim && !G.draw) a.push({ x: s.b.x, z: s.b.z, r: .55 + (G.t * 1.1 % 1) * .55 }); world.putMarks(world.mMate, a); world.putMarks(world.mDef, b);
 }
 const A = V3(), B = V3(), HB = { x: 0, y: 0, z: 0 };
+// Le tireur vu de face, la cage et le gardien derrière lui : but fêté, ou occasion manquée.
+function deFace(s, dt) {
+  const p = s.P[s.last], k = s.P[s.k], bas = W < H && G.scr === 'sheet', px = p.x + p.vx * .2, pz = p.z + p.vz * .2 /* avance sur sa course : le ressort a un léger retard */, ux = px - k.x * .4, uz = Math.max(4, pz), n = hyp(ux, uz), sx = uz / n, sz = -ux / n; if (!s.cut) s.cut = (k.x - k.x * .4) * sx + k.z * sz > 0 ? 1 : -1;
+  const d = bas ? 10 : (W < H ? 8 : 6.6) - clamp(s.pt - 1, 0, 2) * .5, m = s.cut * (W < H ? .95 : 1.7), q = s.cut * (bas ? 0 : W < H ? .6 : 1.4); A.set(px + ux / n * d + sx * m, 2.2, pz + uz / n * d + sz * m); B.set(px + sx * q, bas ? -1.9 : 1.25, pz + sz * q); if (!s.cut2) { s.cut2 = 1; G.cp.copy(A); G.cl.copy(B); } return moveCam(A, B, 5, dt);
+}
 function camera(s, dt) {
   const b = s.b, ph = s.phase, tir = ph === 'fly' && s.path.shot; G.cn = (G.cn || 0) - dt; const calc = G.cn <= 0; if (calc) G.cn = .12;
   if (ph === 'aim') { G.c0 = G.c1 = G.cf = null; // construction. Pendant le tracé l'image ne bouge plus, sinon le trait glisserait sous le doigt
@@ -387,7 +392,7 @@ function camera(s, dt) {
   }
   if (ph === 'fly') { // passe ou tir : la caméra voyage avec le ballon et arrive en même temps que lui
     const P = s.path; if (!G.c0) depart(P); if (!tir && calc) G.c1 = aimCam(P.ex, P.ez, s.recv);
-    const u = tir ? clamp((s.ft + .07) / (P.dur + .07), 0, 1) : clamp(1 - (hyp(b.x - P.ex, b.z - P.ez) - s.path.len * .10) / (P.len || 1), 0, 1), e = u * u * (3 - 2 * u);
+    const u = tir ? clamp((s.ft + .07) / (P.dur + .07), 0, 1) : clamp(1 - (hyp(b.x - P.ex, b.z - P.ez) - s.path.len * .10 * clamp(s.ft / .35, 0, 1)) / (P.len || 1), 0, 1), e = u * u * (3 - 2 * u);
     // passe : en route, le ballon ET celui qui l'attend restent à l'image, pendant que l'angle tourne vers la vue d'arrivée
     if (!tir && s.L.tac && P.len > 9) {
       if (calc || !G.cm) { const r = s.recv >= 0 ? s.P[s.recv] : null, a0 = Math.atan2(G.c0.l.x - G.c0.p.x, G.c0.l.z - G.c0.p.z), a1 = Math.atan2(G.c1.l.x - G.c1.p.x, G.c1.l.z - G.c1.p.z), v = clamp((u - .3) / .7, 0, 1), a = a0 + Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0)) * v * v * (3 - 2 * v), q = [[b.x, 0, b.z], [b.x, Math.min(b.y, 6) + .4, b.z], [P.ex - 1.5, 0, P.ez], [P.ex + 1.5, 2, P.ez]]; if (r) q.push([r.x - .8, 0, r.z], [r.x + .8, 2.1, r.z]); G.cq = frame(q, Math.sin(a), Math.cos(a), vue(), 17, 44); if (!G.cm) G.cm = { p: G.cq.p.clone(), l: G.cq.l.clone() }; }
@@ -400,8 +405,7 @@ function camera(s, dt) {
   if (ph === 'goal') {
     if (s.pt < .9) { if (!G.c1) G.c1 = cageCam(b.x, 1, s.P[s.k].x, 12); const e = clamp(s.pt / .9, 0, 1); A.lerpVectors(G.c1.p, G.c1.l, e * .07); B.copy(G.c1.l); if (W < H) { B.y += e * 1.7; A.y -= e * 1.2; } return suivre(A, B, 3.2, dt, b); } // la cage entière et le gardien battu, jamais un zoom dans un filet vide
     // puis le buteur de face, avec le gardien et sa cage derrière lui
-    const p = s.P[s.last], k = s.P[s.k], bas = W < H && G.scr === 'sheet', px = p.x + p.vx * .2, pz = p.z + p.vz * .2 /* avance sur sa course : le ressort a un léger retard */, ux = px - k.x * .4, uz = Math.max(4, pz), n = hyp(ux, uz), sx = uz / n, sz = -ux / n; if (!s.cut) s.cut = (k.x - k.x * .4) * sx + k.z * sz > 0 ? 1 : -1;
-    const d = bas ? 10 : (W < H ? 8 : 6.6) - clamp(s.pt - 1, 0, 2) * .5, m = s.cut * (W < H ? .95 : 1.7), q = s.cut * (bas ? 0 : W < H ? .6 : 1.4); A.set(px + ux / n * d + sx * m, 2.2, pz + uz / n * d + sz * m); B.set(px + sx * q, bas ? -1.9 : 1.25, pz + sz * q); if (!s.cut2) { s.cut2 = 1; G.cp.copy(A); G.cl.copy(B); } return moveCam(A, B, 5, dt);
+    return deFace(s, dt);
   }
   G.c0 = G.c1 = null;
   if (ph === 'loose') { // ballon repoussé : on le garde au milieu, avec le gardien et ceux qui courent dessus
@@ -409,6 +413,7 @@ function camera(s, dt) {
   }
   G.cf = null; if (ph !== 'fail') return; const k = s.P[s.k];
   if (s.L.tac && (s.held || s.why === 'gardien') && !s.gone) { A.set(k.x * .5 + (k.x > 0 ? -2.5 : 2.5), 2.5, k.z + 9.5); B.set(k.x, 1.1, k.z); return suivre(A, B, 1.9, dt, b); }
+  if ((s.L.tac || s.L.kind === 'pen') && s.why === 'acote' && s.path && s.path.shot) { if (s.pt > .6) return deFace(s, dt); A.copy(G.cp); B.set(lerp(G.cl.x, clamp(b.x, -5, 5), .5), 1.4, Math.min(G.cl.z, 1)); return moveCam(A, B, 1.6, dt); } // à côté : le ballon file, puis on voit le tireur se prendre la tête, jamais un coin vide
   if (s.why === 'acote' || s.why === 'sortie' || s.held) { A.copy(G.cp); B.set(lerp(G.cl.x, clamp(b.x, -9, 9), .6), 1.4, Math.min(G.cl.z, 1)); return moveCam(A, B, 1.6, dt); }
   A.set(lerp(G.cp.x, b.x, .3), G.cp.y, Math.max(G.cp.z, b.z + 11)); B.set(b.x, 1, b.z - 2); suivre(A, B, 2, dt, b); // ballon perdu : on recule avec celui qui repart
 }

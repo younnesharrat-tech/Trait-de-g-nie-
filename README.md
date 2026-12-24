@@ -46,7 +46,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Frappes** : le joueur se place, pose son appui et touche vraiment le ballon ; 11 gestes (placée, puissante, enroulée, extérieur, piquée, volée, tête, talonnade, flottante, retourné, passe) et demi-tour quand il est dos au jeu.
 - **Buts adverses** : racontés dans le fil du match, avec les occasions qu'il te reste pour revenir. Tu ne joues jamais le gardien.
 - **Mouvements** : foulée calculée pied par pied (marche, trot, sprint, reculons, pas de côté), vrais appels des attaquants, défenseurs qui suivent leur homme, démarrages et virages naturels, gardiens vivants, gestes différents pour la passe, la frappe placée et la frappe puissante.
-- **Animations** : raccord entre tous les gestes (plus de membre qui saute), 10 célébrations, coéquipiers qui viennent embrasser le buteur.
+- **Animations** : raccord entre tous les gestes (plus de membre qui saute), 10 célébrations, coéquipiers qui viennent embrasser le buteur, réactions différentes après une occasion manquée.
 - **Caméra** : vues télé, épaule et tactique, zoom à deux doigts ; elle voyage avec le ballon sur les passes et les tirs, sans à-coup.
 - **Entre les occasions** : les deux équipes jouent au milieu du terrain, au lieu d'un stade vide.
 - **Prise en main** : tutoriel en 15 leçons (gestes, zoom, vues, coup franc, centre, talonnade, passe au gardien, penalty, vraie action), menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
