@@ -68,8 +68,15 @@ function crest(c) {
 const CR = new Map();
 function numCol(c) { const mix = c.pt ? (lum(c.a) + lum(c.b)) / 2 : lum(c.a); const o = ['#fffaf0', '#15191b', c.b]; let b = o[0], d = -1; for (const q of o) { const v = Math.min(Math.abs(lum(q) - lum(c.a)), c.pt && c.pt !== 9 ? Math.abs(lum(q) - lum(c.b)) + .25 : 1) + (q === c.b && !c.pt ? .12 : 0); if (v > d) { d = v; b = q; } } void mix; return b; }
 const kitOf = c => ({ shirt: c.a, b: c.b, pt: c.pt, shorts: c.sh, socks: c.a, k2: c.b, num: numCol(c), sleeve: c.pt === 9 || c.pt === 5 ? null : null, crest: crest(c), sp: c.sp });
+// Part du maillot dont la couleur est la même des deux côtés (0 à 1), motifs compris : rayures et moitiés comptent leurs deux couleurs.
+const PB = [0, .5, .5, .5, .2, .2, .2, .4, .5, .25, .3, .25];
+function clash(p, q) { const w = k => [[k.shirt, 1 - (PB[k.pt] || 0)], [k.b, PB[k.pt] || 0]]; let s = 0; for (const [c, x] of w(p)) for (const [d, y] of w(q)) if (cdist(c, d) < .3) s += Math.min(x, y); return Math.min(1, s); }
 function kits(us, them) {
-  const u = kitOf(us); let t = kitOf(them); if (cdist(us.a, them.a) < .36) { const o = [them.b, '#f7f4ec', '#1b2226', '#e2b23a', '#2f8fd6'].map(a => [a, Math.min(cdist(a, us.a), cdist(a, us.b) + .25)]).sort((a, b) => b[1] - a[1])[0][0]; const q = Object.assign({}, them, { a: o, b: cdist(o, them.a) > .25 ? them.a : '#1b2226', sh: o, pt: them.pt === 9 ? 0 : them.pt }); t = kitOf(q); t.crest = crest(them); }
+  const u = kitOf(us); let t = kitOf(them);
+  if (cdist(us.a, them.a) < .36 || clash(u, t) > .4) { // tenue extérieure : la couleur la plus éloignée de la nôtre, leur seconde couleur en premier choix
+    const o = [them.b, '#f7f4ec', '#1b2226', '#e2b23a', '#2f8fd6'].map((a, i) => [a, Math.min(cdist(a, us.a), cdist(a, us.b) + (PB[us.pt] > .3 ? .05 : .25)) + (i ? 0 : .08)]).sort((a, b) => b[1] - a[1])[0][0], tr = cdist(o, them.a) > .25 ? them.a : '#1b2226';
+    const q = Object.assign({}, them, { a: o, b: tr, sh: o, pt: PB[them.pt] > .3 ? 0 : them.pt === 9 ? 0 : them.pt }); t = kitOf(q); t.crest = crest(them);
+  }
   const gk = ['#f2c230', '#e66a9c', '#3fae6a', '#8f8f97', '#f07a2a'].map(a => [a, Math.min(cdist(a, u.shirt), cdist(a, t.shirt))]).sort((a, b) => b[1] - a[1])[0][0];
   return { us: u, them: t, gk: { shirt: gk, b: '#1b2226', pt: 0, shorts: '#1b2326', socks: gk, k2: '#1b2226', num: '#15191b', crest: t.crest, sp: them.sp } };
 }
@@ -207,6 +214,8 @@ function next(C) {
   if (CAL[C.day] === 'E') { const K = C.eu.ko, i = koRow(K).indexOf(C.club); return { t: 'E', opp: koOpp(K, C.club), home: i % 2 === 0, label: euN(C.eu), sub: RN[koRow(K).length], ko: 1, fin: koRow(K).length === 2 }; }
   const j = CAL.slice(0, C.day).filter(x => x === 'L').length, f = C.fix[j].find(m => m.includes(C.club)); return { t: 'L', j, opp: f[0] === C.club ? f[1] : f[0], home: f[0] === C.club, label: divn(C, C.club), sub: `${j + 1}${j ? 'e' : 're'} journée` };
 }
+const VIE = [[1, 'Frappe de {} au-dessus'], [1, 'Corner pour <e>, <g> boxe le ballon'], [1, '{} touche le poteau'], [1, '<g> se couche bien sur la frappe de {}'], [1, 'Coup franc de {} dans le mur'], [1, '{} croise trop sa frappe'], [1, '{} est signalé hors-jeu'], [1, 'Tête de {} à côté'], [1, '<g> sort dans les pieds de {}'], [1, 'Carton jaune pour {}'], [1, '{} manque le cadre de peu'], [1, 'Centre dangereux de {}, personne au bout'],
+  [0, '{} récupère un ballon chaud'], [0, 'Beau tacle de {}'], [0, 'Longue possession pour <e>'], [0, '{} accélère, <g> dégage en catastrophe'], [0, 'Le public scande le nom de {}'], [0, '{} réclame une main, l’arbitre laisse jouer'], [0, 'Sauvetage de {} sur sa ligne'], [0, '{} se chauffe avec son défenseur'], [0, 'Tout le stade pousse'], [0, 'Le coach demande de presser plus haut'], [0, '{} provoque un corner, sans suite'], [0, 'Carton jaune pour {}'], [0, '{} fait un petit pont, la tribune adore'], [0, 'Le rythme baisse, les deux équipes se cherchent']];
 const goals = (r, a, b, h) => pois(r, clamp(1.28 * Math.exp((a - b) / 26) + (h ? .18 : 0), .15, 4.5));
 const dayKey = C => C.day + (C.nt && C.nt.g ? C.nt.j * 40 : 0);
 function plan(C, m) { // déroulé d'un match : occasions du joueur, buts adverses, vie du match
@@ -216,7 +225,8 @@ function plan(C, m) { // déroulé d'un match : occasions du joueur, buts advers
   // Leurs buts sont écrits d'avance (k: 'them') : un au plus avant chacune de nos occasions, et toujours moins que d'occasions, donc on peut toujours revenir. Les nôtres se jouent tous dans les occasions.
   const pc = clamp(.25 * Math.exp((op - us) / 24) + (m.home ? -.03 : .03), .08, .6), how = ['de la tête sur corner', 'd’une frappe de loin', 'en contre', 'au bout d’une belle action', 'd’un tir croisé', 'sur un ballon relâché', m.t === 'L' ? 'à bout portant' : 'sur penalty']; let nb = 0; // jamais de penalty en championnat
   mins.forEach((q, i) => { const a = i ? mins[i - 1] + 1 : 2, x = r(), z = r(), w = r(), c = r(); if (x < pc && nb < Math.min(n - 1, 4)) { nb++; ev.push({ m: a + Math.floor(z * (q - a)), k: 'them', n: so[1 + Math.floor(w * w * 9)].n, c: how[Math.floor(c * how.length)] }); } });
-  const tx = ['Frappe de {} au-dessus', 'Corner bien repoussé', '{} touche le poteau', 'Belle parade du gardien', 'Carton jaune pour {}', 'Le pressing est intense', '{} manque le cadre', 'Le public pousse']; for (let i = 0; i < 4; i++) ev.push({ m: free(), k: 'txt', n: tx[Math.floor(r() * tx.length)].replace('{}', (r() < .5 ? so : su)[1 + Math.floor(r() * 7)].n) });
+  // Vie du match : {} = un joueur, [1] eux, [0] nous. Jamais deux fois la même phrase, ni la même que les derniers buts racontés.
+  const tx = VIE.slice(); for (let i = 0; i < 4; i++) { const m0 = free(), [k, t] = tx.splice(Math.floor(r() * tx.length), 1)[0], z = r(), q = (k ? so : su)[1 + Math.floor(z * 8)].n; ev.push({ m: m0, k: 'txt', n: t.replace('{}', q).replace('<g>', (k ? su : so)[0].n).replace('<e>', club(C, k ? m.opp : side(C, m)).s) }); }
   mins.forEach((q, i) => ev.push({ m: q, k: 'act', i }));
   ev.sort((a, b) => a.m - b.m); const base = clamp((op - 38) / 62, .04, .96), rk = rng(C.seed + C.season * 313 + dayKey(C) * 71 + 9); return { ev, n, k: T.tirer(rk, n, C.km, m.t !== 'L') /* situation de chaque occasion : toutes différentes, et pas celles du match d'avant */, h: mins.map((_, i) => clamp(base + (i / (n - 1) - .5) * .09 + (r() - .5) * .1, .03, .97)), seed: Math.floor(r() * 1e8) };
 }
@@ -247,5 +257,5 @@ function finish(C, name) {
 }
 function sign(C, id) { C.club = id; C.season++; C.age = age(C) + 1; start(C); }
 
-Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, squadOf, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
+Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, clash, squadOf, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
 })(typeof window !== 'undefined' ? window : globalThis);

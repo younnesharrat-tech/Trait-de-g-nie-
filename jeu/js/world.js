@@ -86,9 +86,10 @@ class World {
 
   // Décor : une seule image, enroulée et répétée en miroir autour du terrain
   wall(g, i, o) {
-    const t = TX['decor-' + i]; if (!t) return; const R0 = o.r || 66, rep = o.rep || 4, h = 2 * Math.PI * R0 / rep / (t.image.width / t.image.height); const m = new THREE.ShaderMaterial({ side: THREE.BackSide, transparent: true, depthWrite: false, uniforms: { t: { value: t }, rep: { value: rep }, br: { value: o.br || 1 }, sh: { value: o.sh || 0 } },
+    const t = TX['decor-' + i]; if (!t) return; if (o.bo) t.wrapS = THREE.RepeatWrapping; // bo : image qui se répète sans miroir (outils/images/boucle.py)
+    const R0 = o.r || 66, rep = o.rep || 4, h = 2 * Math.PI * R0 / rep / (t.image.width / t.image.height); const m = new THREE.ShaderMaterial({ side: THREE.BackSide, transparent: true, depthWrite: false, uniforms: { t: { value: t }, rep: { value: rep }, br: { value: o.br || 1 }, sh: { value: o.sh || 0 }, bo: { value: o.bo || 0 } },
       vertexShader: 'varying vec3 p;varying float v;void main(){p=position;v=uv.y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-      fragmentShader: 'uniform sampler2D t;uniform float rep,br,sh;varying vec3 p;varying float v;void main(){float a=atan(p.x,-p.z)/6.2831853*rep+.5+sh;float u=1.0-abs(mod(a,2.0)-1.0);vec4 c=textureGrad(t,vec2(u,v),vec2(dFdx(p.x)*.012,0.0),vec2(0.0,dFdy(v)));gl_FragColor=vec4(c.rgb*br,1.0-smoothstep(.80,1.0,v));\n#include <colorspace_fragment>\n}' });
+      fragmentShader: 'uniform sampler2D t;uniform float rep,br,sh,bo;varying vec3 p;varying float v;void main(){float a=atan(p.x,-p.z)/6.2831853*rep+.5+sh;float u=bo>.5?a:1.0-abs(mod(a,2.0)-1.0);vec4 c=textureGrad(t,vec2(u,v),vec2(dFdx(p.x)*.012,0.0),vec2(0.0,dFdy(v)));gl_FragColor=vec4(c.rgb*br,1.0-smoothstep(.80,1.0,v));\n#include <colorspace_fragment>\n}' });
     const q = new THREE.Mesh(new THREE.CylinderGeometry(R0, R0, h, 72, 1, true), m); q.position.set(0, h / 2 + (o.y || 0), MZ); q.scale.z = (R0 + MZ - 22) / R0; q.renderOrder = -5; // ovale : même recul qu'avant derrière la cage, terrain entier à l'intérieur
     g.add(q); return h;
   }
@@ -285,10 +286,11 @@ class World {
   }
 
   plage(g, C, r) {
-    this.wall(g, 1, { y: -1.2, r: 62, rep: 10 });
+    this.wall(g, 1, { y: -1.2, r: 62, rep: 11, bo: 1 });
     const leaf = new THREE.PlaneGeometry(.95, 4.2, 2, 7); { const p = leaf.attributes.position; for (let i = 0; i < p.count; i++) { const v = (p.getY(i) + 2.1) / 4.2, w = Math.sin(Math.min(1, v * 1.15 + .08) * Math.PI) * .95 + .05; p.setXYZ(i, p.getX(i) * w, .9 * v - 2.3 * v * v - Math.abs(p.getX(i)) * .35, v * 4); } leaf.computeVertexNormals(); }
-    const tr = [], pos = [[-38, 8, 10, 0], [38, 12, 11, 3], [-38, 34, 11, .4], [38, 38, 10, 2.8], [-38, 62, 10, .2], [38, 68, 11, 3.1]], lv = new THREE.InstancedMesh(leaf, new THREE.MeshLambertMaterial({ color: '#3b7d2c', side: THREE.DoubleSide }), pos.length * 11), o = new THREE.Object3D(); o.rotation.order = 'YXZ';
+    const hid = [], haut = [10, 11, 11, 10, 10, 11], tr = [], pos = [[-38, 8, 10, 0], [38, 12, 11, 3], [-38, 34, 11, .4], [38, 38, 10, 2.8], [-38, 62, 10, .2], [38, 68, 11, 3.1]], lv = new THREE.InstancedMesh(leaf, new THREE.MeshLambertMaterial({ color: '#3b7d2c', side: THREE.DoubleSide }), pos.length * 11), o = new THREE.Object3D(); o.rotation.order = 'YXZ';
     pos.forEach(([px, pz, h, ry], k) => { const cs = Math.cos(ry), sn = Math.sin(ry), P = new THREE.CatmullRomCurve3([[0, 0], [.4, h * .4], [1.5, h * .8], [2.4, h]].map(q => new THREE.Vector3(px + q[0] * cs, q[1], pz - q[0] * sn))); tr.push(new THREE.TubeGeometry(P, 10, .2, 7)); for (let i = 0; i < 11; i++) { o.position.set(px + 2.4 * cs, h, pz - 2.4 * sn); o.rotation.set(-.1 + r() * .3, i / 11 * 6.283 + r() * .3, 0); o.scale.setScalar(.95 + r() * .35); o.updateMatrix(); lv.setMatrixAt(k * 11 + i, o.matrix); } }); lv.castShadow = true; lv.computeBoundingSphere(); const tk = new THREE.Mesh(T.mergeGeo(tr), lam('#7d5a3a')); tk.castShadow = true; g.add(lv, tk);
+    this.tick.push((dt, t, cam) => { const c = cam.position, m = lv.instanceMatrix.array; let ch = 0; pos.forEach(([px, pz], k) => { const v = Math.hypot(px - c.x, pz - c.z) > 17 ? 1 : 0; if (hid[k] === v) return; hid[k] = v; ch = 1; for (let i = 0; i < 11; i++) m[(k * 11 + i) * 16 + 13] = v ? haut[k] : -60; }); if (ch) lv.instanceMatrix.needsUpdate = true; }); // une palme ne passe jamais devant la caméra
     this.edge(g, C, r, 56, 44);
   }
 
@@ -332,7 +334,7 @@ class World {
   update(dt, cam) {
     this.t += dt; this.camZ = cam.position.z; const U = this.crowdU; if (U) { U.t.value = this.t; U.h.value += (this.hype - U.h.value) * Math.min(1, dt * 5); }
     this.hype += (.22 - this.hype) * Math.min(1, dt * .45);
-    if (this.tick) for (const f of this.tick) f(dt, this.t);
+    if (this.tick) for (const f of this.tick) f(dt, this.t, cam);
     this.netStep(dt); this.sky.position.copy(cam.position); this.trail.m.uniforms.t.value = this.t;
     if (this.cOn > 0) {
       this.cOn -= dt; const o = this.co; if (this.cOn <= 0) this.conf.visible = false;

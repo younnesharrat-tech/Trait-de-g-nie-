@@ -6,7 +6,7 @@ from suivi import GO
 from PIL import Image,ImageDraw
 JS="""([cel,sd])=>{const A=TG.api,G=TG.G;go(TG.action(.4,sd,{v:3,kind:'place',hero:1,pk:TG.perks(A.save.car.at)}));const f=()=>A.tick(1/60);for(let i=0;i<50;i++)f();const s=G.sim,c=s.P[s.c];c.cel=cel;const o=TG.options(s).filter(o=>o.path.shot);let P=null;for(const q of o){const k=s.clone();k.strike(q.path);if(TG.runOut(k)==='goal'){P=q.path;break}}
  if(P){s.strike(P);G.pend={P};G.acted=true;let k=0;while(G.sim.phase!=='goal'&&k++<400)f()}if(G.sim.phase!=='goal'){s.last=s.c;s.b.x=1;s.b.y=1;s.b.z=-.5;s.prep=null;G.pend=null;s.score()}
- const R=[];for(const t of [.4,.9,1.4,1.9,2.4,2.95]){while(G.sim&&G.sim.phase==='goal'&&G.sim.pt<t)f();if(!G.sim)break;A.render();R.push(document.getElementById('cv').toDataURL('image/jpeg',.8))}return R}"""
+ const R=[];for(const t of [.4,.9,1.4,1.9,2.4,2.95]){let k=0;while(G.sim&&G.sim.phase==='goal'&&G.sim.pt<t&&!G.replay&&k++<400)f();if(!G.sim||G.replay)break;A.render();R.push(document.getElementById('cv').toDataURL('image/jpeg',.8))}return R}"""
 async def un(p,W,H,L):
     b,pg,logs=await boot(p,W,H,storage={'seen':{'av':1,'tuto':1}}); await pg.evaluate(GO); R=[(c,await pg.evaluate(JS,[c,11+i*7])) for c,i in L]; await b.close(); return R,[x[:300] for x in logs if x.startswith('ERR')]
 async def main():

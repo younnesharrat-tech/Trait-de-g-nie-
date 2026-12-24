@@ -10,6 +10,7 @@ JOUE="""()=>{const A=TG.api,G=TG.G;for(let t=0;t<4;t++){const s=G.sim;if(s.phase
 MONTRE="()=>{const A=TG.api,G=TG.G;let n=0;while(G.sim.phase!=='aim'&&n++<400)A.tick(1/60);for(n=0;n<45;n++)A.tick(1/60);A.render();const P=G.dem&&G.dem.s===G.sim&&G.dem.P;if(!P)return 'pas de démonstration';G.sim.strike(P);G.pend={P};G.acted=true;return [G.sim.P[G.sim.c].ax,G.L.kind,G.sim.S.dos]}"
 GB="()=>{const A=TG.api,cv=document.getElementById('cv');for(let i=0;i<80;i++)A.tick(1/60);A.render();const e=document.getElementById('gb'),r=e.getBoundingClientRect(),h=document.getElementById('hand');if(!e.classList.contains('on'))return 'pas de pastille';const o={pointerId:3,clientX:r.left+r.width/2,clientY:r.top+r.height/2,bubbles:true};cv.dispatchEvent(new PointerEvent('pointerdown',o));cv.dispatchEvent(new PointerEvent('pointerup',o));return [r.height,h.style.display,!!TG.G.sim.prep]}"
 async def main():
+    if len(sys.argv)==3 and int(sys.argv[1])<16: sys.argv[1:1]=['360','740'] # « tuto.py 1 5 » : seulement des leçons
     async with async_playwright() as p:
         w,h=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (360,740)
         b,pg,logs=await boot(p,w,h,storage={'seen':{'av':1,'tuto':0}}); ev=pg.evaluate; tag='u_' if w<h else 'up_'

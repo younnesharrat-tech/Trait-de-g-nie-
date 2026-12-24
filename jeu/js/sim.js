@@ -760,8 +760,18 @@ class Sim {
     }
   }
 
+  // Tir presque parallèle à la ligne (de l'aile, du corner) : le ballon ne passe pas « devant » lui, il va à sa rencontre au premier poteau et se couche dessus.
+  keeperLat(k, dt) {
+    const a = this.path, b = this.b; let j = 0, m = 1e9; for (let i = 0; i < N; i++) { if (Math.abs(a.X[i]) > GW + 1.2 && i < N - 1) continue; const d = hyp(a.X[i] - k.x, a.Z[i] - k.z); if (d < m) { m = d; j = i; } }
+    const rem = a.T[j] - this.ft, x = a.X[j] + this.off.x, z = Math.max(.35, a.Z[j]), y = a.Y[j] + this.off.y; k.wind = 0; k.y = Math.max(0, k.y - dt * 3); k.kt += dt;
+    if (!k.commit) { this.face(k, Math.atan2(b.x - k.x, b.z - k.z), dt, 9); if (this.ft > k.wait * .7) this.move(k, clamp(x, -GW + .3, GW - .3), z, k.fast * 1.25 + .6, dt); else this.move(k, k.x, k.z, 0, dt); if (rem < .24 && m < 1.7) { k.commit = true; k.ghost = false; k.d = 0; k.x0 = k.x; k.T = Math.max(.12, rem); k.kt = 0; k.guess = { x: k.x, y }; this.play(k, y > 1.75 ? 'jump' : 'catch', 0, y); k.vx = k.vz = 0; k.v = 0; } return; }
+    if (k.done || rem > 0) return; k.done = true; const d = hyp(b.x - k.x, b.z - k.z), hd = k.hand * (1 - .25 * a.pw); k.miss = d; if (b.y > 2.5) return;
+    if (d < .5 * hd) { this.held = true; return this.fail('arret', k.i); } if (d < 1.0 * hd) { this.ev('parry', { i: k.i }); S_reb(this); this.loose((Math.sign(b.x - k.x) || 1) * 3, 3, 7); }
+  }
+
   keeperShot(k, dt) {
     const a = this.path, b = this.b, o = this.off;
+    if (this.L.tac && !this.L.so && Math.abs(a.X[0] - a.ex) > a.Z[0] * 1.3) return this.keeperLat(k, dt);
     let j = N - 1; while (j > 0 && a.Z[j] < k.z) j--; // là où le ballon passera devant lui
     const rem = a.T[j] - this.ft, cx = a.X[j] + o.x, cy = clamp(a.Y[j] + o.y, .15, 3.4);
     if (!k.commit) {
@@ -973,7 +983,7 @@ class Sim {
     for (const p of this.P) {
       if (p.role === 'k') continue;
       p.y = Math.max(0, p.y - dt * 2);
-      if ((this.L.tac || this.L.kind === 'pen') && this.path && this.path.shot && p.anim !== 'fall' && (this.why === 'acote' || this.held || this.why === 'arret') && this.rate(p, dt)) continue;
+      if ((this.L.tac || this.L.kind === 'pen') && this.path && this.path.shot && p.anim !== 'fall' && (this.why === 'acote' || this.held || this.why === 'arret' || this.why === 'sortie') && this.rate(p, dt)) continue;
       if (this.L.tac && p.sl && this.why !== 'acote' && this.why !== 'horsjeu' && this.why !== 'faute' && p.anim !== 'fall') { // le jeu bascule : ils remontent, on se replace
         if (this.pt < (p.i === this.win ? .3 : .25)) this.move(p, p.x, p.z, 0, dt); else { if ((p.anim === 'slide' || p.anim === 'pique') && p.i === this.win) this.play(p, 'move'); this.move(p, p.x * .97, Math.min(LZ - 3, p.z + 8), p.i === this.win ? 6 : p.team ? 5.6 : 5.2, dt); this.faceMove(p, dt); }
         continue;

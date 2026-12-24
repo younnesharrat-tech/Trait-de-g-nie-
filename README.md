@@ -48,6 +48,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Mouvements** : foulée calculée pied par pied (marche, trot, sprint, reculons, pas de côté), vrais appels des attaquants, défenseurs qui suivent leur homme, démarrages et virages naturels, gardiens vivants, gestes différents pour la passe, la frappe placée et la frappe puissante.
 - **Animations** : raccord entre tous les gestes (plus de membre qui saute), 10 célébrations, coéquipiers qui viennent embrasser le buteur, réactions différentes après une occasion manquée.
 - **Caméra** : vues télé, épaule et tactique, zoom à deux doigts ; elle voyage avec le ballon sur les passes et les tirs, sans à-coup.
+- **Ralenti** : les beaux buts sont revus sous un ou deux angles (derrière le filet, au ras du sol, de côté, depuis le poteau) ; un toucher le passe, un réglage le coupe.
 - **Entre les occasions** : les deux équipes jouent au milieu du terrain, au lieu d'un stade vide.
 - **Prise en main** : tutoriel en 15 leçons (gestes, zoom, vues, coup franc, centre, talonnade, passe au gardien, penalty, vraie action), menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
 - **Têtes** : nouveau visage, d'après deux modèles CC-BY de Peter Charles (crédits dans `sources/tete/LISEZ-MOI.txt`).
