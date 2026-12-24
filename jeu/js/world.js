@@ -151,7 +151,9 @@ class World {
   }
   setBall(x, y, z, dt, cam, trailOn) {
     const b = this.ballM, dx = x - b.position.x, dz = z - b.position.z, d = Math.hypot(dx, dz);
-    if (d > 1e-4 && d < 4) { this.ax.set(dz / d, 0, -dx / d); this.q.setFromAxisAngle(this.ax, d / BR * .7); b.quaternion.premultiply(this.q); }
+    if (this.spin !== null && this.spin !== undefined && y > .3 && this.sdt > 0) { // en l'air : l'effet du pied, sans aucune rotation pour une flottante
+      const s = this.spin, k = Math.hypot(1.2, s) || 1; if (s === 0 || d < 1e-4) { /* flottante */ } else { this.ax.set(-dz / d * 1.2 / k, -s / k, dx / d * 1.2 / k); this.q.setFromAxisAngle(this.ax, this.sdt * (9 + Math.min(4, Math.abs(s)) * 5)); b.quaternion.premultiply(this.q); }
+    } else if (d > 1e-4 && d < 4) { this.ax.set(dz / d, 0, -dx / d); this.q.setFromAxisAngle(this.ax, d / BR * .7); b.quaternion.premultiply(this.q); }
     b.position.set(x, y + BR * .1, z); this.shade.position.set(x, .03, z); this.shade.scale.setScalar(clamp(1.25 - y * .12, .5, 1.25)); this.shade.material.opacity = clamp(.34 - y * .03, .1, .34);
     if (d > 4) this.tn = 0;
     const P = this.tp, n = 34;

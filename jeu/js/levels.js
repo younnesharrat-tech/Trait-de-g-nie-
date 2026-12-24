@@ -99,7 +99,7 @@ function endless(n, seed) { return action(1 - Math.exp(-n / 11), seed + n * 7919
 // h : difficulté de 0 à 1. o : { v stade, n rang, kinds (phases arrêtées et contres), pk qualités du joueur, hero, kind imposé }
 function action(h, seed, o) {
   const r = rng(seed), R = (a, b) => a + (b - a) * r(), n = o.n ?? 9, pk = o.pk, vk = pk ? pk.vis : 1;
-  const base = v => ({ v: o.v || 0, react: .23 - h * .09, dsp: 7.6 + h * 1.4, run: 5.8 + h, tight: 1.2, cover: 1, off: 1, k: { read: .36 + h * .09, dive: 4.05 + h * .85, reach: 2.12 + h * .36, trick: .8 - h * .4, fast: 2 + h * .5, wait: .20 - h * .07, hand: .95 + h * .1, slip: .6 - h * .25, fix: .3 + h * .3 }, pk, endless: true });
+  const base = v => ({ v: o.v || 0, react: .23 - h * .09, dsp: 7.6 + h * 1.4, run: 5.8 + h, tight: 1.2, cover: 1, off: 1, k: { read: .36 + h * .09, dive: 4.15 + h * 1.25, reach: 2.16 + h * .56, trick: .8 - h * .4, fast: 2 + h * .5, wait: .20 - h * .07, hand: .95 + h * .1, slip: .6 - h * .25, fix: .3 + h * .3 }, pk, endless: true });
   const u = r(); let kind = o.kind || (o.kinds ? (u < .10 ? 'cf' : u < .16 && o.pen ? 'pen' : u < .32 ? 'contre' : '') : '');
   if (kind === 'pen') { // le gardien n'attend pas toujours au même endroit : au centre, décalé, avancé ou collé à sa ligne
     const w = r(), sd = r() < .5 ? -1 : 1, kp = w < .4 ? [0, .5] : w < .62 ? [sd * R(.5, .95), .5] : w < .82 ? [R(-.3, .3), R(1.4, 2.3)] : [R(-.5, .5), .15], so = o.so ? 1 : 0;
@@ -134,6 +134,27 @@ function action(h, seed, o) {
   }
   return Object.assign(base(), { a: [[R(-4, 4), 20], [R(-7, 7), 12]], d: [[0, 14, 's']], slow: .1 * vk, hero: o.hero ? 0 : -1, label: 'Attaque placée' });
 }
+// Contre adverse : ils attaquent notre but et tu diriges notre gardien. Équipe 0 = eux, équipe 1 = nous.
+// h : force de l'adversaire, o : { v stade, gk force de notre gardien de 0 à 1 }. La scène est jouée à blanc : elle doit aller jusqu'à une vraie frappe.
+function contre(h, seed, o) {
+  const r = rng(seed), R = (a, b) => a + (b - a) * r(), g = o.gk ?? .5; let L = null;
+  for (let t = 0; t < 18; t++) {
+    const bx = R(-7, 7), bz = R(27, 33), nb = h < .75 && r() < .6 ? 3 : 2, me = bx < -2.5 ? -1 : bx > 2.5 ? 1 : 0, on = T.lineOf(bz) + .7, J = (q, x, z) => [clamp(q.x + R(-x, x), -22, 22), clamp(q.z + R(-z, z), 3.5, 58)];
+    const a = [[bx, bz, 0, { l: 2, u: me }]], d = [], xa = [], xd = [], out = nb === 3 ? [r() < .5 ? 0 : 3] : [0, 3];
+    [-1.5, -.5, .5, 1.5].forEach((u, i) => { const q = J(T.placeDef(1, u, bx, bz), .9, .5); if (out.includes(i)) xd.push([q[0], bz + R(2, 6), { l: 1, u }]); else d.push([q[0], q[1], 't', { l: 1, u }]); });
+    for (const u of [0, -1, 1]) { const q = J(T.placeAtt(3, u, bx, bz, on), 1, .4); a.push([q[0], u ? bz + R(-7, -1) : Math.max(q[1], on), 0, { l: 3, u }]); }
+    for (const u of [-.7, .3, 1.2]) xd.push([clamp(bx + u * 9, -20, 20), bz + R(4, 10), { l: 2, u }]);
+    for (const u of [-.8, .8]) xa.push([clamp(bx + u * 9, -20, 20), bz + R(5, 9), { l: 2, u }]);
+    const s = []; for (let i = 0; i < 3; i++) { const sd = r() < .5 ? -1 : 1, x = r() < .14 ? R(-1, 1) : sd * R(1.5, GW - .45), y = r() < .42 ? R(1.35, GH - .4) : R(.25, .8); s.push({ x, y, pw: clamp(R(.15, .55) + h * .35, 0, 1), c: r() < .45 ? R(.05, .12) * (r() < .5 ? -1 : 1) : 0, hint: r() < .72 ? x : -x }); }
+    L = { v: o.v || 0, h, a, d, xa, xd, tac: 1, cover: 1, hot: .3, react: .24, dsp: 7.2 - h * .5, run: 6, slow: 1, kind: 'def', hero: -1, label: 'Contre adverse', endless: true,
+      k: { reach: 3 + g * .5, dive: 8.4 + g * 1.4, wait: .1, hand: 1.24 + g * .3 - h * .22, slip: .5, fix: 1.3, fast: 2.8 },
+      ai: { v: 5.5 + h * .9, z: R(13.5, 19), w: .46 - h * .08, max: 4.4, to: r() < .55 ? 1 + Math.floor(r() * 3) : -1, zp: R(21, 27), s },
+      tip: 'Contre adverse ! Trace le plongeon de ton gardien quand ils frappent.' };
+    const q = new Sim(L); let n = 0, tir = 0; while (n++ < 620 && !tir && ['aim', 'fly', 'loose'].includes(q.phase)) { q.step(1 / 60); if (q.phase === 'fly' && q.path.shot) tir = q.t; }
+    if (!tir || tir < 1.5 || tir > 6 || Math.hypot(q.path.X[0], q.path.Z[0]) < 9) continue; while (n++ < 900 && q.phase === 'fly' && !q.P[q.k].done) q.step(1 / 60); if (q.P[q.k].done || q.phase === 'goal') { L.sol = 1; return L; }
+  }
+  return L;
+}
 // Penalty adverse : le tireur choisit son coin et son corps le trahit une fois sur deux et demie.
 function penDef(h, seed, o) {
   const r = rng(seed), s = r() < .5 ? -1 : 1, mid = r() < .12, hi = r() < .42, x = mid ? (r() - .5) * .8 : s * (GW - .45 - r() * 1.3), y = hi ? GH - .45 - r() * .5 : .3 + r() * .5;
@@ -161,5 +182,5 @@ const WHY = {
   perdu: ['Ballon perdu', 'La défense a récupéré le ballon.']
 };
 
-Object.assign(T, { VENUES, GOALS, TUTO, LEVELS, endless, action, penDef, RANKS, WHY });
+Object.assign(T, { VENUES, GOALS, TUTO, LEVELS, endless, action, penDef, contre, RANKS, WHY });
 })(typeof window !== 'undefined' ? window : globalThis);

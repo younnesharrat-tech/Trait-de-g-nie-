@@ -211,8 +211,8 @@ const goals = (r, a, b, h) => pois(r, clamp(1.28 * Math.exp((a - b) / 26) + (h ?
 const dayKey = C => C.day + (C.nt && C.nt.g ? C.nt.j * 40 : 0);
 function plan(C, m) { // déroulé d'un match : occasions du joueur, buts adverses, buts des coéquipiers
   const r = rng(C.seed + C.season * 1009 + dayKey(C) * 53 + 5), us = str(C, side(C, m)), op = str(C, m.opp), n = [2, 3, 3, 4, 4, 4, 5, 5, 6, 7][Math.floor(r() * 10)], mins = []; for (let i = 0; i < n; i++) mins.push(Math.round(6 + (i + .15 + r() * .7) * 82 / n));
-  // Tous les buts se jouent dans les occasions (2 à 7 par match) : on marque, ou on risque un contre si on la perd (ct).
-  const ev = [], pc = clamp(.42 * Math.exp((op - us) / 24) + (m.home ? -.04 : .04), .14, .72), ct = mins.map(() => r() < pc); const free = () => { let q; do q = 3 + Math.floor(r() * 86); while (mins.some(z => Math.abs(z - q) < 2) || ev.some(z => z.m === q)); return q; };
+  // Tous les buts se jouent dans les occasions (2 à 7 par match) : on marque, ou on risque un contre si on la perd (ct) : il se joue, notre gardien plonge au doigt.
+  const ev = [], pc = clamp(.42 * Math.exp((op - us) / 24) + (m.home ? -.04 : .04), .14, .72), ct = mins.map(() => r() < Math.min(.85, pc * 1.6)); const free = () => { let q; do q = 3 + Math.floor(r() * 86); while (mins.some(z => Math.abs(z - q) < 2) || ev.some(z => z.m === q)); return q; };
   const so = squadOf(club(C, m.opp)), su = squadOf(club(C, side(C, m)));
   const tx = ['Frappe de {} au-dessus', 'Corner bien repoussé', '{} touche le poteau', 'Belle parade du gardien', 'Carton jaune pour {}', 'Le pressing est intense', '{} manque le cadre', 'Le public pousse']; for (let i = 0; i < 4; i++) ev.push({ m: free(), k: 'txt', n: tx[Math.floor(r() * tx.length)].replace('{}', (r() < .5 ? so : su)[1 + Math.floor(r() * 7)].n) });
   mins.forEach((q, i) => ev.push({ m: q, k: 'act', i })); if (m.t !== 'L' && r() < .24) ev.push({ m: free(), k: 'pdef' }); // jamais de penalty en championnat
@@ -245,5 +245,7 @@ function finish(C, name) {
 }
 function sign(C, id) { C.club = id; C.season++; C.age = age(C) + 1; start(C); }
 
-Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, squadOf, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
+// Tenue de notre gardien : différente des deux équipes et de l'autre gardien
+const gkKit = k => { const g = ['#ff7a1a', '#f2c230', '#8d5bd6', '#e66a9c', '#35b6c9'].map(a => [a, Math.min(cdist(a, k.us.shirt), cdist(a, k.them.shirt), cdist(a, k.gk.shirt))]).sort((a, b) => b[1] - a[1])[0][0]; return Object.assign({}, k.gk, { shirt: g, socks: g, crest: k.us.crest, sp: k.us.sp }); };
+Object.assign(T, { gkKit, NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, squadOf, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
 })(typeof window !== 'undefined' ? window : globalThis);
