@@ -192,7 +192,10 @@ function preview() {
     const p = s.P[d.i]; if (!d.pts.length) return; const pts = trim(d.pts, p.x, p.z, 36); if (pts.length < d.pts.length) d.pts = pts; if (!pts.length) return;
     const q = T.smooth(T.resample([{ x: p.x, z: p.z }].concat(pts), 24), 3); d.len = T.plen(q); q.forEach((o, i) => { flat[i * 3] = o.x; flat[i * 3 + 1] = .1; flat[i * 3 + 2] = o.z; }); runL.set(flat, 24, cam.position); return;
   }
-  let pts = d.pts; const goal = d.goal; if (!pts.length && !goal) return;
+  let pts = d.pts, goal = d.goal; if (!pts.length && !goal) return;
+  // trait lâché juste devant la cage, sans coéquipier à cet endroit : c'est une frappe
+  if (!goal && pts.length > 1) { const e = pts[pts.length - 1], a = pts[Math.max(0, pts.length - 4)], dz = e.z - a.z; if (e.z < 5 && dz < -.2) { const x = e.x + (e.x - a.x) / dz * -e.z; if (Math.abs(x) < GW + .8 && !s.P.some(p => p.team === 0 && p.i !== s.c && hyp(p.x - e.x, p.z - e.z) < 3)) goal = { x, y: .6 }; } }
+  if (goal) goal = T.viser(goal);
   // vitesse du doigt, en hauteurs d'écran par seconde : trait vif = frappe puissante
   // passe : l'arrivée du trait s'aimante un peu vers le coéquipier visé
   if (G.L.endless && !goal && pts.length > 1) { const e = pts[pts.length - 1]; let m = null, md = 2.6; for (const p of s.P) if (p.team === 0 && p.i !== s.c && !p.run) { const q = hyp(p.x - e.x, p.z - e.z); if (q < md) { md = q; m = p; } } if (m) { pts = pts.slice(); pts[pts.length - 1] = { x: lerp(e.x, m.x, .65), z: lerp(e.z, m.z, .65) }; } }

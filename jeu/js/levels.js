@@ -100,11 +100,11 @@ function endless(n, seed) { return action(1 - Math.exp(-n / 11), seed + n * 7919
 function action(h, seed, o) {
   const r = rng(seed), R = (a, b) => a + (b - a) * r(), n = o.n ?? 9, pk = o.pk, vk = pk ? pk.vis : 1;
   const far = (o, x, z, m) => o.every(q => Math.hypot(q[0] - x, q[1] - z) > m);
-  const base = v => ({ v: o.v || 0, react: .20 - h * .08, dsp: 7.6 + h * 1.4, run: 5.8 + h, tight: 1.2, cover: 1, off: 1, k: { read: .42 + h * .10, dive: 4.8 + h * 1.2, reach: 2.4 + h * .6, trick: .55 - h * .4, fast: 2.5 + h * .7, wait: .15 - h * .07, hand: 1.06 + h * .08, slip: .36 - h * .2, fix: .45 + h * .4 }, pk, endless: true });
+  const base = v => ({ v: o.v || 0, react: .20 - h * .08, dsp: 7.6 + h * 1.4, run: 5.8 + h, tight: 1.2, cover: 1, off: 1, k: { read: .36 + h * .09, dive: 4.2 + h * 1.1, reach: 2.15 + h * .5, trick: .8 - h * .4, fast: 2 + h * .5, wait: .20 - h * .07, hand: .95 + h * .1, slip: .6 - h * .25, fix: .3 + h * .3 }, pk, endless: true });
   const u = r(); let kind = o.kind || (o.kinds ? (u < .10 ? 'cf' : u < .16 && o.pen ? 'pen' : u < .32 ? 'contre' : '') : '');
   if (kind === 'pen') { // le gardien n'attend pas toujours au même endroit : au centre, décalé, avancé ou collé à sa ligne
     const w = r(), sd = r() < .5 ? -1 : 1, kp = w < .4 ? [0, .5] : w < .62 ? [sd * R(.5, .95), .5] : w < .82 ? [R(-.3, .3), R(1.4, 2.3)] : [R(-.5, .5), .15], so = o.so ? 1 : 0;
-    return Object.assign(base(), { a: so ? [[0, 10.6]] : [[0, 10.6], [-5.5, 17.6], [6, 17.8]], d: so ? [] : [[-2.4, 17.4, 's'], [3.2, 17.4, 's'], [-8, 17.2, 's']], slow: 0, kind, kp, so, label: 'Penalty', hero: 0, k: { read: .54 + h * .06, dive: 11 + h * 2, reach: 4.4 + h * .5, trick: .45, wait: .08, fast: 3, hand: 1.1 + h * .1, slip: .5 - h * .2 } });
+    return Object.assign(base(), { a: so ? [[0, 10.6]] : [[0, 10.6], [-5.5, 17.6], [6, 17.8]], d: so ? [] : [[-2.4, 17.4, 's'], [3.2, 17.4, 's'], [-8, 17.2, 's']], slow: 0, kind, kp, so, label: 'Penalty', hero: 0, k: { read: .56 + h * .02, dive: 13 + h, reach: 5 + h * .15, trick: .45, wait: .08, fast: 3, hand: 1.1 + h * .1, slip: .5 - h * .2 } });
   }
   for (let t = 0; t < 14; t++) {
     const ease = t > 9 ? .5 : 1, ct = kind === 'contre', loin = !kind && n > 1 && t < 10 && r() < .34; let a, d = [];

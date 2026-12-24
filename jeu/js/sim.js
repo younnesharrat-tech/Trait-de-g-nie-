@@ -75,7 +75,7 @@ function makePath(o) {
   const len = plen(P), cur = P.cur;
   if (len < 1.5) return null;
   const y0 = Math.max(BR, o.y || BR), pw = o.pw ?? .5;
-  const v0 = shot ? (o.volley ? SPD.volley : o.high ? SPD.loft : SPD.shot) * (o.k || 1) * (1 - 1.1 * cur) * (.84 + .40 * pw) : o.high ? SPD.lob : SPD.ground * (.93 + .22 * pw) * (o.k || 1);
+  const v0 = shot ? (o.volley ? SPD.volley : o.high ? SPD.loft : SPD.shot) * (o.k || 1) * (1 - .8 * cur) * (1 + .34 * pw) : o.high ? SPD.lob : SPD.ground * (.93 + .22 * pw) * (o.k || 1);
   const T = [0], X = [], Y = [], Z = [];
   let peak = o.high ? (shot ? clamp(len * .13, 1.6, 3.6) : clamp(len * .22, 2.6, 6)) : (shot ? .2 + len * .012 : 0);
   if (o.over) for (const u of o.over) { // assez haut pour passer au-dessus des joueurs traversés par le trait
@@ -113,6 +113,11 @@ function geste(s, o) {
   const P = makePath(q); if (!P || pw > .6 || (o.goal && o.volley)) return P;
   const c = s.crosses(P); if (!c.length) return P;
   q.high = true; q.over = c; q.flot = false; return makePath(q) || P;
+}
+// Aide à la visée : un trait qui finit juste à côté du poteau ou de la barre est ramené dans la cage. Au-delà, c'est raté.
+function viser(g) {
+  const pull = (v, m, w) => v <= m ? v : v < m + w ? m : v - w * .5, a = Math.abs(g.x);
+  return { x: Math.sign(g.x) * pull(a, GW - .45, 1.5), y: pull(g.y, GH - .4, 1.1) };
 }
 // Au moins trois changements de côté bien marqués autour de la ligne droite.
 function tremble(P) {
@@ -456,7 +461,7 @@ class Sim {
         } else { const m = clamp(b.z - 2, 2, p.hz), s = clamp(b.x * .55, -5, 5); this.move(p, p.x + clamp(s - p.x, -1.5, 1.5), Math.min(p.z, m), this.L.dsp * .75, dt); } // sur un tir, il se replie
         if (p.v > 1.5) this.faceMove(p, dt); else this.faceBall(p, dt);
       } else { this.move(p, p.x, p.z, 0, dt); this.faceBall(p, dt); }
-      if (!p.nut && !(p.stun > 0) && d < .85 && b.y < 2.05) {
+      if (!p.nut && !(p.stun > 0) && d < (a.shot && this.L.cover ? .6 : .85) && b.y < 2.05) {
         const vl = hyp(this.bv.x, this.bv.z) || 1;
         const perp = Math.abs((p.x - b.x) * this.bv.z - (p.z - b.z) * this.bv.x) / vl;
         if (b.y < .5 && perp < .27 && p.v < .9) { p.nut = true; S.nut++; this.ev('nut', { i: p.i }); }
@@ -723,5 +728,5 @@ function solve(sim, opt) {
   return R;
 }
 
-root.TG = Object.assign(root.TG || {}, { geste, nomGeste, options, runOut, Sim, stride, makePath, pathAt, solve, rng, clamp, lerp, hyp, resample, smooth, plen, GW, GH, BR, FX, N });
+root.TG = Object.assign(root.TG || {}, { geste, viser, nomGeste, options, runOut, Sim, stride, makePath, pathAt, solve, rng, clamp, lerp, hyp, resample, smooth, plen, GW, GH, BR, FX, N });
 })(typeof window !== 'undefined' ? window : globalThis);
