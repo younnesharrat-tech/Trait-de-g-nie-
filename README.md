@@ -42,7 +42,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 
 - **Carrière** : clubs inspirés des vrais (Royal Madrid, Paris Club, Olympus Massilia…), 32 championnats dont 3 proposés selon la nationalité, Europe obligatoire à 21 ans, Coupes d’Europe 1, 2 et 3, espoirs, tournoi continental et Coupe du monde avec tirage au sort animé.
 - **Jeu** : tout se fait au trait (placée, puissante, enroulée, flottante, par-dessus). Frappes à vitesse réelle, gardien refait, plus de jauge, VAR coupée pour le moment, défenseurs plus rapides en match.
-- **Matchs** : 4 occasions, tous les buts s'y jouent ; gardien qui se replace pendant la visée, sans aperçu de la cage ; défenseurs encore plus rapides.
+- **Matchs** : onze contre onze, 2 à 7 occasions, hors-jeu, longues actions, jeu qui continue sur ballon repoussé, penaltys à tirer et à défendre (hors championnat), cage et ballon plus proches des vraies tailles, défense en bloc.
 - **Prise en main** : tutoriel en 6 leçons, menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
 - **Têtes** : nouveau visage, d'après deux modèles CC-BY de Peter Charles (crédits dans `sources/tete/LISEZ-MOI.txt`).
 

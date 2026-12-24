@@ -143,19 +143,19 @@ class World {
       }
       g.putImageData(im, 0, 0); this.ballM.material.map.needsUpdate = true;
     };
-    this.ballM = new THREE.Mesh(new THREE.SphereGeometry(BR * 1.18, 28, 18), new THREE.MeshStandardMaterial({ map: tex(c), roughness: .4 })); this.ballM.castShadow = true; this.scene.add(this.ballM);
+    this.ballM = new THREE.Mesh(new THREE.SphereGeometry(BR * 1.1, 24, 16), new THREE.MeshStandardMaterial({ map: tex(c), roughness: .4 })); this.ballM.castShadow = true; this.scene.add(this.ballM);
     this.ballImg('#ffffff', '#171412', '#d8341a');
-    this.trail = new Ribbon(this.scene, { max: 34, w: .34, order: 4, solid: 1 }); this.tp = new Float32Array(34 * 3); this.tn = 0;
-    this.shade = new THREE.Mesh(new THREE.CircleGeometry(.34, 20), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .3, depthWrite: false })); this.shade.rotation.x = -Math.PI / 2; this.shade.renderOrder = 1; this.scene.add(this.shade);
+    this.trail = new Ribbon(this.scene, { max: 34, w: .2, order: 4, solid: 1 }); this.tp = new Float32Array(34 * 3); this.tn = 0;
+    this.shade = new THREE.Mesh(new THREE.CircleGeometry(.24, 20), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .3, depthWrite: false })); this.shade.rotation.x = -Math.PI / 2; this.shade.renderOrder = 1; this.scene.add(this.shade);
     this.q = new THREE.Quaternion(); this.ax = new THREE.Vector3();
   }
   setBall(x, y, z, dt, cam, trailOn) {
     const b = this.ballM, dx = x - b.position.x, dz = z - b.position.z, d = Math.hypot(dx, dz);
-    if (d > 1e-4 && d < 4) { this.ax.set(dz / d, 0, -dx / d); this.q.setFromAxisAngle(this.ax, d / BR * .8); b.quaternion.premultiply(this.q); }
-    b.position.set(x, y + BR * .18, z); this.shade.position.set(x, .03, z); this.shade.scale.setScalar(clamp(1.25 - y * .12, .5, 1.25)); this.shade.material.opacity = clamp(.34 - y * .03, .1, .34);
+    if (d > 1e-4 && d < 4) { this.ax.set(dz / d, 0, -dx / d); this.q.setFromAxisAngle(this.ax, d / BR * .7); b.quaternion.premultiply(this.q); }
+    b.position.set(x, y + BR * .1, z); this.shade.position.set(x, .03, z); this.shade.scale.setScalar(clamp(1.25 - y * .12, .5, 1.25)); this.shade.material.opacity = clamp(.34 - y * .03, .1, .34);
     if (d > 4) this.tn = 0;
     const P = this.tp, n = 34;
-    if (trailOn && d > .02) { if (this.tn < n) this.tn++; P.copyWithin(3, 0, (n - 1) * 3); P[0] = x; P[1] = y + BR * .18; P[2] = z; } else if (this.tn > 0 && dt > 0) this.tn = Math.max(0, this.tn - 1);
+    if (trailOn && d > .02) { if (this.tn < n) this.tn++; P.copyWithin(3, 0, (n - 1) * 3); P[0] = x; P[1] = y + BR * .1; P[2] = z; } else if (this.tn > 0 && dt > 0) this.tn = Math.max(0, this.tn - 1);
     if (this.tn > 2) this.trail.set(P, this.tn, cam, u => (1 - u) * .8, u => 1.15 - u * .9); else this.trail.hide();
   }
 
@@ -163,10 +163,10 @@ class World {
   marks() {
     const ring = (inner) => { const [c, g] = canvas(128, 128); g.strokeStyle = '#fff'; g.lineWidth = 9; g.beginPath(); g.arc(64, 64, 56, 0, 7); g.stroke(); if (inner) { g.globalAlpha = .28; g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 64, 54, 0, 7); g.fill(); } return tex(c); };
     const pg = new THREE.PlaneGeometry(2, 2); pg.rotateX(-Math.PI / 2);
-    const im = (t, col, op) => { const m = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ map: t, color: col, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }), 12); m.renderOrder = 1; m.frustumCulled = false; m.count = 0; this.scene.add(m); return m; };
+    const im = (t, col, op) => { const m = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ map: t, color: col, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }), 24); m.renderOrder = 1; m.frustumCulled = false; m.count = 0; this.scene.add(m); return m; };
     this.mMate = im(ring(1), '#ffffff', .9); this.mDef = im(ring(1), '#ff2d12', .62); this.mGhost = im(ring(1), '#ffffff', .95); this.mx = new THREE.Matrix4();
   }
-  putMarks(m, list) { m.count = Math.min(12, list.length); for (let i = 0; i < m.count; i++) { const p = list[i]; this.mx.makeScale(p.r, 1, p.r).setPosition(p.x, .035, p.z); m.setMatrixAt(i, this.mx); } m.instanceMatrix.needsUpdate = true; }
+  putMarks(m, list) { m.count = Math.min(24, list.length); for (let i = 0; i < m.count; i++) { const p = list[i]; this.mx.makeScale(p.r, 1, p.r).setPosition(p.x, .035, p.z); m.setMatrixAt(i, this.mx); } m.instanceMatrix.needsUpdate = true; }
 
   /* ---------- Confettis, poussière ---------- */
   fx() {

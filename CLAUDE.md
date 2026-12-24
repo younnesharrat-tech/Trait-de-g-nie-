@@ -56,12 +56,16 @@ Refaire le corps : `python3 outils/modele/build.py` puis toujours `python3 outil
 - Le type de frappe se lit dans le trait (`geste()` dans `sim.js`) : sur un défenseur = ballon levé, doigt vif (`pw` > .6) = puissant et au sol, courbe = enroulé, trait tremblé = flottante. Pas de bouton Lobé, pas de jauge ni de limite d'encre : ne pas les remettre.
 - Le vol d'un tir se joue presque à vitesse réelle (`ts` dans `stepPlay`) ; ralenti seulement quand le doigt donne de l'effet.
 - Pas d'aperçu de la cage pendant la visée : ne pas le remettre. Le gardien bouge en temps réel pendant qu'on vise (`keeperLive`), même quand le temps du jeu est arrêté.
-- Un match = 4 occasions, et tous les buts s'y jouent : le joueur marque, ou l'adversaire peut marquer en contre sur une occasion perdue (`ct`, décidé dans `plan`). Pas de but simulé ailleurs.
+- Un match = 2 à 7 occasions (au hasard), et tous les buts s'y jouent : le joueur marque, ou l'adversaire peut marquer en contre sur une occasion perdue (`ct`, décidé dans `plan`). Pas de but simulé ailleurs.
+- Aucun penalty en championnat. En coupe, Europe et sélection : penalty pour nous (`kind: 'pen'`, gardien placé différemment selon `kp`) ou contre nous (`penDef`, on trace le plongeon : `defend` dans `sim.js`, `dive` dans `game.js`). Tirs au but : on tire puis on défend. `so: 1` = pas de rebond.
+- Onze contre onze dans les actions générées : `a`/`d` = joueurs qui comptent, `xa`/`xd` = le reste (`bg`), derrière le ballon, non affichés hors champ. Les 25 niveaux gardent leurs effectifs. Une attaque sur trois environ part de loin (`loin`).
+- Hors-jeu (`off: 1`, `offLine`) seulement dans les actions générées. Ballon contré ou repoussé : le jeu continue si un coéquipier le récupère.
+- Cage 7,8 × 2,6 m (`GW`, `GH`), rayon du ballon `BR` .15. `Sim.clone` partage les trajets : ne jamais les modifier sur place.
 - Menus : accueil = Carrière, Mon joueur, Entraînement (niveaux, sans fin, défi, gestes, vestiaire), Tutoriel, Réglages. Les points se placent dans l'éditeur (onglet Qualités) ; la pastille rouge `badge()` y mène. Le championnat est dans Compétitions.
 - Tutoriel : `TUTO` dans `levels.js`, `startTuto` dans `game.js`, proposé au premier match (`save.seen.tuto`).
 - Gardien : il part juste à temps et ses mains arrivent sur le ballon à `k.T` (`keeperShot`, `keeperBody`). Vérifier avec `film.py` qu'il plonge du bon côté.
 - Le ballon ne prend qu'une courbe, limitée par `arc()` dans `sim.js`. Gardien : `read`, `dive`, `reach`, `fast`, `hand`, `slip` (erreur), `fix` (correction en vol).
-- `node tests/difficulte.js 30 1.5` (1.5 = secondes de visée) donne la part de tirs qui rentrent. Repère en Division 2 : 20 à 25 % dans les coins, moins de 5 % ailleurs, environ 35 % sur penalty.
+- `node tests/difficulte.js 30 1.5` (1.5 = secondes de visée) donne la part de tirs qui rentrent. Repère en Division 2 : environ 20 % dans les coins, moins de 5 % ailleurs. Penalty : côté libre et coin, presque toujours but ; coin au hasard, environ une fois sur deux.
 
 ## Tests
 
@@ -74,7 +78,7 @@ python3 match.py                          # match de club complet
 python3 niveaux.py                        # les 25 niveaux ; `niveaux.py 1 7` pour en lancer des morceaux en parallèle
 ```
 
-Autres : `menus.py`, `tuto.py` (tutoriel, points à placer), `tournois.py` (championnats, tirages, départs imposés, ancienne partie), `var_editeur.py`, `tirs_au_but.py`, `gros_plans.py`, `parcours_reglages.py`, `stades_au_sol.py`, `blasons.py`, `palier_bas.py` (qualité « Fluide »), `visages.py` (planche de têtes), `film.py` (tirs filmés image par image, à regarder après tout changement de jeu), `geste.py` (vitesse du doigt), `difficulte.js`, `saison.js`. Chaque test écrit des captures PNG dans `tests/` : les regarder, pas seulement lire la sortie. Rendu logiciel : lent, les images par seconde n'y veulent rien dire.
+Autres : `menus.py`, `tuto.py` (tutoriel, points à placer), `onze.py` (actions à onze, hors-jeu, penaltys), `tournois.py` (championnats, tirages, départs imposés, ancienne partie), `var_editeur.py`, `tirs_au_but.py`, `gros_plans.py`, `parcours_reglages.py`, `stades_au_sol.py`, `blasons.py`, `palier_bas.py` (qualité « Fluide »), `visages.py` (planche de têtes), `film.py` (tirs filmés image par image, à regarder après tout changement de jeu), `geste.py` (vitesse du doigt), `difficulte.js`, `saison.js`. Chaque test écrit des captures PNG dans `tests/` : les regarder, pas seulement lire la sortie. Rendu logiciel : lent, les images par seconde n'y veulent rien dire.
 
 ## Mettre en ligne
 

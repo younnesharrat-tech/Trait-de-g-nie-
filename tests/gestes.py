@@ -13,6 +13,6 @@ AUTO="""(lv)=>{const A=TG.api,G=TG.G;if(lv>=0)A.startLevel(lv);const D=1/30;cons
   s.kick(ok.path);G.acted=true;if(!ok.path.shot)G.cam={p:G.cp.clone(),l:G.cl.clone()};log.push(ok.k);let g=0;while((s.phase==='fly'||s.phase==='loose')&&g++<400)A.tick(D);run(12)}
  return [G.sim.phase,G.sim.why,log.join('>'),G.used|0,G.n]}"""
 DRV="""()=>{const A=TG.api,G=TG.G,s=G.sim;const tick=n=>{for(let i=0;i<n;i++)A.tick(1/30)};window.__n=(window.__n||0)+1;
- if(G.scr==='hud'&&s&&!G.fly&&s.phase==='aim'&&!G.rew&&G.playT>1.6&&G.settle<=0){const os=TG.options(s);let ok=null;for(const o of os){const c=s.clone();c.kick(o.path);const ph=TG.runOut(c);if(ph==='goal'){ok=o;break}if(ph==='aim'&&o.k==='passe'&&!ok){const q=TG.solve(c,{depth:2,first:true,max:120});if(q.wins)ok=o}}
+ if(G.scr==='hud'&&s&&!G.fly&&s.phase==='aim'&&!G.rew&&G.playT>1.6&&G.settle<=0){if(G.L.kind==='pdef'){s.defend(Math.random()<.5?-2.9:2.9,Math.random()<.5?.5:2);G.acted=true;tick(2);return 'défend '+s.phase}const os=TG.options(s);let ok=null;for(const o of os){const c=s.clone();c.kick(o.path);const ph=TG.runOut(c);if(ph==='goal'){ok=o;break}if(ph==='aim'&&o.k==='passe'&&!ok){const q=TG.solve(c,{depth:2,first:true,max:120});if(q.wins)ok=o}}
   if(window.__bad){ok=os[0];window.__bad=0}if(!ok)ok=os[Math.floor(os.length/2)];s.kick(ok.path);G.acted=true;if(!ok.path.shot)G.cam={p:G.cp.clone(),l:G.cl.clone()};tick(2);return 'kick '+ok.k}
  tick(4);A.render();return G.scr+' '+(s?s.phase:'-')+' '+(G.match?G.match.us+'-'+G.match.them+' '+G.match.min:'')+(G.fly?' fly':'')}"""

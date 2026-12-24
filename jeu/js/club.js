@@ -118,7 +118,7 @@ const flagSvg = c => `<svg class="fl" viewBox="0 0 60 40" aria-hidden="true">${f
 function squadOf(c) { const r = rng(7001 + c.id * 131), N = (c.nm !== undefined ? NOMS[c.nm] : 'Diallo,Moreau,Benali,Lopes,Koné,Garnier,Traoré,Petit,Haddad,Silva,Roche,Mendy,Faure,Cissé,Lambert,Aït Omar,Perrin,Sow,Costa,Renaud,Belkacem,Marchal,Camara,Girard,Nkosi,Blanc,Ouali,Fernandes,Leroux,Baldé,Rossi,Guérin,Touré,Novak,Bouchard,Sané,Vidal,Meyer,Okoye,Da Costa,Lemaire,Zidi,Hansen,Pires,Bakri,Colin').split(','), k = [1, 7, 9, 11, 8, 6, 14, 20, 4, 5, 3, 2], o = []; const u = new Set(); for (let i = 0; i < 12; i++) { let n; do n = N[Math.floor(r() * N.length)]; while (u.has(n)); u.add(n); o.push({ n, k: k[i], s: Math.floor(r() * 1e6) }); } return o; }
 
 /* ---------- Joueur : qualités ---------- */
-const ATTR = [['tir', 'Frappe', 'Tirs plus rapides'], ['eff', 'Effet', 'Le ballon tourne plus en vol'], ['vis', 'Vision', 'Plus de temps pour dessiner'], ['vit', 'Vitesse', 'Appels et courses plus rapides'], ['enc', 'Passe', 'Passes plus rapides']];
+const ATTR = [['tir', 'Frappe', 'Tirs plus rapides'], ['eff', 'Effet', 'Le ballon tourne plus en vol'], ['vis', 'Vision', 'Le temps ralentit plus quand tu traces'], ['vit', 'Vitesse', 'Appels et courses plus rapides'], ['enc', 'Passe', 'Passes plus rapides']];
 const ovr = a => Math.round(48 + ATTR.reduce((s, k) => s + (a[k[0]] | 0), 0) * .94);
 const perks = a => ({ tir: .92 + .02 * a.tir, eff: 1.1 + .1 * a.eff, effv: 3.2 + .15 * a.eff, vis: 1.3 - .075 * a.vis, vit: .94 + .015 * a.vit, enc: .94 + .02 * a.enc });
 
@@ -210,12 +210,13 @@ function next(C) {
 const goals = (r, a, b, h) => pois(r, clamp(1.28 * Math.exp((a - b) / 26) + (h ? .18 : 0), .15, 4.5));
 const dayKey = C => C.day + (C.nt && C.nt.g ? C.nt.j * 40 : 0);
 function plan(C, m) { // déroulé d'un match : occasions du joueur, buts adverses, buts des coéquipiers
-  const r = rng(C.seed + C.season * 1009 + dayKey(C) * 53 + 5), us = str(C, side(C, m)), op = str(C, m.opp), n = 4, mins = []; for (let i = 0; i < n; i++) mins.push(Math.round(6 + (i + .15 + r() * .7) * 82 / n));
-  // Tous les buts se jouent dans les 4 occasions : on marque, ou on risque un contre si on la perd (ct).
+  const r = rng(C.seed + C.season * 1009 + dayKey(C) * 53 + 5), us = str(C, side(C, m)), op = str(C, m.opp), n = [2, 3, 3, 4, 4, 4, 5, 5, 6, 7][Math.floor(r() * 10)], mins = []; for (let i = 0; i < n; i++) mins.push(Math.round(6 + (i + .15 + r() * .7) * 82 / n));
+  // Tous les buts se jouent dans les occasions (2 à 7 par match) : on marque, ou on risque un contre si on la perd (ct).
   const ev = [], pc = clamp(.42 * Math.exp((op - us) / 24) + (m.home ? -.04 : .04), .14, .72), ct = mins.map(() => r() < pc); const free = () => { let q; do q = 3 + Math.floor(r() * 86); while (mins.some(z => Math.abs(z - q) < 2) || ev.some(z => z.m === q)); return q; };
   const so = squadOf(club(C, m.opp)), su = squadOf(club(C, side(C, m)));
   const tx = ['Frappe de {} au-dessus', 'Corner bien repoussé', '{} touche le poteau', 'Belle parade du gardien', 'Carton jaune pour {}', 'Le pressing est intense', '{} manque le cadre', 'Le public pousse']; for (let i = 0; i < 4; i++) ev.push({ m: free(), k: 'txt', n: tx[Math.floor(r() * tx.length)].replace('{}', (r() < .5 ? so : su)[1 + Math.floor(r() * 7)].n) });
-  mins.forEach((q, i) => ev.push({ m: q, k: 'act', i })); ev.sort((a, b) => a.m - b.m); const base = clamp((op - 38) / 62, .04, .96); return { ev, n, ct, h: mins.map((_, i) => clamp(base + (i - 1.5) * .03 + (r() - .5) * .1, .03, .97)), seed: Math.floor(r() * 1e8) };
+  mins.forEach((q, i) => ev.push({ m: q, k: 'act', i })); if (m.t !== 'L' && r() < .24) ev.push({ m: free(), k: 'pdef' }); // jamais de penalty en championnat
+  ev.sort((a, b) => a.m - b.m); const base = clamp((op - 38) / 62, .04, .96); return { ev, n, ct, h: mins.map((_, i) => clamp(base + (i / (n - 1) - .5) * .09 + (r() - .5) * .1, .03, .97)), seed: Math.floor(r() * 1e8) };
 }
 function rate(x) { return clamp(5.4 + x.g * 1.05 + x.a * .75 + (x.o || 0) * .5 + Math.min(1.2, x.style * .16) - x.miss * .32 + (x.us > x.them ? .5 : x.us < x.them ? -.35 : 0), 3, 10); }
 function add(t, a, b) { t.p++; t.gf += a; t.ga += b; if (a > b) { t.w++; t.pts += 3; } else if (a === b) { t.d++; t.pts++; } else t.l++; }

@@ -254,17 +254,17 @@ function look(r, gk) { const s = r(), sk = Math.floor(r() * SKINS.length), dark 
 
 class Squad {
   constructor(scene) { this.group = new THREE.Group(); scene.add(this.group); this.h = []; this.n = 0; this.t = 0; this.lodD = 13; this.sh = this.blobs(scene); this.env = null; }
-  blobs(scene) { const c = cvs(64, 64), g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 2, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.85)'); r.addColorStop(.5, 'rgba(0,0,0,.42)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); const pg = new THREE.PlaneGeometry(1, 1); pg.rotateX(-Math.PI / 2); const m = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: .55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 }), 40); m.frustumCulled = false; m.renderOrder = 1; m.count = 0; scene.add(m); this.bm = new THREE.Matrix4(); return m; }
+  blobs(scene) { const c = cvs(64, 64), g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 2, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.85)'); r.addColorStop(.5, 'rgba(0,0,0,.42)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); const pg = new THREE.PlaneGeometry(1, 1); pg.rotateX(-Math.PI / 2); const m = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: .55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 }), 72); m.frustumCulled = false; m.renderOrder = 1; m.count = 0; scene.add(m); this.bm = new THREE.Matrix4(); return m; }
   // o : { hero, av, names, looks }
   setup(P, kits, seed, o) {
-    o = o || {}; const r = T.rng(seed || 7), nums = [10, 7, 9, 11, 8, 6, 14, 20], dn = [4, 5, 3, 2, 6, 8, 15, 21]; let a = 0, d = 0, ia = 0; this.n = P.length;
+    o = o || {}; const r = T.rng(seed || 7), nums = [10, 7, 9, 11, 8, 6, 14, 20, 3, 5, 2], dn = [4, 5, 3, 2, 6, 8, 15, 21, 7, 9, 11]; let a = 0, d = 0, ia = 0; this.n = P.length;
     while (this.h.length < P.length) { const h = new Human(this.group); this.h.push(h); if (this.env) this.setEnv(this.env, h); }
     this.h.forEach((h, i) => h.show(i < P.length));
     P.forEach((p, i) => {
-      const gk = p.role === 'k', h = this.h[i], hero = i === o.hero, k = gk ? kits.gk : p.team ? kits.them : kits.us, team = p.team ? o.them : o.us; let L = look(r, gk), nm = NAMES[Math.floor(r() * NAMES.length)], nu = gk ? 1 : p.team ? dn[d++ % 8] : nums[a++ % 8];
+      const gk = p.role === 'k', h = this.h[i], hero = i === o.hero, k = gk ? kits.gk : p.team ? kits.them : kits.us, team = p.team ? o.them : o.us; let L = look(r, gk), nm = NAMES[Math.floor(r() * NAMES.length)], nu = gk ? 1 : p.team ? dn[d++ % 11] : nums[a++ % 11];
       if (team && team.length) { const q = gk ? team[0] : team[1 + (p.team ? d - 1 : ia++) % (team.length - 1)]; if (q) { L = look(T.rng(q.s), gk); nm = q.n; nu = q.k; } }
       if (hero && o.av) { L = o.av; nm = o.av.name; nu = o.av.num; } else if (o.av && !p.team && nu === o.av.num) nu = nu % 28 + 2;
-      h.gk = gk; h.dress(k, L, { gk, num: nu, name: nm }); h.pose = null; h.hero = hero; p.nm = nm; p.nu = nu; p.lf = L.foot ? 1 : 0; p.cel = hero ? L.cel : null;
+      h.gk = gk; h.dress(k, L, { gk, num: nu, name: nm }); h.pose = null; h.hero = hero; h.bg = !!p.bg; h.off = false; h.body.castShadow = h.head.castShadow = h.hair.castShadow = !p.bg; p.nm = nm; p.nu = nu; p.lf = L.foot ? 1 : 0; p.cel = hero ? L.cel : null;
     });
     this.glow();
   }
@@ -272,9 +272,14 @@ class Squad {
   glow() {}
   shadows(v) { for (const h of this.h) h.body.castShadow = h.head.castShadow = h.hair.castShadow = v; }
   update(F, dt, ball, cam) {
-    this.t += dt; const t = this.t, m = this.bm; let nb = 0;
+    this.t += dt; const t = this.t, m = this.bm; let nb = 0; if (cam) cam.getWorldDirection(this.cd = this.cd || new THREE.Vector3());
     for (let i = 0; i < this.n; i++) {
-      const f = F[i], h = this.h[i]; f.gk = h.gk; if (f.lf === undefined) f.lf = h.a.foot ? 1 : 0; const P = target(f, t);
+      const f = F[i], h = this.h[i];
+      if (cam) { // hors champ, ou collé devant la caméra : ni calcul ni dessin
+        const dx = f.x - cam.position.x, dz = f.z - cam.position.z, fl = Math.hypot(this.cd.x, this.cd.z) || 1, w = (dx * this.cd.x + dz * this.cd.z) / fl, l = Math.abs(dx * this.cd.z - dz * this.cd.x) / fl, off = w < (h.bg ? 9 : -2) || h.bg && l > w * Math.tan(cam.fov * Math.PI / 360) * cam.aspect * 1.25 + 2;
+        if (off !== h.off) { h.off = off; h.show(!off); h.pose = null; } if (off) continue;
+      }
+      f.gk = h.gk; if (f.lf === undefined) f.lf = h.a.foot ? 1 : 0; const P = target(f, t);
       // regard vers le ballon, inclinaison dans les virages
       if (ball) { let a = Math.atan2(ball.x - f.x, ball.z - f.z) - f.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); const d = Math.hypot(ball.x - f.x, ball.z - f.z), w = /move|kick|ctrl|jump|slide/.test(f.anim) ? 1 : 0; h.look = lerp(h.look || 0, clamp(a, -1.15, 1.15) * w * (Math.abs(a) > 2.3 ? .3 : 1), Math.min(1, dt * 8)); P[9] += h.look * .85; if (w) P[8] += clamp(.42 - d * .045, 0, .42) + (ball.y > 1.6 ? -.25 : 0); }
       if (h.py !== undefined && dt > 0) { let w = f.yaw - h.py; w = Math.atan2(Math.sin(w), Math.cos(w)) / Math.max(dt, .008); h.lean += (clamp(-w * f.v * .012, -.3, .3) - h.lean) * Math.min(1, dt * 7); const ac = (f.v - (h.pv || 0)) / Math.max(dt, .008); h.acc = lerp(h.acc || 0, clamp(ac * .012, -.22, .2), Math.min(1, dt * 6)); if (f.anim === 'move' || f.anim === 'kick') { P[2] += h.lean; P[26] += h.acc; } } h.py = f.yaw; h.pv = f.v;
