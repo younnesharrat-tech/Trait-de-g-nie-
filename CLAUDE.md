@@ -41,6 +41,7 @@ Refaire le corps : `python3 outils/modele/build.py` puis toujours `python3 outil
 
 - Fluidité d'abord : téléphone moyen, 30 000 à 70 000 triangles et une centaine d'appels de dessin par stade. Pas d'allocation dans la boucle.
 - Paliers de qualité 0/1/2 dans `game.js` ; tout effet coûteux doit s'éteindre au palier 0.
+- Joueurs : trois finesses, `hi` (moins de 13 m), `lo`, `xs` (plus de 21 m, calculée au chargement par `far` dans `avatar.js`). Ombre portée seulement près du ballon.
 - `world.ql` est la qualité, jamais `world.q` (collision avec un quaternion).
 - Tout niveau modifié doit rester gagnable : `node tests/niveaux_gagnables.js`.
 - Ne pas copier d'écusson, de joueur, de logo ou de personnage réel. Un blason avec la tour Eiffel a été écarté pour cette raison.
@@ -58,16 +59,18 @@ Refaire le corps : `python3 outils/modele/build.py` puis toujours `python3 outil
 - Pas d'aperçu de la cage pendant la visée : ne pas le remettre. Le gardien bouge en temps réel pendant qu'on vise (`keeperLive`), même quand le temps du jeu est arrêté.
 - Un match = 2 à 7 occasions (au hasard), et tous les buts s'y jouent : le joueur marque, ou l'adversaire peut marquer en contre sur une occasion perdue (`ct`, décidé dans `plan`). Pas de but simulé ailleurs.
 - Aucun penalty en championnat. En coupe, Europe et sélection : penalty pour nous (`kind: 'pen'`, gardien placé différemment selon `kp`) ou contre nous (`penDef`, on trace le plongeon : `defend` dans `sim.js`, `dive` dans `game.js`). Tirs au but : on tire puis on défend. `so: 1` = pas de rebond.
-- Onze contre onze dans les actions générées : `a`/`d` = joueurs qui comptent, `xa`/`xd` = le reste (`bg`), derrière le ballon, non affichés hors champ. Les 25 niveaux gardent leurs effectifs. Une attaque sur trois environ part de loin (`loin`).
+- Onze contre onze organisé dans les actions générées (`tac: 1`) : nous en 4-3-3, eux en 4-4-2. Chaque joueur a un poste `sl = { l: ligne, u: couloir }` ; `placeAtt` et `placeDef` (`sim.js`) donnent sa place selon le ballon, au départ comme pendant l'action. `brief` lit le jeu une fois par pas, `block` = défense, `support` = attaque. Un seul défenseur sort (`press`), il ferme un côté et tacle si on garde le ballon trop longtemps (`hot`). Ne jamais remettre de joueurs placés au hasard, immobiles ou qui font des rondes : reproché par l'utilisateur.
+- `a`/`d` = joueurs qui comptent (cercles), `xa`/`xd` = le reste (`bg`). Les 25 niveaux gardent leurs effectifs et l'ancien placement. Types d'action : attaque placée, longue action, débordement, contre, coup franc ; la phrase d'annonce (`recit` dans `menus.js`) décrit la vraie situation.
+- Ballon perdu : le voleur repart avec, les deux équipes basculent (`win`, `failStep`).
 - Hors-jeu (`off: 1`, `offLine`) seulement dans les actions générées. Ballon contré ou repoussé : le jeu continue si un coéquipier le récupère.
 - Cage 7,8 × 2,6 m (`GW`, `GH`), rayon du ballon `BR` .15. `Sim.clone` partage les trajets : ne jamais les modifier sur place.
-- Caméra : trois vues (`VUES` dans `game.js` : télé, épaule, tactique), bouton `#bCam`, zoom à deux doigts (`zoomed`, `pinchDown`). Choix gardés dans `save.vue` et `save.zm`. Penalty adverse : toujours la vue télé.
+- Caméra : trois vues (`VUES` dans `game.js` : télé, épaule, tactique), bouton `#bCam`, zoom à deux doigts (`zoomed`, `pinchDown`). Dans les 27 derniers mètres, la caméra se rapproche seule (`zf` dans `aimCam`) : ballon et cage toujours entiers. Choix gardés dans `save.vue` et `save.zm`. Penalty adverse : toujours la vue télé.
 - Menus : accueil = Carrière, Mon joueur, Entraînement (niveaux, sans fin, défi, gestes, vestiaire), Tutoriel, Réglages. Les points se placent dans l'éditeur (onglet Qualités) ; la pastille rouge `badge()` y mène. Le championnat est dans Compétitions.
 - Tutoriel : `TUTO` dans `levels.js`, `startTuto` dans `game.js`, proposé au premier match (`save.seen.tuto`).
 - Gardien : il part juste à temps et ses mains arrivent sur le ballon à `k.T` (`keeperShot`, `keeperBody`). Vérifier avec `film.py` qu'il plonge du bon côté.
-- Le ballon ne prend qu'une courbe, limitée par `arc()` dans `sim.js`. Gardien : `read`, `dive`, `reach`, `fast`, `hand`, `slip` (erreur), `fix` (correction en vol).
+- Le ballon ne prend qu'une courbe, limitée par `arc()` dans `sim.js` ; elle peut tourner plus tôt ou plus tard, comme le trait. Placée = petite cloche qui retombe, puissante = tendue. Un défenseur à moins de 5 m ne peut pas être lobé par un tir : le mot « Bouché » prévient. Gardien : `read`, `dive`, `reach`, `fast`, `hand`, `slip` (erreur), `fix` (correction en vol).
 - `node tests/difficulte.js 30 1.5` (1.5 = secondes de visée) donne la part de tirs qui rentrent. Repère en Division 2 : environ 45 % dans les coins, 15 % ailleurs. Penalty : côté libre et coin, presque toujours but ; coin au hasard, un peu moins d'une fois sur deux.
-- `node tests/doigt.js 40 .1,.9` imite un vrai doigt, imprécis : c'est la mesure à suivre. Repère à mi-distance (14 à 20 m) : une frappe sur deux en Division 2, une sur quatre contre les meilleurs. Les frappes trop dures ont été reprochées par l'utilisateur, les frappes trop faciles aussi.
+- `node tests/doigt.js 40 .1,.9` imite un vrai doigt, imprécis : c'est la mesure à suivre. Repère à mi-distance (14 à 20 m) : une frappe sur deux en Division 2, une sur quatre contre les meilleurs ; de près (moins de 14 m) 80 % et 60 %. Construire et s'approcher doit toujours payer. Les frappes trop dures ont été reprochées par l'utilisateur, les frappes trop faciles aussi.
 - Aide à la visée : `viser()` dans `sim.js` ramène dans la cage un trait qui finit juste à côté ; un trait lâché juste devant la cage compte comme une frappe (`preview` dans `game.js`).
 
 ## Tests
@@ -81,7 +84,7 @@ python3 match.py                          # match de club complet
 python3 niveaux.py                        # les 25 niveaux ; `niveaux.py 1 7` pour en lancer des morceaux en parallèle
 ```
 
-Autres : `menus.py`, `tuto.py` (tutoriel, points à placer), `camera.py` (vues et zoom), `onze.py` (actions à onze, hors-jeu, penaltys), `tournois.py` (championnats, tirages, départs imposés, ancienne partie), `var_editeur.py`, `tirs_au_but.py`, `gros_plans.py`, `parcours_reglages.py`, `stades_au_sol.py`, `blasons.py`, `palier_bas.py` (qualité « Fluide »), `visages.py` (planche de têtes), `film.py` (tirs filmés image par image, à regarder après tout changement de jeu), `geste.py` (vitesse du doigt), `viseur.py` (aide à la visée), `difficulte.js`, `doigt.js`, `saison.js`. Chaque test écrit des captures PNG dans `tests/` : les regarder, pas seulement lire la sortie. Rendu logiciel : lent, les images par seconde n'y veulent rien dire.
+Autres : `menus.py`, `tuto.py` (tutoriel, points à placer), `camera.py` (vues et zoom), `jeu_collectif.py` (actions filmées : construction, zoom, frappe, ballon perdu), `onze.py` (actions à onze, hors-jeu, penaltys), `tournois.py` (championnats, tirages, départs imposés, ancienne partie), `var_editeur.py`, `tirs_au_but.py`, `gros_plans.py`, `parcours_reglages.py`, `stades_au_sol.py`, `blasons.py`, `palier_bas.py` (qualité « Fluide »), `visages.py` (planche de têtes), `film.py` (tirs filmés image par image, à regarder après tout changement de jeu), `geste.py` (vitesse du doigt), `viseur.py` (aide à la visée), `difficulte.js`, `doigt.js`, `saison.js`. Chaque test écrit des captures PNG dans `tests/` : les regarder, pas seulement lire la sortie. Rendu logiciel : lent, les images par seconde n'y veulent rien dire.
 
 ## Mettre en ligne
 

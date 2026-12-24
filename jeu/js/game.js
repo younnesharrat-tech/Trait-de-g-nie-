@@ -94,7 +94,9 @@ function zoomed(c, bx, bz) { const z = zoom(); if (Math.abs(z - 1) < .01) return
 function aimCam(bx, bz, skip) {
   const s = G.sim, vw = vue(), lg = bz > 31, pts = lg ? [[bx, 0, bz], [bx, 2, bz + .6], [bx * .8 - 7, 0, bz - 19], [bx * .8 + 7, 0, bz - 19]] : [[bx, 0, bz], [-GW, GH, 0], [GW, GH, 0], [-GW, 0, 0], [GW, 0, 0], [bx, 2, bz + .6]]; let fx = 0, fz = 0, n = 1;
   if (vw === 1) { const a = clamp(Math.atan2(-bx * .85, bz), -.8, .8); const c = frame(pts, Math.sin(a), -Math.cos(a), 1); c.p.x += Math.cos(a) * .55; c.p.z += Math.sin(a) * .55; return zoomed(c, bx, bz); } // dans le dos du joueur, face au but
-  for (const p of s.P) if (p.team === 0 && !p.bg && p.i !== skip && (p.run || p.z < bz + 6) && (!lg || p.z > bz - 30)) { const q = p.run && p.run.length ? p.run[p.run.length - 1] : p; pts.push([q.x, 0, q.z], [q.x, 2, q.z]); if (q.z < bz) { fx += q.x * .5; fz += q.z * .5; n += .5; } }
+  // derniers mètres : la caméra se rapproche. Le ballon et la cage restent entiers dans l'image, les coéquipiers éloignés comptent moins.
+  const zf = vw === 2 || !s.L.tac ? 0 : .22 * clamp((27 - bz) / 7, 0, 1) + .3 * clamp((18 - bz) / 7, 0, 1), mx = bx * .5, mz = bz * .5;
+  for (const p of s.P) if (p.team === 0 && !p.bg && p.i !== skip && (p.run || p.z < bz + 6) && (!lg || p.z > bz - 30)) { const q = p.run && p.run.length ? p.run[p.run.length - 1] : p, qx = s.L.tac ? clamp(q.x, bx - 8.2, bx + 8.2) : q.x; const px = lerp(qx, mx, zf), pz = lerp(q.z, mz, zf); pts.push([px, 0, pz], [px, 2, pz]); if (q.z < bz) { fx += q.x * .5; fz += q.z * .5; n += .5; } }
   let dx = fx / n - bx, dz = Math.min(-3, fz / n - bz); const a = clamp(Math.atan2(dx, -dz), -.62, .62) * (vw === 2 ? .4 : .8); return zoomed(frame(pts, Math.sin(a), -Math.cos(a), vw), bx, bz);
 }
 function moveCam(p, l, k, dt) { const e = 1 - Math.exp(-dt * k); G.cp.lerp(p, e); G.cl.lerp(l, e); }
@@ -202,7 +204,7 @@ function preview() {
   const pw = d.fs ?? clamp((d.px / H / Math.max(.06, (d.t1 - d.t0) / 1000) - .4) / 1.8, 0, 1);
   const P = d.path = T.geste(s, { pts, goal, pw, volley: s.canVolley() && !!goal });
   if (!P) { line.hide(); return; } gesture(P);
-  for (let i = 0; i < N; i++) { flat[i * 3] = P.X[i]; flat[i * 3 + 1] = P.Y[i] + .02; flat[i * 3 + 2] = P.Z[i]; } line.set(flat, N, cam.position, u => Math.min(1, u * 14)); s.setAim(P.X[5] - P.X[0], P.Z[5] - P.Z[0]);
+  for (let i = 0; i < N; i++) { flat[i * 3] = P.X[i]; flat[i * 3 + 1] = P.Y[i] + .02; flat[i * 3 + 2] = P.Z[i]; } line.w = clamp(.1 + s.b.z * .006, .15, .28); line.set(flat, N, cam.position, u => Math.min(1, u * 14)); s.setAim(P.X[5] - P.X[0], P.Z[5] - P.Z[0]);
   const g = []; d.recv = -1; if (!P.shot) { const r = s.findReceiver(P); if (r >= 0) { const q = s.P[r], ok = hyp(q.x - P.ex, q.z - P.ez) / 7.2 < P.dur + .42; d.recv = r; d.ok = ok; g.push({ x: P.ex, z: P.ez, r: ok ? 1.05 : .7 }); world.mGhost.material.color.set(ok ? INKS[save.ink].k : '#8b9494'); } } world.putMarks(world.mGhost, g);
 }
 function up_(e) {
@@ -243,16 +245,16 @@ function handle(ev) {
     case 'kick': snd.play('kick', ev.shot ? 1 : .5); world.hype = Math.max(world.hype, ev.shot ? .8 : .4); try { navigator.vibrate && navigator.vibrate(ev.shot ? 22 : 10); } catch (e) {} if (ev.volley) call('Volée', 300); break;
     case 'recv': if (S.rebound && G.mode !== 'tuto') { S.rebound = false; call('Ça continue !'); } if (G.mode === 'tuto') tutoEnd('recv'); gesture(null); snd.play('recv'); snap(); G.settle = .32; G.cam = aimCam(b.x, b.z, s.c); if (isEnd()) G.score += 50; if (ev.vol) call('Reprends-la !'); break;
     case 'bounce': if (ev.v > 1.500) snd.play('bounce', Math.min(1, ev.v / 7)); break;
-    case 'graze': snd.play('graze'); call('Frôlé', 100); break;
+    case 'graze': if (G.L.tac && !(s.path && s.path.shot)) break; snd.play('graze'); call('Frôlé', 100); break;
     case 'nut': snd.play('graze'); call('Petit pont', 300); break;
-    case 'sombrero': snd.play('graze'); call('Sombrero', 250); break;
+    case 'sombrero': if (G.L.tac && !(s.path && s.path.shot)) break; snd.play('graze'); call('Sombrero', 250); break;
     case 'post': snd.play('post'); snd.play('ooh'); G.shake = .8; call(ev.bar ? 'La barre' : 'Poteau'); break;
     case 'parry': snd.play('save'); call('Repoussé'); break;
     case 'block': snd.play('save'); call('Contré'); break;
     case 'wide': snd.play('ooh'); break;
     case 'net': world.hitNet(ev.x, ev.y, 1); snd.play('net'); break;
     case 'goal': if (G.L.kind === 'pdef') { G.over = true; G.tm = 0; snd.play('ooh'); call('But adverse'); } else goal(ev); break;
-    case 'fail': if (ev.why === 'horsjeu') call('Hors-jeu !'); if (G.L.kind === 'pdef') { G.over = true; G.tm = -.5; snd.play('save'); snd.play('goal'); world.hype = 1.3; call('Arrêt du gardien !'); break; } G.over = true; G.tm = 0; if (ev.why === 'arret' || ev.why === 'gardien') snd.play('save'); else if (ev.why !== 'acote') snd.play('ooh'); if (G.draw) { G.draw = null; line.hide(); runL.hide(); snd.pen(0); world.putMarks(world.mGhost, []); } $('tip').classList.remove('on'); break;
+    case 'fail': if (ev.why === 'horsjeu') call('Hors-jeu !'); else if (G.L.tac) { const t = { interception: 'Intercepté', tacle: 'Taclé', perdu: 'Ballon perdu', arret: 'Arrêt du gardien', gardien: 'Le gardien sort', acote: 'À côté' }[ev.why]; if (t) call(t); } if (G.L.kind === 'pdef') { G.over = true; G.tm = -.5; snd.play('save'); snd.play('goal'); world.hype = 1.3; call('Arrêt du gardien !'); break; } G.over = true; G.tm = 0; if (ev.why === 'arret' || ev.why === 'gardien') snd.play('save'); else if (ev.why !== 'acote') snd.play('ooh'); if (G.draw) { G.draw = null; line.hide(); runL.hide(); snd.pen(0); world.putMarks(world.mGhost, []); } $('tip').classList.remove('on'); break;
   }
 }
 function goal() {
@@ -289,14 +291,14 @@ function stepPlay(dt) {
   if (!G.paused) {
     G.playT += dt; const drawing = !!G.draw, run = s.running();
     if (s.phase === 'aim') {
-      if (G.settle > 0) { G.settle -= dt; ts = s.volT > 0 ? .6 : 1; } else ts = run ? (drawing ? .16 : .62) : G.playT < (L.xa ? 1.6 : 1.1) && !G.acted ? 0 : drawing ? L.slow * (L.xa ? .28 : .55) : L.slow;
+      if (G.settle > 0) { G.settle -= dt; ts = s.volT > 0 ? .6 : 1; } else ts = run ? (drawing ? .16 : .62) : G.playT < (L.xa ? 1.6 : 1.1) && !G.acted ? (L.tac && L.slow ? .08 : 0) : drawing ? L.slow * (L.xa ? s.b.z < 22 ? .2 : .28 : .55) : L.slow;
       s.volley(dt, 2.7);
     } else if (s.phase === 'fly' && s.path.shot) { ts = G.bend || L.o === 'bend' ? .5 : s.ft < .1 ? 1 : .92; } // vitesse réelle ; ralenti seulement si le doigt donne de l'effet
     else if (s.phase === 'goal') ts = s.pt < .18 ? .55 : 1;
     G.ts += (ts - G.ts) * Math.min(1, dt * (ts < G.ts ? 16 : 10)); if (ts === 0 && G.ts < .01) G.ts = 0; const sd = dt * G.ts;
     s.keeperLive(dt); if (sd > 0) { s.step(sd); if ((!isM() || T.VAR) && (s.phase !== 'aim' || G.ts > .02)) record(sd); } for (const ev of s.drain()) handle(ev);
       }
-  const slow = (s.phase === 'aim' && !!G.draw) || (s.phase === 'fly' && s.path && s.path.shot); $('fx').classList.toggle('slow', slow); if (!G.paused && G.cz !== undefined) { G.cz += ((s.phase === 'aim' && G.draw && G.draw.k !== 'gk' ? 1 : 0) - G.cz) * Math.min(1, dt * 7); const fv = (W < H ? 47 : 38) - G.cz * 1.6; if (Math.abs(cam.fov - fv) > .02 && !calm) { cam.fov = fv; cam.updateProjectionMatrix(); } }
+  const slow = (s.phase === 'aim' && !!G.draw) || (s.phase === 'fly' && s.path && s.path.shot); $('fx').classList.toggle('slow', slow); if (!G.paused && G.cz !== undefined) { G.cz += ((s.phase === 'aim' && G.draw && G.draw.k !== 'gk' ? 1 : 0) - G.cz) * Math.min(1, dt * 7); const fv = (W < H ? 47 : 38) - G.cz * (s.b.z < 22 ? 2.6 : 1.6); if (Math.abs(cam.fov - fv) > .02 && !calm) { cam.fov = fv; cam.updateProjectionMatrix(); } }
   // armé de la jambe pendant le dessin
   const c = s.P[s.c]; G.wind += ((G.draw && G.draw.k === 'ball' && G.draw.path ? 1 : 0) - G.wind) * Math.min(1, dt * 9); if (s.phase === 'aim') c.wind = G.wind;
   if (s.running()) { const p = s.P.find(q => q.team === 0 && q.run); if (p && s.phase === 'aim') { const q = [p.x, .09, p.z]; for (let i = p.ri; i < p.run.length; i++) q.push(p.run[i].x, .09, p.run[i].z); sent.set(q, q.length / 3, cam.position); } else sent.hide(); } else sent.hide();
@@ -304,19 +306,19 @@ function stepPlay(dt) {
   const live = G.ts > .03 || s.phase !== 'aim' ? 1 : 0; s.P.forEach((p, i) => { const d = disp[i] || (disp[i] = { i, v: p.v }); d.x = p.x; d.y = p.y; d.z = p.z; d.yaw = p.yaw; d.ph = p.ph; d.anim = p.anim; d.at = p.at; d.ax = p.ax; d.ay = p.ay; d.team = p.team; d.wind = p.wind; d.lf = p.lf; d.v += (p.v * (p.role === 'k' ? 1 : live) - d.v) * Math.min(1, dt * 9); });
   squad.update(disp, Math.max(dt * .45, dt * G.ts), s.b, cam); { const h = s.P[s.hero]; tag.visible = s.phase === 'aim' && !!h; if (h) { tag.position.set(h.x, 2.62, h.z); const k = W < H ? .15 : .10; tag.scale.set(k, k * 84 / 256, 1); } } world.setBall(s.b.x, s.b.y, s.b.z, dt, cam.position, s.phase === 'fly' || s.phase === 'loose'); marks(s); camera(s, dt); demo(s, dt); world.focus(clamp(s.b.x * .6, -8, 8), Math.max(6, s.b.z - 5));
   if (G.draw && G.draw.path && G.draw.k === 'ball' && s.phase === 'aim') preview(); if (G.draw && --G.draw.tick < 0) snd.pen(0);
-  if (G.over && !G.paused) { G.tm += dt; if (s.phase === 'goal' && G.tm > (G.mode === 'tuto' ? 1.6 : isEnd() ? 2.5 : isM() ? 3.1 : 3)) { G.over = false; ended(true); } else if (s.phase === 'fail' && G.tm > 1.05) { G.over = false; ended(false); } }
+  if (G.over && !G.paused) { G.tm += dt; if (s.phase === 'goal' && G.tm > (G.mode === 'tuto' ? 1.6 : isEnd() ? 2.5 : isM() ? 3.1 : 3)) { G.over = false; ended(true); } else if (s.phase === 'fail' && G.tm > (G.L.tac ? 1.5 : 1.05)) { G.over = false; ended(false); } }
 }
 function marks(s) {
   const aim = s.phase === 'aim', pu = 1 + Math.sin(G.t * 4) * .06, a = [], b = [], ol = aim && s.L.off ? s.offLine() : 0; offL.visible = false;
   if (aim && s.L.off && s.L.kind !== 'pen' && s.L.kind !== 'pdef') for (const p of s.P) if (p.team === 0 && !p.bg && p.i !== s.c && p.z < ol + 3.5) { offL.visible = true; offL.position.set(0, .04, ol + .3); }
-  if (aim) for (const p of s.P) { if (p.team === 0 && p.i !== s.c && (!p.bg || p.z < s.b.z + 7)) a.push({ x: p.x, z: p.z, r: G.draw && G.draw.recv === p.i ? 1.05 : s.L.off && p.z < ol ? .34 : (p.bg ? .55 : .8) * pu }); else if (p.team === 1 && p.role === 'f' && !p.bg) b.push({ x: p.x, z: p.z, r: p.type === 'w' ? .75 : p.type === 'p' ? 1.35 * pu : 1.25 }); }
+  if (aim) for (const p of s.P) { if (p.team === 0 && p.i !== s.c && (!p.bg || p.z < s.b.z + 7)) a.push({ x: p.x, z: p.z, r: G.draw && G.draw.recv === p.i ? 1.05 : s.L.off && p.z < ol ? .34 : (p.bg ? .55 : .8) * pu }); else if (p.team === 1 && p.role === 'f' && !p.bg) b.push({ x: p.x, z: p.z, r: p.type === 'w' ? .75 : p.type === 'p' || p.i === s.press ? 1.35 * pu : 1.1 }); }
   if (s.L.shot) a.length = 0; if (aim && !G.draw && !s.L.shot) a.push({ x: s.b.x, z: s.b.z, r: .55 + (G.t * 1.1 % 1) * .55 }); world.putMarks(world.mMate, a); world.putMarks(world.mDef, b);
 }
 const A = V3(), B = V3();
 function camera(s, dt) {
   const b = s.b;
-  if (s.phase === 'aim') { if (!G.cam) G.cam = aimCam(b.x, b.z, s.c); if (!G.draw) { if (s.running() && G.t % .25 < dt) G.cam = aimCam(b.x, b.z, s.c); moveCam(G.cam.p, G.cam.l, G.pz ? 14 : G.playT < 1.4 && !G.acted ? 3.4 : 5, dt); } }
-  else if (s.phase === 'fly' && s.path.shot) { const P = s.path, l = hyp(P.X[0], P.Z[0]) || 1, dx = -P.X[0] / l, dz = -P.Z[0] / l, vw = vue(), k = clamp(P.len * .5, 7.5, 11) * (vw === 1 ? .8 : vw === 2 ? 1.25 : 1); A.set(b.x - dx * k, (vw === 1 ? 2.1 : vw === 2 ? 6 : 2.8) + b.y * .35, Math.max(7, b.z - dz * k)); B.set(b.x * .82, 1.35, Math.min(-1, b.z - 14)); moveCam(A, B, 4.4 * Math.max(.5, G.ts), dt); }
+  if (s.phase === 'aim') { if (!G.cam) G.cam = aimCam(b.x, b.z, s.c); if (!G.draw) { if ((s.running() || s.L.tac) && G.t % .25 < dt) G.cam = aimCam(b.x, b.z, s.c); moveCam(G.cam.p, G.cam.l, G.pz ? 14 : G.playT < 1.4 && !G.acted ? 3.4 : 5, dt); } }
+  else if (s.phase === 'fly' && s.path.shot) { const P = s.path, l = hyp(P.X[0], P.Z[0]) || 1, dx = -P.X[0] / l, dz = -P.Z[0] / l, vw = vue(), k = clamp(P.len * .5, 6.4, 10.5) * (vw === 1 ? .8 : vw === 2 ? 1.25 : 1); A.set(b.x - dx * k, (vw === 1 ? 2.1 : vw === 2 ? 6 : 2.8) + b.y * .35, Math.max(7, b.z - dz * k)); B.set(b.x * .82, 1.35, Math.min(-1, b.z - 14)); moveCam(A, B, 4.4 * Math.max(.5, G.ts), dt); }
   else if (s.phase === 'fly') moveCam(G.cam.p, G.cam.l, 2.6, dt);
   else if (s.phase === 'goal') { if (s.pt < .75) { A.set(G.cp.x, 2.7, Math.max(6.5, G.cp.z - 1)); B.set(b.x, 1.3, -1.2); moveCam(A, B, 2.2, dt); } else { const p = s.P[s.last], a = .5 + s.pt * .14, d = W < H ? 9.5 : 8; A.set(clamp(p.x + Math.sin(a) * d, -27, 27), 2.5, p.z + Math.cos(a) * d); B.set(p.x, W < H && G.scr === 'sheet' ? -.9 : 1.35, p.z); if (!s.cut) { s.cut = 1; G.cp.copy(A); G.cl.copy(B); } moveCam(A, B, 5, dt); } }
   else if (s.phase === 'loose') { G.cam = aimCam(b.x, clamp(b.z, 4, 40), -1); moveCam(G.cam.p, G.cam.l, 2, dt); }

@@ -99,33 +99,36 @@ function endless(n, seed) { return action(1 - Math.exp(-n / 11), seed + n * 7919
 // h : difficulté de 0 à 1. o : { v stade, n rang, kinds (phases arrêtées et contres), pk qualités du joueur, hero, kind imposé }
 function action(h, seed, o) {
   const r = rng(seed), R = (a, b) => a + (b - a) * r(), n = o.n ?? 9, pk = o.pk, vk = pk ? pk.vis : 1;
-  const far = (o, x, z, m) => o.every(q => Math.hypot(q[0] - x, q[1] - z) > m);
-  const base = v => ({ v: o.v || 0, react: .20 - h * .08, dsp: 7.6 + h * 1.4, run: 5.8 + h, tight: 1.2, cover: 1, off: 1, k: { read: .36 + h * .09, dive: 4.2 + h * 1.1, reach: 2.15 + h * .5, trick: .8 - h * .4, fast: 2 + h * .5, wait: .20 - h * .07, hand: .95 + h * .1, slip: .6 - h * .25, fix: .3 + h * .3 }, pk, endless: true });
+  const base = v => ({ v: o.v || 0, react: .23 - h * .09, dsp: 7.6 + h * 1.4, run: 5.8 + h, tight: 1.2, cover: 1, off: 1, k: { read: .36 + h * .09, dive: 4.05 + h * .85, reach: 2.12 + h * .36, trick: .8 - h * .4, fast: 2 + h * .5, wait: .20 - h * .07, hand: .95 + h * .1, slip: .6 - h * .25, fix: .3 + h * .3 }, pk, endless: true });
   const u = r(); let kind = o.kind || (o.kinds ? (u < .10 ? 'cf' : u < .16 && o.pen ? 'pen' : u < .32 ? 'contre' : '') : '');
   if (kind === 'pen') { // le gardien n'attend pas toujours au même endroit : au centre, décalé, avancé ou collé à sa ligne
     const w = r(), sd = r() < .5 ? -1 : 1, kp = w < .4 ? [0, .5] : w < .62 ? [sd * R(.5, .95), .5] : w < .82 ? [R(-.3, .3), R(1.4, 2.3)] : [R(-.5, .5), .15], so = o.so ? 1 : 0;
     return Object.assign(base(), { a: so ? [[0, 10.6]] : [[0, 10.6], [-5.5, 17.6], [6, 17.8]], d: so ? [] : [[-2.4, 17.4, 's'], [3.2, 17.4, 's'], [-8, 17.2, 's']], slow: 0, kind, kp, so, label: 'Penalty', hero: 0, k: { read: .56 + h * .02, dive: 13 + h, reach: 5 + h * .15, trick: .45, wait: .08, fast: 3, hand: 1.1 + h * .1, slip: .5 - h * .2 } });
   }
+  // Chaque équipe part dans son système (voir « Systèmes de jeu » dans sim.js) : 4-3-3 pour nous, 4-4-2 en face.
+  const BK = [-1.5, -.5, .5, 1.5], clo = u => T.placeAtt(3, u, bx, bz, on); let bx, bz, on;
   for (let t = 0; t < 14; t++) {
-    const ease = t > 9 ? .5 : 1, ct = kind === 'contre', loin = !kind && n > 1 && t < 10 && r() < .34; let a, d = [];
-    if (kind === 'cf') {
-      const x = R(3, 9) * (r() < .5 ? -1 : 1), z = R(18, 24); a = [[x, z], [-x * R(.6, 1), R(12, 17)]]; const l = Math.hypot(x, z), ux = -x / l, uz = -z / l, m = 3 + Math.round(h * 1.6 + r() * .6), cx = x + ux * 8.6 + (x > 0 ? .5 : -.5), cz = z + uz * 8.6; for (let i = 0; i < m; i++) { const k = (i - (m - 1) / 2) * .74; d.push([cx - uz * k, cz + ux * k, 'w']); } d.push([a[1][0] * .8, a[1][1] - 3.2, 'm', 1]); if (h > .45) d.push([R(-3, 3), R(6, 9), 's']);
-    } else {
-      const na = (loin ? 2 : 1) + Math.floor(R(1, 2.2 + h * 1.6)), nd = ct ? Math.round(1 + h * 1.6 + R(0, .8)) : Math.min(8, Math.round((1.6 + h * 4.4 + R(0, 1) + (loin ? 1 : 0)) * ease));
-      a = [[R(-6, 6), loin ? R(33, 44) : ct ? R(26, 32) : R(19, 21 + h * 7)]]; for (let i = 0, g = 0; i < na && g < 60; g++) { const x = R(-9, 9) * (loin ? 1.25 : 1), z = loin ? a[0][1] - (i ? R(14, 26) : R(6, 14)) : R(ct ? 14 : 9, a[0][1] - 1); if (z > 7 && far(a, x, z, 6)) { a.push(ct ? [x, z, [x * .8, Math.max(8, z - 7)]] : [x, z]); i++; } }
-      if ((h > .22 && r() < .28 + h * .3) || ct) { const x = a[0][0] * .6 + R(-1.5, 1.5); d.push([x, a[0][1] - R(5.5, 7.5), 'p', 2.6 + h * 1.8]); }
-      for (let i = 1; i < a.length && d.length < nd; i++) if (r() < .3 + h * .45) { const m = a[i], l = Math.hypot(m[0], m[1]), k = R(2.6, 4); d.push([m[0] - m[0] / l * k, m[1] - m[1] / l * k, 'm', i]); }
-      for (let g = 0; d.length < nd && g < 80; g++) { const z = R(6.5, a[0][1] - 4.5), x = clamp(a[0][0] * z / a[0][1] + R(-5, 5), -8, 8); if (!far(d, x, z, 2) || !far(a, x, z, 2.6)) continue; if (h > .3 && r() < .24) { const w = R(3, 6) * (x > 0 ? -1 : 1); d.push([x, z, 'r', x + w, z]); } else d.push([x, z, 's']); }
-    }
-    // personne n'attend hors jeu : la ligne passe par le dernier défenseur
-    { let l = 99; for (const q of d) if (q[2] !== 'w') l = Math.min(l, q[1]); if (l < 90) for (let i = 1; i < a.length; i++) if (a[i][1] < l + .5) a[i][1] = Math.min(a[0][1] - .5, l + R(.6, 1.6)); }
-    // les autres joueurs des deux équipes, derrière le ballon
-    const xa = [], xd = [], z0 = a[0][1], all = q => far(a, q[0], q[1], 4) && far(d, q[0], q[1], 3) && far(xa, q[0], q[1], 3.5) && far(xd, q[0], q[1], 3.5);
-    for (let g = 0; a.length + xa.length < 10 && g < 90; g++) { const i = xa.length, q = i < 2 ? [(i ? 1 : -1) * R(8, 15), z0 + R(2.5, 6)] : [R(-21, 21), Math.min(59, z0 + R(8, 24))]; if (all(q)) xa.push(q); }
-    for (let g = 0; d.length + xd.length < 10 && g < 90; g++) { const q = [R(-18, 18), Math.min(58, z0 + R(4.5, 17))]; if (all(q)) xd.push(q); }
+    const ease = t > 9 ? .5 : 1, ct = kind === 'contre', cf = kind === 'cf', loin = !kind && n > 1 && t < 10 && r() < .32, aile = !kind && !loin && n > 1 && r() < .22, sd = r() < .5 ? -1 : 1;
+    bx = cf ? sd * R(3, 9) : aile ? sd * R(8.5, 12) : R(-6.5, 6.5); bz = cf ? R(18, 24) : loin ? R(33, 43) : ct ? R(27, 33) : aile ? R(12, 18) : R(18.5, 21 + h * 5);
+    const a = [[bx, bz]], d = [], xa = [], xd = [], J = (q, x, z) => [clamp(q.x + R(-x, x), -22, 22), clamp(q.z + R(-z, z), 3.5, 58)];
+    const nm = cf || ct ? 0 : clamp(Math.round((.3 + h * 2.6 + (loin ? .8 : 0) + R(-.4, .6)) * ease), 0, 4), nb = ct ? (h > .3 && r() < .4 + h * .4 ? 3 : 2) : 4;
+    // défense : ligne de quatre, milieux devant elle, les autres reviennent
+    const skip = nb === 2 ? [0, 3] : nb === 3 ? [r() < .5 ? 0 : 3] : [], order = [1, 2, 0, 3].sort((i, j) => Math.abs(BK[i] * 4.8 - bx * .4) - Math.abs(BK[j] * 4.8 - bx * .4));
+    BK.forEach((u, i) => { const q = J(T.placeDef(1, u, bx, bz), .8, .35); if (skip.includes(i)) xd.push([q[0], bz + R(1, 5), { l: 1, u }]); else d.push([q[0], q[1], 't', { l: 1, u }]); });
+    order.forEach((i, k) => { const u = BK[i], sl = { l: 2, u }; if (k < nm) { const q = J(T.placeDef(2, u, bx, bz), .9, .7); d.push([q[0], q[1], 't', sl]); } else xd.push([clamp(u * 7 + R(-1.5, 1.5), -20, 20), bz + R(2.5, ct ? 10 : 6), sl]); });
+    for (const u of [-.6, .6]) xd.push([u * 11 + R(-2, 2), Math.min(57, bz + R(9, 13)), { l: 3, u }]);
+    if (cf) { const l = Math.hypot(bx, bz), ux = -bx / l, uz = -bz / l, m = 3 + Math.round(h * 1.6 + r() * .6), cx = bx + ux * 8.6 + sd * .5, cz = bz + uz * 8.6; for (let i = 0; i < m; i++) { const k = (i - (m - 1) / 2) * .74; d.push([cx - uz * k, cz + ux * k, 'w']); } xd.length = Math.max(0, 10 - d.length); } // le mur est pris sur les milieux
+    // attaque : trois avants sur la ligne, un milieu de chaque côté du porteur, quatre arrières
+    on = Math.min(T.lineOf(bz), bz) + .7; const me = aile ? sd : bx < -2.5 ? -1 : bx > 2.5 ? 1 : 0;
+    for (const u of [0, -1, 1]) if (!(aile && u === me)) { const q = J(clo(u), 1, .3); q[1] = Math.max(q[1], on); if (ct) { if (u) q[1] = bz + R(-5, 0); } a.push([q[0], q[1], 0, { l: 3, u }]); }
+    a[0].push(0, aile ? { l: 3, u: me } : { l: 2, u: me });
+    for (const u of [0, -1, 1]) if (aile || u !== me) { const q = J(T.placeAtt(2, u, bx, bz, on), 1, .8); xa.push([q[0], q[1], { l: 2, u }]); }
+    for (const u of BK) { const q = J(T.placeAtt(1, u, bx, bz, on), 1.2, .8); xa.push([q[0], q[1], { l: 1, u }]); }
+    for (const q of xa) if (Math.hypot(q[0] - bx, q[1] - bz) < 5) q[1] = bz + 5;
+    for (const q of xd) if (Math.hypot(q[0] - bx, q[1] - bz) < 3.5) q[1] = bz + 4;
     const ko = r() < .3 ? R(1.3, 1.9) : r() < .2 ? .5 : 1; // gardien parfois avancé, parfois collé à sa ligne
-    const L = Object.assign(base(), { a, d, xa, xd, ko, loin: loin ? 1 : 0, slow: kind === 'cf' ? 0 : (n < 2 ? .2 : .32 + h * .16) * vk, kind, label: { cf: 'Coup franc', contre: 'Contre-attaque' }[kind] || (loin ? 'Longue action' : 'Attaque placée') });
-    L.hero = o.hero ? (kind === 'cf' || r() < .74 ? 0 : 1 + Math.floor(r() * (a.length - 1))) : -1;
+    const L = Object.assign(base(), { a, d, xa, xd, ko, tac: 1, hot: .4 + h * .35, carry: cf ? 0 : ct ? 4.4 : loin ? 3.4 : 2, loin: loin ? 1 : 0, slow: kind === 'cf' ? 0 : (n < 2 ? .2 : .32 + h * .16) * vk, kind, label: { cf: 'Coup franc', contre: 'Contre-attaque' }[kind] || (loin ? 'Longue action' : aile ? 'Débordement' : 'Attaque placée') });
+    L.hero = o.hero ? (cf || r() < .74 ? 0 : 1 + Math.floor(r() * (a.length - 1))) : -1;
     const s = new Sim(L), res = solve(s, { depth: Math.min(3, a.length), first: true, max: loin ? 420 : 260, think: L.slow ? .4 : 0 });
     if (res.wins && (n < 3 || kind || !easy(L) || t > 6)) { L.sol = 1; return L; }
   }

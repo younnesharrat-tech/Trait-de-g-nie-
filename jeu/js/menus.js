@@ -164,11 +164,16 @@ function kickoff() {
 function board() { const M = G.match; $('sb').innerHTML = `<div>${cr(M.usC)}<b>${esc(M.usC.n)}</b></div><div><em>${M.us}–${M.them}</em><small>${M.so ? 'Tirs au but ' + M.so.us + '–' + M.so.them : M.min + '’'}</small></div><div>${cr(M.oppC)}<b>${esc(M.oppC.n)}</b></div>`; }
 function say(m, t, g) { const p = document.createElement('p'); if (g) p.className = 'g'; const b = document.createElement('b'); b.textContent = m ? m + '’' : ''; const s = document.createElement('span'); s.textContent = t; p.append(b, s); const f = $('fd'); f.append(p); while (f.children.length > 5) f.firstChild.remove(); }
 function score(o) { const M = G.match; o.firstChild.innerHTML = `<span class="sc">${cr(M.usC)}<i>${M.us} – ${M.them}</i>${cr(M.oppC)}</span>`; o.lastChild.textContent = M.so ? `Tir au but ${M.so.k + 1} · ${M.so.us}–${M.so.them}` : `${M.min}’ · ${G.L.label || 'Occasion'}`; }
+// Phrase d'annonce : elle décrit la vraie situation (couloir, nombre de défenseurs, score).
+function recit(L, M, e) {
+  const cote = L.a[0][0] < 0 ? 'gauche' : 'droit', nd = (L.d || []).length, m = Math.round(L.a[0][1]), t = { 'Coup franc': `Coup franc à ${m} mètres, côté ${cote}.`, Penalty: 'Penalty ! Tu t’en charges.', 'Contre-attaque': `Ballon récupéré ! Ils ne sont plus que ${nd === 2 ? 'deux' : 'trois'} derrière.`, 'Longue action': 'On repart du milieu, il faut construire.', 'Débordement': `Débordement côté ${cote}, ça se place devant le but.` }[L.label] || (nd < 6 ? 'Attaque placée, leur milieu est en retard.' : 'Attaque placée, leur bloc est en place.');
+  return e.m > 74 && M.us < M.them ? t + ' Il faut marquer !' : t;
+}
 async function flow() {
   const M = G.match; if (!M || G.flow) return; G.flow = 1;
   while (M.i < M.P.ev.length) {
     const e = M.P.ev[M.i++]; M.min = e.m;
-    if (e.k === 'act') { const L = await M.acts[e.i]; if (G.match !== M) return; board(); say(e.m, { 'Coup franc': 'Coup franc bien placé.', Penalty: 'Penalty ! Tu t’en charges.', 'Contre-attaque': 'Ballon récupéré, ça part en contre !', 'Longue action': 'On repart de loin, il faut construire.' }[L.label] || 'Belle attaque de ton équipe.', 1); A.snd.play('ooh'); await wait(1100); if (G.match !== M) return; return A.wipe(() => { G.flow = 0; A.show('hud'); A.begin(L); }); }
+    if (e.k === 'act') { const L = await M.acts[e.i]; if (G.match !== M) return; board(); say(e.m, recit(L, M, e), 1); A.snd.play('ooh'); await wait(1100); if (G.match !== M) return; return A.wipe(() => { G.flow = 0; A.show('hud'); A.begin(L); }); }
     if (e.k === 'pdef') { board(); say(e.m, `Penalty pour ${M.oppC.s} ! À toi de l’arrêter.`, 1); A.snd.play('ooh'); await wait(1300); if (G.match !== M) return; G.flow = 0; return defend(M.P.seed + M.i * 77); }
     if (e.k === 'them') { M.them++; board(); say(e.m, `But de ${e.n} (${M.oppC.s}).`, 1); A.snd.play('ooh'); } else if (e.k === 'us') { M.us++; board(); say(e.m, `But de ${e.n} (${M.usC.s}) !`, 1); A.snd.play('goal'); A.world.hype = 1.4; } else { board(); say(e.m, e.n + '.'); }
     await wait(e.k === 'txt' ? 620 : 1050); if (G.match !== M) return;
@@ -184,7 +189,7 @@ function goal() { const M = G.match, s = G.sim, h = s.hero; if (M.so) return; co
 function resume(t, g) { const M = G.match; A.wipe(() => { G.sim = null; G.fly = 1; board(); $('fd').innerHTML = ''; A.show('mt'); if (t) say(M.min, t, g); G.flow = 0; setTimeout(flow, 900); }); }
 function after(ok) {
   const M = G.match, s = G.sim; if (M.so) return pens(ok); if (G.L.kind === 'pdef') { if (ok) M.them++; else M.style += 2; return resume(ok ? `But de ${M.oppC.s} sur penalty.` : 'Penalty arrêté par ton gardien !', 1); } if (ok) return resume(M.last, 1); const w = T.WHY[s.why] || T.WHY.perdu;
-  const go = () => { M.miss++; let t = { arret: 'Le gardien adverse a sorti l’occasion.', gardien: 'Le gardien adverse a capté la passe.', acote: 'Ça passe à côté.' }[s.why] || 'Ballon perdu, l’occasion s’envole.'; const k = M.P.ev[M.i - 1].i; if (M.P.ct[k]) { M.them++; t += ` Et en contre, but de ${squadOf(M.oppC)[1 + (M.P.seed + k * 5) % 6].n} (${M.oppC.s}).`; A.snd.play('ooh'); } resume(t); };
+  const go = () => { M.miss++; let t = { arret: 'Le gardien adverse a sorti l’occasion.', gardien: 'Le gardien adverse a capté la passe.', acote: 'Ça passe à côté.', horsjeu: 'Hors-jeu, ballon pour eux.', interception: 'La passe est interceptée.', tacle: 'Tu t’es fait prendre le ballon.' }[s.why] || 'Ballon perdu, l’occasion s’envole.'; const k = M.P.ev[M.i - 1].i; if (M.P.ct[k]) { M.them++; t += ` ${{ acote: 'Sur le dégagement', horsjeu: 'Sur le coup franc joué vite', arret: 'Relance rapide', gardien: 'Relance rapide' }[s.why] || 'Et en contre'}, but de ${squadOf(M.oppC)[1 + (M.P.seed + k * 5) % 6].n} (${M.oppC.s}).`; A.snd.play('ooh'); } resume(t); };
   if (!M.vars) return go(); A.card(`<h2>${w[0]}</h2><p>${w[1]}</p><div class="acts"><button class="btn red w" id="aV">VAR : revenir avant ce geste</button><button class="btn w" id="aG">Continuer le match</button></div><p style="color:var(--soft)">Une seule VAR par match.</p>`); A.on('aV', () => { M.vars--; A.rewind(); }); A.on('aG', go);
 }
 function pens(ok) { // un tir chacun : tu tires, puis tu défends

@@ -33,6 +33,14 @@ function build(k, m) {
   }
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nr, 3, true)); g.setAttribute('ao', new THREE.BufferAttribute(ao, 1, true));
   g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4, true)); g.setIndex(new THREE.BufferAttribute(ix, 1)); if (m.pt) g.setAttribute('part', new THREE.BufferAttribute(dec(m.pt, Uint8Array), 1)); GEO[k] = g;
+  if (k.endsWith('_lo')) GEO[k.slice(0, -2) + 'xs'] = far(g, k.startsWith('body') ? .055 : .042);
+}
+// Joueurs lointains : mêmes sommets, regroupés par petits cubes ; les triangles écrasés disparaissent.
+function far(g, c) {
+  const p = g.attributes.position.array, n = g.attributes.normal.array, pt = g.attributes.part && g.attributes.part.array, ix = g.index.array, M = new Map(), rep = new Uint16Array(p.length / 3), out = [];
+  for (let i = 0; i < rep.length; i++) { const o = i * 3, k = Math.round(p[o] / c) + ',' + Math.round(p[o + 1] / c) + ',' + Math.round(p[o + 2] / c) + (n[o] > 0 ? 'a' : 'b') + (n[o + 2] > 0 ? 'a' : 'b') + (pt ? pt[i] : ''); if (!M.has(k)) M.set(k, i); rep[i] = M.get(k); }
+  for (let i = 0; i < ix.length; i += 3) { const a = rep[ix[i]], b = rep[ix[i + 1]], d = rep[ix[i + 2]]; if (a !== b && b !== d && a !== d) out.push(a, b, d); }
+  const q = new THREE.BufferGeometry(); for (const k in g.attributes) q.setAttribute(k, g.attributes[k]); q.setIndex(new THREE.BufferAttribute(new Uint16Array(out), 1)); return q;
 }
 
 /* ================= Matières ================= */
@@ -270,13 +278,13 @@ class Squad {
   }
   setEnv(e, one) { this.env = e; for (const h of one ? [one] : this.h) for (const m of [h.mB, h.mH, h.mC]) { m.envMap = e; m.envMapIntensity = .55; m.needsUpdate = true; } }
   glow() {}
-  shadows(v) { for (const h of this.h) h.body.castShadow = h.head.castShadow = h.hair.castShadow = v; }
+  shadows(v) { this.sv = v; for (const h of this.h) h.body.castShadow = h.head.castShadow = h.hair.castShadow = v; }
   update(F, dt, ball, cam) {
     this.t += dt; const t = this.t, m = this.bm; let nb = 0; if (cam) cam.getWorldDirection(this.cd = this.cd || new THREE.Vector3());
     for (let i = 0; i < this.n; i++) {
       const f = F[i], h = this.h[i];
       if (cam) { // hors champ, ou collé devant la caméra : ni calcul ni dessin
-        const dx = f.x - cam.position.x, dz = f.z - cam.position.z, fl = Math.hypot(this.cd.x, this.cd.z) || 1, w = (dx * this.cd.x + dz * this.cd.z) / fl, l = Math.abs(dx * this.cd.z - dz * this.cd.x) / fl, off = w < (h.bg ? 9 : -2) || h.bg && l > w * Math.tan(cam.fov * Math.PI / 360) * cam.aspect * 1.25 + 2;
+        const dx = f.x - cam.position.x, dz = f.z - cam.position.z, fl = Math.hypot(this.cd.x, this.cd.z) || 1, w = (dx * this.cd.x + dz * this.cd.z) / fl, l = Math.abs(dx * this.cd.z - dz * this.cd.x) / fl, w3 = w * fl + (f.y + 1 - cam.position.y) * this.cd.y, tv = Math.tan(cam.fov * Math.PI / 360), off = w < (h.bg ? cam.position.y > 8 ? 1 : 9 : -2) || w3 > 3 && (l > w3 * tv * cam.aspect * 1.06 + 1.1 || Math.abs((f.y + 1 - cam.position.y) * fl - w * this.cd.y) > w3 * tv * 1.06 + 1.3);
         if (off !== h.off) { h.off = off; h.show(!off); h.pose = null; } if (off) continue;
       }
       f.gk = h.gk; if (f.lf === undefined) f.lf = h.a.foot ? 1 : 0; const P = target(f, t);
@@ -284,7 +292,7 @@ class Squad {
       if (ball) { let a = Math.atan2(ball.x - f.x, ball.z - f.z) - f.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); const d = Math.hypot(ball.x - f.x, ball.z - f.z), w = /move|kick|ctrl|jump|slide/.test(f.anim) ? 1 : 0; h.look = lerp(h.look || 0, clamp(a, -1.15, 1.15) * w * (Math.abs(a) > 2.3 ? .3 : 1), Math.min(1, dt * 8)); P[9] += h.look * .85; if (w) P[8] += clamp(.42 - d * .045, 0, .42) + (ball.y > 1.6 ? -.25 : 0); }
       if (h.py !== undefined && dt > 0) { let w = f.yaw - h.py; w = Math.atan2(Math.sin(w), Math.cos(w)) / Math.max(dt, .008); h.lean += (clamp(-w * f.v * .012, -.3, .3) - h.lean) * Math.min(1, dt * 7); const ac = (f.v - (h.pv || 0)) / Math.max(dt, .008); h.acc = lerp(h.acc || 0, clamp(ac * .012, -.22, .2), Math.min(1, dt * 6)); if (f.anim === 'move' || f.anim === 'kick') { P[2] += h.lean; P[26] += h.acc; } } h.py = f.yaw; h.pv = f.v;
       const k = 1 - Math.exp(-dt * (f.at < .7 && FAST[f.anim] || 15)); if (!h.pose) h.pose = P; else for (let j = 0; j < NP; j++) h.pose[j] += (P[j] - h.pose[j]) * k; h.apply(h.pose, f);
-      let hi = 0; if (cam) { const e = h.b.chest.matrixWorld.elements, d = Math.hypot(e[12] - cam.position.x, e[13] - cam.position.y, e[14] - cam.position.z); hi = d < this.lodD * (h.lod === 'hi' ? 1.12 : 1); } h.setLod(hi ? 'hi' : 'lo');
+      let hi = 0, xs = 0; if (cam) { const e = h.b.chest.matrixWorld.elements, d = Math.hypot(e[12] - cam.position.x, e[13] - cam.position.y, e[14] - cam.position.z); hi = d < this.lodD * (h.lod === 'hi' ? 1.12 : 1); xs = d > 21 * (h.lod === 'xs' ? .92 : 1); } h.setLod(hi ? 'hi' : xs ? 'xs' : 'lo'); if (this.sv) { const c = !h.bg && (h.gk || !ball || Math.hypot(ball.x - f.x, ball.z - f.z) < 7); if (h.body.castShadow !== c) h.body.castShadow = h.head.castShadow = h.hair.castShadow = c; } // seuls les joueurs près du ballon ont une vraie ombre
       const e = h.b.hips.matrixWorld.elements, down = clamp(1.25 - e[13], 0, 1), w = 1.05 + down * 1.1; m.makeScale(w, 1, w).setPosition(e[12], .028, e[14]); this.sh.setMatrixAt(nb++, m);
       for (const s of ['anL', 'anR']) { const q = h.b[s].matrixWorld.elements, y = q[13] - .1; if (y < .35) { const z = .52 * (1 - y * 2); m.makeScale(z, 1, z).setPosition(q[12], .03, q[14]); this.sh.setMatrixAt(nb++, m); } }
     }
@@ -296,5 +304,5 @@ class Squad {
 function merge(list) { let n = 0, m = 0; for (const g of list) { n += g.attributes.position.count; m += g.index.count; } const P = new Float32Array(n * 3), Nn = new Float32Array(n * 3), I = new (n > 65535 ? Uint32Array : Uint16Array)(m); let a = 0, b = 0; for (const g of list) { P.set(g.attributes.position.array, a * 3); Nn.set(g.attributes.normal.array, a * 3); const ix = g.index.array; for (let i = 0; i < ix.length; i++) I[b + i] = ix[i] + a; a += g.attributes.position.count; b += ix.length; } const G = new THREE.BufferGeometry(); G.setAttribute('position', new THREE.BufferAttribute(P, 3)); G.setAttribute('normal', new THREE.BufferAttribute(Nn, 3)); G.setIndex(new THREE.BufferAttribute(I, 1)); return G; }
 const sph = (r, x, y, z, sx, sy, sz, w, h) => { const g = new THREE.SphereGeometry(r, w || 14, h || 10); g.scale(sx || 1, sy || 1, sz || 1); g.translate(x, y, z); return g; };
 
-Object.assign(T, { Squad, Human, loadHumans: load, mergeGeo: merge, sph, RIM, SKINS, HAIRS, EYES, STYLES, BEARDS, CELEB, DEF_AV, NAMES });
+Object.assign(T, { GEO, Squad, Human, loadHumans: load, mergeGeo: merge, sph, RIM, SKINS, HAIRS, EYES, STYLES, BEARDS, CELEB, DEF_AV, NAMES });
 })(window);
