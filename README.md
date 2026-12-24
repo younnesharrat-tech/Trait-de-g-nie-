@@ -41,6 +41,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 ## Fait
 
 - **Carrière** : clubs inspirés des vrais (Royal Madrid, Paris Club, Olympus Massilia…), 32 championnats dont 3 proposés selon la nationalité, Europe obligatoire à 21 ans, Coupes d’Europe 1, 2 et 3, espoirs, tournoi continental et Coupe du monde avec tirage au sort animé.
+- **Vie de la carrière** : consigne du coach à chaque match, objectif du club sur la saison, journal après le match, prochains matchs, faits marquants, buteurs sur la feuille de match.
 - **Jeu** : tout se fait au trait (placée, puissante, enroulée, flottante, par-dessus). Frappes à vitesse réelle, gardien refait, plus de jauge, VAR coupée pour le moment, défenseurs plus rapides en match.
 - **Matchs** : onze contre onze organisé (4-3-3 contre 4-4-2, blocs qui bougent avec le ballon) sur un terrain entier, 2 à 7 occasions, 17 situations différentes (corner, centre, face-à-face, dos au but, relance du gardien…) sans répétition dans un match, hors-jeu, fautes, coups francs variés, penaltys en coupe, passe possible à notre gardien.
 - **Frappes** : le joueur se place, pose son appui et touche vraiment le ballon ; 11 gestes (placée, puissante, enroulée, extérieur, piquée, volée, tête, talonnade, flottante, retourné, passe) et demi-tour quand il est dos au jeu.
