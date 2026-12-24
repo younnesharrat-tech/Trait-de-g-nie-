@@ -78,7 +78,7 @@ function frame(pts, dx, dz, vw) {
   const port = W < H, q = VUES[vw || 0], pmax = port ? q.max[0] : q.max[1]; let pitch = port ? q.p[0] : q.p[1]; pc.fov = cam.fov; pc.aspect = cam.aspect; pc.updateProjectionMatrix();
   const c = V3(); for (const p of pts) c.add(v3.set(p[0], p[1], p[2])); c.multiplyScalar(1 / pts.length);
   let D = 26; fwd.set(dx, 0, dz).normalize(); rgt.set(-fwd.z, 0, fwd.x);
-  const tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect, top = port ? .64 : .62, bot = port ? ($('tip').classList.contains('on') ? -.64 + Math.min(.3, 170 / H) : -.64) : H < 520 ? -.42 : -.58, sx = port ? .87 : .76;
+  const tv = Math.tan(cam.fov * Math.PI / 360), th = tv * cam.aspect, top = port ? .64 : .62, bot = port ? ($('tip').classList.contains('on') ? -.64 + Math.min(.3, 170 / H) : -.64) : H < 520 ? -.42 : -.58, sx = (port ? .87 : .76) * (vw === 1 ? .8 : 1);
   for (let k = 0; k < 16; k++) {
     pc.position.copy(c).addScaledVector(fwd, -D * Math.cos(pitch)); pc.position.y = c.y + D * Math.sin(pitch); pc.lookAt(c); pc.updateMatrixWorld();
     let a = 9, b = -9, e = 9, f = -9; for (const p of pts) { v3.set(p[0], p[1], p[2]).project(pc); if (v3.x < a) a = v3.x; if (v3.x > b) b = v3.x; if (v3.y < e) e = v3.y; if (v3.y > f) f = v3.y; }
@@ -93,7 +93,7 @@ function zoomed(c, bx, bz) { const z = zoom(); if (Math.abs(z - 1) < .01) return
 // De loin, on cadre le jeu devant soi ; près du but, la cage aussi.
 function aimCam(bx, bz, skip) {
   const s = G.sim, vw = vue(), lg = bz > 31, pts = lg ? [[bx, 0, bz], [bx, 2, bz + .6], [bx * .8 - 7, 0, bz - 19], [bx * .8 + 7, 0, bz - 19]] : [[bx, 0, bz], [-GW, GH, 0], [GW, GH, 0], [-GW, 0, 0], [GW, 0, 0], [bx, 2, bz + .6]]; let fx = 0, fz = 0, n = 1;
-  if (vw === 1) { const a = clamp(Math.atan2(-bx * .85, bz), -.8, .8); const c = frame(pts, Math.sin(a), -Math.cos(a), 1); c.p.x += Math.cos(a) * 1.3; c.p.z += Math.sin(a) * 1.3; c.l.x += Math.cos(a) * .3; c.l.z += Math.sin(a) * .3; return zoomed(c, bx, bz); } // dans le dos du joueur, face au but
+  if (vw === 1) { const a = clamp(Math.atan2(-bx * .85, bz), -.8, .8); const c = frame(pts, Math.sin(a), -Math.cos(a), 1); c.p.x += Math.cos(a) * .55; c.p.z += Math.sin(a) * .55; return zoomed(c, bx, bz); } // dans le dos du joueur, face au but
   for (const p of s.P) if (p.team === 0 && !p.bg && p.i !== skip && (p.run || p.z < bz + 6) && (!lg || p.z > bz - 30)) { const q = p.run && p.run.length ? p.run[p.run.length - 1] : p; pts.push([q.x, 0, q.z], [q.x, 2, q.z]); if (q.z < bz) { fx += q.x * .5; fz += q.z * .5; n += .5; } }
   let dx = fx / n - bx, dz = Math.min(-3, fz / n - bz); const a = clamp(Math.atan2(dx, -dz), -.62, .62) * (vw === 2 ? .4 : .8); return zoomed(frame(pts, Math.sin(a), -Math.cos(a), vw), bx, bz);
 }
