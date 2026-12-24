@@ -47,7 +47,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Mouvements** : gardiens vivants (petits pas, plongeon, relevé, relance à la main), gestes différents pour la passe, la frappe placée et la frappe puissante, défenseurs qui reculent face au jeu.
 - **Caméra** : vues télé, épaule et tactique, zoom à deux doigts ; elle voyage avec le ballon sur les passes et les tirs, sans à-coup.
 - **Entre les occasions** : les deux équipes jouent au milieu du terrain, au lieu d'un stade vide.
-- **Prise en main** : tutoriel en 6 leçons, menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
+- **Prise en main** : tutoriel en 12 leçons (gestes, zoom, vues, plongeons du gardien, vraie action), menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
 - **Têtes** : nouveau visage, d'après deux modèles CC-BY de Peter Charles (crédits dans `sources/tete/LISEZ-MOI.txt`).
 
 - **Décors** : les cinq sont en haute définition. Commandes utilisées :

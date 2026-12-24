@@ -1,5 +1,5 @@
 # Suivi de la caméra : joue des actions de match à 60 images par seconde et mesure, sans rendu, ce que voit le joueur.
-# python3 suivi.py [largeur hauteur] [vue 0-2]. Ballon hors de l'image, receveur hors de l'image, secousses (variation brutale du mouvement).
+# python3 suivi.py [largeur hauteur] [vue 0-2]. Ballon hors de l'image, receveur hors de l'image, gardien hors de l'image pendant un but, secousses (variation brutale du mouvement).
 import asyncio
 from shot import *
 JS="""([kinds,seeds,vue])=>{const A=TG.api,G=TG.G,cv=document.getElementById('cv'),W=innerWidth,H=innerHeight,D=1/60;A.save.vue=vue;A.save.zm=1;
@@ -14,6 +14,7 @@ JS="""([kinds,seeds,vue])=>{const A=TG.api,G=TG.G,cv=document.getElementById('cv
    const b=A.toScreen(s.b.x,s.b.y,s.b.z),out=b.x<8||b.x>W-8||b.y<54||b.y>H-8?1:0;add('ballon dehors '+ph,out);
    if(s.phase!=='goal'){const q=A.toScreen(s.b.x,0,s.b.z);add('bord '+ph,Math.max(Math.abs(b.x/W-.5)*2,Math.abs(b.y/H-.5)*2))}
    if(ph==='passe'&&s.recv>=0){const p=s.P[s.recv],q=A.toScreen(p.x,1,p.z);add('receveur dehors',q.x<0||q.x>W||q.y<50||q.y>H?1:0)}
+   if(ph==='goal'){const k=s.P[s.k],q=A.toScreen(k.x,.7,k.z),v=!q.v||q.x<0||q.x>W||q.y<0||q.y>H?1:0;add('gardien dehors but',v)}
    if(ph==='tir'){const g=[[-3.9,0],[3.9,0],[-3.9,2.6],[3.9,2.6]].map(q=>A.toScreen(q[0],q[1],0));add('cage coupée tir',g.some(q=>q.x<0||q.x>W||q.y<0||q.y>H)?1:0)}
   };
   for(let i=0;i<115;i++)f();

@@ -26,7 +26,7 @@ const badge = () => C() && C().pts && ATTR.some(k => C().at[k[0]] < 10) ? `<u>${
 function home() {
   const c = C(); $('iCar').innerHTML = c ? cr(me()) : ''; $('tCar').textContent = c ? me().n : 'Carrière de club';
   if (c) { const n = c.fin ? null : K.next(c); $('sCar').textContent = n ? `Saison ${c.season} · contre ${K.club(c, n.opp).n}` : `Saison ${c.season} · bilan et transferts`; } else $('sCar').textContent = '32 championnats, coupes et sélections';
-  $('sAv').textContent = `${save.av.name || 'Toi'} · n° ${save.av.num}`; $('nAv').innerHTML = badge(); $('bHelp').innerHTML = ic(9) + 'Tutoriel'; $('bSet').innerHTML = ic(11) + 'Réglages';
+  $('sAv').textContent = `${save.av.name || 'Toi'} · n° ${save.av.num}`; $('nAv').innerHTML = badge(); $('bHelp').innerHTML = ic(9) + 'Tutoriel' + (save.seen.tl === undefined ? '<u>!</u>' : ''); $('bSet').innerHTML = ic(11) + 'Réglages';
 }
 function settings() {
   const q = [['auto', 'Automatique'], ['0', 'Fluide'], ['1', 'Équilibré'], ['2', 'Détaillé']], dr = () => {
@@ -156,7 +156,7 @@ const ven = (c, n) => n.t === 'N' ? (n.fin ? 4 : 3) : n.fin ? 4 : n.home ? K.clu
 
 /* ================= Match ================= */
 function kickoff() {
-  if (!save.seen.tuto) { save.seen.tuto = 1; A.keep(); A.card('<h2>Premier match</h2><p>Six petites leçons pour apprendre à passer, tirer et enrouler ?</p><div class="acts"><button class="btn red w" id="aT">Apprendre à jouer</button><button class="btn w" id="aJ">Jouer tout de suite</button></div>'); A.on('aT', () => A.wipe(() => A.startTuto(0, kickoff))); return A.on('aJ', kickoff); }
+  if (!save.seen.tuto) { save.seen.tuto = 1; A.keep(); A.card('<h2>Premier match</h2><p>Douze petites leçons pour apprendre à passer, tirer, zoomer et arrêter leurs frappes ?</p><div class="acts"><button class="btn red w" id="aT">Apprendre à jouer</button><button class="btn w" id="aJ">Jouer tout de suite</button></div>'); A.on('aT', () => A.wipe(() => A.startTuto(0, kickoff))); return A.on('aJ', kickoff); }
   const c = C(), n = K.next(c), P = K.plan(c, n), us = K.club(c, K.side(c, n)), op = K.club(c, n.opp), v = ven(c, n), pk = T.perks(c.at);
   G.match = { n, P, i: 0, us: 0, them: 0, g: 0, a: 0, miss: 0, style: 0, vars: T.VAR ? 1 : 0, usC: us, oppC: op, v, kits: T.kits(us, op), seed: 900 + n.opp * 7, min: 0, log: [], pk, acts: P.h.map((h, i) => A.make({ h, seed: P.seed + i * 1013, o: { v, kinds: 1, pen: n.t !== 'L' ? 1 : 0, hero: 1, pk } })) };
   A.wipe(() => { G.mode = 'match'; G.bg = false; G.sim = null; A.stage(v); A.vie(v); const h = n.home || n.fin ? us : op, o = h === us ? op : us; A.world.tintFans(h.a, h.b, o.a); A.world.hype = 1; G.fly = 1; board(); $('fd').innerHTML = ''; A.show('mt'); A.snd.play('whistle'); say(0, `${n.label}, ${n.sub[0].toLowerCase() + n.sub.slice(1)} : c’est parti.`); setTimeout(flow, 1500); });

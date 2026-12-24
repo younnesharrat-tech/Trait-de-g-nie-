@@ -112,7 +112,7 @@ claude-share{pointer-events:auto;grid-column:1/-1;justify-self:center;--claude-b
 #ctl{display:flex;align-items:center;gap:12px;width:min(100%,460px)}
 #geste{flex:none;margin:auto;font-size:19px;min-width:104px;text-align:center;padding:9px 12px;border-radius:14px;background:var(--red);color:#fff;font:italic 700 19px/1 var(--disp);opacity:0;transform:translateY(8px) rotate(-2deg);transition:opacity .16s,transform .16s;pointer-events:none}
 #geste.on{opacity:1;transform:rotate(-2deg)}
-#hand{position:fixed;left:0;top:0;width:54px;height:54px;margin:-6px 0 0 -14px;pointer-events:none;display:none;filter:drop-shadow(0 3px 4px #0007)}
+#hand,#hand2{position:fixed;left:0;top:0;width:54px;height:54px;margin:-6px 0 0 -14px;pointer-events:none;display:none;filter:drop-shadow(0 3px 4px #0007)}
 #fx{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 120px #0006;opacity:0;transition:opacity .25s}
 #fx.slow{opacity:1}
 #var{position:fixed;inset:0;pointer-events:none;display:none;background:repeating-linear-gradient(#0000 0 3px,#0003 3px 5px);color:#fff;font:italic 800 74px/1 var(--disp);text-shadow:0 4px 0 var(--red2),0 6px 20px #000}
@@ -126,7 +126,7 @@ claude-share{pointer-events:auto;grid-column:1/-1;justify-self:center;--claude-b
   <div id="mid"></div>
   <div id="bot"><div id="tip"></div><div id="ctl"><b id="geste" role="status"></b></div></div>
 </section>
-<svg id="hand" viewBox="0 0 54 54"><path d="M17 5c3-1 6 0 7 3l5 16 2-1c3-1 5 0 6 2 3-1 5 0 6 3 3-1 6 1 6 4l1 9c0 6-5 11-12 12-8 1-13-1-17-7L10 33c-2-3 1-7 5-5l5 4L14 11c-1-3 0-5 3-6Z" fill="#fff6e3" stroke="#1c3034" stroke-width="2.500" stroke-linejoin="round"/></svg>
+<svg id="hand2" viewBox="0 0 54 54"><use href="#doigt"/></svg><svg id="hand" viewBox="0 0 54 54"><path id="doigt" d="M17 5c3-1 6 0 7 3l5 16 2-1c3-1 5 0 6 2 3-1 5 0 6 3 3-1 6 1 6 4l1 9c0 6-5 11-12 12-8 1-13-1-17-7L10 33c-2-3 1-7 5-5l5 4L14 11c-1-3 0-5 3-6Z" fill="#fff6e3" stroke="#1c3034" stroke-width="2.500" stroke-linejoin="round"/></svg>
 <div id="var">VAR</div>
 <div id="wipe"></div>
 
@@ -140,7 +140,7 @@ claude-share{pointer-events:auto;grid-column:1/-1;justify-self:center;--claude-b
 #chd .ico{background:var(--cream);color:var(--ink);box-shadow:none}
 #ctab{display:grid;grid-template-columns:1fr 1.25fr 1fr 1fr;background:#efe0bd}
 #ctab button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:54px;font:700 17px/1 var(--cond);border-bottom:4px solid #0000}
-#ctab button{position:relative;flex-direction:column;gap:3px;min-height:60px;font-size:16px}#edn button{position:relative}#nAv{position:absolute;right:8px;top:8px;font-style:normal}#nAv u{position:static!important;display:block}#ctab u,#edn u,#nAv u{position:absolute;right:3px;top:4px;min-width:20px;padding:3px 4px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font-size:14px;line-height:1;text-align:center}
+#ctab button{position:relative;flex-direction:column;gap:3px;min-height:60px;font-size:16px}#edn button{position:relative}#nAv{position:absolute;right:8px;top:8px;font-style:normal}#nAv u{position:static!important;display:block}#foot button{position:relative}#ctab u,#edn u,#foot u,#nAv u{position:absolute;right:3px;top:4px;min-width:20px;padding:3px 4px;border-radius:10px;background:var(--red);color:#fff;text-decoration:none;font-size:14px;line-height:1;text-align:center}
 #ctab [aria-selected=true]{border-color:var(--red);background:var(--cream)}
 #cbody{flex:1;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:16px 16px 26px}
 #cbody>div{max-width:720px;margin:auto;display:grid;gap:18px}
@@ -235,6 +235,8 @@ table.t{width:100%;border-collapse:collapse;font:600 17px/1.15 var(--cond);font-
 .stars .ok svg{animation:pop .42s cubic-bezier(.3,1.8,.5,1) both}
 .stars .no{color:var(--soft)}
 @keyframes pop{from{transform:scale(0) rotate(-50deg)}}
+#bCam.pulse{animation:pl 1s ease-in-out infinite}@keyframes pl{50%{transform:scale(1.16);box-shadow:0 0 0 7px #ff8a66aa}}
+.lec{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lec button{display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 9px;border-radius:13px;background:#fffdf6;border:3px solid var(--line);font:700 16px/1.1 var(--cond);text-align:left}.lec i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font:italic 800 15px/1 var(--disp)}.lec .ok i{background:#2f8f5b;color:#fff}
 .acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .acts .w{grid-column:1/-1}
 #card .btn:not(.red):not(.ghost){background:#f0dfb8;box-shadow:0 4px 0 #cdb685}

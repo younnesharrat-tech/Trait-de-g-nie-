@@ -745,7 +745,7 @@ class Sim {
     if (b.z < back + BR) { b.z = back + BR; v.z = Math.abs(v.z) * .06; v.x *= .3; if (!this.net) { this.net = true; this.ev('net', { x: b.x, y: b.y }); } }
     if (Math.abs(b.x) > GW - BR) { b.x = Math.sign(b.x) * (GW - BR); v.x *= -.1; }
     if (b.y > GH - .2 && b.z < 0) { b.y = GH - .2; v.y = Math.min(0, v.y); }
-    const c = this.P[this.last], side = c.x > 0 ? 1 : -1, cx = c.cx ?? (c.cx = clamp(c.x + side * 6, -17, 17)), cz = c.cz ?? (c.cz = clamp(c.z - 5, 4, 22));
+    const c = this.P[this.last], side = c.x > 0 ? 1 : -1, cx = c.cx ?? (c.cx = clamp(c.x + side * 4.5, -13, 13)), cz = c.cz ?? (c.cz = clamp(c.z - 1, 10, 24)); // il reste devant la cage : on la voit derrière lui avec le gardien
     for (const p of this.P) {
       if (p.role !== 'k') p.y = Math.max(0, p.y - dt * 2);
       if (p.role === 'k') { // battu : il se redresse, tape le sol ou baisse la tête
@@ -759,7 +759,7 @@ class Sim {
           else {
             if (!p.cd) { p.cd = 1; this.play(p, this.cel === 'plane' ? 'cheer' : this.cel); }
             const s = Math.max(0, p.v - 6 * dt), k = p.v ? s / p.v : 0; p.vx *= k; p.vz *= k; p.v = s; p.x += p.vx * dt; p.z += p.vz * dt;
-            this.face(p, .5 * side, dt, 5);
+            this.face(p, Math.atan2(p.x, Math.max(4, p.z)), dt, 5);
           }
         } else if (p.bg) { this.move(p, p.x, p.z, 0, dt); if (this.pt > .5 && p.anim !== 'cheer') this.play(p, 'cheer'); }
         else if (this.pt > .5) {
