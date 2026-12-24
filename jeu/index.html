@@ -114,6 +114,7 @@ claude-share{pointer-events:auto;grid-column:1/-1;justify-self:center;--claude-b
 #geste.on{opacity:1;transform:rotate(-2deg)}
 #gb{position:absolute;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);min-width:104px;min-height:44px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:22px;background:#10252acc;color:#fff6e3;font:700 16px/1 var(--cond);border:2px solid #fff6e355;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
 #gb.on{opacity:1;transform:translateX(-50%)}
+@media (orientation:portrait){#gb.haut{bottom:calc(150px + env(safe-area-inset-bottom))}}
 #gb i{width:0;height:0;border:7px solid transparent;border-top-color:#ffd24a;border-bottom:0}
 #hand,#hand2{position:fixed;left:0;top:0;width:54px;height:54px;margin:-6px 0 0 -14px;pointer-events:none;display:none;filter:drop-shadow(0 3px 4px #0007)}
 #fx{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 120px #0006;opacity:0;transition:opacity .25s}

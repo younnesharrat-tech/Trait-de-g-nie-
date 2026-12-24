@@ -11,7 +11,7 @@ const EYES = ['#4a2c17', '#6d4a22', '#5d7a3a', '#4f86b0', '#7d8b91'];
 const STYLES = ['Crâne nu', 'Rasé', 'Dégradé', 'Court', 'Bouclé', 'Afro', 'Mèche', 'Crête', 'Dreads', 'Chignon', 'Mi-long', 'Tresses'];
 const MESH = [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const BEARDS = ['Aucune', 'Barbe de 3 jours', 'Bouc', 'Moustache', 'Courte', 'Pleine'];
-const CELEB = [['plane', 'L’avion'], ['knees', 'Glissade'], ['cheer', 'Poings au ciel'], ['cross', 'Bras croisés'], ['ear', 'J’entends rien'], ['spin', 'Saut tourné'], ['dance', 'La danse'], ['point', 'Doigts au ciel']];
+const CELEB = [['plane', 'L’avion'], ['knees', 'Glissade'], ['cheer', 'Poings au ciel'], ['cross', 'Bras croisés'], ['ear', 'J’entends rien'], ['spin', 'Saut tourné'], ['dance', 'La danse'], ['point', 'Doigts au ciel'], ['poing', 'La rage'], ['coeur', 'Le cœur']];
 const DEF_AV = { name: 'Génie', num: 10, skin: 3, hair: 2, hc: 0, brow: 1, beard: 1, eye: 0, h: .5, w: .45, jaw: .5, nose: .5, foot: 0, boots: '#f4f4f0', boots2: '#d8341a', ls: 0, gl: 0, hb: 0, wr: 0, cap: 0, tat: 0, tm: 0, cel: 0 };
 
 /* ================= Géométries ================= */
@@ -190,6 +190,13 @@ const IX = { hy: 0, rx: 1, rz: 2, py: 3, up: 4, sx: 5, sy: 6, sz: 7, nx: 8, ny: 
 const K = o => { const a = Z28(); a[27] = 1; a[11] = .12; a[15] = -.12; a[13] = a[17] = -.25; for (const k in o) a[IX[k]] = o[k]; return a; };
 const clip = (keys, loop) => { const k = keys.map(([t, o]) => [t, K(o)]), end = k[k.length - 1][0]; return t => { if (loop) t = loop[0] + ((t - loop[0]) % (loop[1] - loop[0]) + (loop[1] - loop[0])) % (loop[1] - loop[0]) * (t > loop[0] ? 1 : 0) + (t <= loop[0] ? t - loop[0] : 0); t = clamp(t, k[0][0], end); let i = 0; while (i < k.length - 2 && k[i + 1][0] <= t) i++; const a = k[i], b = k[Math.min(k.length - 1, i + 1)], h = b[0] - a[0] || 1, u = clamp((t - a[0]) / h, 0, 1), s = u * u * (3 - 2 * u), r = neuf(); for (let j = 0; j < NP; j++) r[j] = lerp(a[1][j], b[1][j], s); return r; }; };
 const mirror = a => { const r = copie(a); for (let j = 0; j < 4; j++) { const s = j === 1 || j === 2 ? -1 : 1; r[10 + j] = a[14 + j] * s; r[14 + j] = a[10 + j] * s; } for (let j = 0; j < 4; j++) { const s = j === 1 ? -1 : 1; r[18 + j] = a[22 + j] * s; r[22 + j] = a[18 + j] * s; } for (const j of [2, 3, 6, 7, 9]) r[j] = -a[j]; r[28] = -a[29]; r[29] = -a[28]; return r; };
+// Raccord entre deux gestes : au changement, on garde l'écart avec la pose affichée juste avant et il fond en un instant. Aucun membre ne saute, même quand un geste en coupe un autre.
+function raccord(h, Q, f, dt) {
+  const c = f.anim + (f.ax === undefined || !/^(kick|pass|ctrl)$/.test(f.anim) ? '' : f.ax * 2 + (f.ay ? 1 : 0)), V = h.av || (h.av = Z28()), E = h.ec || (h.ec = Z28()), y = f.y || 0;
+  if (h.cle && (h.cle !== c || f.at < h.at0 - .04)) { for (let j = 0; j < NP; j++) E[j] = V[j] - Q[j]; h.ey = h.fy - y; h.et = 0; h.ed = f.at < 0 && f.at > -.3 ? clamp(-f.at * .95, .06, .16) : /^(up|cheer|sad|hold)$/.test(c) ? .32 : /^(dive|jump|catch|slide)$/.test(c) ? .09 : .15; } else if (!h.cle) h.ed = 0;
+  if (h.et < h.ed) { const e = 1 - doux(h.et, 0, h.ed); for (let j = 0; j < NP; j++) Q[j] += E[j] * e; if (Q[4] < 0) Q[4] = 0; Q[21] = clamp(Q[21], -.7, 1); Q[25] = clamp(Q[25], -.7, 1); f.y = Math.max(0, y + h.ey * e); h.et += dt; }
+  h.cle = c; h.at0 = f.at; h.fy = f.y || 0; for (let j = 0; j < NP; j++) V[j] = Q[j];
+}
 /* Buste et bras de chaque frappe, pour un droitier (inversé pour le pied gauche). Les jambes sont posées par `frappe` : pied d'appui planté à côté du ballon,
    pied de frappe amené sur le ballon à l'instant 0. Le bras opposé part en arrière pendant l'armé, puis revient fermer le geste. */
 const BF = (t0, r, x, z, o) => { const q = o || {}; return clip([[t0, { py: -.10, sx: .10, nx: .22, lax: .1, laz: .45, le: -.6, rax: -.1, raz: -.35, re: -.8 }], [-.11, { py: -.50 * r, px: .14 * r, sx: .02 + x * .4, sy: .52 * r, sz: -.10 * r, nx: .34, ny: 0, lax: .45 * r, laz: .7 + .62 * r, le: -.25, rax: -.45 * r, raz: -.42 - .1 * r, re: -.65 }],
@@ -295,7 +302,7 @@ function jambes(P, ph, q, A, w, dec, H, f, dt) {
 // Plie une jambe (i : 0 gauche, 1 droite) pour amener la cheville au point donné, dans le repère du joueur, en unités du corps. G : inclinaison du pied, tw : pied tourné.
 function plie(P, i, X, Y, Z, G, w, tw) {
   const y = P[3], p = P[1] + P[26], r = P[2], cy = Math.cos(y), sy = Math.sin(y), cp = Math.cos(p), sp = Math.sin(p), cr = Math.cos(r), sr = Math.sin(r), S = i ? -1 : 1, l = 18 + i * 4, y0 = Y - .95 - P[0];
-  const x1 = cy * X - sy * Z, z1 = sy * X + cy * Z, y2 = cp * y0 + sp * z1, z2 = -sp * y0 + cp * z1; let x = cr * x1 + sr * y2 - S * .125, V = -sr * x1 + cr * y2 + .02, z = z2 + .012;
+  const x1 = cy * X - sy * Z, z1 = sy * X + cy * Z, y2 = cp * y0 + sp * z1, z2 = -sp * y0 + cp * z1; let x = cr * x1 + sr * y2 - S * .125, V = -sr * x1 + cr * y2 + .02, z = z2 + .012; { const m = -.12 + Math.max(0, z + .02) * 2.5; if (V > m) V = m; } // le pied ne passe jamais par-dessus la hanche : la jambe se retournerait
   let d = Math.sqrt(x * x + V * V + z * z); const k = d > .838 ? .838 / d : d < .32 ? .32 / (d || 1) : 1; x *= k; V *= k; z *= k; d *= k;
   const ck = clamp((d * d - LA * LA - LB * LB) / (2 * LA * LB), -.95, 1), kn = Math.acos(ck), e1 = LA + LB * ck, e2 = LB * Math.sin(kn), ab = Math.asin(clamp(x / Math.max(.1, e1), -.8, .8)), h = Math.atan2(z, -V) + Math.atan2(e2, e1 * Math.cos(ab));
   P[l] = lerp(P[l], -h, w); P[l + 1] = lerp(P[l + 1], ab, w); P[l + 2] = lerp(P[l + 2], kn, w); P[l + 3] = lerp(P[l + 3], clamp(G - (p - h + kn), -.6, .95), w); P[28 + i] = lerp(P[28 + i], clamp(tw, -1.3, 1.3), w);
@@ -335,7 +342,7 @@ const wr = a => Math.atan2(Math.sin(a), Math.cos(a));
 const trajetH = (k, t, hb) => { const y = q => q[3] < 0 ? -q[3] * hb : q[3]; let i = 0; while (i < k.length - 2 && k[i + 1][0] <= t) i++; return lerp(y(k[i]), y(k[i + 1]), doux(t, k[i][0], k[i + 1][0])); };
 // Le pied va chercher le ballon : contrôle, ou défenseur qui le pique.
 function versBallon(P, f, H, b, w, ouv) {
-  const i = f.ay ? 0 : 1, s = f.ay ? -1 : 1, dx = b.x - f.x, dz = b.z - f.z, d = Math.sqrt(dx * dx + dz * dz); if (d > 1.7 || d < .05 || w <= 0) return; const S = H.scale * (H.wide || 1), k = Math.min(1.05, Math.max(.12, d - .19)) / d, cy = Math.cos(f.yaw), sy = Math.sin(f.yaw), kx = dx * k, kz = dz * k;
+  const i = f.ay ? 0 : 1, s = f.ay ? -1 : 1, dx = b.x - f.x, dz = b.z - f.z, d = Math.sqrt(dx * dx + dz * dz); w *= 1 - doux(d, 1.0, 1.6); if (d < .05 || w <= .001) return; const S = H.scale * (H.wide || 1), k = Math.min(ouv ? .52 : .95, Math.max(.12, d - .19)) / d, cy = Math.cos(f.yaw), sy = Math.sin(f.yaw), kx = dx * k, kz = dz * k;
   plie(P, i, (cy * kx - sy * kz) / S, clamp((b.y + .02) / H.scale, .10, .60), (sy * kx + cy * kz) / S, ouv ? -.1 : .1, w, ouv ? -s * 1.0 : 0); P[27] *= 1 - w * .5;
 }
 // Buste et bras d'un joueur qui se déplace, jambes comprises. st : attitude de repos (en garde pour un défenseur ou un gardien).
@@ -363,7 +370,7 @@ function target(f, t) {
   switch (an) {
     case 'kick': case 'pass': { // buste et bras seulement : les jambes viennent de `frappe`
       const st = f.ax | 0, g = p => f.ay ? mirror(p) : p; if (st === 7) { if (at < .55) { act = 1; const p = CL.tete(at), hb = f.hb || 1.8, S = f.s || 1.22, up = p[4]; P = mixP(P, g(p), 1 - doux(at, .30, .55)); P[4] = up * clamp((hb - 1.98) / S, 0, .42) * (1 - doux(at, .2, .3)); const lo = clamp((1.98 - hb) / .5, 0, 1) * doux(at, -.26, -.05) * (1 - doux(at, .05, .3)); if (lo > 0) { P[18] -= lo * .55; P[22] -= lo * .55; P[20] = lerp(P[20], 1.25, lo); P[24] = lerp(P[24], 1.25, lo); P[19] = .1; P[23] = -.1; P[21] = P[25] = lerp(P[21], -.45, lo); } } break; }
-      if (st === 10) { if (at < 1.75) { act = 1; P = mixP(P, g(CL.ret(at)), 1 - doux(at, 1.5, 1.75)); P[0] = lerp(P[0], clamp(((f.hb || 1.4) - .98) / (f.s || 1.22), .26, .85) - .95, doux(at, -.24, -.05) * (1 - doux(at, .06, .30))); } break; }
+      if (st === 10) { if (at < 1.75) { act = 1; P = mixP(P, g(CL.ret(at)), 1 - doux(at, 1.5, 1.75)); { const y = clamp(((f.hb || 1.4) - .98) / (f.s || 1.22), .26, .85) - .95; P[0] = at < 0 ? lerp(P[0], y, doux(at, -.27, -.03)) : at < .4 ? Math.min(P[0], lerp(y, -.74, clamp(at / .36, 0, 1) ** 2)) : P[0]; } } break; }
       const c = CL['f' + st] || CL.f2; if (at < .54) haut(P, g(c(at)), doux(at, -.30, -.12) * (1 - doux(at, .26, .54))); break;
     }
     case 'ctrl': { const c = f.ax === 2 ? CL.poitrine : f.ax === 1 ? CL.cuisse : CL.ctrl, e = f.ax ? .42 : .34; if (at < e) { const p = c(at), w = doux(at, -.20, -.02) * (1 - doux(at, e * .4, e)); m2(f.ay ? mirror(p) : p, w * clamp(1 - (v - 2) / 5, f.ax ? .6 : .35, 1)); } break; }
@@ -378,6 +385,9 @@ function target(f, t) {
     case 'cheer': { const h = (at * 1.75 + i * .23) % 1, j = Math.sin(Math.PI * clamp(h / .62, 0, 1)), l = h > .62 ? Math.sin(Math.PI * (h - .62) / .38) : 0; P = K({ up: j * .30, sx: -.06 + l * .15, nx: -.25, lax: -2.55 + l * .5, laz: .30 + .12 * Math.sin(at * 9), le: -.55 - l * .5, rax: -2.65 + l * .5, raz: -.30, re: -.45 - l * .5, lhx: -.15 - l * .35, rhx: .05 - l * .35, lk: .30 + j * .45 + l * .5, rk: .25 + j * .7 + l * .5, lf: j * .5 - l * .25, rf: j * .5 - l * .25 }); break; }
     case 'spin': { const j = clamp((at - .25) / .55, 0, 1), up = Math.sin(Math.PI * j), a = clamp((at - .85) / .2, 0, 1); P = K({ py: j * Math.PI * 2, up: up * .55, sx: at < .25 ? .3 : -.06, nx: -.1, lax: lerp(-2.4 * Math.min(1, at * 4), .35, a), laz: lerp(.35, .62, a), le: -.15, rax: lerp(-2.4 * Math.min(1, at * 4), .35, a), raz: lerp(-.35, -.62, a), re: -.15, lhx: at < .25 ? -.7 : -.05, rhx: at < .25 ? -.7 : -.05, lk: at < .25 ? 1.2 : .1 + up * .5, rk: at < .25 ? 1.2 : .1 + up * .5, lhz: .08 + .2 * a, rhz: -.08 - .2 * a }); break; }
     case 'dance': { const s = Math.sin(at * 7), c = Math.cos(at * 7), d = Math.abs(s); P = K({ hy: 0, py: s * .28, rz: s * .07, sx: .08, sy: -s * .42, sz: -s * .12, nx: .05, ny: s * .2, lax: -1.0 + s * .55, laz: .55, le: -1.55 - c * .3, rax: -1.0 - s * .55, raz: -.55, re: -1.55 + c * .3, lhx: -.32 - Math.max(0, s) * .5, lk: .55 + Math.max(0, s) * .75, rhx: -.32 - Math.max(0, -s) * .5, rk: .55 + Math.max(0, -s) * .75, lhz: .12, rhz: -.12, lf: -.2, rf: -.2 }); P[27] = 1; void d; break; }
+    case 'poing': { const u = (at * 1.5 + i * .31) % 1, d = u < .3 ? doux(u, 0, .3) : 1 - doux(u, .3, 1); P = K({ sx: -.12 + .42 * d, nx: -.38 + .20 * d, sy: -.18 * d, lax: lerp(-.70, .10, d), laz: .55, le: lerp(-2.0, -1.55, d), rax: lerp(-.95, .12, d), raz: -.50, re: lerp(-2.1, -1.50, d), lhx: -.42 - .20 * d, lk: .55 + .35 * d, lf: -.10 - .1 * d, rhx: -.02 - .12 * d, rk: .42 + .35 * d, rf: -.05, lhz: .16, rhz: -.16 }); break; }
+    case 'acc': { const s = Math.max(0, Math.sin(at * 8.5 + i)); P = K({ up: s * .07, sx: .20, nx: .12, ny: i & 1 ? .4 : -.4, sz: Math.sin(at * 4 + i) * .06, lax: -1.50, laz: .30, lay: -.45, le: -.95, rax: -1.30, raz: -.30, ray: .45, re: -1.05, lhx: -.22, lk: .34 + s * .2, lf: -.1, rhx: -.12, rk: .28 + s * .2, rf: -.1, lhz: .13, rhz: -.13 }); break; }
+    case 'coeur': { const e = doux(at, 0, .35); P = K({ sx: -.06 * e, nx: -.12 * e, lax: -1.62 * e, laz: .10, lay: -.62 * e, le: -1.30 * e - .1, rax: -1.62 * e, raz: -.10, ray: .62 * e, re: -1.30 * e - .1, lhz: .12, rhz: -.12, lk: .06, rk: .06, sz: Math.sin(at * 3) * .06 * e }); break; }
     case 'sad': P = (f.ax ? CL.las : CL.sad)(at); break; case 'pose': P = copie(CL.pose); P[5] += br * .015; break;
   }
   return P;
@@ -403,7 +413,7 @@ class Squad {
       const gk = p.role === 'k', h = this.h[i], hero = i === o.hero, g = !!p.g && !p.team, k = gk ? kits.gk : g ? kits.gk2 || (kits.gk2 = tenueGB(kits)) : p.team ? kits.them : kits.us, team = p.team ? o.them : o.us; let L = look(r, gk || g), nm = NAMES[Math.floor(r() * NAMES.length)], nu = gk || g ? 1 : p.team ? dn[d++ % 11] : nums[a++ % 11];
       if (team && team.length) { const q = gk || g ? team[0] : team[1 + (p.team ? d - 1 : ia++) % (team.length - 1)]; if (q) { L = look(T.rng(q.s), gk || g); nm = q.n; nu = q.k; } }
       if (hero && o.av) { L = o.av; nm = o.av.name; nu = o.av.num; } else if (o.av && !p.team && nu === o.av.num) nu = nu % 28 + 2;
-      h.gk = gk; h.dress(k, L, { gk: gk || g, num: nu, name: nm }); h.pose = null; h.hero = hero; h.bg = !!p.bg; h.off = false; h.body.castShadow = h.head.castShadow = h.hair.castShadow = !p.bg; p.nm = nm; p.nu = nu; p.lf = L.foot ? 1 : 0; p.cel = hero ? L.cel : null;
+      h.gk = gk; h.cle = ''; h.px = h.yw = undefined; h.dress(k, L, { gk: gk || g, num: nu, name: nm }); h.pose = null; h.hero = hero; h.bg = !!p.bg; h.off = false; h.body.castShadow = h.head.castShadow = h.hair.castShadow = !p.bg; p.nm = nm; p.nu = nu; p.lf = L.foot ? 1 : 0; p.cel = hero ? L.cel : null;
     });
     this.glow();
   }
@@ -418,9 +428,10 @@ class Squad {
       const f = F[i], h = this.h[i];
       if (cam) { // hors champ, ou collé devant la caméra : ni calcul ni dessin
         const dx = f.x - cam.position.x, dz = f.z - cam.position.z, fl = Math.hypot(this.cd.x, this.cd.z) || 1, w = (dx * this.cd.x + dz * this.cd.z) / fl, l = Math.abs(dx * this.cd.z - dz * this.cd.x) / fl, w3 = w * fl + (f.y + 1 - cam.position.y) * this.cd.y, tv = Math.tan(cam.fov * Math.PI / 360), off = w < (h.bg ? cam.position.y > 8 ? 1 : 9 : -2) || w3 > 3 && (l > w3 * tv * cam.aspect * 1.06 + 1.1 || Math.abs((f.y + 1 - cam.position.y) * fl - w * this.cd.y) > w3 * tv * 1.06 + 1.3);
-        if (off !== h.off) { h.off = off; h.show(!off); h.pose = null; } if (off) { h.px = undefined; continue; }
+        if (off !== h.off) { h.off = off; h.show(!off); h.pose = null; h.cle = ''; } if (off) { h.px = undefined; continue; }
       }
       // sens et distance vraiment parcourus depuis l'image précédente : ce sont eux qui font tourner les jambes
+      if (h.yw === undefined || h.px === undefined || !(dt > 0)) h.yw = f.yaw; else { const d = wr(f.yaw - h.yw), l = dt * 17; h.yw = Math.abs(d) > l ? wr(h.yw + (d > 0 ? l : -l)) : f.yaw; f.yaw = h.yw; } // personne ne tourne plus vite qu'un vrai corps
       f.gk = h.gk; f.s = h.scale; { const ex = f.x - h.px, ez = f.z - h.pz; let dl = Math.sqrt(ex * ex + ez * ez); if (!h.lk) h.lk = [{ on: false, x: 0, z: 0, ox: 0, oz: 0 }, { on: false, x: 0, z: 0, ox: 0, oz: 0 }]; if (!(dl < 1.5)) { dl = 0; for (const k of h.lk) { k.on = false; k.ox = k.oz = 0; } } h.px = f.x; h.pz = f.z; if (f.vx !== undefined && f.v > .3) { let q = Math.atan2(f.vx, f.vz) - f.yaw - (h.q || 0); q = Math.atan2(Math.sin(q), Math.cos(q)); q = (h.q || 0) + q * (h.lw > .1 ? Math.min(1, dt * 12) : 1); h.q = Math.atan2(Math.sin(q), Math.cos(q)); if (ex * f.vx + ez * f.vz < 0) dl = -dl; } if (h.ph === undefined) h.ph = i * .37; h.ph += dl / (h.scale * allure(f.v / h.scale, h.q || 0).L); f.ph = h.ph; f.q = h.q || 0; }
       h.throwing = f.anim === 'throw'; if (f.lf === undefined) f.lf = h.a.foot ? 1 : 0; const P = target(f, t);
       // regard vers le ballon, inclinaison dans les virages
@@ -431,7 +442,7 @@ class Squad {
       const lw = f.v > .25 ? (1 - act) * doux(f.v, .25, .9) : 0; h.lw = lerp(h.lw || 0, lw, 1 - Math.exp(-dt * 16)); const k = 1 - Math.exp(-dt * (f.at < .7 && FAST[f.anim] || lerp(15, 30, h.lw))); if (!h.pose) h.pose = P.slice(); else for (let j = 0; j < NP; j++) h.pose[j] += (P[j] - h.pose[j]) * k;
       const an = f.anim, fr = an === 'kick' || an === 'pass', vb = ball && (an === 'ctrl' && !f.ax || an === 'pique'), Q = h.lw > .02 || fr || vb ? copie(h.pose) : h.pose; // les pieds sont replacés après l'adoucissement de la pose
       if (h.lw > .02) { const cr = f.gk ? 1 : f.team && f.def !== 0 ? 1 - doux(f.v, 2.4, 4.4) : 0; jambes(Q, h.ph, h.q || 0, allure(f.v / h.scale, h.q || 0, cr), h.lw, -(h.acc || 0) * .5, h, f, dt); } else h.lk[0].on = h.lk[1].on = false;
-      if (fr) frappe(Q, f, h); else if (vb) versBallon(Q, f, h, ball, an === 'ctrl' ? doux(f.at, -.20, -.04) * (1 - doux(f.at, .08, .30)) : doux(f.at, 0, .09) * (1 - doux(f.at, .2, .5)), an === 'ctrl'); h.apply(Q, f);
+      if (fr) frappe(Q, f, h); else if (vb) versBallon(Q, f, h, ball, an === 'ctrl' ? doux(f.at, -.20, -.04) * (1 - doux(f.at, .08, .30)) : doux(f.at, 0, .09) * (1 - doux(f.at, .2, .5)), an === 'ctrl'); raccord(h, Q, f, dt); h.apply(Q, f);
       let hi = 0, xs = 0; if (cam) { const e = h.b.chest.matrixWorld.elements, d = Math.hypot(e[12] - cam.position.x, e[13] - cam.position.y, e[14] - cam.position.z); hi = d < this.lodD * (h.lod === 'hi' ? 1.12 : 1); xs = d > 21 * (h.lod === 'xs' ? .92 : 1); } h.setLod(hi ? 'hi' : xs ? 'xs' : 'lo'); if (this.sv) { const c = !h.bg && (h.gk || !ball || Math.hypot(ball.x - f.x, ball.z - f.z) < 7); if (h.body.castShadow !== c) h.body.castShadow = h.head.castShadow = h.hair.castShadow = c; } // seuls les joueurs près du ballon ont une vraie ombre
       const e = h.b.hips.matrixWorld.elements, down = clamp(1.25 - e[13], 0, 1), w = 1.05 + down * 1.1; m.makeScale(w, 1, w).setPosition(e[12], .028, e[14]); this.sh.setMatrixAt(nb++, m);
       for (const s of ['anL', 'anR']) { const q = h.b[s].matrixWorld.elements, y = q[13] - .1; if (y < .35) { const z = .52 * (1 - y * 2); m.makeScale(z, 1, z).setPosition(q[12], .03, q[14]); this.sh.setMatrixAt(nb++, m); } }
