@@ -61,6 +61,7 @@ Refaire le corps : `python3 outils/modele/build.py` puis toujours `python3 outil
 - Onze contre onze dans les actions générées : `a`/`d` = joueurs qui comptent, `xa`/`xd` = le reste (`bg`), derrière le ballon, non affichés hors champ. Les 25 niveaux gardent leurs effectifs. Une attaque sur trois environ part de loin (`loin`).
 - Hors-jeu (`off: 1`, `offLine`) seulement dans les actions générées. Ballon contré ou repoussé : le jeu continue si un coéquipier le récupère.
 - Cage 7,8 × 2,6 m (`GW`, `GH`), rayon du ballon `BR` .15. `Sim.clone` partage les trajets : ne jamais les modifier sur place.
+- Caméra : trois vues (`VUES` dans `game.js` : télé, épaule, tactique), bouton `#bCam`, zoom à deux doigts (`zoomed`, `pinchDown`). Choix gardés dans `save.vue` et `save.zm`. Penalty adverse : toujours la vue télé.
 - Menus : accueil = Carrière, Mon joueur, Entraînement (niveaux, sans fin, défi, gestes, vestiaire), Tutoriel, Réglages. Les points se placent dans l'éditeur (onglet Qualités) ; la pastille rouge `badge()` y mène. Le championnat est dans Compétitions.
 - Tutoriel : `TUTO` dans `levels.js`, `startTuto` dans `game.js`, proposé au premier match (`save.seen.tuto`).
 - Gardien : il part juste à temps et ses mains arrivent sur le ballon à `k.T` (`keeperShot`, `keeperBody`). Vérifier avec `film.py` qu'il plonge du bon côté.
@@ -78,7 +79,7 @@ python3 match.py                          # match de club complet
 python3 niveaux.py                        # les 25 niveaux ; `niveaux.py 1 7` pour en lancer des morceaux en parallèle
 ```
 
-Autres : `menus.py`, `tuto.py` (tutoriel, points à placer), `onze.py` (actions à onze, hors-jeu, penaltys), `tournois.py` (championnats, tirages, départs imposés, ancienne partie), `var_editeur.py`, `tirs_au_but.py`, `gros_plans.py`, `parcours_reglages.py`, `stades_au_sol.py`, `blasons.py`, `palier_bas.py` (qualité « Fluide »), `visages.py` (planche de têtes), `film.py` (tirs filmés image par image, à regarder après tout changement de jeu), `geste.py` (vitesse du doigt), `difficulte.js`, `saison.js`. Chaque test écrit des captures PNG dans `tests/` : les regarder, pas seulement lire la sortie. Rendu logiciel : lent, les images par seconde n'y veulent rien dire.
+Autres : `menus.py`, `tuto.py` (tutoriel, points à placer), `camera.py` (vues et zoom), `onze.py` (actions à onze, hors-jeu, penaltys), `tournois.py` (championnats, tirages, départs imposés, ancienne partie), `var_editeur.py`, `tirs_au_but.py`, `gros_plans.py`, `parcours_reglages.py`, `stades_au_sol.py`, `blasons.py`, `palier_bas.py` (qualité « Fluide »), `visages.py` (planche de têtes), `film.py` (tirs filmés image par image, à regarder après tout changement de jeu), `geste.py` (vitesse du doigt), `difficulte.js`, `saison.js`. Chaque test écrit des captures PNG dans `tests/` : les regarder, pas seulement lire la sortie. Rendu logiciel : lent, les images par seconde n'y veulent rien dire.
 
 ## Mettre en ligne
 
