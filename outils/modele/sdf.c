@@ -139,9 +139,9 @@ static double hl(V p){double th=atan2(p.z-.0,fabs(p.x))*57.2958;// ligne d'impla
 static double hsh(int i,int k){double s=sin(i*127.1+k*311.7)*43758.5453;return s-floor(s);}
 static double hair(V p,int m){
   double S=skull(p),h=hl(p),y=p.y,ax=fabs(p.x);double d;
-  if(m==1){double th=-.004+.0200*ss(1.676,1.750,y);th+=.0014*sin(p.x*190+p.z*70)*sin(p.z*160-p.x*50);d=smax(S-th,-(h-.004),.006);return d;}
+  if(m==1){double th=-.004+.0200*ss(1.676,1.750,y);V q=v(p.x+.0035*sin(y*88+p.z*41),y+.0035*sin(p.z*92+p.x*37),p.z+.0035*sin(p.x*85+y*45));double b=sin(q.x*268+1)*sin(q.y*262)*sin(q.z*258+.5);th+=.0056*b*ss(1.728,1.748,y)+.0010*sin(p.x*190+p.z*70)*sin(p.z*160-p.x*50);d=smax(S-th,-(h-.004),.006);return d;}
   if(m==2){double th=(.0085+.004*ss(1.72,1.78,y))*(.2+.8*ss(0,.026,h))+.0012*sin(p.x*170+p.z*90)*sin(p.z*210);return smax(S-th,-h,.007);}
-  if(m==3){double b=sin(p.x*165+1)*sin(y*170)*sin(p.z*160+.5);double th=(.0115+.020*ss(1.70,1.775,y))*(.35+.65*ss(0,.03,h))+.0062*b;return smax(S-th,-(h-.001),.008);}
+  if(m==3){V q=v(p.x+.0060*sin(y*63+p.z*31),y+.0060*sin(p.z*58+p.x*29),p.z+.0060*sin(p.x*61+y*33));double b=sin(q.x*182+1)*sin(q.y*186)*sin(q.z*176+.5);b=b*(1.25-.35*fabs(b));double th=(.0115+.020*ss(1.70,1.775,y))*(.35+.65*ss(0,.03,h))+.0078*b;return smax(S-th,-(h-.001),.008);}
   if(m==4){double b=sin(p.x*120+1)*sin(y*125)*sin(p.z*118+.5);double a=ell(p,v(0,1.742,-.022),v(.128,.122,.128))-.003*b;return smax(a,-(h+.001),.016);}
   if(m==5){double part=ss(-.045,-.02,p.x);double th=(.0095+(.017*ss(1.715,1.775,y))*mix(.45,1,part))*(.3+.7*ss(0,.024,h))+.0016*sin((p.x*.9+p.z*.35)*230);double c=S-th;
     double q=cone(p,v(-.030,1.782,.060),v(.045,1.795,.040),.0135,.0195)+.0014*sin((p.x*.3+p.z+y)*240);c=smin(c,q,.018);c=smin(c,ell(p,v(.022,1.800,.008),v(.050,.020,.055)),.02);return smax(c,-(h-.001),.007);}
@@ -157,6 +157,7 @@ static double hair(V p,int m){
     double H=head(p,0);double z=p.z,b;b=smax(-(1.655-.0-y),-(z-(-.004)),.004);double low=1.571+mx(0,.062-z)*.62-y;double side=y-(1.648+.45*(ax-.03)*(ax>.03));
     double reg=smax(smax(side,low-(-.004)-.0,.004),-(z+.006),.004);double lip=ell(p,v(0,1.6170,.088),v(.0245,.0098,.030));reg=smax(reg,-lip,.003);double mo=ell(p,v(0,1.640,.09),v(.0115,.009,.02));reg=smax(reg,-ell(p,v(0,1.655,.10),v(.022,.0165,.03)),.004);(void)mo;(void)b;
     double th=.0052+.004*ss(1.60,1.575,y)+.0011*sin(p.x*260)*sin(y*240+p.z*120);return smax(H-th,reg,.005);}
+  if(m==30){double th=.0022+.0046*ss(.002,.030,h)+.0030*ss(1.735,1.780,y);return smax(S-th,-(h-.002),.004);} // calotte fine sous les mèches
   if(m==21){double c=S-.0150;double y0=1.7440-(p.z<0?-p.z*.28:0)-(p.z>0?0:0);c=smax(c,fabs(y-y0)-.0125,.004);return c;}
   return 1;
 }

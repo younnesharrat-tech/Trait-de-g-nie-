@@ -32,8 +32,16 @@ function build(k, m) {
     pos = p2; nr = n2; ao = a2; si = si2; sw = sw2; ix = i2; const uv = new Uint16Array(tot * 2); uv.set(dec(m.uv, Uint16Array)); g.setAttribute('uv', new THREE.BufferAttribute(uv, 2, true));
   }
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nr, 3, true)); g.setAttribute('ao', new THREE.BufferAttribute(ao, 1, true));
-  g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4, true)); g.setIndex(new THREE.BufferAttribute(ix, 1)); if (m.pt) g.setAttribute('part', new THREE.BufferAttribute(dec(m.pt, Uint8Array), 1)); GEO[k] = g;
+  g.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4, true)); g.setIndex(new THREE.BufferAttribute(ix, 1)); if (m.lk) g.setAttribute('lk', new THREE.BufferAttribute(dec(m.lk, Uint8Array), 4, true)); if (m.pt) g.setAttribute('part', new THREE.BufferAttribute(dec(m.pt, Uint8Array), 1)); GEO[k] = g;
+  if (k.endsWith('_fu')) { GEO[k] = duvet(g, { hair4_fu: .0170, hair20_fu: .0062 }[k] || .006); g.dispose(); }
   if (k.endsWith('_lo')) GEO[k.slice(0, -2) + 'xs'] = far(g, k.startsWith('body') ? .055 : .042);
+}
+// Duvet vu de près : la coupe est empilée en couches de plus en plus trouées, on voit les cheveux dépasser
+function duvet(g, l) {
+  const S = 6, n = g.attributes.position.count, q = new THREE.BufferGeometry(), ix = g.index.array, I = new Uint16Array(ix.length * S), H = new Uint8Array(n * S * 2);
+  for (const k in g.attributes) { const a = g.attributes[k], A = new a.array.constructor(a.array.length * S); for (let s = 0; s < S; s++) A.set(a.array, a.array.length * s); q.setAttribute(k, new THREE.BufferAttribute(A, a.itemSize, a.normalized)); }
+  for (let s = 0; s < S; s++) { for (let i = 0; i < n; i++) { H[(s * n + i) * 2] = (s + 1) / S * 255; H[(s * n + i) * 2 + 1] = l / .02 * 255; } for (let i = 0; i < ix.length; i++) I[s * ix.length + i] = ix[i] + s * n; }
+  q.setAttribute('sh', new THREE.BufferAttribute(H, 2, true)); q.setIndex(new THREE.BufferAttribute(I, 1)); return q;
 }
 // Joueurs lointains : mêmes sommets, regroupés par petits cubes ; les triangles écrasés disparaissent.
 function far(g, c) {
@@ -46,7 +54,7 @@ function far(g, c) {
 /* ================= Matières ================= */
 // ligne de cheveux : même formule que hl (sdf.c) et hln (tete.py)
 const HLN = 'float hln(vec3 p){float th=atan(p.z,abs(p.x))*57.2958;float Y=th>62.0?mix(1.7445,1.7535,(th-62.0)/28.0):th>38.0?mix(1.722,1.7445,(th-38.0)/24.0):th>10.0?mix(1.672,1.722,smoothstep(6.0,40.0,th)):th>-12.0?mix(1.688,1.672,smoothstep(-12.0,10.0,th)):th>-40.0?mix(1.632,1.688,smoothstep(-40.0,-12.0,th)):mix(1.598,1.632,smoothstep(-90.0,-40.0,th));return p.y-Y;}';
-const VS = s => '#ifdef BODY\nattribute float part;varying float vP;\n#endif\n#ifdef TETE\nvarying vec2 vF;\n#endif\n#ifdef CHEVEU\nuniform float uTp;'+HLN+'\n#endif\nattribute float ao;varying vec3 vR;varying float vAo;uniform vec4 uS;\n' + s.replace('#include <begin_vertex>', `vec3 transformed=vec3(position);vR=position;vAo=ao;
+const VS = s => '#ifdef BODY\nattribute float part;varying float vP;\n#endif\n#ifdef TETE\nvarying vec2 vF;\n#endif\n#ifdef CHEVEU\nuniform float uTp;attribute vec4 lk;varying vec4 vL;'+HLN+'\n#endif\n#ifdef DUVET\nattribute vec2 sh;varying vec2 vH;\n#endif\nattribute float ao;varying vec3 vR;varying float vAo;uniform vec4 uS;\n' + s.replace('#include <begin_vertex>', `vec3 transformed=vec3(position);vR=position;vAo=ao;
 #ifdef BODY
   vP=part;float sk=smoothstep(.16,.30,position.y)*(1.0-smoothstep(1.43,1.49,position.y));transformed+=normal*uS.x*sk;
 #else
@@ -56,19 +64,23 @@ const VS = s => '#ifdef BODY\nattribute float part;varying float vP;\n#endif\n#i
   vF=uv;
   #endif
   #ifdef CHEVEU
+  vL=lk;
+  #ifdef DUVET
+  vH=sh;float dl=sh.x*sh.y*.02*(position.y>1.668?smoothstep(.0,.030,hln(position)):1.0);transformed+=normal*dl;transformed.y-=sh.x*dl*.35;
+  #endif
   // coupes courtes : l'épaisseur fond vers la ligne de cheveux au lieu de former un bord de casque
   float ct=1.0-smoothstep(.015,.065,position.z);float eh=hln(position);transformed-=normal*uTp*.013*step(1.668,position.y)*(1.0-smoothstep(.004+.026*ct*step(1.2,uTp),.030+.038*ct*step(1.2,uTp),eh));
   #endif
 #endif`);
-const COMMON = `varying vec3 vR;varying float vAo;float gR;
+const COMMON = `varying vec3 vR;varying float vAo;float gR,gH;
 float h31(vec3 p){p=fract(p*.3183099+.1);p*=17.0;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
 float ns3(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.0-2.0*f);return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z);}
 float aa(float d){float w=fwidth(d)+1e-5;return clamp(.5-d/w,0.0,1.0);}
 vec3 bmp(vec3 N,vec3 V,float h){vec3 sx=dFdx(V),sy=dFdy(V);vec3 r1=cross(sy,N),r2=cross(N,sx);float d=dot(sx,r1);vec3 g=sign(d)*(dFdx(h)*r1+dFdy(h)*r2);return normalize(abs(d)*N-g);}
 `;
 const LIT = f => f.replace('#include <roughnessmap_fragment>', 'float roughnessFactor=gR;')
-  .replace('#include <aomap_fragment>', 'float aoo=mix(.42,1.0,vAo);\n#ifdef TETE\nreflectedLight.indirectDiffuse=mix(reflectedLight.indirectDiffuse,(diffuseColor.rgb/max(dot(diffuseColor.rgb,vec3(.3,.6,.1)),.02))*dot(reflectedLight.indirectDiffuse,vec3(.3,.6,.1)),.7);\n#endif\nreflectedLight.indirectDiffuse*=aoo;reflectedLight.indirectSpecular*=aoo*aoo;reflectedLight.directDiffuse*=mix(.72,1.0,vAo);')
-  .replace('#include <opaque_fragment>', 'float rf=pow(1.0-clamp(dot(normalize(vViewPosition),normal),0.0,1.0),3.5);outgoingLight+=uRim*rf*.22*(.35+.65*clamp(normal.y+.4,0.0,1.0))*(.25+.75*clamp(dot(diffuseColor.rgb,vec3(.6)),0.0,1.0));\n#include <opaque_fragment>');
+  .replace('#include <aomap_fragment>', 'float aoo=mix(.42,1.0,vAo);\n#ifdef TETE\nreflectedLight.indirectDiffuse=mix(reflectedLight.indirectDiffuse,(diffuseColor.rgb/max(dot(diffuseColor.rgb,vec3(.3,.6,.1)),.02))*dot(reflectedLight.indirectDiffuse,vec3(.3,.6,.1)),.7);\n#endif\nreflectedLight.indirectDiffuse*=aoo;reflectedLight.indirectSpecular*=aoo*aoo;reflectedLight.directDiffuse*=mix(.72,1.0,vAo);\n#ifdef CHEVEU\nreflectedLight.directSpecular*=gH;reflectedLight.indirectSpecular*=gH;\n#endif')
+  .replace('#include <opaque_fragment>', 'float rd=dot(normalize(vViewPosition),normal);\n#ifdef CHEVEU\nrd=abs(rd);\n#endif\nfloat rf=pow(1.0-clamp(rd,0.0,1.0),3.5);outgoingLight+=uRim*rf*.22*(.35+.65*clamp(normal.y+.4,0.0,1.0))*(.25+.75*clamp(dot(diffuseColor.rgb,vec3(.6)),0.0,1.0));\n#include <opaque_fragment>');
 
 const BODY = `varying float vP;uniform sampler2D uTa;uniform float uMo;uniform vec3 cA,cB,cSh,cSk,cSl,cK,cK2,cB1,cB2,cG,uRim;uniform vec4 uO,uO2;uniform sampler2D uPr,uFo;float gC;
 float fold(vec3 p){float v=(p.y-.58)/.92;float f=texture2D(uFo,vec2(clamp(.25+p.x*.926,.01,.49),v)).r,b=texture2D(uFo,vec2(clamp(.75-p.x*.926,.51,.99),v)).r;return mix(mix(b,f,smoothstep(-.03,.03,p.z))*2.0,1.0,.9*smoothstep(1.22,1.33,p.y));}
@@ -107,7 +119,9 @@ vec3 headc(vec3 p){float ax=abs(p.x);vec3 ec=vec3(sign(p.x)*.0296,1.683,.0615);v
   float sb=step(.055,ax)*(1.0-smoothstep(1.695,1.71,p.y))*smoothstep(1.625,1.645,p.y)*(1.0-smoothstep(.008,.026,abs(p.z-.008)));float k=bt<1.5?max(jaw,sb*.6)*.40:bt<2.5?max(mo,go)*.84:bt<3.5?mo*.90:max(jaw,sb)*(bt<4.5?.78:.93);c=mix(c,cH*.8,clamp(k*(.62+.55*ns3(p*vec3(900.0,340.0,700.0))),0.0,.95));gR=mix(gR,.78,k);}
  return c;}
 `;
-const HAIR = `uniform vec3 cH,uRim;uniform vec4 uF;uniform sampler2D uTr;uniform float uBo,uTp;${HLN}
+const HAIR = `varying vec4 vL;uniform vec3 cH,uRim;uniform vec4 uF;uniform sampler2D uTr;uniform float uBo,uTp;${HLN}
+// mèche par mèche : brins fins dans le sens du cheveu, chaque mèche a sa teinte, racine plus sombre
+float brins(vec4 l){vec2 c=l.xy*2.0-1.0;float k=l.w*61.0;return .62*ns3(vec3(c*6.5+k,k+l.z*1.1))+.38*ns3(vec3(c*15.0-k,k+l.z*2.3));}
 float meche(vec3 p){vec3 q=p-vec3(0.0,1.70,-.01);float a=atan(abs(q.x),q.z)/3.14159;if(uBo<.5)return texture2D(uTr,vec2(a*2.5,(q.y-length(q.xz)*.9)*5.0)).r;vec3 w=pow(abs(normalize(q)),vec3(4.0));w/=w.x+w.y+w.z;q*=9.0;return texture2D(uTr,q.zy).g*w.x+texture2D(uTr,q.xz).g*w.y+texture2D(uTr,q.xy).g*w.z;}`;
 const inject = (m, key, def, frag, col, nrm, U) => {
   if (def) m.defines = Object.assign(m.defines || {}, def); m.customProgramCacheKey = () => key; m.userData.u = U;
@@ -147,22 +161,24 @@ class Human {
     const std = () => new THREE.MeshStandardMaterial({ roughness: .8, metalness: 0 });
     this.mB = inject(std(), 'corps', { BODY: 1 }, BODY, 'diffuseColor.rgb=bodyc(vR);if(vP<1.5){float fo=fold(vR);diffuseColor.rgb*=clamp(1.0+(fo-1.0)*1.15,.66,1.40);}', null, U);
     this.mH = inject(std(), 'tete', { TETE: 1 }, HEAD, 'diffuseColor.rgb=headc(vR);', 'normal=bmp(normal,-vViewPosition,ns3(vR*340.0)*.00016*(1.0-smoothstep(.0006,.002,fwidth(vR.y))));', H);
-    this.mC = inject(std(), 'cheveux', { CHEVEU: 1 }, HAIR, 'if(uTp>.5&&vR.y>1.668&&hln(vR)<(ns3(vR*vec3(900.0,300.0,900.0))-.35)*.014)discard;gR=.62;float hs=meche(vR);hs=clamp((hs-.5)*1.35+.5,0.0,1.0);diffuseColor.rgb=cH*(.28+1.45*hs)*(.72+.45*vAo);', 'normal=bmp(normal,-vViewPosition,hs*.0022*(1.0-smoothstep(.0008,.004,fwidth(vR.y))));', H);
+    this.mC = inject(std(), 'cheveux', { CHEVEU: 1 }, HAIR, 'if((uTp>.5||uBo>1.5&&vL.w<.002)&&vR.y>1.6&&hln(vR)<(ns3(vR*vec3(900.0,300.0,900.0))-.35)*.014)discard;gR=.62;gH=1.0;float hs;if(uBo>1.5){float b0=brins(vL);if(vL.w<.002){vec3 q=vR-vec3(0.0,1.70,-.045);float a=atan(q.x,q.z);b0=.6*ns3(vec3(a*22.0,q.y*16.0,3.0))+.4*ns3(vec3(a*52.0,q.y*30.0,9.0));}hs=clamp((b0-.5)*1.5+.5,0.0,1.0);gH=.10+1.7*hs*hs;diffuseColor.rgb=cH*(.34+1.30*hs)*(.86+.30*fract(vL.w*37.0))*mix(.62,1.12,smoothstep(0.0,.45,vL.z))*(.42+.78*vAo);gR=uBo>2.5?.86:.52;if(uBo>2.5)diffuseColor.rgb*=.72+.5*ns3(vR*vec3(620.0,300.0,620.0));hs=.5;}else{hs=meche(vR);hs=clamp((hs-.5)*1.35+.5,0.0,1.0);gH=.25+1.3*hs*hs;diffuseColor.rgb=cH*(.28+1.45*hs)*(.72+.45*vAo);}', 'normal=bmp(normal,-vViewPosition,hs*.0022*(1.0-smoothstep(.0008,.004,fwidth(vR.y))));', H);
+    this.mF = inject(std(), 'duvet', { CHEVEU: 1, DUVET: 1 }, 'varying vec2 vH;' + HAIR, 'float e0=mix(1050.0,430.0,smoothstep(.4,.8,vH.y));vec3 q0=vR*e0+1.6*ns3(vR*e0*.21);float n0=h31(floor(q0));if(n0<vH.x*.93+.05)discard;if(uTp>.5&&vR.y>1.668&&hln(vR)<.006)discard;gR=.7;gH=.35;diffuseColor.rgb=cH*(.34+.90*vH.x)*(.55+.80*h31(floor(q0)+7.0))*(.70+.60*ns3(vR*95.0))*(.6+.5*vAo);', null, H);
     this.mN = std();
     const mk = m => { const s = new THREE.SkinnedMesh(GEO.body_lo, m); s.bind(this.skel, ZERO); s.frustumCulled = false; s.castShadow = true; s.matrixAutoUpdate = false; parent.add(s); return s; };
-    this.body = mk(this.mB); this.head = mk(this.mH); this.hair = mk(this.mC); this.beard = mk(this.mC); this.band = mk(this.mN); this.hair.castShadow = true; this.beard.castShadow = this.band.castShadow = false;
+    this.body = mk(this.mB); this.head = mk(this.mH); this.hair = mk(this.mC); this.beard = mk(this.mC); this.band = mk(this.mN); this.fur = mk(this.mF); this.furB = mk(this.mF); this.fur.castShadow = this.furB.castShadow = this.fur.visible = this.furB.visible = false; this.hair.castShadow = true; this.beard.castShadow = this.band.castShadow = false;
     this.pose = null; this.lod = ''; this.scale = 1; this.lean = 0; this.ly = 0;
   }
   dress(k, a, o) { // k : tenue du club, a : apparence, o : { num, name, gk }
     const U = this.U, H = this.H, s = (u, c) => u.value.set(c); this.a = a; s(U.cA, k.shirt); s(U.cB, k.b || k.num); s(U.cSh, k.shorts); s(U.cSl, k.sleeve || k.shirt); s(U.cK, k.socks); s(U.cK2, k.k2 || k.num); s(U.cB1, a.boots); s(U.cB2, a.boots2); s(U.cG, o.gk ? '#f4f1e6' : '#20262a'); U.cSk.value.set(SKINS[a.skin]);
-    const L = o.gk || a.ls; U.uO.value.set(k.pt || 0, k.sleeve ? 1 : 0, L ? 1 : 0, o.gk || a.gl ? 1 : 0); U.uMo.value = a.tm || 0; H.uTp.value = a.hair === 2 ? 1.5 : [3, 4, 6, 9, 11].includes(a.hair) ? 1 : 0; H.uBo.value = [2, 4, 5, 8, 11].includes(a.hair) ? 1 : 0; U.uO2.value.set(a.cap ? 1 : 0, a.wr ? 1 : 0, L ? 0 : a.tat || 0, k.trim === 0 ? 0 : 1);
+    const L = o.gk || a.ls; U.uO.value.set(k.pt || 0, k.sleeve ? 1 : 0, L ? 1 : 0, o.gk || a.gl ? 1 : 0); U.uMo.value = a.tm || 0; H.uTp.value = a.hair === 2 ? 1.5 : a.hair === 4 ? 1 : 0; H.uBo.value = a.hair === 2 || a.hair === 4 || a.hair === 5 ? 1 : a.hair === 8 || a.hair === 11 ? 3 : 2; U.uO2.value.set(a.cap ? 1 : 0, a.wr ? 1 : 0, L ? 0 : a.tat || 0, k.trim === 0 ? 0 : 1);
     if (U.uPr.value) U.uPr.value.dispose(); U.uPr.value = print(k, String(o.num), o.name);
     s(H.cH, HAIRS[a.hc]); s(H.cE, EYES[a.eye]); const st = a.hair; H.uF.value.set(st === 0 ? 0 : st === 1 ? .84 : st === 2 ? .95 : st === 7 ? .55 : 1, a.brow, a.beard, st === 1 || st === 7 || st > 2 ? 1 : 0);
     this.uS.value.set((a.w - .42) * .022, (a.jaw - .5) * .26, (a.nose - .5) * .55, 0); this.scale = 1.225 * (.955 + a.h * .09) * (o.gk ? 1.035 : 1); this.wide = 1 + (a.w - .45) * .09; this.mN.color.set(a.hbc || k.b || '#ffffff'); this.lod = '';
   }
-  setLod(t) { if (this.lod === t) return; this.lod = t; const a = this.a, m = MESH[a.hair]; this.body.geometry = GEO['body_' + t]; this.head.geometry = GEO['head_' + t]; this.hair.visible = !!m; if (m) this.hair.geometry = GEO[`hair${m}_${t}`]; this.beard.visible = a.beard === 5; this.beard.geometry = GEO['hair20_' + t]; this.band.visible = !!a.hb && ![5, 7, 10].includes(a.hair); this.band.geometry = GEO['hair21_' + t]; }
-  show(v) { this.body.visible = this.head.visible = v; if (!v) this.hair.visible = this.beard.visible = this.band.visible = false; else this.lod = ''; }
-  free() { for (const m of [this.body, this.head, this.hair, this.beard, this.band]) m.parent && m.parent.remove(m); this.mB.dispose(); this.mH.dispose(); this.mC.dispose(); this.mN.dispose(); this.U.uPr.value && this.U.uPr.value.dispose(); this.skel.dispose(); }
+  // t : finesse du corps ; p : 0 loin, 1 cheveux fins (6 m), 2 avec duvet (4,5 m, sauf qualité « Fluide »)
+  setLod(t, p) { p = p || 0; if (this.lod === t && this.lp === p) return; this.lod = t; this.lp = p; const ht = t === 'xs' ? 'xs' : p ? 'hi' : 'lo'; const a = this.a, m = MESH[a.hair]; this.body.geometry = GEO['body_' + t]; this.head.geometry = GEO['head_' + t]; this.hair.visible = !!m; if (m) this.hair.geometry = GEO[`hair${m}_${ht}`]; this.beard.visible = a.beard === 5; this.beard.geometry = GEO['hair20_' + ht]; const fu = p > 1 && GEO[`hair${m}_fu`]; this.fur.visible = !!fu; if (fu) this.fur.geometry = fu; this.furB.visible = p > 1 && a.beard === 5; this.furB.geometry = GEO.hair20_fu; this.band.visible = !!a.hb && ![5, 7, 10].includes(a.hair); this.band.geometry = GEO['hair21_' + t]; }
+  show(v) { this.body.visible = this.head.visible = v; if (!v) this.hair.visible = this.beard.visible = this.band.visible = this.fur.visible = this.furB.visible = false; else this.lod = ''; }
+  free() { for (const m of [this.body, this.head, this.hair, this.beard, this.band, this.fur, this.furB]) m.parent && m.parent.remove(m); this.mB.dispose(); this.mH.dispose(); this.mC.dispose(); this.mF.dispose(); this.mN.dispose(); this.U.uPr.value && this.U.uPr.value.dispose(); this.skel.dispose(); }
 
   apply(p, f) {
     const b = this.b, e = (o, x, y, z) => { qe.set(x, y, z); o.quaternion.setFromEuler(qe); };
@@ -417,7 +433,7 @@ class Squad {
     });
     this.glow();
   }
-  setEnv(e, one) { this.env = e; for (const h of one ? [one] : this.h) for (const m of [h.mB, h.mH, h.mC]) { m.envMap = e; m.envMapIntensity = .55; m.needsUpdate = true; } }
+  setEnv(e, one) { this.env = e; for (const h of one ? [one] : this.h) for (const m of [h.mB, h.mH, h.mC, h.mF]) { m.envMap = e; m.envMapIntensity = .55; m.needsUpdate = true; } }
   glow() {}
   // Milieu des deux gants : c'est là que se trouve le ballon quand le gardien le tient.
   hands(i, o) { const h = this.h[i]; if (!h || h.off) return false; const L = h.b.haL.matrixWorld.elements, R = h.b.haR.matrixWorld.elements, l = h.b.elL.matrixWorld.elements, r = h.b.elR.matrixWorld.elements, one = h.throwing ? 0 : .5, w = 1 - one; o.x = (L[12] + (L[12] - l[12]) * .42) * one + (R[12] + (R[12] - r[12]) * .42) * w; o.y = (L[13] + (L[13] - l[13]) * .42) * one + (R[13] + (R[13] - r[13]) * .42) * w; o.z = (L[14] + (L[14] - l[14]) * .42) * one + (R[14] + (R[14] - r[14]) * .42) * w; return true; }
@@ -445,7 +461,7 @@ class Squad {
       const an = f.anim, fr = an === 'kick' || an === 'pass', vb = ball && (an === 'ctrl' && !f.ax || an === 'pique'), Q = h.lw > .02 || fr || vb ? copie(h.pose) : h.pose; // les pieds sont replacés après l'adoucissement de la pose
       if (h.lw > .02) { const cr = f.gk ? 1 : f.team && f.def !== 0 ? 1 - doux(f.v, 2.4, 4.4) : 0; jambes(Q, h.ph, h.q || 0, allure(f.v / h.scale, h.q || 0, cr), h.lw, -(h.acc || 0) * .5, h, f, dt); } else h.lk[0].on = h.lk[1].on = false;
       if (fr) frappe(Q, f, h); else if (vb) versBallon(Q, f, h, ball, an === 'ctrl' ? doux(f.at, -.20, -.04) * (1 - doux(f.at, .08, .30)) : doux(f.at, 0, .09) * (1 - doux(f.at, .2, .5)), an === 'ctrl'); raccord(h, Q, f, dt); h.apply(Q, f);
-      let hi = 0, xs = 0; if (cam) { const e = h.b.chest.matrixWorld.elements, d = Math.hypot(e[12] - cam.position.x, e[13] - cam.position.y, e[14] - cam.position.z); hi = d < this.lodD * (h.lod === 'hi' ? 1.12 : 1); xs = d > 21 * (h.lod === 'xs' ? .92 : 1); } h.setLod(hi ? 'hi' : xs ? 'xs' : 'lo'); if (this.sv) { const c = !h.bg && (h.gk || !ball || Math.hypot(ball.x - f.x, ball.z - f.z) < 7); if (h.body.castShadow !== c) h.body.castShadow = h.head.castShadow = h.hair.castShadow = c; } // seuls les joueurs près du ballon ont une vraie ombre
+      let hi = 0, xs = 0, pr = 0; if (cam) { const e = h.b.chest.matrixWorld.elements, d = Math.hypot(e[12] - cam.position.x, e[13] - cam.position.y, e[14] - cam.position.z); hi = d < this.lodD * (h.lod === 'hi' ? 1.12 : 1); xs = d > 21 * (h.lod === 'xs' ? .92 : 1); pr = this.lodD < 7 ? d < 4 ? 1 : 0 : d < 4.5 * (h.lp > 1 ? 1.12 : 1) ? 2 : d < 6 * (h.lp ? 1.12 : 1) ? 1 : 0; } h.setLod(hi ? 'hi' : xs ? 'xs' : 'lo', pr); if (this.sv) { const c = !h.bg && (h.gk || !ball || Math.hypot(ball.x - f.x, ball.z - f.z) < 7); if (h.body.castShadow !== c) h.body.castShadow = h.head.castShadow = h.hair.castShadow = c; } // seuls les joueurs près du ballon ont une vraie ombre
       const e = h.b.hips.matrixWorld.elements, down = clamp(1.25 - e[13], 0, 1), w = 1.05 + down * 1.1; m.makeScale(w, 1, w).setPosition(e[12], .028, e[14]); this.sh.setMatrixAt(nb++, m);
       for (const s of ['anL', 'anR']) { const q = h.b[s].matrixWorld.elements, y = q[13] - .1; if (y < .35) { const z = .52 * (1 - y * 2); m.makeScale(z, 1, z).setPosition(q[12], .03, q[14]); this.sh.setMatrixAt(nb++, m); } }
     }

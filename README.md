@@ -35,8 +35,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 
 ## Reste à faire
 
-1. **Coiffures** : mi-long, dreads et afro encore un peu lisses.
-2. **Fluidité** : jamais mesurée sur un vrai téléphone. Les Réglages du jeu affichent les images par seconde.
+1. **Fluidité** : jamais mesurée sur un vrai téléphone. Les Réglages du jeu affichent les images par seconde.
 
 ## Fait
 
@@ -53,6 +52,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Ralenti** : les beaux buts sont revus sous un ou deux angles (derrière le filet, au ras du sol, de côté, depuis le poteau) ; un toucher le passe, un réglage le coupe.
 - **Entre les occasions** : les deux équipes jouent au milieu du terrain, au lieu d'un stade vide.
 - **Prise en main** : tutoriel en 15 leçons (gestes, zoom, vues, coup franc, centre, talonnade, passe au gardien, penalty, vraie action), menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
+- **Coiffures** : 12 coupes refaites en vraies mèches (dreads, tresses, crête, mi-long, chignon…), afro et barbe en poils ; les vignettes de l'éditeur montrent la vraie coupe.
 - **Têtes** : nouveau visage, d'après deux modèles CC-BY de Peter Charles (crédits dans `sources/tete/LISEZ-MOI.txt`).
 
 - **Décors** : les cinq sont en haute définition. Commandes utilisées :

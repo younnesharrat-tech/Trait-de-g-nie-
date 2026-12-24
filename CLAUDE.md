@@ -19,7 +19,7 @@ Three.js r160 (jsdelivr, secours unpkg) et Google Fonts (Kanit, Barlow, Barlow C
 | `js/world.js` | Stades (table `V`), décor panoramique `wall()`, public `people()`, sol, but, lumière, effets |
 | `js/menus.js` | Accueil, carrière, éditeur d'avatar (dont la nationalité), réglages, feuilles de match |
 | `js/game.js` | Boucle, caméra, tracé au doigt, paliers de qualité, ralenti, VAR |
-| `js/joueur.json` | Corps 3D généré par `outils/modele/build.py`, puis tête par `outils/modele/tete.py`. Ne pas éditer à la main |
+| `js/joueur.json` | Corps 3D généré par `outils/modele/build.py`, puis tête par `outils/modele/tete.py`, puis cheveux par `outils/modele/cheveux.py`. Ne pas éditer à la main |
 
 Tout est rangé dans l'objet global `TG` (`T` dans les fichiers). Sauvegarde : `localStorage`, clé `trait-de-genie-1`. Ne pas changer cette clé ni la forme des données sans migration : le joueur perdrait sa carrière.
 
@@ -29,13 +29,13 @@ Tout est rangé dans l'objet global `TG` (`T` dans les fichiers). Sauvegarde : `
 - `sol-0..3.webp` : textures répétables ; leur couleur moyenne est `V[i].tm`.
 - `public.webp` : 5 colonnes ; lignes 0-1 = personnes (calmes, bras levés), lignes 2-3 = masques (rouge = haut à teinter, vert = pantalon).
 - `blasons/NN.webp` : les 40 blasons. 24 viennent de la planche, 16 de `outils/images/blasons.py` (relancer avec les numéros à refaire). NN est le numéro d'image, pas l'id du club. Les nations sont dessinées en SVG (`flag`).
-- `tetes.webp` : 4 × 3 cases carrées, même ordre que `STYLES`, tirées de `sources/chatgpt-lot-3`. `icones.webp` : 4 × 4, ordre dans `ic()` (`menus.js`).
+- `tetes.webp` : 4 × 3 cases carrées, même ordre que `STYLES`, photographiées dans le jeu par `python3 outils/images/tetes.py` (à relancer après `cheveux.py`). `icones.webp` : 4 × 4, ordre dans `ic()` (`menus.js`).
 - `peau.webp` : relief et couleur de la peau du visage, multiplié par la teinte choisie (voir `sources/tete/`).
 - `cheveux.webp` : mèches (rouge = raides, vert = bouclées). `tatouages.webp` : rouge = vagues, vert = lion.
 - `plis.webp` : plis du maillot (gauche = devant, droite = dos). `accueil`, `logo`, `carte-0..3`, `trophee-0..4` : menus.
 
 Ajouter un décor : `cd outils/images && python3 decor.py ../../sources/…/image.png 1 --bas 780` (`--bas` = hauteur où commence le sol dans l'image ; `--gauche` = colonnes retirées, à compenser par un `rep` plus grand dans `world.js`).
-Refaire le corps : `python3 outils/modele/build.py` puis toujours `python3 outils/modele/tete.py` (gcc, numpy, scipy, scikit-image, fast-simplification, trimesh, embreex ; environ 20 s). La ligne de cheveux est écrite à trois endroits identiques : `hl` (`sdf.c`), `HLN` (`avatar.js`), `hln` (`tete.py`).
+Refaire le corps : `python3 outils/modele/build.py`, puis toujours `python3 outils/modele/tete.py`, puis `python3 outils/modele/cheveux.py` (gcc, numpy, scipy, scikit-image, fast-simplification, trimesh, embreex ; environ 35 s). La ligne de cheveux est écrite à trois endroits identiques : `hl` (`sdf.c`), `HLN` (`avatar.js`), `hln` (`tete.py`).
 
 ## Règles
 
@@ -82,6 +82,7 @@ Refaire le corps : `python3 outils/modele/build.py` puis toujours `python3 outil
 - Raccord entre deux gestes : `raccord` dans `avatar.js` garde l'écart avec la pose d'avant et le fait fondre ; personne ne tourne plus vite que 17 rad/s à l'écran. Mesure : `anomalies.py`, presque aucun saut de membre, aucune téléportation, aucun pied sous le sol.
 - Fête de but (`goalStep` dans `sim.js`) : le buteur finit son geste, court, fête (10 célébrations, `CELEB`) ; les quatre plus proches viennent l'embrasser (`acc`), quatre autres accourent, le reste fête sur place.
 - Un commentaire `//` au milieu d'une longue ligne avale la suite : toujours `node --check` avant de lancer un test.
+- Cheveux (`cheveux.py`) : les coupes longues sont de vraies mèches en tubes aplatis posées sur une calotte (`coupes()`, une entrée par style : 2 court, 5 mèche, 6 crête, 7 dreads, 8 chignon, 9 mi-long, 10 tresses ; `cheveux.py 5 6` = ces styles seulement) ; dégradé, bouclé, afro et barbe sont des volumes sculptés (`sdf.c`). Attribut `lk` = angle autour de la mèche, avancée, numéro (0 = calotte). `duvet` empile six couches de poils sur l'afro et la barbe, seulement à moins de 4,5 m et jamais au palier 0 (`setLod(t, p)`). `gH` règle les reflets selon les brins : sans lui, les cheveux noirs brillent comme du plastique. Boucles en ressort essayées, refusées : elles font « tentacules ».
 - Poses recyclées dans `avatar.js` (`neuf`, `zero`, `copie`) : une pose gardée d'une image à l'autre doit être copiée avec `.slice()`. `hyp` ne prend que deux valeurs.
 - Le nom du geste s'efface une demi-seconde après la frappe (`G.gt`) ; un seul mot à la fois par événement.
 - Vie de la carrière (`club.js`, « Vie de la carrière ») : `consigne` du coach avant chaque match (table `CONS`, toujours possible avec les occasions tirées par `plan`), quatre réussies (`C.cf`) = 1 point et 2 de réputation ; `objectif` du club sur la saison (tenu = 2 points et 2 de réputation) ; `suite` = prochains matchs ; `jalons` = faits marquants (`C.jal`) ; `une` = titre du journal après chaque match. Tous ces champs de sauvegarde sont facultatifs : une ancienne partie marche sans eux. Onglet Match : `journal`, `but`, `avenir` dans `menus.js`. Fin de match : buteurs avec minutes (`M.gl`, `M.tb`), sur deux colonnes en paysage (`.g2`), sans avoir à défiler.
