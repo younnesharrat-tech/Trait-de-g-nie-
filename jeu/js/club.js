@@ -260,6 +260,8 @@ const CONS = {
 function consigne(C, m, P) {
   P = P || plan(C, m); const r = rng(C.seed + C.season * 211 + dayKey(C) * 97 + 3), d = str(C, side(C, m)) - str(C, m.opp), L = Object.keys(CONS).filter(k => k !== C.kc && (!CONS[k][2] || CONS[k][2](P, d))), k = m.fin ? 'win' : L[Math.floor(r() * L.length)]; return { k, t: CONS[k][0] };
 }
+// Temps du match : 0 normal, 1 pluie, 2 nocturne (stades de jour seulement). v = stade
+const meteo = (C, v) => { const x = rng(C.seed + C.season * 409 + dayKey(C) * 61 + 7)(); return v > 2 ? x < .28 ? 1 : 0 : v ? x < .33 ? 2 : 0 : x < .2 ? 1 : x < .48 ? 2 : 0; };
 const consOk = (k, x) => !!CONS[k][1](x);
 // Objectif du club : dépend de son rang par niveau. n = place à atteindre.
 function objectif(C) {
@@ -311,5 +313,5 @@ function finish(C, name) {
 }
 function sign(C, id) { C.club = id; C.season++; C.age = age(C) + 1; start(C); }
 
-Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, clash, squadOf, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { consigne, consOk, objectif, suite, une, create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
+Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, clash, squadOf, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { meteo, consigne, consOk, objectif, suite, une, create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
 })(typeof window !== 'undefined' ? window : globalThis);

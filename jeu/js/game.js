@@ -122,6 +122,7 @@ function suivre(p, l, k, dt, b) {
 function applyCam(dt) { cam.position.copy(G.cp); if (G.shake > 0 && !calm) { G.shake -= dt * 2.4; const s = Math.max(0, G.shake) ** 2 * .16; cam.position.x += Math.sin(G.t * 61) * s; cam.position.y += Math.sin(G.t * 83 + 1) * s; } cam.lookAt(G.cl); cam.updateMatrixWorld();
   // caméra hors du terrain (corner, relance du gardien) : on ne dessine pas la tribune qui se trouve devant l'objectif. Limite = le sol visible en bas de l'écran.
   let n = .3; if (Math.abs(cam.position.x) > 34.5 || cam.position.z > T.LZ + 6) { const y = cam.position.y, h = cam.fov * Math.PI / 360, i = Math.atan2(y - G.cl.y, hyp(cam.position.x - G.cl.x, cam.position.z - G.cl.z)) + h; if (y > 4 && i < 1.5) n = Math.max(.3, y / Math.sin(i) * Math.cos(h) * .97); }
+  const S = world.side; if (S) { S[0].visible = cam.position.x > -34.5; S[1].visible = cam.position.x < 34.5; S[2].visible = cam.position.z < T.LZ + 6; }
   if (Math.abs(n - cam.near) > .02) { cam.near = n; cam.updateProjectionMatrix(); } }
 
 /* ---------------- Projection doigt ↔ terrain ---------------- */
@@ -148,7 +149,7 @@ function begin(L, opt) {
   $('mid').innerHTML = ''; snd.play('whistle');
 }
 let envV = -1;
-function stage(v) { const n = world.v !== v; world.venue(v); if (n) world.quality(Q); if (Q > 0 && envV !== v) { envV = v; const e = world.env(); squad.env = e; squad.setEnv(e); } else if (Q > 0 && squad.env) { for (const h of squad.h) if (h.mB.envMap !== squad.env) squad.setEnv(squad.env, h); } if (n) warmUp(); }
+function stage(v) { const n = world.v !== v; world.venue(v); world.meteo(G.mode === 'match' && G.match ? G.match.mt : 0); if (n) world.quality(Q); const ek = v + world.mt * 10; if (Q > 0 && envV !== ek) { envV = ek; const e = world.env(); squad.env = e; squad.setEnv(e); } else if (Q > 0 && squad.env) { for (const h of squad.h) if (h.mB.envMap !== squad.env) squad.setEnv(squad.env, h); } if (n) warmUp(); }
 // Prochaine action calculée en arrière-plan ; repli sur le fil principal si besoin
 let wk = null, wid = 0; const wait = {}; try { wk = new Worker('js/worker.js'); wk.onmessage = e => { const f = wait[e.data.id]; delete wait[e.data.id]; if (f) f(e.data.L); }; wk.onerror = () => { wk = null; for (const i in wait) { const f = wait[i]; delete wait[i]; f(null); } }; } catch (e) { wk = null; }
 function make(q) { const main = () => q.n === undefined ? T.action(q.h, q.seed, q.o) : T.endless(q.n, q.seed); return new Promise(ok => { if (!wk) return setTimeout(() => ok(main()), 0); const id = ++wid; wait[id] = L => ok(L || main()); wk.postMessage(Object.assign({ id }, q)); setTimeout(() => { if (wait[id]) { delete wait[id]; ok(main()); } }, 4000); }); }
@@ -186,7 +187,7 @@ function tutoList() {
   const go = i => wipe(() => startTuto(i)); on('aO', home); on('aA', () => go(Math.max(0, first))); $('card').querySelector('.lec').onclick = e => { const b = e.target.closest('button'); if (b) { snd.play('tap'); go(+b.dataset.l); } };
 }
 function tutoOut() { zoomRendu(); $('bCam').classList.remove('pulse'); const d = G.td; G.td = null; G.tw = 0; G.mode = 'career'; G.paused = false; if (d) d(); else wipe(home); }
-function wipe(fn) { G.wiping = 1; setTimeout(() => { G.wiping = 0; }, 900); const w = $('wipe'); w.className = ''; void w.offsetWidth; w.className = 'in'; setTimeout(() => { fn(); setTimeout(() => { w.className = 'out'; setTimeout(() => { w.className = ''; }, 420); }, 90); }, calm ? 20 : 360); }
+function wipe(fn) { G.wiping = 1; setTimeout(() => { G.wiping = 0; }, 900); const w = $('wipe'); w.className = ''; void w.offsetWidth; w.className = 'in'; setTimeout(() => { fn(); let k = 0; const o = () => { if (k++) return; w.className = 'out'; setTimeout(() => { w.className = ''; }, 420); }; requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(o, 60))); setTimeout(o, 700); }, calm ? 20 : 360); }
 
 /* ---------------- HUD ---------------- */
 function hud() {
@@ -365,7 +366,7 @@ function pace(raw) {
 }
 function tick(raw) {
   G.t += raw; const dt = Math.min(raw, .05);
-  if (G.rew) stepRewind(dt); else if (G.replay) stepReplay(dt); else if (G.fly) stepFly(dt); else if (G.bg || !G.sim) stepHome(dt); else stepPlay(dt); applyCam(dt); world.update(dt, cam); for (const r of [line, runL, sent, demoL]) r.m.uniforms.t.value = G.t;
+  if (G.rew) stepRewind(dt); else if (G.replay) stepReplay(dt); else if (G.fly) stepFly(dt); else if (G.bg || !G.sim) stepHome(dt); else stepPlay(dt); applyCam(dt); world.update(dt, cam); if ((G.sv = (G.sv || 0) - dt) < 0) { G.sv = .3; const s = G.sim, j = G.scr === 'hud' && s && !G.replay, z = j ? s.b.z : 40; snd.vie(G.bg || G.scr === 'club' ? -1 : world.v, world.mt, j && s.phase !== 'goal' ? clamp((30 - z) / 22, 0, 1) : 0, j); } for (const r of [line, runL, sent, demoL]) r.m.uniforms.t.value = G.t;
 }
 function poser(s, dt, live) { for (let i = 0; i < s.P.length; i++) { const p = s.P[i], d = disp[i] || (disp[i] = { i, v: p.v }); d.x = p.x; d.y = p.y; d.z = p.z; d.yaw = p.yaw; d.ph = p.ph; d.anim = p.anim; d.at = p.at; d.ax = p.ax; d.ay = p.ay; d.hb = p.hb; d.kx = p.kx; d.kz = p.kz; d.kd = p.kd; d.vx = p.vx; d.vz = p.vz; d.team = p.team; d.wind = p.wind; d.lf = p.lf; d.v += (p.v * (p.role === 'k' ? 1 : live) - d.v) * Math.min(1, dt * 9); } }
 // Entre deux occasions, le match continue : les deux équipes jouent au milieu (Sim.vie). Avant le coup d'envoi, on part d'une composition toute prête.
