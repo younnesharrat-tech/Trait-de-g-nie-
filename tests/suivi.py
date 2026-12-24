@@ -1,11 +1,11 @@
 # Suivi de la caméra : joue des actions de match à 60 images par seconde et mesure, sans rendu, ce que voit le joueur.
-# python3 suivi.py [largeur hauteur] [vue 0-2]. Ballon hors de l'image, receveur hors de l'image, gardien hors de l'image pendant un but, secousses (variation brutale du mouvement).
+# python3 suivi.py [largeur hauteur] [vue 0-2] [situations : place aile contre corner centre…]. Ballon hors de l'image, receveur hors de l'image, gardien hors de l'image pendant un but, secousses (variation brutale du mouvement).
 import asyncio
 from shot import *
 JS="""([kinds,seeds,vue])=>{const A=TG.api,G=TG.G,cv=document.getElementById('cv'),W=innerWidth,H=innerHeight,D=1/60;A.save.vue=vue;A.save.zm=1;
  const PT=(t,p)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:3,clientX:p.x,clientY:p.y,bubbles:true}));
  const O={},add=(k,v,n=1)=>{const o=O[k]||(O[k]={n:0,s:0,m:0});o.n+=n;o.s+=v;o.m=Math.max(o.m,v)};const worst=[];
- for(const kind of kinds)for(const sd of seeds){let L;for(let s=sd;s<900;s++){L=TG.action(.4,s*31,{v:3,kinds:1,hero:1,pk:TG.perks(A.save.car.at)});if(L.label===kind)break}
+ for(const kind of kinds)for(const sd of seeds){const L=TG.action(.4,sd*31,{v:3,kind,hero:1,pk:TG.perks(A.save.car.at)});
   go(L);let pv=null,pu=null,log=[];
   const f=(tag)=>{A.tick(D);const s=G.sim;if(!s)return;let ph=s.phase;if(ph==='fly')ph=s.path&&s.path.shot?'tir':'passe';if(ph==='aim')ph=G.draw?'dessin':'construction';if(tag)ph=tag;
    const c=G.cp,l=G.cl,d=Math.hypot(l.x-c.x,l.y-c.y,l.z-c.z)||1,u=[(l.x-c.x)/d,(l.y-c.y)/d,(l.z-c.z)/d,c.x/14,c.y/14,c.z/14];
@@ -32,9 +32,9 @@ async def lot(p,w,h,vue,kinds,seeds):
     b,pg,logs=await boot(p,w,h,storage={'seen':{'av':1}}); await pg.evaluate(GO); r=await pg.evaluate(JS,[kinds,seeds,vue]); await b.close()
     return r,[x[:300] for x in logs if x.startswith('ERR')]
 async def main():
-    a=[int(x) for x in sys.argv[1:]]; w,h=(a[0],a[1]) if len(a)>1 else (360,740); vue=a[2] if len(a)>2 else 0
+    a=[int(x) for x in sys.argv[1:] if x.isdigit()]; SIT=[x for x in sys.argv[1:] if not x.isdigit()] or ['place','aile','contre']; w,h=(a[0],a[1]) if len(a)>1 else (360,740); vue=a[2] if len(a)>2 else 0
     async with async_playwright() as p:
-        R=await asyncio.gather(*[lot(p,w,h,vue,[k],[3,60,120,200,310]) for k in ('Attaque placée','Débordement','Contre-attaque')])
+        R=await asyncio.gather(*[lot(p,w,h,vue,[k],[3,60,120,200]) for k in SIT])
     T={}
     for r,e in R:
         if e: print(e)

@@ -1,7 +1,7 @@
 // Trait de génie — stades, niveaux de carrière, objectifs et générateur du mode sans fin.
 (function (root) {
 'use strict';
-const T = root.TG, { Sim, solve, rng, clamp, GW, GH } = T;
+const T = root.TG, { Sim, solve, rng, clamp, GW, GH, LZ } = T;
 
 const VENUES = [
   { n: 'Le quartier', s: 'Les immeubles regardent' },
@@ -102,53 +102,111 @@ const TUTO = [
 // Les vingt-deux joueurs à leur poste, pour les images entre deux occasions (Sim.vie) : aucun calcul, rien à gagner
 function decor(v) {
   const B = [-1.5, -.5, .5, 1.5], p = (l, u) => { const q = l > 0 ? T.placeAtt(l, u, 0, 33, 20) : T.placeDef(-l, u, 0, 33); return [q.x, q.z]; };
-  return { v, a: [[0, 33, 0, { l: 2, u: 0 }], ...[0, -1, 1].map(u => [...p(3, u), 0, { l: 3, u }])], xa: [...[-1, 1].map(u => [...p(2, u), { l: 2, u }]), ...B.map(u => [...p(1, u), { l: 1, u }])],
+  return { v, a: [[0, 33, 0, { l: 2, u: 0 }], ...[0, -1, 1].map(u => [...p(3, u), 0, { l: 3, u }])], xa: [...[-1, 1].map(u => [...p(2, u), { l: 2, u }]), ...B.map(u => [...p(1, u), { l: 1, u }]), [0, 73, { l: 0, u: 0 }, 1]],
     d: B.map(u => [...p(-1, u), 't', { l: 1, u }]), xd: [...B.map(u => [...p(-2, u), { l: 2, u }]), ...[-.6, .6].map(u => [...p(-3, u), { l: 3, u }])], tac: 1, cover: 1, hot: .3, react: .2, dsp: 7.6, run: 6, slow: 1, k: {}, kind: '', hero: 0 };
 }
 
+/* ------------- Situations de match -------------
+   Chaque action raconte autre chose : place du ballon, nombre de défenseurs, façon dont le ballon arrive. Poids = fréquence dans le tirage. */
+const SIT = { place: 9, dosdef: 6, bas: 6, loin: 6, relance: 4, aile: 6, contre: 7, cf: 6, cfx: 5, corner: 8, centre: 8, duel: 7, dos: 7, vol: 7, second: 7, tir: 5 };
+const NOM = { place: 'Attaque placée', dosdef: 'Défense haute', bas: 'Bloc bas', loin: 'Longue action', relance: 'Relance', aile: 'Débordement', contre: 'Contre-attaque', cf: 'Coup franc', cfx: 'Coup franc excentré', corner: 'Corner', centre: 'Centre', duel: 'Face-à-face', dos: 'Dos au but', vol: 'Ballon volé', second: 'Second ballon', tir: 'Frappe de loin', pen: 'Penalty' };
+// Tire n situations différentes. deja : celles du match précédent, évitées. coupe : un penalty un match sur deux environ, jamais en championnat.
+function tirer(r, n, deja, coupe) {
+  const o = []; while (o.length < n) { let S = 0, k = ''; const w = q => SIT[q] * (o.includes(q) ? o.length < 16 ? 0 : 1 : 1) * (deja && deja.includes(q) ? .15 : 1); for (const q in SIT) S += w(q); let x = r() * S; for (const q in SIT) { k = q; x -= w(q); if (x < 0 && w(q)) break; } o.push(k); }
+  if (coupe && r() < .55) { const i = Math.floor(r() * n); o[i] = 'pen'; if (n > 4 && r() < .12) o[(i + 2) % n] = 'pen'; } return o;
+}
 /* ------------- Mode sans fin : une action générée, vérifiée gagnable ------------- */
-function endless(n, seed) { return action(1 - Math.exp(-n / 11), seed + n * 7919, { v: Math.floor(n / 4) % 5, n }); }
-// h : difficulté de 0 à 1. o : { v stade, n rang, kinds (phases arrêtées et contres), pk qualités du joueur, hero, kind imposé }
+function endless(n, seed) { const k = Object.keys(SIT).length, D = tirer(rng(seed * 3 + Math.floor((n - 1) / k) * 977 + 5), k); return action(1 - Math.exp(-n / 11), seed + n * 7919, { v: Math.floor(n / 4) % 5, n, kind: n < 1 ? 'place' : D[(n - 1) % k] }); }
+// h : difficulté de 0 à 1. o : { v stade, n rang, kind situation, kinds (tirage libre), pen (penaltys permis), pk qualités du joueur, hero }
 function action(h, seed, o) {
-  const r = rng(seed), R = (a, b) => a + (b - a) * r(), n = o.n ?? 9, pk = o.pk, vk = pk ? pk.vis : 1;
+  const r = rng(seed), R = (a, b) => a + (b - a) * r(), n = o.n ?? 9, pk = o.pk, vk = pk ? pk.vis : 1, un = L => L[Math.floor(r() * L.length)];
   const base = v => ({ v: o.v || 0, react: .23 - h * .09, dsp: 7.6 + h * 1.4, run: 5.8 + h, tight: 1.2, cover: 1, off: 1, k: { read: .36 + h * .09, dive: 4.15 + h * 1.25, reach: 2.16 + h * .56, trick: .8 - h * .4, fast: 2 + h * .5, wait: .20 - h * .07, hand: .95 + h * .1, slip: .6 - h * .25, fix: .3 + h * .3 }, pk, endless: true });
-  const u = r(); let kind = o.kind || (o.kinds ? (u < .10 ? 'cf' : u < .16 && o.pen ? 'pen' : u < .32 ? 'contre' : '') : '');
+  const u = r(); let kind = o.kind || (o.kinds ? (u < .04 && o.pen ? 'pen' : tirer(r, 1)[0]) : tirer(r, 1).map(q => ['place', 'loin', 'aile', 'bas', 'dosdef'].includes(q) ? q : 'place')[0]);
   if (kind === 'pen') { // le gardien n'attend pas toujours au même endroit : au centre, décalé, avancé ou collé à sa ligne
     const w = r(), sd = r() < .5 ? -1 : 1, kp = w < .4 ? [0, .5] : w < .62 ? [sd * R(.5, .95), .5] : w < .82 ? [R(-.3, .3), R(1.4, 2.3)] : [R(-.5, .5), .15], so = o.so ? 1 : 0;
-    return Object.assign(base(), { a: so ? [[0, 10.6]] : [[0, 10.6], [-5.5, 17.6], [6, 17.8]], d: so ? [] : [[-2.4, 17.4, 's'], [3.2, 17.4, 's'], [-8, 17.2, 's']], slow: 0, kind, kp, so, label: 'Penalty', hero: 0, k: { read: .56 + h * .02, dive: 13 + h, reach: 5 + h * .15, trick: .45, wait: .08, fast: 3, hand: 1.1 + h * .1, slip: .5 - h * .2 } });
+    return Object.assign(base(), { a: so ? [[0, 10.6]] : [[0, 10.6], [-5.5, 17.6], [6, 17.8]], d: so ? [] : [[-2.4, 17.4, 's'], [3.2, 17.4, 's'], [-8, 17.2, 's']], slow: 0, kind, kp, so, label: 'Penalty', txt: un(['Faute dans la surface, penalty ! Tu t’en charges.', 'Main dans la surface ! Penalty pour nous.', 'Penalty ! C’est toi qui tires.']), hero: 0, k: { read: .56 + h * .02, dive: 13 + h, reach: 5 + h * .15, trick: .45, wait: .08, fast: 3, hand: 1.1 + h * .1, slip: .5 - h * .2 } });
   }
   // Chaque équipe part dans son système (voir « Systèmes de jeu » dans sim.js) : 4-3-3 pour nous, 4-4-2 en face.
-  const BK = [-1.5, -.5, .5, 1.5], clo = u => T.placeAtt(3, u, bx, bz, on); let bx, bz, on;
+  const BK = [-1.5, -.5, .5, 1.5], K0 = kind; let bx, bz, on;
   for (let t = 0; t < 14; t++) {
-    const ease = t > 9 ? .5 : 1, ct = kind === 'contre', cf = kind === 'cf', loin = !kind && n > 1 && t < 10 && r() < .32, aile = !kind && !loin && n > 1 && r() < .22, sd = r() < .5 ? -1 : 1;
-    bx = cf ? sd * R(3, 9) : aile ? sd * R(8.5, 12) : R(-6.5, 6.5); bz = cf ? R(18, 24) : loin ? R(33, 43) : ct ? R(27, 33) : aile ? R(12, 18) : R(18.5, 21 + h * 5);
-    const a = [[bx, bz]], d = [], xa = [], xd = [], J = (q, x, z) => [clamp(q.x + R(-x, x), -22, 22), clamp(q.z + R(-z, z), 3.5, 58)];
-    const nm = cf || ct ? 0 : clamp(Math.round((.3 + h * 2.6 + (loin ? .8 : 0) + R(-.4, .6)) * ease), 0, 4), nb = ct ? (h > .3 && r() < .4 + h * .4 ? 3 : 2) : 4;
-    // défense : ligne de quatre, milieux devant elle, les autres reviennent
-    const skip = nb === 2 ? [0, 3] : nb === 3 ? [r() < .5 ? 0 : 3] : [], order = [1, 2, 0, 3].sort((i, j) => Math.abs(BK[i] * 4.8 - bx * .4) - Math.abs(BK[j] * 4.8 - bx * .4));
-    BK.forEach((u, i) => { const q = J(T.placeDef(1, u, bx, bz), .8, .35); if (skip.includes(i)) xd.push([q[0], bz + R(1, 5), { l: 1, u }]); else d.push([q[0], q[1], 't', { l: 1, u }]); });
-    order.forEach((i, k) => { const u = BK[i], sl = { l: 2, u }; if (k < nm) { const q = J(T.placeDef(2, u, bx, bz), .9, .7); d.push([q[0], q[1], 't', sl]); } else xd.push([clamp(u * 7 + R(-1.5, 1.5), -20, 20), bz + R(2.5, ct ? 10 : 6), sl]); });
-    for (const u of [-.6, .6]) xd.push([u * 11 + R(-2, 2), Math.min(57, bz + R(9, 13)), { l: 3, u }]);
-    if (cf) { const l = Math.hypot(bx, bz), ux = -bx / l, uz = -bz / l, m = 3 + Math.round(h * 1.6 + r() * .6), cx = bx + ux * 8.6 + sd * .5, cz = bz + uz * 8.6; for (let i = 0; i < m; i++) { const k = (i - (m - 1) / 2) * .74; d.push([cx - uz * k, cz + ux * k, 'w']); } xd.length = Math.max(0, 10 - d.length); } // le mur est pris sur les milieux
-    // attaque : trois avants sur la ligne, un milieu de chaque côté du porteur, quatre arrières
-    on = Math.min(T.lineOf(bz), bz) + .7; const me = aile ? sd : bx < -2.5 ? -1 : bx > 2.5 ? 1 : 0;
-    for (const u of [0, -1, 1]) if (!(aile && u === me)) { const q = J(clo(u), 1, .3); q[1] = Math.max(q[1], on); if (ct) { if (u) q[1] = bz + R(-5, 0); } a.push([q[0], q[1], 0, { l: 3, u }]); }
-    a[0].push(0, aile ? { l: 3, u: me } : { l: 2, u: me });
-    for (const u of [0, -1, 1]) if (aile || u !== me) { const q = J(T.placeAtt(2, u, bx, bz, on), 1, .8); xa.push([q[0], q[1], { l: 2, u }]); }
-    for (const u of BK) { const q = J(T.placeAtt(1, u, bx, bz, on), 1.2, .8); xa.push([q[0], q[1], { l: 1, u }]); }
-    for (const q of xa) if (Math.hypot(q[0] - bx, q[1] - bz) < 5) q[1] = bz + 5;
-    for (const q of xd) if (Math.hypot(q[0] - bx, q[1] - bz) < 3.5) q[1] = bz + 4;
-    const ko = r() < .3 ? R(1.3, 1.9) : r() < .2 ? .5 : 1; // gardien parfois avancé, parfois collé à sa ligne
-    const L = Object.assign(base(), { a, d, xa, xd, ko, tac: 1, hot: .4 + h * .35, carry: cf ? 0 : ct ? 4.4 : loin ? 3.4 : 2, loin: loin ? 1 : 0, slow: kind === 'cf' ? 0 : (n < 2 ? .2 : .32 + h * .16) * vk, kind, label: { cf: 'Coup franc', contre: 'Contre-attaque' }[kind] || (loin ? 'Longue action' : aile ? 'Débordement' : 'Attaque placée') });
-    L.hero = o.hero ? (cf || r() < .74 ? 0 : 1 + Math.floor(r() * (a.length - 1))) : -1;
-    const s = new Sim(L), res = solve(s, { depth: Math.min(3, a.length), first: true, max: loin ? 420 : 260, think: L.slow ? .4 : 0 });
-    if (res.wins && (n < 3 || kind || !easy(L) || t > 6)) { L.sol = 1; return L; }
+    if (t > 10 && K0 !== 'cf') kind = 'place'; const is = (...q) => q.includes(kind), ease = t > 9 ? .5 : 1, sd = (r() < .5 ? -1 : 1) * (o.at ? 0 : 1) || (o.at[0] < 0 ? -1 : 1), cote = sd < 0 ? 'gauche' : 'droit', E = { slow: (n < 2 ? .2 : .32 + h * .16) * vk, carry: 2, hot: .4 + h * .35, hl: 0 }; let nb = 4, nm = clamp(Math.round((.3 + h * 2.6 + R(-.4, .6)) * ease), 0, 4), nf = 0, jx = 1, txt, x0, z0;
+    // 1. Où est le ballon, et comment est leur équipe
+    if (is('place')) { bx = R(-9, 9); bz = R(18.5, 22 + h * 5); txt = nm > 1 ? 'Attaque placée, leur bloc est en place.' : 'Attaque placée, leur milieu est en retard.'; }
+    if (is('bas')) { bx = R(-10, 10); bz = R(19, 24); E.hl = -2.6; nm = Math.min(4, nm + 2); txt = un(['Ils sont tous derrière. Il faut trouver le trou.', 'Bloc très bas, dix joueurs dans leur camp.']); }
+    if (is('dosdef')) { bx = R(-9, 9); bz = R(24, 31); E.hl = 3.4; nm = Math.max(0, nm - 1); E.carry = 3; txt = 'Leur défense joue haut : il y a de la place dans leur dos.'; }
+    if (is('loin')) { bx = R(-11, 11); bz = R(36, 54); nm = Math.min(4, nm + 1); E.carry = 3.4; txt = un(['On repart du milieu, il faut construire.', 'Ballon récupéré dans notre camp, tout est à faire.']); }
+    if (is('relance')) { bx = R(-3, 3); bz = LZ - 5; E.carry = 0; E.slow *= .8; txt = 'Ton gardien a le ballon. On repart de tout derrière.'; }
+    if (is('aile')) { bx = sd * R(9, 14); bz = R(9, 18); txt = `Débordement côté ${cote}, ça se place devant le but.`; }
+    if (is('contre')) { bx = R(-8, 8); bz = R(29, 43); nm = 0; nb = h > .3 && r() < .4 + h * .4 ? 3 : 2; E.carry = 4.8; txt = `Contre-attaque ! Ils ne sont plus que ${nb === 2 ? 'deux' : 'trois'} derrière.`; }
+    if (is('cf')) { bx = sd * R(.6, 10); bz = R(17.5, 27 - Math.abs(bx) * .3); nm = 0; txt = `Coup franc à ${Math.round(Math.hypot(bx, bz))} mètres. Regarde le mur et le gardien.`; }
+    if (is('cfx')) { bx = sd * R(13, 21); bz = R(7, 19); txt = `Coup franc excentré côté ${cote} : ça monte dans la surface.`; }
+    if (is('corner')) { bx = sd * 29.15; bz = .95; txt = `Corner côté ${cote}. Trouve une tête.`; }
+    if (is('centre')) { x0 = sd * R(13, 19); z0 = R(4.5, 13); bx = -sd * R(-2.5, 4.5); bz = R(7, 11.5); txt = `Ça déborde côté ${cote}, le centre arrive sur toi !`; }
+    if (is('duel')) { bx = R(-9, 9); bz = R(23, 29); nm = 0; E.carry = 6; E.sortie = 1; E.slow *= 1.2; txt = un(['Tu files seul au but, le gardien sort !', 'La défense est prise dans le dos. Face-à-face !']); }
+    if (is('dos')) { bx = R(-6, 6); bz = R(12.5, 17); x0 = clamp(bx + R(-8, 8), -14, 14); z0 = bz + R(9, 13); nm = Math.min(nm, 2); txt = 'On te cherche dos au but, un défenseur sur toi.'; }
+    if (is('vol')) { bx = R(-13, 13); bz = R(20, 31); nm = r() < .5 ? 1 : 0; jx = 3; E.hot += .15; E.carry = 3.6; txt = un(['Ballon volé haut ! Ils ne sont pas en place.', 'Leur relance est ratée, le ballon est pour nous !']); }
+    if (is('second')) { bx = R(-7.5, 7.5); bz = R(13, 19); nm = Math.min(3, nm + 1); E.hot += .1; txt = un(['Le gardien repousse, le ballon te revient !', 'Dégagement raté, le ballon traîne à l’entrée de la surface.']); }
+    if (is('tir')) { bx = R(-8, 8); bz = R(24, 28); E.hl = -3; nm = 2 + Math.round(h * 2); E.hot = .12; txt = 'Personne ne sort sur toi. Tente ta chance ou décale.'; }
+    if (o.at && is('cf', 'cfx')) { bx = clamp(o.at[0], -22, 22); bz = clamp(o.at[1], is('cf') ? 17 : 6, 30); txt = `Faute ! Coup franc à ${Math.round(Math.hypot(bx, bz))} mètres.`; }
+    const cpa = is('corner', 'cfx'); T.hauteur(E.hl); const hx = bx, hz = bz; if (is('centre')) { bx = x0; bz = z0; } // pendant le centre, tout le monde se place par rapport à l'ailier
+    const a = [[hx, hz]], d = [], xa = [], xd = [], J = (q, x, z) => [clamp(q.x + R(-x, x), -23, 23), clamp(q.z + R(-z, z), 3.5, LZ - 4)], me = is('aile') ? sd : hx < -2.5 ? -1 : hx > 2.5 ? 1 : 0; on = Math.min(T.lineOf(bz), bz) + .7;
+    // 2. Les vingt-deux joueurs
+    if (cpa) { // coup de pied arrêté : trois courses dans la surface, un joueur à l'entrée, chacun son défenseur
+      const cr = [[sd * 2.4, 4.6], [R(-.8, .8), 6.4], [-sd * R(3, 4.6), 5.4]]; if (r() < .5) cr.reverse(); const zc = is('cfx') ? R(10.5, 13) : R(8.5, 12), A = (x, z, q, l, u) => { const w = [x, z, 0, { l, u }]; w.cp = [x, z, q[0], q[1]]; return w; }, D = (x, z, m, l, u, p) => { const w = [x, z, 't', { l, u }]; if (m >= 0) w.cm = m; w.cp = p || [x, z, x, z]; return w; };
+      a[0].push(0, { l: 2, u: sd }); [0, 1, 2].forEach(i => a.push(A(clamp(cr[i][0] * .5 + (i - 1) * R(1.8, 2.8), -7, 7), zc + R(-1, 1.2), cr[i], 3, i - 1))); a.push(A(R(-4, 4), zc + R(5, 7), [R(-3, 3), 14.5], 2, 0));
+      for (let i = 0; i < 3; i++) { const q = a[i + 1], l = Math.hypot(q[0], q[1]); d.push(D(q[0] - q[0] / l, q[1] - q[1] / l, i + 1, 1, BK[i])); } d.push(D(sd * 3, 2.6, -1, 1, 1.5), D(R(-.6, .6), 4.4, -1, 2, -.5)); if (h > .45) d.push(D(-sd * 2.6, 3.8, -1, 2, .5));
+      if (is('cfx')) { const l = Math.hypot(bx, bz - 3), ux = -bx / l, uz = (3 - bz) / l; for (let i = 0; i < 2; i++) { const w = [bx + ux * 8 - uz * (i - .5) * .74, bz + uz * 8 + ux * (i - .5) * .74, 'w', { l: 2, u: i ? 1.5 : -1.5 }]; d.push(w); } } else xd.push(D(sd * 21, 5, -1, 2, 1.5).filter((_, i) => i !== 2));
+      xd.push([R(-6, -2), zc + R(3, 5), { l: 2, u: -1.5 }], [R(2, 6), zc + R(3, 5), { l: 2, u: .5 }]); for (const u of [-.6, .6]) if (d.length + xd.length < 10) xd.push([u * 12, R(26, 38), { l: 3, u }]);
+      xa.push([-sd * R(6, 10), zc + R(5, 8), { l: 2, u: -sd }]); for (const u of BK) if (xa.length < 5) xa.push([u * 9, Math.abs(u) > 1 ? R(30, 36) : 45, { l: 1, u }]);
+    } else {
+      const ct = is('contre'), order = [1, 2, 0, 3].sort((i, j) => Math.abs(BK[i] * 4.8 - bx * .4) - Math.abs(BK[j] * 4.8 - bx * .4)), skip = nb === 2 ? [0, 3] : nb === 3 ? [r() < .5 ? 0 : 3] : [];
+      BK.forEach((u, i) => { // ligne de quatre
+        if (is('duel')) { const w = clamp(bx + (u + (r() < .5 ? .2 : -.2)) * 5.5, -22, 22); return d.push([w, bz + (Math.abs(w - bx) < 3 ? R(2, 3.4) : R(-.5, 3.5)), 't', { l: 1, u }]); }
+        const q = J(T.placeDef(1, u, bx, bz), .8 * jx, .35 * (jx > 1 ? 6 : 1)); if (skip.includes(i)) xd.push([q[0], bz + R(1, 5), { l: 1, u }]); else d.push([q[0], Math.min(q[1], jx > 1 ? bz - 3.5 : 99), 't', { l: 1, u }]); });
+      if (is('cf')) { // le mur part du premier poteau ; il est pris sur les milieux
+        const px = sd * GW - bx, l = Math.hypot(px, bz), ux = px / l, uz = -bz / l, m = clamp(Math.round(5.4 - Math.abs(bx) * .22 - (bz - 18) * .1 + h * 1.2 + R(-.6, .6)), 2, 6), w = r(); for (let i = 0; i < m; i++) { const k = -sd * (i * .72 - (m > 3 ? .95 : .5)); d.push([bx + ux * 8.6 - uz * k, bz + uz * 8.6 + ux * k, 'w', { l: 2, u: BK[i % 4] }]); }
+        E.kx = w < .3 ? -sd * R(.8, 1.4) : w < .62 ? sd * R(-.2, .4) : sd * R(.8, 1.6); while (d.length + xd.length < 9) xd.push([R(-8, 8), bz - R(2, 6), { l: 2, u: un(BK) }]); if (d.length + xd.length < 10) xd.push([R(-6, 6), Math.min(LZ - 6, bz + R(9, 13)), { l: 3, u: .6 }]);
+      } else {
+        order.forEach((i, k) => { const u = BK[i], sl = { l: 2, u }; if (k < nm) { const q = J(T.placeDef(2, u, bx, bz), .9 * jx, .7 * jx); d.push([q[0], q[1], 't', sl]); } else xd.push([clamp(u * 7 + bx * .3 + R(-1.5, 1.5), -21, 21), Math.min(LZ - 4, bz + R(2.5, ct || is('duel') ? 10 : 6)), sl]); });
+        for (const u of [-.6, .6]) { const q = J(T.placeDef(3, u, bx, bz), 2, 1.5); (bz > 44 ? d : xd).push(bz > 44 ? [q[0], q[1], 't', { l: 3, u }] : [q[0], q[1], { l: 3, u }]); }
+      }
+      // nous : trois avants sur la ligne, un milieu de chaque côté du porteur, quatre arrières
+      const at = (l, u, x, z) => J(T.placeAtt(l, u, bx, bz, on), x, z); let AV = [0, -1, 1], MI = [0, -1, 1].filter(u => u !== me || is('aile')), BA = BK.slice();
+      if (is('relance')) { a[0] = [bx, bz, 0, { l: 0, u: 0 }, 1]; for (const u of [-.5, .5]) { const q = at(1, u, 1, .8); a.push([q[0], q[1], 0, { l: 1, u }]); } BA = [-1.5, 1.5]; { const q = at(2, 0, 1.5, 1); a.push([q[0], q[1], 0, { l: 2, u: 0 }]); } MI = [-1, 1]; }
+      else if (is('centre')) { a[0] = [hx + R(-1.5, 1.5) - sd * -2, hz + R(3, 5), 0, { l: 3, u: 0 }]; a.push([x0, z0, 0, { l: 3, u: sd }]); AV = [-sd]; MI = [-1, 1]; { const q = at(2, 0, 2, 1); a.push([q[0], Math.max(q[1], 13), 0, { l: 2, u: 0 }]); } E.ouv = { de: 1, vers: 0, x: hx, z: hz, haut: 1, cv: R(-.05, .05) }; }
+      else if (is('dos')) { a[0] = [hx + R(-1, 1), hz - .4, 0, { l: 3, u: 0 }]; a.push([x0, z0, 0, { l: 2, u: me }]); AV = [-1, 1]; E.ouv = { de: 1, vers: 0, x: hx, z: hz, cv: R(-.06, .06) }; }
+      else if (is('second')) { a[0] = [hx + R(-1, 1), hz + R(1.6, 2.6), 0, { l: 2, u: me }]; const x = hx * .3 + R(-1.5, 1.5), z = R(4.5, 6), w = r() < .5 ? 1 : -1; E.ouv = { r: [x, z, (hx - x) * 1.5, R(2.4, 3.4), (hz - z) * 1.5 + 1.2], k: w * R(.9, 1.9) }; }
+      else a[0].push(0, is('aile') ? { l: 3, u: me } : { l: 2, u: me });
+      for (const u of AV) if (!(is('aile') && u === me)) { const q = at(3, u, jx, .3); q[1] = Math.max(q[1], on); if (ct && u) q[1] = bz + R(-5, 0); if (is('duel')) { q[0] = clamp(bx + (u || sd) * R(4, 9), -22, 22); q[1] = bz + (u ? R(.6, 2.4) : R(5, 9)); } a.push([q[0], q[1], 0, { l: 3, u }]); }
+      for (const u of MI) { const q = at(2, u, 1, .8); if (is('tir', 'bas', 'dos') && a.length < 6) a.push([q[0], q[1], 0, { l: 2, u }]); else xa.push([q[0], q[1], { l: 2, u }]); }
+      for (const u of BA) { const q = at(1, u, 1.2, .8); xa.push([q[0], q[1], { l: 1, u }]); }
+      for (const q of xa) if (Math.hypot(q[0] - bx, q[1] - bz) < 5) { if (bz < 50) q[1] = bz + 5; else q[0] += q[0] < bx ? -5 : 5; }
+      for (const q of xd) if (Math.hypot(q[0] - bx, q[1] - bz) < 3.5) q[1] = bz + 4;
+    }
+    if (!is('relance')) { const q = T.placeAtt(0, 0, bx, bz, 0); xa.push([q.x, q.z, { l: 0, u: 0 }, 1]); } // notre gardien
+    if (is('centre') || E.ouv) { bx = hx; bz = hz; }
+    // 3. Le reste : gardien, temps de jeu, qui tu es
+    const ko = is('duel') ? 1 : r() < .3 ? R(1.3, 1.9) : r() < .2 ? .5 : 1; // gardien parfois avancé, parfois collé à sa ligne
+    const L = Object.assign(base(), E, { a, d, xa, xd, ko, tac: 1, cpa: cpa ? 1 : 0, kind, label: NOM[kind], txt }); L.faute = o.at ? 0 : o.pen || o.kind ? 1 : 0; if (is('cf')) L.slow = 0; if (cpa) L.slow = .22 * vk; if (is('corner')) L.off = 0; if (is('second', 'centre')) L.slow *= .8; if (is('cf', 'cfx', 'corner')) L.carry = 0;
+    if (is('cf')) { const k = L.k; k.dive += 1.2; k.fast += 2.2; k.slip *= .7; k.trick *= .6; k.wait *= .7; } // il a vu venir le coup : il est plus attentif
+    L.hero = o.hero ? is('relance') ? 3 + Math.floor(r() * (a.length - 3)) : is('corner') ? 1 + Math.floor(r() * 3) : is('cf', 'centre', 'dos', 'second', 'duel') || r() < .74 ? 0 : 1 + Math.floor(r() * (a.length - 1)) : -1;
+    let s = new Sim(L); if (s.phase !== 'aim' && (T.runOut(s) !== 'aim' || !is('second') && s.c !== 0)) continue;
+    const ok = bz > 34 ? chemin(s, 8) : solve(s, { depth: Math.min(3, a.length), first: true, max: 260, think: L.slow && s.volT <= 0 ? .4 : 0 }).wins;
+    if (ok && (n < 3 || !is('place', 'bas', 'dosdef', 'aile', 'tir') || !easy(L) || t > 6)) { L.sol = 1; return L; }
   }
   return Object.assign(base(), { a: [[R(-4, 4), 20], [R(-7, 7), 12]], d: [[0, 14, 's']], slow: .1 * vk, hero: o.hero ? 0 : -1, label: 'Attaque placée' });
 }
+// De loin : on avance de passe en passe, la plus utile à chaque fois, puis on vérifie que ça peut finir au fond.
+function chemin(s, max) {
+  for (let k = 0; k < max; k++) {
+    if (s.b.z < 28) return solve(s, { depth: 2, first: true, max: 180, think: .3 }).wins > 0; let b = null, bv = s.b.z + (k < 3 ? 2 : -1);
+    for (const o of T.options(s)) { if (o.k !== 'passe' || o.path.ez > s.b.z + 6) continue; const c = s.clone(); c.strike(o.path); if (T.runOut(c) !== 'aim') continue; c.step(.4); if (c.phase !== 'aim') continue; let m = 5; for (const p of c.P) if (p.team === 1 && p.role === 'f') m = Math.min(m, Math.hypot(p.x - c.b.x, p.z - c.b.z)); const v = c.b.z - m * 1.6; if (v < bv) { bv = v; b = c; } }
+    if (!b) return false; s = b;
+  } return false;
+}
 // Écarte les situations où un tir direct passe presque partout.
 function easy(L) {
-  const r = solve(new Sim(L), { depth: 1, max: 200, think: .4 });
+  const s = new Sim(L); if (s.phase !== 'aim') T.runOut(s); const r = solve(s, { depth: 1, max: 200, think: .4 });
   return r.shots > 0 && r.shotWins / r.shots > .3;
 }
 
@@ -158,6 +216,7 @@ const RANKS = [
 
 const WHY = {
   interception: ['Interceptée', 'Un défenseur a coupé la trajectoire. Passe plus loin de lui, ou au-dessus.'],
+  faute: ['Faute', 'Le jeu reprend sur coup franc.'],
   tacle: ['Taclé', 'Tu as gardé le ballon trop longtemps.'],
   arret: ['Arrêté', 'Vise plus loin du gardien, ou change l’effet pendant le vol.'],
   gardien: ['Le gardien sort', 'La passe est passée trop près de lui.'],
@@ -167,5 +226,5 @@ const WHY = {
   perdu: ['Ballon perdu', 'La défense a récupéré le ballon.']
 };
 
-Object.assign(T, { VENUES, GOALS, TUTO, LEVELS, endless, action, decor, RANKS, WHY });
+Object.assign(T, { SIT, NOM, tirer, VENUES, GOALS, TUTO, LEVELS, endless, action, decor, RANKS, WHY });
 })(typeof window !== 'undefined' ? window : globalThis);

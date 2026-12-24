@@ -172,7 +172,7 @@ class Human {
     for (let i = 0; i < 2; i++) {
       const S = i ? 'R' : 'L', o = 10 + i * 4, l = 18 + i * 4; e(b['sh' + S], p[o], p[o + 2], p[o + 1]); b['sh' + S].quaternion.multiply(FIX[S]);
       e(b['el' + S], p[o + 3], 0, 0); q1.copy(FIN[S]).multiply(b['el' + S].quaternion).multiply(FIX[S]); b['el' + S].quaternion.copy(q1);
-      e(b['th' + S], p[l], 0, p[l + 1]); e(b['kn' + S], p[l + 2], 0, 0); e(b['an' + S], p[l + 3], 0, 0); e(b['to' + S], clamp(-p[l + 3] * .7, -.5, .1), 0, 0);
+      e(b['th' + S], p[l], 0, p[l + 1]); { const y = (p[28 + i] || 0) * .5; e(b['kn' + S], p[l + 2], y, 0); e(b['an' + S], p[l + 3], y, 0); } e(b['to' + S], clamp(-p[l + 3] * .7, -.5, .1), 0, 0);
     }
     this.root.updateMatrixWorld(true);
     // appui au sol : le pied le plus bas touche, le reste du corps ne passe jamais dessous
@@ -182,29 +182,38 @@ class Human {
 }
 
 /* ================= Animations ================= */
-const NP = 28, Z28 = () => new Array(NP).fill(0);
+const NP = 30, Z28 = () => new Array(NP).fill(0);
 // Poses de travail recyclées : rien n'est créé pendant le jeu (une vingtaine par joueur au plus, le tour en compte 160)
 const POOL = Array.from({ length: 160 }, Z28); let pi = 0; const neuf = () => POOL[pi = (pi + 1) % 160], zero = () => neuf().fill(0), copie = a => { const r = neuf(); for (let i = 0; i < NP; i++) r[i] = a[i]; return r; };
 // Clé d'animation → tableau complet
-const IX = { hy: 0, rx: 1, rz: 2, py: 3, up: 4, sx: 5, sy: 6, sz: 7, nx: 8, ny: 9, lax: 10, laz: 11, lay: 12, le: 13, rax: 14, raz: 15, ray: 16, re: 17, lhx: 18, lhz: 19, lk: 20, lf: 21, rhx: 22, rhz: 23, rk: 24, rf: 25, px: 26, g: 27 };
+const IX = { hy: 0, rx: 1, rz: 2, py: 3, up: 4, sx: 5, sy: 6, sz: 7, nx: 8, ny: 9, lax: 10, laz: 11, lay: 12, le: 13, rax: 14, raz: 15, ray: 16, re: 17, lhx: 18, lhz: 19, lk: 20, lf: 21, rhx: 22, rhz: 23, rk: 24, rf: 25, px: 26, g: 27, ly: 28, ry: 29 }; // ly, ry : pied tourné vers l'extérieur ou l'intérieur
 const K = o => { const a = Z28(); a[27] = 1; a[11] = .12; a[15] = -.12; a[13] = a[17] = -.25; for (const k in o) a[IX[k]] = o[k]; return a; };
 const clip = (keys, loop) => { const k = keys.map(([t, o]) => [t, K(o)]), end = k[k.length - 1][0]; return t => { if (loop) t = loop[0] + ((t - loop[0]) % (loop[1] - loop[0]) + (loop[1] - loop[0])) % (loop[1] - loop[0]) * (t > loop[0] ? 1 : 0) + (t <= loop[0] ? t - loop[0] : 0); t = clamp(t, k[0][0], end); let i = 0; while (i < k.length - 2 && k[i + 1][0] <= t) i++; const a = k[i], b = k[Math.min(k.length - 1, i + 1)], h = b[0] - a[0] || 1, u = clamp((t - a[0]) / h, 0, 1), s = u * u * (3 - 2 * u), r = neuf(); for (let j = 0; j < NP; j++) r[j] = lerp(a[1][j], b[1][j], s); return r; }; };
-const mirror = a => { const r = copie(a); for (let j = 0; j < 4; j++) { const s = j === 1 || j === 2 ? -1 : 1; r[10 + j] = a[14 + j] * s; r[14 + j] = a[10 + j] * s; } for (let j = 0; j < 4; j++) { const s = j === 1 ? -1 : 1; r[18 + j] = a[22 + j] * s; r[22 + j] = a[18 + j] * s; } for (const j of [2, 3, 6, 7, 9]) r[j] = -a[j]; return r; };
-const W0 = { py: -.62, px: .10, sx: .16, sy: .62, sz: -.10, nx: .28, ny: .0, lax: -1.0, laz: .95, le: -.35, rax: .72, raz: -.55, re: -.55, lhx: -.38, lhz: .06, lk: .52, lf: -.18, rhx: .62, rhz: -.10, rk: 1.75, rf: .55 };
-const HIT = { py: .02, px: .02, sx: .20, sy: .16, sz: -.16, nx: .34, lax: -.35, laz: 1.05, le: -.4, rax: .12, raz: -.72, re: -.4, lhx: -.12, lhz: .08, lk: .34, lf: -.14, rhx: -.34, rhz: -.05, rk: .52, rf: .62 };
-const THR = { py: .55, px: -.12, sx: .10, sy: -.50, sz: -.06, nx: .06, lax: .55, laz: .72, le: -.5, rax: -.82, raz: -.42, re: -.45, lhx: .08, lhz: .04, lk: .12, lf: .24, rhx: -1.22, rhz: .10, rk: .18, rf: .55, up: .02 };
-// pied sur le ballon, à l'instant de l'impact
-const TCH = { py: .30, px: -.02, sx: .20, sy: -.12, sz: -.12, nx: .30, lax: 0, laz: 1.0, le: -.4, rax: -.35, raz: -.6, re: -.4, lhx: -.06, lhz: .06, lk: .26, lf: 0, rhx: -.70, rhz: 0, rk: .34, rf: .6 };
+const mirror = a => { const r = copie(a); for (let j = 0; j < 4; j++) { const s = j === 1 || j === 2 ? -1 : 1; r[10 + j] = a[14 + j] * s; r[14 + j] = a[10 + j] * s; } for (let j = 0; j < 4; j++) { const s = j === 1 ? -1 : 1; r[18 + j] = a[22 + j] * s; r[22 + j] = a[18 + j] * s; } for (const j of [2, 3, 6, 7, 9]) r[j] = -a[j]; r[28] = -a[29]; r[29] = -a[28]; return r; };
+/* Buste et bras de chaque frappe, pour un droitier (inversé pour le pied gauche). Les jambes sont posées par `frappe` : pied d'appui planté à côté du ballon,
+   pied de frappe amené sur le ballon à l'instant 0. Le bras opposé part en arrière pendant l'armé, puis revient fermer le geste. */
+const BF = (t0, r, x, z, o) => { const q = o || {}; return clip([[t0, { py: -.10, sx: .10, nx: .22, lax: .1, laz: .45, le: -.6, rax: -.1, raz: -.35, re: -.8 }], [-.11, { py: -.50 * r, px: .14 * r, sx: .02 + x * .4, sy: .52 * r, sz: -.10 * r, nx: .34, ny: 0, lax: .45 * r, laz: .7 + .62 * r, le: -.25, rax: -.45 * r, raz: -.42 - .1 * r, re: -.65 }],
+  [0, { py: -.02, px: -.04, sx: x, sy: .12 * r, sz: z, nx: .40, lax: -.25, laz: .55 + .55 * r, le: -.30, rax: .25 * r, raz: -.42 - .25 * r, re: -.45 }], [.09, { py: .42 * r, px: -.14 * r, sx: x * .85, sy: -.40 * r, sz: z * .9, nx: .30, lax: -.70 * r, laz: .45 + .40 * r, le: -.45, rax: .62 * r, raz: -.45 - .1 * r, re: -.4, up: q.up ? .02 : 0 }],
+  [.20, { py: .55 * r, px: -.18 * r, sx: x * .6, sy: -.48 * r, sz: z * .6, nx: .12, lax: -.55 * r, laz: .40 + .25 * r, le: -.65, rax: .55 * r, raz: -.42, re: -.5, up: q.up || 0 }], [.36, { py: .2 * r, sx: .14, sy: -.15 * r, nx: .1, lax: -.1, laz: .42, le: -.8, rax: .1, raz: -.40, re: -.8, up: q.up ? .01 : 0 }], [.54, { sx: .08, nx: .1 }]]); };
 const CL = {
-  wind: K(W0),
-  kick: clip([[-.06, HIT], [0, TCH], [.08, THR], [.20, Object.assign({}, THR, { rhx: -1.42, rk: .42, up: .05 })], [.36, { py: .22, sx: .10, sy: -.15, lax: .1, laz: .35, le: -.7, rax: -.35, raz: -.3, re: -.7, lhx: .15, lk: .35, rhx: -.72, rk: .75, rf: .1 }], [.56, { sx: .08, lhx: -.10, lk: .2, rhx: -.22, rk: .3 }]]),
-  lofted: clip([[-.06, Object.assign({}, HIT, { sx: -.06, sz: -.24 })], [0, Object.assign({}, TCH, { sx: -.14, sz: -.22, rhx: -.80 })], [.10, Object.assign({}, THR, { sx: -.28, rhx: -1.35, sz: -.16 })], [.22, Object.assign({}, THR, { sx: -.30, rhx: -1.62, rk: .30, up: .05 })], [.42, { sx: -.05, lax: .1, laz: .35, le: -.7, rhx: -.75, rk: .7 }], [.62, { sx: .06, lhx: -.10, lk: .2, rhx: -.2, rk: .3 }]]),
-  volley: clip([[0, { rz: .42, py: .25, sx: .05, sy: .1, sz: .30, nx: .2, lax: -.3, laz: 1.5, le: -.3, rax: .3, raz: -1.1, re: -.4, lhx: .1, lhz: .12, lk: .25, rhx: -1.05, rhz: -.85, rk: .5, rf: .7 }], [.12, { rz: .50, py: .8, sx: 0, sy: -.35, sz: .3, lax: .5, laz: 1.4, le: -.4, rax: -.5, raz: -.9, re: -.4, lhx: .15, lhz: .1, lk: .2, rhx: -1.35, rhz: -.5, rk: .15, rf: .6, up: .06 }], [.40, { py: .3, laz: .7, raz: -.6, le: -.8, re: -.8, lhx: -.2, lk: .5, rhx: -.6, rk: .7 }], [.65, { lhx: -.1, lk: .2, rhx: -.2, rk: .3 }]]),
-  // passe de l'intérieur du pied : petit armé, le pied s'ouvre, le corps reste au-dessus du ballon
-  pass: clip([[-.05, { py: -.20, sx: .20, sy: .22, sz: -.05, nx: .38, lax: -.25, laz: .55, le: -.5, rax: .25, raz: -.45, re: -.5, lhx: -.14, lhz: .05, lk: .34, lf: -.12, rhx: .02, rhz: -.16, rk: .55, rf: -.1 }], [0, { py: .22, sx: .16, sy: -.14, sz: -.04, nx: .30, lax: .15, laz: .55, le: -.5, rax: -.30, raz: -.42, re: -.5, lhx: -.05, lk: .24, rhx: -.62, rhz: -.12, rk: .24, rf: -.18 }], [.14, { py: .28, sx: .12, sy: -.22, nx: .22, lax: .2, laz: .45, le: -.5, rax: -.35, raz: -.35, re: -.5, lhx: 0, lk: .18, rhx: -.70, rhz: .02, rk: .28, rf: -.12 }], [.40, { sx: .06, nx: .12, lhx: -.10, lk: .2, rhx: -.16, rk: .26 }]]),
-  // frappe puissante : le corps se couche sur le ballon, puis l'élan décolle les deux pieds
-  power: clip([[-.06, Object.assign({}, HIT, { sx: .30, sz: -.22 })], [0, Object.assign({}, TCH, { sx: .30, sz: -.20 })], [.07, Object.assign({}, THR, { sx: .24, rhx: -1.05 })], [.18, Object.assign({}, THR, { sx: .16, rhx: -1.62, rk: .22, up: .10, lhx: .28, lk: .35, laz: 1.0, lax: .8 })], [.32, { up: .07, py: .35, sx: .22, sy: -.3, lax: .5, laz: .8, le: -.6, rax: -.6, raz: -.6, re: -.6, lhx: .55, lk: .95, rhx: -.75, rk: .4, rf: .1 }], [.48, { py: .1, sx: .22, nx: -.1, lax: .1, laz: .5, le: -.8, rax: -.1, raz: -.5, re: -.8, lhx: .15, lk: .8, rhx: -.42, rk: .62, rf: -.2 }], [.68, { sx: .08, lhx: -.10, lk: .2, rhx: -.2, rk: .3 }]]),
-  ctrl: clip([[0, { sx: .16, nx: .35, lax: -.2, laz: .55, le: -.5, rax: .1, raz: -.6, re: -.5, lhx: -.25, lk: .45, lf: -.2, rhx: -.65, rhz: -.22, rk: .75, rf: -.2 }], [.14, { sx: .2, nx: .4, lax: -.1, laz: .5, le: -.5, rax: 0, raz: -.55, re: -.5, lhx: -.3, lk: .55, lf: -.25, rhx: -.28, rhz: -.16, rk: .62, rf: -.1 }], [.32, { sx: .1, nx: .2, lhx: -.12, lk: .22, rhx: -.12, rk: .22 }]]),
+  // il va frapper : appuis fléchis, bras écartés, les deux pieds au sol
+  wind: K({ sx: .20, nx: .34, sy: .10, lax: .22, laz: .62, le: -.45, rax: .02, raz: -.52, re: -.70, lhx: -.40, lhz: .05, lk: .62, lf: -.22, rhx: -.14, rhz: -.08, rk: .50, rf: .02 }),
+  f0: BF(-.18, .42, .18, -.06), f1: BF(-.26, 1, .26, -.20, { up: .07 }), f2: BF(-.24, .78, .16, -.15), f3: BF(-.24, .85, .10, -.24), f4: BF(-.24, .72, .22, .02), f5: BF(-.24, .75, -.12, -.20), f9: BF(-.26, .9, .28, -.12),
+  // reprise de volée : tout le corps se couche du côté opposé pour monter la jambe
+  f6: clip([[-.18, { py: -.2, sx: .05, laz: .6, raz: -.5, nx: .1 }], [-.08, { rz: .12, py: -.55, sx: 0, sy: .5, sz: .16, nx: .15, lax: .3, laz: 1.3, le: -.3, rax: -.4, raz: -.8, re: -.6 }], [0, { rz: .24, py: .05, sx: .05, sy: .1, sz: .26, nx: .2, lax: -.3, laz: 1.45, le: -.3, rax: .3, raz: -1.0, re: -.4 }], [.12, { rz: .24, py: .7, sx: .05, sy: -.4, sz: .22, lax: -.8, laz: 1.1, le: -.5, rax: .5, raz: -.8, re: -.5 }], [.34, { rz: .05, py: .35, sx: .1, laz: .6, raz: -.6, le: -.8, re: -.8 }], [.55, { sx: .08 }]]),
+  // talonnade : le buste reste droit, coup d'œil par-dessus l'épaule
+  f8: clip([[-.18, { sx: .10, laz: .4, raz: -.4 }], [-.05, { sx: .20, sy: -.15, ny: -.4, nx: .2, lax: -.2, laz: .7, le: -.6, rax: .2, raz: -.6, re: -.6 }], [.06, { sx: .16, sy: -.25, ny: -.7, nx: .1, lax: -.3, laz: .75, le: -.6, rax: .35, raz: -.6, re: -.6 }], [.30, { sx: .08, ny: -.5, laz: .4, raz: -.4 }], [.5, {}]]),
+  // tête : il s'arme en arrière, puis fouette du front
+  tete: clip([[-.26, { sx: .22, lhx: -.55, rhx: -.5, lk: 1.0, rk: .95, lf: -.4, rf: -.4, lax: .5, rax: .5, le: -.6, re: -.6 }], [-.12, { up: .5, sx: -.26, px: .12, nx: -.35, lax: -.8, rax: -.8, laz: .75, raz: -.75, le: -1.2, re: -1.2, lhx: .22, rhx: .30, lk: .75, rk: .95, lf: .5, rf: .5 }], [0, { up: 1, sx: .22, px: -.12, nx: .10, lax: .35, rax: .35, laz: .6, raz: -.6, le: -1.3, re: -1.3, lhx: -.25, rhx: -.15, lk: .5, rk: .55, lf: .5, rf: .5 }], [.09, { up: .9, sx: .42, px: -.14, nx: .32, lax: .55, rax: .55, laz: .5, raz: -.5, le: -1.1, re: -1.1, lhx: -.38, rhx: -.30, lk: .4, rk: .45, lf: .4, rf: .4 }], [.28, { up: 0, sx: .28, laz: .5, raz: -.5, lhx: -.5, rhx: -.45, lk: .85, rk: .8, lf: -.3, rf: -.3 }], [.55, { sx: .1, lhx: -.12, lk: .22, rhx: -.06, rk: .18 }]]),
+  // retourné : il se couche dans l'air, la jambe droite passe au-dessus de lui, puis il retombe sur le dos et se relève
+  ret: clip([[-.34, { sx: .15, lhx: -.7, rhx: -.6, lk: 1.2, rk: 1.1, lf: -.4, rf: -.4, lax: .5, rax: .5 }], [-.16, { rx: -.75, hy: .16, sx: -.05, nx: .2, lax: -.6, laz: 1.0, rax: -.6, raz: -1.0, lhx: -1.35, lk: .9, rhx: -.25, rk: .9, rf: .4, g: 0 }], [0, { rx: -1.42, hy: .28, sx: .15, nx: .3, lax: .2, laz: 1.2, rax: .2, raz: -1.2, lhx: -.75, lk: .8, rhx: -1.95, rk: .12, rf: .5, g: 0 }], [.12, { rx: -1.62, hy: .10, sx: .25, nx: .4, lax: .7, laz: 1.0, rax: .7, raz: -1.0, lhx: -1.2, lk: .9, rhx: -2.1, rk: .3, rf: .4, g: 0 }], [.34, { rx: -1.42, hy: -.74, sx: .3, nx: .5, lax: .9, laz: .9, rax: .9, raz: -.9, lhx: -1.1, lk: 1.4, rhx: -.9, rk: 1.0, g: 0 }], [.9, { rx: -1.35, hy: -.76, sx: .35, nx: .5, lax: .8, laz: .8, rax: .8, raz: -.8, lhx: -1.0, lk: 1.5, rhx: -.8, rk: 1.3, g: 0 }], [1.35, { rx: -.45, hy: -.55, sx: .5, lhx: -1.3, lk: 2.0, rhx: -.9, rk: 1.9, lax: .5, rax: .5, laz: .5, raz: -.5, g: .4 }], [1.75, { sx: .15, lhx: -.2, lk: .35, rhx: -.1, rk: .3 }]]),
+  // contrôles : intérieur du pied, cuisse, poitrine
+  ctrl: clip([[-.20, { sx: .10, nx: .25, laz: .4, raz: -.4 }], [0, { py: .10, sx: .18, sz: -.06, nx: .38, lax: -.1, laz: .75, le: -.45, rax: .15, raz: -.65, re: -.5, lhx: -.22, lk: .42, lf: -.18, rhx: -.55, rhz: -.16, rk: .65, rf: -.2 }], [.14, { py: .05, sx: .20, nx: .42, lax: 0, laz: .6, le: -.5, rax: .05, raz: -.55, re: -.5, lhx: -.26, lk: .48, lf: -.2, rhx: -.30, rhz: -.12, rk: .55, rf: -.1 }], [.34, { sx: .1, nx: .2, lhx: -.12, lk: .22, rhx: -.12, rk: .22 }]]),
+  cuisse: clip([[-.20, { laz: .5, raz: -.5, nx: .1 }], [0, { px: -.05, sx: -.08, sz: -.08, nx: .35, lax: .05, laz: 1.0, le: -.5, rax: .1, raz: -1.0, re: -.5, lhx: -.10, lk: .22, lf: -.1, rhx: -1.35, rhz: -.08, rk: 1.45, rf: .3 }], [.16, { sx: .02, nx: .42, laz: .8, raz: -.8, le: -.5, re: -.5, lhx: -.14, lk: .26, lf: -.1, rhx: -.85, rk: 1.05, rf: .2 }], [.42, { sx: .12, nx: .3, lhx: -.16, lk: .28, rhx: -.12, rk: .24 }]]),
+  poitrine: clip([[-.20, { laz: .5, raz: -.5, nx: -.1 }], [0, { px: .16, sx: -.42, nx: .30, lax: .25, laz: 1.15, le: -.7, rax: .25, raz: -1.15, re: -.7, lhx: -.42, lk: .62, lf: -.1, rhx: .05, rk: .45, rf: .1 }], [.16, { px: .05, sx: -.12, nx: .45, lax: .1, laz: .9, le: -.7, rax: .1, raz: -.9, re: -.7, lhx: -.35, lk: .6, lf: -.2, rhx: -.1, rk: .5 }], [.42, { sx: .16, nx: .3, lhx: -.16, lk: .3, rhx: -.12, rk: .26 }]]),
+  // debout, il pique le ballon du bout du pied ; bousculé, il perd l'équilibre mais ne tombe pas
+  pique: clip([[0, { sx: .20, laz: .5, raz: -.5 }], [.10, { py: .25, sx: .30, sz: -.08, nx: .4, lax: -.35, laz: .8, le: -.4, rax: .35, raz: -.7, re: -.5 }], [.30, { sx: .22, nx: .3, laz: .6, raz: -.6 }], [.55, { sx: .12 }]]),
+  heurt: clip([[0, { sx: .1 }], [.12, { rz: .10, sx: .45, sy: .30, sz: .18, nx: .1, lax: -.8, laz: 1.0, le: -.5, rax: .4, raz: -1.1, re: -.4 }], [.34, { rz: -.06, sx: .38, sy: -.2, sz: -.12, nx: .2, lax: .3, laz: .9, le: -.6, rax: -.7, raz: -.7, re: -.6 }], [.75, { sx: .14, nx: .2 }]]),
   slide: clip([[0, { sx: .3, lhx: -.5, lk: .9, rhx: -.3, rk: .7, lax: .4, rax: -.4 }], [.16, { rx: -1.15, hy: -.62, sx: .6, sy: -.2, nx: .5, lax: .75, laz: .6, le: -.2, rax: -.5, raz: -.9, re: -.5, lhx: -.55, lk: 1.0, lhz: .15, rhx: -.20, rk: .05, rf: .5, g: 0 }], [1.3, { rx: -1.15, hy: -.66, sx: .62, sy: -.2, nx: .5, lax: .8, laz: .6, le: -.2, rax: -.4, raz: -.9, re: -.6, lhx: -.55, lk: 1.05, lhz: .2, rhx: -.18, rk: .10, rf: .5, g: 0 }], [1.9, { sx: .5, lhx: -1.2, lk: 1.9, rhx: -.6, rk: 1.2, lax: -.5, rax: -.5, le: -.6, re: -.6 }], [2.4, { sx: .1 }]]),
   fall: clip([[0, { sx: .2, lhx: -.2, lk: .5, rhx: .2, rk: .7 }], [.22, { rx: .8, hy: -.35, sx: .1, nx: -.4, lax: -1.7, laz: .4, le: -.6, rax: -1.8, raz: -.4, re: -.6, lhx: -.3, lk: .7, rhx: .3, rk: .9, g: 0 }], [.46, { rx: 1.45, hy: -.82, sx: .06, nx: -.35, lax: -2.5, laz: .6, le: -.7, rax: -2.4, raz: -.6, re: -.8, lhx: 0, lk: .5, rhx: .1, rk: .9, g: 0 }], [1.6, { rx: 1.45, hy: -.82, sx: -.1, nx: -.5, ny: .4, lax: -2.3, laz: .7, le: -1.2, rax: -2.3, raz: -.7, re: -1.2, lk: .3, rk: .6, g: 0 }]]),
   jump: clip([[0, { hy: 0, sx: .25, lhx: -.75, lk: 1.25, rhx: -.75, rk: 1.25, lf: -.4, rf: -.4, lax: .7, rax: .7, le: -.6, re: -.6 }], [.12, { up: .10, sx: .0, lax: -.7, rax: -.7, le: -1.1, re: -1.1, laz: .5, raz: -.5, lhx: .05, rhx: .05, lk: .1, rk: .1, lf: .6, rf: .6, nx: -.1 }], [.32, { up: .42, sx: -.08, nx: .1, lax: -.9, rax: -.9, le: -1.2, re: -1.2, laz: .55, raz: -.55, lhx: -.1, rhx: .2, lk: .6, rk: .9, lf: .5, rf: .5 }], [.56, { up: .04, lax: -.4, rax: -.4, le: -.7, re: -.7, lhx: -.3, rhx: -.3, lk: .5, rk: .5 }], [.72, { sx: .12, lhx: -.35, rhx: -.35, lk: .7, rk: .7, lf: -.3, rf: -.3 }]]),
@@ -283,6 +292,52 @@ function jambes(P, ph, q, A, w, dec, H, f, dt) {
     P[l] = lerp(P[l], -h, w); P[l + 1] = lerp(P[l + 1], ab, w); P[l + 2] = lerp(P[l + 2], kn, w); P[l + 3] = lerp(P[l + 3], clamp(PG - (p - h + kn), -.55, .85), w);
   }
 }
+// Plie une jambe (i : 0 gauche, 1 droite) pour amener la cheville au point donné, dans le repère du joueur, en unités du corps. G : inclinaison du pied, tw : pied tourné.
+function plie(P, i, X, Y, Z, G, w, tw) {
+  const y = P[3], p = P[1] + P[26], r = P[2], cy = Math.cos(y), sy = Math.sin(y), cp = Math.cos(p), sp = Math.sin(p), cr = Math.cos(r), sr = Math.sin(r), S = i ? -1 : 1, l = 18 + i * 4, y0 = Y - .95 - P[0];
+  const x1 = cy * X - sy * Z, z1 = sy * X + cy * Z, y2 = cp * y0 + sp * z1, z2 = -sp * y0 + cp * z1; let x = cr * x1 + sr * y2 - S * .125, V = -sr * x1 + cr * y2 + .02, z = z2 + .012;
+  let d = Math.sqrt(x * x + V * V + z * z); const k = d > .838 ? .838 / d : d < .32 ? .32 / (d || 1) : 1; x *= k; V *= k; z *= k; d *= k;
+  const ck = clamp((d * d - LA * LA - LB * LB) / (2 * LA * LB), -.95, 1), kn = Math.acos(ck), e1 = LA + LB * ck, e2 = LB * Math.sin(kn), ab = Math.asin(clamp(x / Math.max(.1, e1), -.8, .8)), h = Math.atan2(z, -V) + Math.atan2(e2, e1 * Math.cos(ab));
+  P[l] = lerp(P[l], -h, w); P[l + 1] = lerp(P[l + 1], ab, w); P[l + 2] = lerp(P[l + 2], kn, w); P[l + 3] = lerp(P[l + 3], clamp(G - (p - h + kn), -.6, .95), w); P[28 + i] = lerp(P[28 + i], clamp(tw, -1.3, 1.3), w);
+}
+/* Trajet du pied de frappe : [instant, avance, côté (+ vers le pied d'appui), hauteur de la cheville, pointe en bas, pied ouvert]. Repère : le ballon à l'impact, dans l'axe de son départ.
+   a : pied d'appui [côté, avance]. hb dans les hauteurs négatives = hauteur du ballon (volée). */
+const PF = [
+  { a: [.29, -.05], k: [[-.22, -.85, -.10, .20, .5, .2], [-.10, -.74, -.08, .30, .5, .8], [0, -.24, -.01, .15, -.05, 1.2], [.07, .10, .01, .18, -.05, 1.15], [.18, .32, .04, .26, 0, .8], [.40, .28, 0, .13, 0, .2]] },
+  { a: [.31, -.05], k: [[-.26, -1.48, -.10, .26, .8, .1], [-.13, -1.26, -.20, .74, 1.3, .2], [-.05, -.70, -.12, .38, 1.1, .25], [0, -.30, -.02, .18, .82, .2], [.05, .16, .04, .26, .8, .15], [.13, .86, .16, .78, .55, 0], [.24, 1.12, .22, .82, .3, 0], [.44, .95, .08, .20, 0, 0]] },
+  { a: [.31, -.07], k: [[-.24, -1.18, -.10, .24, .7, .1], [-.12, -1.04, -.18, .54, 1.0, .5], [-.04, -.52, -.09, .28, .5, .9], [0, -.25, -.01, .16, .1, 1.0], [.06, .12, .04, .22, .1, .95], [.16, .66, .15, .52, .1, .6], [.27, .74, .18, .46, .1, .3], [.44, .5, .04, .14, 0, .1]] },
+  { a: [.34, -.10], k: [[-.24, -1.18, -.16, .24, .7, .1], [-.12, -1.02, -.30, .56, 1.0, .4], [-.04, -.52, -.19, .28, .55, .7], [0, -.25, -.06, .14, .3, .8], [.06, .10, .10, .24, .25, .7], [.16, .54, .36, .62, .15, .4], [.27, .56, .46, .54, .1, .2], [.44, .45, .12, .15, 0, .1]] },
+  { a: [.27, -.10], k: [[-.24, -1.18, -.06, .24, .7, .1], [-.12, -1.04, .02, .54, 1.1, -.1], [-.04, -.50, .06, .28, .85, -.4], [0, -.26, .05, .16, .6, -.55], [.06, .10, -.02, .25, .6, -.6], [.16, .48, -.22, .56, .4, -.45], [.27, .54, -.26, .48, .3, -.2], [.44, .45, -.06, .15, 0, 0]] },
+  { a: [.32, -.16], k: [[-.24, -1.10, -.12, .24, .7, .1], [-.12, -.98, -.18, .48, .95, .4], [-.04, -.52, -.08, .20, .5, .5], [0, -.26, -.01, .10, .34, .5], [.06, .12, .04, .20, .3, .45], [.16, .70, .12, .74, .2, .3], [.28, .80, .14, .70, .2, .2], [.46, .55, .04, .16, 0, .1]] },
+  { a: [.46, -.36], k: [[-.18, -.85, -.25, .40, .7, .2], [-.08, -.74, -.24, -.72, 1.0, .2], [0, -.27, -.03, -.98, .8, .1], [.06, .12, .12, -1.0, .75, .05], [.17, .44, .40, -.80, .5, 0], [.32, .42, .34, .35, .1, 0], [.44, .3, .1, .14, 0, 0]] },
+  null,
+  { a: [.29, -.06], k: [[-.18, -.35, -.05, .16, .2, .1], [-.11, .00, -.04, .44, .1, .05], [-.05, .32, -.01, .30, -.05, 0], [0, .25, 0, .15, -.10, 0], [.06, -.05, 0, .20, .2, 0], [.16, -.42, -.01, .38, .8, 0], [.30, -.30, 0, .22, .5, 0], [.42, -.1, 0, .12, .1, 0]] },
+  { a: [.31, -.05], k: [[-.26, -1.30, -.10, .26, .8, .1], [-.13, -1.12, -.17, .66, 1.25, .2], [-.05, -.64, -.10, .36, 1.05, .25], [0, -.30, -.01, .19, .70, .2], [.05, .02, .01, .25, .7, .15], [.12, .22, .03, .34, .55, .1], [.24, .24, .02, .28, .3, 0], [.42, .22, 0, .13, 0, 0]] }
+];
+const KO = [0, 0, 0, 0, 0];
+// Interpolation douce (tangentes communes d'un point au suivant) : le pied ne change pas de vitesse d'un coup.
+function trajet(k, t) {
+  const n = k.length; let i = 0; while (i < n - 2 && k[i + 1][0] <= t) i++; const a = k[i], b = k[i + 1], h = b[0] - a[0], u = clamp((t - a[0]) / h, 0, 1), u2 = u * u, u3 = u2 * u, A = k[i ? i - 1 : 0], B = k[i + 2 < n ? i + 2 : n - 1], h0 = 2 * u3 - 3 * u2 + 1, h1 = u3 - 2 * u2 + u, h2 = 3 * u2 - 2 * u3, h3 = u3 - u2;
+  for (let j = 1; j < 6; j++) { const ma = i ? (b[j] - A[j]) / (b[0] - A[0]) * h : (b[j] - a[j]) * .5, mb = i + 2 < n ? (B[j] - a[j]) / (B[0] - a[0]) * h : 0; KO[j - 1] = h0 * a[j] + h1 * ma + h2 * b[j] + h3 * mb; } return KO;
+}
+// Jambes d'une frappe. Renvoie la part prise par le geste (0 : la foulée garde les jambes).
+function frappe(P, f, H) {
+  const t = f.at, T = PF[f.ax | 0]; if (!T || t > .5 || t < -.3 || f.kx === undefined) return; const s = f.ay ? -1 : 1, S = H.scale * (H.wide || 1), cy = Math.cos(f.yaw), sy = Math.sin(f.yaw), fx = Math.sin(f.kd), fz = Math.cos(f.kd), lx = fz * s, lz = -fx * s, i = f.ay ? 0 : 1, t0 = T.k[0][0];
+  const wk = doux(t, t0 - .02, t0 * .55) * (1 - doux(t, .24, .46)); let ws = doux(t, t0 - .02, -.12) * (1 - doux(t, .14, .34));
+  // pied d'appui : posé avant l'impact, il ne bouge plus ; le talon se lève quand le corps passe devant
+  const ax = f.kx + lx * T.a[0] + fx * T.a[1] - f.x, az = f.kz + lz * T.a[0] + fz * T.a[1] - f.z, X = (cy * ax - sy * az) / S, Z = (sy * ax + cy * az) / S, far = Math.sqrt(X * X + Z * Z); if (far > .95) ws *= 1 - doux(far, .95, 1.3);
+  const w = Math.max(ws, wk), gp = doux(-Z, .05, .5) * .9, ya = .088 + .11 * Math.sin(gp) + .16 * (1 - doux(t, t0, -.12)); P[27] *= 1 - w;
+  { const dx = X - (f.ay ? -.125 : .125), r = .800 * .800 - dx * dx - Z * Z, by = Math.min(.915, ya + .02 + Math.sqrt(Math.max(.2, r))); P[0] = lerp(P[0], by - .95, Math.max(ws, wk * .5)); } // le bassin descend pour que la jambe d'appui touche le sol
+  const pel = f.yaw + P[3]; if (ws > 0) plie(P, 1 - i, X, ya, Z, gp, ws, clamp(wr(f.kd - s * .12 - pel), -.8, .8));
+  if (wk > 0) { const q = trajet(T.k, t), hb = f.hb || .15; let h = q[2]; if (f.ax === 6) { const a = trajetH(T.k, t, hb); h = a; } const kx = f.kx + fx * q[0] + lx * q[1] - f.x, kz = f.kz + fz * q[0] + lz * q[1] - f.z; plie(P, i, (cy * kx - sy * kz) / S, Math.max(.09, h / H.scale), (sy * kx + cy * kz) / S, q[3], wk, wr(f.kd - s * q[4] - pel)); }
+}
+const wr = a => Math.atan2(Math.sin(a), Math.cos(a));
+const trajetH = (k, t, hb) => { const y = q => q[3] < 0 ? -q[3] * hb : q[3]; let i = 0; while (i < k.length - 2 && k[i + 1][0] <= t) i++; return lerp(y(k[i]), y(k[i + 1]), doux(t, k[i][0], k[i + 1][0])); };
+// Le pied va chercher le ballon : contrôle, ou défenseur qui le pique.
+function versBallon(P, f, H, b, w, ouv) {
+  const i = f.ay ? 0 : 1, s = f.ay ? -1 : 1, dx = b.x - f.x, dz = b.z - f.z, d = Math.sqrt(dx * dx + dz * dz); if (d > 1.7 || d < .05 || w <= 0) return; const S = H.scale * (H.wide || 1), k = Math.min(1.05, Math.max(.12, d - .19)) / d, cy = Math.cos(f.yaw), sy = Math.sin(f.yaw), kx = dx * k, kz = dz * k;
+  plie(P, i, (cy * kx - sy * kz) / S, clamp((b.y + .02) / H.scale, .10, .60), (sy * kx + cy * kz) / S, ouv ? -.1 : .1, w, ouv ? -s * 1.0 : 0); P[27] *= 1 - w * .5;
+}
 // Buste et bras d'un joueur qui se déplace, jambes comprises. st : attitude de repos (en garde pour un défenseur ou un gardien).
 function gait(f, st) {
   const v = f.v / (f.s || 1), ph = f.ph, q = f.q || 0, cr = f.gk ? 1 : f.team && f.def !== 0 ? 1 - doux(f.v, 2.4, 4.4) : 0, A = allure(v, q, cr), P = zero(), r = A.r * (1 - A.sd * .6) * (1 - A.bk * .5), sp = A.sp;
@@ -295,6 +350,8 @@ function gait(f, st) {
   P[27] = 1; jambes(P, ph, q, A, 1, 0); return P;
 }
 
+// Mélange le haut du corps seulement : bassin en rotation, buste, tête et bras. Les jambes continuent leur foulée.
+function haut(P, p, k) { if (k <= 0) return; for (let j = 1; j < 18; j++) P[j] = lerp(P[j], p[j], k); P[26] = lerp(P[26], p[26], k); }
 let act = 0; // part du geste (frappe, contrôle, plongeon…) dans la pose : le reste est de la foulée
 function target(f, t) {
   const v = f.v, at = f.at, an = f.anim, i = f.i, br = Math.sin(t * 1.9 + i * 1.7), st = f.gk ? CL.gk : f.team === 1 && f.def !== 0 ? CL.ready : f.calm ? CL.stand : CL.idleA;
@@ -302,11 +359,15 @@ function target(f, t) {
   else { P = gait(f, st); if (v < .7) P = mixP(st, P, doux(v, .2, .7)); }
   if (f.gk && an === 'move' || an === 'clap' || an === 'call') { const b = Math.abs(Math.sin(t * 4.6 + i)); P[4] += b * .018; P[20] += (1 - b) * .10; P[24] += (1 - b) * .10; P[18] -= (1 - b) * .05; P[22] -= (1 - b) * .05; } // il rebondit sur ses appuis
   if (f.wind > .01) P = mixP(P, f.gk ? CL.gkset : f.lf ? mirror(CL.wind) : CL.wind, f.wind);
-  const m = (p, k) => { act = Math.max(act, k); P = mixP(P, f.lf ? mirror(p) : p, k); }; if (!COURT.test(an)) act = 1; if (f.wind > .01) act = Math.max(act, f.wind);
+  const m2 = (p, k) => { act = Math.max(act, k); P = mixP(P, p, k); }; if (!COURT.test(an)) act = 1; if (f.wind > .01) act = Math.max(act, f.wind);
   switch (an) {
-    case 'kick': { const c = f.ay === 1 ? CL.volley : f.ax ? CL.lofted : f.ay === 2 ? CL.power : CL.kick, e = f.ay === 2 ? .68 : f.ax ? .62 : .56; if (at < e) m(c(at), 1 - clamp((at - e + .24) / .24, 0, 1)); break; }
-    case 'pass': if (at < .42) m(CL.pass(at), 1 - clamp((at - .20) / .22, 0, 1)); break;
-    case 'ctrl': if (at < .32) m(CL.ctrl(at), (1 - clamp((at - .14) / .18, 0, 1)) * clamp(1 - (v - 2) / 5, .35, 1)); break;
+    case 'kick': case 'pass': { // buste et bras seulement : les jambes viennent de `frappe`
+      const st = f.ax | 0, g = p => f.ay ? mirror(p) : p; if (st === 7) { if (at < .55) { act = 1; const p = CL.tete(at), hb = f.hb || 1.8, S = f.s || 1.22, up = p[4]; P = mixP(P, g(p), 1 - doux(at, .30, .55)); P[4] = up * clamp((hb - 1.98) / S, 0, .42) * (1 - doux(at, .2, .3)); const lo = clamp((1.98 - hb) / .5, 0, 1) * doux(at, -.26, -.05) * (1 - doux(at, .05, .3)); if (lo > 0) { P[18] -= lo * .55; P[22] -= lo * .55; P[20] = lerp(P[20], 1.25, lo); P[24] = lerp(P[24], 1.25, lo); P[19] = .1; P[23] = -.1; P[21] = P[25] = lerp(P[21], -.45, lo); } } break; }
+      if (st === 10) { if (at < 1.75) { act = 1; P = mixP(P, g(CL.ret(at)), 1 - doux(at, 1.5, 1.75)); P[0] = lerp(P[0], clamp(((f.hb || 1.4) - .98) / (f.s || 1.22), .26, .85) - .95, doux(at, -.24, -.05) * (1 - doux(at, .06, .30))); } break; }
+      const c = CL['f' + st] || CL.f2; if (at < .54) haut(P, g(c(at)), doux(at, -.30, -.12) * (1 - doux(at, .26, .54))); break;
+    }
+    case 'ctrl': { const c = f.ax === 2 ? CL.poitrine : f.ax === 1 ? CL.cuisse : CL.ctrl, e = f.ax ? .42 : .34; if (at < e) { const p = c(at), w = doux(at, -.20, -.02) * (1 - doux(at, e * .4, e)); m2(f.ay ? mirror(p) : p, w * clamp(1 - (v - 2) / 5, f.ax ? .6 : .35, 1)); } break; }
+    case 'pique': if (at < .55) haut(P, f.ay ? mirror(CL.pique(at)) : CL.pique(at), 1 - doux(at, .3, .55)); break; case 'heurt': if (at < .75) haut(P, i & 1 ? mirror(CL.heurt(at)) : CL.heurt(at), doux(at, 0, .06) * (1 - doux(at, .45, .75))); break;
     case 'dive': { const c = f.ay > .95 ? CL.diveH : CL.diveL, p = c(at); P = f.ax < 0 ? mirror(p) : p; break; }
     case 'jump': P = (f.gk ? CL.gkjump : CL.jump)(at); break;
     case 'catch': P = mixP(CL.catch(at), CL.catchM(at), clamp((f.ay - .55) / .5, 0, 1)); break;
@@ -321,13 +382,15 @@ function target(f, t) {
   }
   return P;
 }
-const COURT = /^(move|kick|pass|ctrl|clap|call|plane|sad)$/; // gestes qui laissent les jambes courir
-const FAST = { kick: 52, pass: 46, throw: 24, up: 16, beat: 14, hold: 12, dive: 26, jump: 26, slide: 22, catch: 22, ctrl: 24, fall: 18, spin: 26 };
+const COURT = /^(move|kick|pass|ctrl|clap|call|plane|sad|pique|heurt)$/; // gestes qui laissent les jambes courir
+const FAST = { kick: 52, pass: 46, throw: 24, up: 16, beat: 14, hold: 12, dive: 26, jump: 26, slide: 22, catch: 22, ctrl: 24, fall: 18, spin: 26, pique: 26, heurt: 20 };
 
 /* ================= Équipe à l'écran ================= */
 const NAMES = 'Diallo,Moreau,Benali,Lopes,Kone,Garnier,Traoré,Petit,Haddad,Silva,Roche,Mendy,Faure,Cissé,Lambert,Ait Omar,Perrin,Sow,Costa,Renaud,Belkacem,Marchal,Camara,Girard,Nkosi,Blanc,Ouali,Fernandes,Leroux,Baldé,Rossi,Guérin,Touré,Novak,Bouchard,Sané'.split(',');
 function look(r, gk) { const s = r(), sk = Math.floor(r() * SKINS.length), dark = sk > 4, h = dark ? [1, 2, 3, 4, 5, 7, 8, 11, 2, 1][Math.floor(r() * 10)] : [1, 2, 3, 3, 4, 6, 6, 9, 10, 2][Math.floor(r() * 10)]; const bt = [['#f4f4f0', '#1b1f22'], ['#1b1f22', '#e8e4d8'], ['#ff5a2a', '#ffffff'], ['#e8e337', '#1b1f22'], ['#2fb6e6', '#ffffff'], ['#1b1f22', '#d8341a']][Math.floor(r() * 6)]; return { skin: sk, hair: h, hc: dark ? Math.floor(r() * 2) : Math.floor(r() * 8), brow: Math.floor(r() * 3), beard: [0, 0, 1, 1, 2, 4, 5, 3, 1][Math.floor(r() * 9)], eye: dark ? 0 : Math.floor(r() * 5), h: .2 + r() * .7 + (gk ? .2 : 0), w: .25 + r() * .5, jaw: r(), nose: r(), foot: r() < .22 ? 1 : 0, boots: bt[0], boots2: bt[1], ls: r() < .16 ? 1 : 0, gl: 0, hb: h === 10 && r() < .5 ? 1 : 0, wr: r() < .2 ? 1 : 0, cap: 0, tat: r() < .25 ? 1 + (r() < .4 ? 1 : 0) : 0, s }; }
 
+// Tenue de notre gardien : une couleur qui tranche avec les deux équipes et avec le gardien d'en face.
+function tenueGB(k) { const C = c => new THREE.Color(c), d = (a, b) => { const x = C(a), y = C(b); return Math.hypot(x.r - y.r, x.g - y.g, x.b - y.b); }; let s = '#f2c230', m = -1; for (const c of ['#36c46b', '#f2c230', '#28b5d8', '#ef7f22', '#e45fa0', '#8a54d8']) { const q = Math.min(d(c, k.us.shirt), d(c, k.them.shirt), d(c, k.gk.shirt)); if (q > m) { m = q; s = c; } } return Object.assign({}, k.gk, { shirt: s, socks: s, crest: k.us.crest, sp: k.us.sp }); }
 class Squad {
   constructor(scene) { this.group = new THREE.Group(); scene.add(this.group); this.h = []; this.n = 0; this.t = 0; this.lodD = 13; this.sh = this.blobs(scene); this.env = null; }
   blobs(scene) { const c = cvs(64, 64), g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 2, 32, 32, 32); r.addColorStop(0, 'rgba(0,0,0,.85)'); r.addColorStop(.5, 'rgba(0,0,0,.42)'); r.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); const pg = new THREE.PlaneGeometry(1, 1); pg.rotateX(-Math.PI / 2); const m = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, opacity: .55, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3 }), 72); m.frustumCulled = false; m.renderOrder = 1; m.count = 0; scene.add(m); this.bm = new THREE.Matrix4(); return m; }
@@ -337,10 +400,10 @@ class Squad {
     while (this.h.length < P.length) { const h = new Human(this.group); this.h.push(h); if (this.env) this.setEnv(this.env, h); }
     this.h.forEach((h, i) => h.show(i < P.length));
     P.forEach((p, i) => {
-      const gk = p.role === 'k', h = this.h[i], hero = i === o.hero, k = gk ? kits.gk : p.team ? kits.them : kits.us, team = p.team ? o.them : o.us; let L = look(r, gk), nm = NAMES[Math.floor(r() * NAMES.length)], nu = gk ? 1 : p.team ? dn[d++ % 11] : nums[a++ % 11];
-      if (team && team.length) { const q = gk ? team[0] : team[1 + (p.team ? d - 1 : ia++) % (team.length - 1)]; if (q) { L = look(T.rng(q.s), gk); nm = q.n; nu = q.k; } }
+      const gk = p.role === 'k', h = this.h[i], hero = i === o.hero, g = !!p.g && !p.team, k = gk ? kits.gk : g ? kits.gk2 || (kits.gk2 = tenueGB(kits)) : p.team ? kits.them : kits.us, team = p.team ? o.them : o.us; let L = look(r, gk || g), nm = NAMES[Math.floor(r() * NAMES.length)], nu = gk || g ? 1 : p.team ? dn[d++ % 11] : nums[a++ % 11];
+      if (team && team.length) { const q = gk || g ? team[0] : team[1 + (p.team ? d - 1 : ia++) % (team.length - 1)]; if (q) { L = look(T.rng(q.s), gk || g); nm = q.n; nu = q.k; } }
       if (hero && o.av) { L = o.av; nm = o.av.name; nu = o.av.num; } else if (o.av && !p.team && nu === o.av.num) nu = nu % 28 + 2;
-      h.gk = gk; h.dress(k, L, { gk, num: nu, name: nm }); h.pose = null; h.hero = hero; h.bg = !!p.bg; h.off = false; h.body.castShadow = h.head.castShadow = h.hair.castShadow = !p.bg; p.nm = nm; p.nu = nu; p.lf = L.foot ? 1 : 0; p.cel = hero ? L.cel : null;
+      h.gk = gk; h.dress(k, L, { gk: gk || g, num: nu, name: nm }); h.pose = null; h.hero = hero; h.bg = !!p.bg; h.off = false; h.body.castShadow = h.head.castShadow = h.hair.castShadow = !p.bg; p.nm = nm; p.nu = nu; p.lf = L.foot ? 1 : 0; p.cel = hero ? L.cel : null;
     });
     this.glow();
   }
@@ -361,12 +424,14 @@ class Squad {
       f.gk = h.gk; f.s = h.scale; { const ex = f.x - h.px, ez = f.z - h.pz; let dl = Math.sqrt(ex * ex + ez * ez); if (!h.lk) h.lk = [{ on: false, x: 0, z: 0, ox: 0, oz: 0 }, { on: false, x: 0, z: 0, ox: 0, oz: 0 }]; if (!(dl < 1.5)) { dl = 0; for (const k of h.lk) { k.on = false; k.ox = k.oz = 0; } } h.px = f.x; h.pz = f.z; if (f.vx !== undefined && f.v > .3) { let q = Math.atan2(f.vx, f.vz) - f.yaw - (h.q || 0); q = Math.atan2(Math.sin(q), Math.cos(q)); q = (h.q || 0) + q * (h.lw > .1 ? Math.min(1, dt * 12) : 1); h.q = Math.atan2(Math.sin(q), Math.cos(q)); if (ex * f.vx + ez * f.vz < 0) dl = -dl; } if (h.ph === undefined) h.ph = i * .37; h.ph += dl / (h.scale * allure(f.v / h.scale, h.q || 0).L); f.ph = h.ph; f.q = h.q || 0; }
       h.throwing = f.anim === 'throw'; if (f.lf === undefined) f.lf = h.a.foot ? 1 : 0; const P = target(f, t);
       // regard vers le ballon, inclinaison dans les virages
-      if (ball) { let a = Math.atan2(ball.x - f.x, ball.z - f.z) - f.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); const d = Math.hypot(ball.x - f.x, ball.z - f.z), w = /move|kick|pass|ctrl|jump|slide|clap|call|hold/.test(f.anim) ? 1 : 0; h.look = lerp(h.look || 0, clamp(a, -1.15, 1.15) * w * (Math.abs(a) > 2.3 ? .3 : 1), Math.min(1, dt * 8)); P[9] += h.look * .85; if (w) P[8] += clamp(.42 - d * .045, 0, .42) + (ball.y > 1.6 ? -.25 : 0); }
+      if (ball) { let a = Math.atan2(ball.x - f.x, ball.z - f.z) - f.yaw; a = Math.atan2(Math.sin(a), Math.cos(a)); const d = Math.hypot(ball.x - f.x, ball.z - f.z), w = /move|kick|pass|ctrl|jump|slide|clap|call|hold|pique|heurt/.test(f.anim) ? 1 : 0; h.look = lerp(h.look || 0, clamp(a, -1.15, 1.15) * w * (Math.abs(a) > 2.3 ? .3 : 1), Math.min(1, dt * 8)); P[9] += h.look * .85; if (w) P[8] += clamp(.42 - d * .045, 0, .42) + (ball.y > 1.6 ? -.25 : 0); }
       if (h.py !== undefined && dt > 0) { let w = f.yaw - h.py; w = Math.atan2(Math.sin(w), Math.cos(w)) / Math.max(dt, .008); h.lean += (clamp(-w * f.v * .012, -.3, .3) - h.lean) * Math.min(1, dt * 7); const ac = (f.v - (h.pv || 0)) / Math.max(dt, .008); h.acc = lerp(h.acc || 0, clamp(ac * .016, -.26, .26), Math.min(1, dt * 7)); if (f.anim === 'move' || f.anim === 'kick') { P[2] += h.lean; P[26] += h.acc * Math.cos(h.q || 0); }
         if (f.v < .5 && !act && Math.abs(w) > .7) { h.tp = (h.tp || 0) + Math.abs(w) * dt * .55; const a = Math.sin(2 * Math.PI * h.tp), k = clamp(Math.abs(w) / 3, .2, 1), l = Math.max(0, a) * k, m = Math.max(0, -a) * k; P[20] += l * .75; P[18] -= l * .42; P[24] += m * .75; P[22] -= m * .42; } } // il pivote en petits pas, pas comme une toupie
       h.py = f.yaw; h.pv = f.v;
       const lw = f.v > .25 ? (1 - act) * doux(f.v, .25, .9) : 0; h.lw = lerp(h.lw || 0, lw, 1 - Math.exp(-dt * 16)); const k = 1 - Math.exp(-dt * (f.at < .7 && FAST[f.anim] || lerp(15, 30, h.lw))); if (!h.pose) h.pose = P.slice(); else for (let j = 0; j < NP; j++) h.pose[j] += (P[j] - h.pose[j]) * k;
-      if (h.lw > .02) { const Q = copie(h.pose), cr = f.gk ? 1 : f.team && f.def !== 0 ? 1 - doux(f.v, 2.4, 4.4) : 0; jambes(Q, h.ph, h.q || 0, allure(f.v / h.scale, h.q || 0, cr), h.lw, -(h.acc || 0) * .5, h, f, dt); h.apply(Q, f); } else { h.lk[0].on = h.lk[1].on = false; h.apply(h.pose, f); } // les pieds sont replacés après l'adoucissement de la pose
+      const an = f.anim, fr = an === 'kick' || an === 'pass', vb = ball && (an === 'ctrl' && !f.ax || an === 'pique'), Q = h.lw > .02 || fr || vb ? copie(h.pose) : h.pose; // les pieds sont replacés après l'adoucissement de la pose
+      if (h.lw > .02) { const cr = f.gk ? 1 : f.team && f.def !== 0 ? 1 - doux(f.v, 2.4, 4.4) : 0; jambes(Q, h.ph, h.q || 0, allure(f.v / h.scale, h.q || 0, cr), h.lw, -(h.acc || 0) * .5, h, f, dt); } else h.lk[0].on = h.lk[1].on = false;
+      if (fr) frappe(Q, f, h); else if (vb) versBallon(Q, f, h, ball, an === 'ctrl' ? doux(f.at, -.20, -.04) * (1 - doux(f.at, .08, .30)) : doux(f.at, 0, .09) * (1 - doux(f.at, .2, .5)), an === 'ctrl'); h.apply(Q, f);
       let hi = 0, xs = 0; if (cam) { const e = h.b.chest.matrixWorld.elements, d = Math.hypot(e[12] - cam.position.x, e[13] - cam.position.y, e[14] - cam.position.z); hi = d < this.lodD * (h.lod === 'hi' ? 1.12 : 1); xs = d > 21 * (h.lod === 'xs' ? .92 : 1); } h.setLod(hi ? 'hi' : xs ? 'xs' : 'lo'); if (this.sv) { const c = !h.bg && (h.gk || !ball || Math.hypot(ball.x - f.x, ball.z - f.z) < 7); if (h.body.castShadow !== c) h.body.castShadow = h.head.castShadow = h.hair.castShadow = c; } // seuls les joueurs près du ballon ont une vraie ombre
       const e = h.b.hips.matrixWorld.elements, down = clamp(1.25 - e[13], 0, 1), w = 1.05 + down * 1.1; m.makeScale(w, 1, w).setPosition(e[12], .028, e[14]); this.sh.setMatrixAt(nb++, m);
       for (const s of ['anL', 'anR']) { const q = h.b[s].matrixWorld.elements, y = q[13] - .1; if (y < .35) { const z = .52 * (1 - y * 2); m.makeScale(z, 1, z).setPosition(q[12], .03, q[14]); this.sh.setMatrixAt(nb++, m); } }

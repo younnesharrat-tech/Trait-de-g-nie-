@@ -23,7 +23,8 @@ async def boot(p,w=390,h=780,dpr=1,storage=None):
     # stop the live loop: we step the clock by hand
     await pg.add_init_script("window.__raf=[];const _r=window.requestAnimationFrame.bind(window);window.__live=true;window.requestAnimationFrame=f=>window.__live?_r(f):(window.__raf.push(f),0);"+("localStorage.setItem('trait-de-genie-1',%s);"%json.dumps(json.dumps(storage)) if storage else ''))
     await pg.goto('http://127.0.0.1:8123/index.html')
-    await pg.wait_for_function("!!(window.TG&&TG.api&&TG.api.startLevel)",timeout=60000)
+    try: await pg.wait_for_function("!!(window.TG&&TG.api&&TG.api.startLevel)",timeout=25000)
+    except Exception: raise SystemExit('Le jeu ne démarre pas : '+' | '.join(x[:500] for x in logs if x.startswith('ERR') or 'rror' in x))
     await pg.evaluate("window.__live=false")
     return b,pg,logs
 STEP="(n)=>{for(let i=0;i<n;i++)TG.api.tick(1/40);TG.api.render()}"

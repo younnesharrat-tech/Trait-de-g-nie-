@@ -112,6 +112,9 @@ claude-share{pointer-events:auto;grid-column:1/-1;justify-self:center;--claude-b
 #ctl{display:flex;align-items:center;gap:12px;width:min(100%,460px)}
 #geste{flex:none;margin:auto;font-size:19px;min-width:104px;text-align:center;padding:9px 12px;border-radius:14px;background:var(--red);color:#fff;font:italic 700 19px/1 var(--disp);opacity:0;transform:translateY(8px) rotate(-2deg);transition:opacity .16s,transform .16s;pointer-events:none}
 #geste.on{opacity:1;transform:rotate(-2deg)}
+#gb{position:absolute;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);min-width:104px;min-height:44px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:22px;background:#10252acc;color:#fff6e3;font:700 16px/1 var(--cond);border:2px solid #fff6e355;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
+#gb.on{opacity:1;transform:translateX(-50%)}
+#gb i{width:0;height:0;border:7px solid transparent;border-top-color:#ffd24a;border-bottom:0}
 #hand,#hand2{position:fixed;left:0;top:0;width:54px;height:54px;margin:-6px 0 0 -14px;pointer-events:none;display:none;filter:drop-shadow(0 3px 4px #0007)}
 #fx{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 120px #0006;opacity:0;transition:opacity .25s}
 #fx.slow{opacity:1}
@@ -124,6 +127,7 @@ claude-share{pointer-events:auto;grid-column:1/-1;justify-self:center;--claude-b
 <section id="hud" class="scr">
   <div><div id="top"><button class="btn ico" id="bPause" aria-label="Pause"></button><div id="obj"><b></b><span></span></div><div id="pts"></div><button class="btn ico" id="bCam" aria-label="Changer de vue"></button></div></div>
   <div id="mid"></div>
+  <div id="gb" aria-hidden="true"><i></i>Gardien</div>
   <div id="bot"><div id="tip"></div><div id="ctl"><b id="geste" role="status"></b></div></div>
 </section>
 <svg id="hand2" viewBox="0 0 54 54"><use href="#doigt"/></svg><svg id="hand" viewBox="0 0 54 54"><path id="doigt" d="M17 5c3-1 6 0 7 3l5 16 2-1c3-1 5 0 6 2 3-1 5 0 6 3 3-1 6 1 6 4l1 9c0 6-5 11-12 12-8 1-13-1-17-7L10 33c-2-3 1-7 5-5l5 4L14 11c-1-3 0-5 3-6Z" fill="#fff6e3" stroke="#1c3034" stroke-width="2.500" stroke-linejoin="round"/></svg>

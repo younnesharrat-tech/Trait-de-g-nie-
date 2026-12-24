@@ -3,7 +3,7 @@
 require('../jeu/js/sim.js');require('../jeu/js/levels.js');
 const T=globalThis.TG,n=+process.argv[2]||60,HS=(process.argv[3]||'.1,.35,.6,.9').split(',').map(Number),pk={tir:.96,eff:.8,effv:3,vis:1.15,vit:.97,enc:.94};
 for(const h of HS){const r=T.rng(7),gs=()=>(r()+r()+r()+r()-2)*1.73,Z={près:{},moyen:{},loin:{}},V={calme:[0,0],normal:[0,0],vif:[0,0]};
- for(let i=0;i<n;i++){const L=T.action(h,4000+i*37,{v:0,kinds:1,hero:1,pk}),s0=new T.Sim(L);
+ for(let i=0;i<n;i++){const L=T.action(h,4000+i*37,{v:0,kinds:1,hero:1,pk}),s0=new T.Sim(L);if(s0.phase!=='aim'&&T.runOut(s0)!=='aim')continue;
   // position de tir : les ballons lointains sont portés par une passe
   const S=[];if(s0.b.z<27)S.push(s0);for(const o of T.options(s0)){if(o.k!=='passe'||S.length>2)continue;const c=s0.clone();c.kick(o.path);if(T.runOut(c)==='aim'&&c.b.z<27)S.push(c)}
   for(const s of S){const D=Math.hypot(s.b.x,s.b.z),z=D<14?'près':D<20?'moyen':'loin';
