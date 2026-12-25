@@ -45,6 +45,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Ambiance** : matchs sous la pluie, en nocturne ou par temps normal, annoncés avant le coup d'envoi ; tribune qui chante, tape des mains et joue du tambour, rumeur qui monte près du but, vagues à la plage et vent à la station, réaction différente au but adverse à domicile et à l'extérieur.
 - **Jeu** : tout se fait au trait (placée, puissante, enroulée, flottante, par-dessus). Frappes à vitesse réelle, gardien refait, plus de jauge, VAR coupée pour le moment, défenseurs plus rapides en match.
 - **Matchs** : onze contre onze organisé (4-3-3 contre 4-4-2, blocs qui bougent avec le ballon) sur un terrain entier, 2 à 7 occasions, 27 situations différentes (corner en quatre variantes, touche, deux contre un, centre en retrait, piège du hors-jeu, mêlée, changement d'aile…) sans répétition dans un match, attaquants parfois hors-jeu, corners et touches qui s'enchaînent, ballon perdu qu'on peut regagner aussitôt, fautes, coups francs variés, penaltys en coupe, passe possible à notre gardien.
+- **Jeu en mouvement** : le receveur contrôle en avançant et part vers l'espace libre ; on peut tracer la suite pendant que la passe arrive pour jouer en une touche (passe ou reprise) ; un joueur serré dos au but remise seul quand un coéquipier est libre.
 - **Frappes** : le joueur se place, pose son appui et touche vraiment le ballon ; 11 gestes (placée, puissante, enroulée, extérieur, piquée, volée, tête, talonnade, flottante, retourné, passe) et demi-tour quand il est dos au jeu.
 - **Clarté** : une consigne courte à chaque occasion, une croix rouge là où ton ballon serait coupé, une flèche sur le coéquipier le mieux placé si tu hésites, « Tu peux tirer ! » quand c'est ouvert. Réglable (« Avec les conseils »). Plus aucun joueur n'apparaît d'un coup à l'image.
 - **Buts adverses** : racontés dans le fil du match, avec les occasions qu'il te reste pour revenir. Tu ne joues jamais le gardien.
@@ -53,7 +54,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Caméra** : vues télé, épaule et tactique, zoom à deux doigts ; elle voyage avec le ballon sur les passes et les tirs, sans à-coup ni zoom brusque.
 - **Ralenti** : les beaux buts sont revus sous un ou deux angles (derrière le filet, au ras du sol, de côté, depuis le poteau) ; un toucher le passe, un réglage le coupe.
 - **Entre les occasions** : les deux équipes jouent au milieu du terrain, au lieu d'un stade vide.
-- **Prise en main** : tutoriel en 18 leçons (gestes, conduite, choix du contrôle, zoom, vues, coup franc, centre, talonnade, passe au gardien, touche, penalty, vraie action), menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
+- **Prise en main** : tutoriel en 19 leçons (gestes, conduite, choix du contrôle, une touche, zoom, vues, coup franc, centre, talonnade, passe au gardien, touche, penalty, vraie action), menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
 - **Coiffures** : 12 coupes refaites en vraies mèches (dreads, tresses, crête, mi-long, chignon…), afro et barbe en poils ; les vignettes de l'éditeur montrent la vraie coupe.
 - **Têtes** : nouveau visage, d'après deux modèles CC-BY de Peter Charles (crédits dans `sources/tete/LISEZ-MOI.txt`).
 
