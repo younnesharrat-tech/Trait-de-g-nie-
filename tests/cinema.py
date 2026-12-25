@@ -4,7 +4,7 @@ import asyncio,base64,io
 from shot import *
 from suivi import GO
 from PIL import Image,ImageDraw
-KD=['cf','cfx','corner','place','aile','contre']
+KD=['cf','cfx','corner','place','aile','contre','touche','retrait','long','melee','piege','dedouble']
 JB="""([q,sd,kind,N])=>{const A=TG.api,G=TG.G;go(TG.action(.4,sd,{v:3,kind,hero:1,pk:TG.perks(A.save.car.at)}));const f=()=>A.tick(1/60);for(let i=0;i<110;i++)f();const s=G.sim;const o=TG.options(s).filter(o=>o.path.shot);let P=null;for(const q of o){const k=s.clone();k.strike(q.path);if(TG.runOut(k)==='goal'){P=q.path;break}}
  if(P){s.strike(P);G.pend={P};G.acted=true;let k=0;while(G.sim.phase!=='goal'&&k++<400)f()}if(G.sim.phase!=='goal'){s.last=s.c;s.b.x=1;s.b.y=1;s.b.z=-.5;s.prep=null;G.pend=null;s.score()}
  s.sq=TG.api.suites[q];const R=[],X=[];for(let i=0;i<N;i++){const t=.1+3.9*i/(N-1);let k=0;while(G.sim&&G.sim.phase==='goal'&&G.sim.pt<t&&!G.replay&&k++<400)f();if(!G.sim||G.replay)break;A.render();const p=A.toScreen(s.P[s.last].x,1,s.P[s.last].z),b=A.toScreen(s.b.x,s.b.y,s.b.z),i0=q=>q.v&&q.x>0&&q.x<innerWidth&&q.y>0&&q.y<innerHeight;X.push([s.shot|0,i0(p)?1:0,i0(b)?1:0]);R.push(document.getElementById('cv').toDataURL('image/jpeg',.82))}return[R,X]}"""

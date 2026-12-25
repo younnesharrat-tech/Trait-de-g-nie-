@@ -156,7 +156,7 @@ class World {
     { const [c, g] = canvas(128, 128); g.lineJoin = g.lineCap = 'round'; for (const [s, w] of [['rgba(5,14,10,.42)', 30], ['#fff', 15]]) { g.strokeStyle = s; g.lineWidth = w; for (const o of [0, 34]) { g.beginPath(); g.moveTo(32, 24 + o); g.lineTo(64, 54 + o); g.lineTo(96, 24 + o); g.stroke(); } } this.chev = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false, depthTest: false })); this.chev.renderOrder = 7; this.chev.visible = false; this.scene.add(this.chev); }
     const pg = new THREE.PlaneGeometry(2, 2); pg.rotateX(-Math.PI / 2);
     const im = (t, col, op) => { const m = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ map: t, color: col, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }), 24); m.renderOrder = 1; m.frustumCulled = false; m.count = 0; this.scene.add(m); return m; };
-    this.mMate = im(ring(1), '#ffffff', .82); this.mDef = im(ring(0), '#ff4a2e', .55); this.mGhost = im(ring(1), '#ffffff', .95); this.mx = new THREE.Matrix4();
+    this.mMate = im(ring(1), '#ffffff', .82); this.mDef = im(ring(0), '#ff4a2e', .55); this.mGhost = im(ring(1), '#ffffff', .95); this.mOff = im(ring(1), '#ffe04a', .85); this.mx = new THREE.Matrix4();
   }
   // Sens de la prise de balle : un chevron au sol, à la sortie du contrôle.
   sens(x, z, y, r, col) { const f = this.chev; f.visible = true; f.material.color.set(col); f.scale.setScalar(r); f.position.set(x, .05, z); f.rotation.set(-Math.PI / 2, 0, y); }
