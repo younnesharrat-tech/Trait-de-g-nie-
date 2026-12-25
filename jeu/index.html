@@ -103,6 +103,8 @@ claude-share{pointer-events:auto;grid-column:1/-1;justify-self:center;--claude-b
 #pts b{display:block;font:italic 800 40px/.95 var(--disp)}
 #mid{position:absolute;left:0;right:0;top:26%;text-align:center;pointer-events:none}
 .call{font:italic 800 clamp(28px,8.4vw,46px)/1.05 var(--disp);color:var(--cream);text-shadow:0 3px 0 var(--red2),0 5px 16px #0007;animation:cl 1.35s both}
+#mid.jeu{top:calc(88px + env(safe-area-inset-top))}.call.jeu{display:inline-block;padding:7px 16px;border-radius:16px;background:#10252ad9;font-size:21px;text-shadow:none;animation:cj 1.35s both}@keyframes cj{0%{opacity:0;transform:scale(.9)}10%,82%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@media (min-aspect-ratio:1/1) and (max-height:520px){#obj{text-align:left}#mid.jeu{top:16px;left:auto;right:78px}}
 .call small{font:700 21px/1 var(--cond);margin-left:8px;color:#ffe2a4;text-shadow:0 1px 4px #000a}
 @keyframes cl{0%{opacity:0;transform:scale(.5) rotate(-6deg)}14%{opacity:1;transform:scale(1.12) rotate(-3deg)}24%{transform:scale(1) rotate(-3deg)}76%{opacity:1}100%{opacity:0;transform:translateY(-26px) rotate(-3deg)}}
 #bot{display:grid;gap:10px;justify-items:center}
@@ -124,7 +126,7 @@ claude-share{pointer-events:auto;grid-column:1/-1;justify-self:center;--claude-b
 #var{position:fixed;inset:0;pointer-events:none;display:none;background:repeating-linear-gradient(#0000 0 3px,#0003 3px 5px);color:#fff;font:italic 800 74px/1 var(--disp);text-shadow:0 4px 0 var(--red2),0 6px 20px #000}
 #var.on{display:grid;place-items:center}
 #wipe{position:fixed;inset:-10% -60%;background:linear-gradient(100deg,#0000 8%,var(--cream) 8.2% 12%,var(--red) 12.2% 86%,var(--cream) 86.2% 90%,#0000 90.2%);transform:translateX(-110%);pointer-events:none;z-index:5}
-#wipe.in{transition:transform .34s ease-in;transform:none}#wipe.out{transition:transform .38s ease-out;transform:translateX(110%)}
+#wipe.in{transition:transform .23s ease-in;transform:none}#wipe.out{transition:transform .26s ease-out;transform:translateX(110%)}
 </style>
 <div id="fx"></div>
 <section id="hud" class="scr">

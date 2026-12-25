@@ -124,6 +124,14 @@ const flagSvg = c => `<svg class="fl" viewBox="0 0 60 40" aria-hidden="true">${f
 /* ---------- Effectifs ---------- */
 function squadOf(c) { const r = rng(7001 + c.id * 131), N = (c.nm !== undefined ? NOMS[c.nm] : 'Diallo,Moreau,Benali,Lopes,Koné,Garnier,Traoré,Petit,Haddad,Silva,Roche,Mendy,Faure,Cissé,Lambert,Aït Omar,Perrin,Sow,Costa,Renaud,Belkacem,Marchal,Camara,Girard,Nkosi,Blanc,Ouali,Fernandes,Leroux,Baldé,Rossi,Guérin,Touré,Novak,Bouchard,Sané,Vidal,Meyer,Okoye,Da Costa,Lemaire,Zidi,Hansen,Pires,Bakri,Colin').split(','), k = [1, 7, 9, 11, 8, 6, 14, 20, 4, 5, 3, 2], o = []; const u = new Set(); for (let i = 0; i < 12; i++) { let n; do n = N[Math.floor(r() * N.length)]; while (u.has(n)); u.add(n); o.push({ n, k: k[i], s: Math.floor(r() * 1e6) }); } return o; }
 
+// Les deux équipes d'un match, sans nom en commun : « Passe de Garnier interceptée par Garnier » ne veut rien dire. Leur buteur (rang 2, celui du classement) garde le sien : c'est le nôtre qui prend une initiale.
+let duK = '', duV = null;
+function duo(us, op) {
+  const key = us.id + '/' + op.id; if (key === duK) return duV; const A = squadOf(us), B = squadOf(op), base = A.map(p => p.n), vu = new Set([...base, ...B.map(p => p.n)]), R = NOMS.join(',').split(',');
+  B.forEach((p, i) => { if (i === 2 || !base.includes(p.n)) return; const L = op.nm !== undefined ? NOMS[op.nm].split(',') : R; for (const Q of [L, R]) { let j = 0; while (j < Q.length && vu.has(Q[(p.s + j) % Q.length])) j++; if (j < Q.length) { p.n = Q[(p.s + j) % Q.length]; vu.add(p.n); return; } } });
+  for (const p of A) if (p.n === B[2].n) p.n = 'ABDEFGHJKLMNRSTY'[p.s % 16] + '. ' + p.n; duK = key; return duV = { us: A, them: B };
+}
+
 /* ---------- Joueur : qualités ---------- */
 const ATTR = [['tir', 'Frappe', 'Tirs plus rapides'], ['eff', 'Effet', 'Le ballon tourne plus en vol'], ['vis', 'Vision', 'Le temps ralentit plus quand tu traces'], ['vit', 'Vitesse', 'Appels et courses plus rapides'], ['enc', 'Passe', 'Passes plus rapides']];
 const ovr = a => Math.round(48 + ATTR.reduce((s, k) => s + (a[k[0]] | 0), 0) * .94);
@@ -224,7 +232,7 @@ const dayKey = C => C.day + (C.nt && C.nt.g ? C.nt.j * 40 : 0);
 function plan(C, m) { // déroulé d'un match : occasions du joueur, buts adverses, vie du match
   const r = rng(C.seed + C.season * 1009 + dayKey(C) * 53 + 5), us = str(C, side(C, m)), op = str(C, m.opp), n = [2, 3, 3, 4, 4, 4, 5, 5, 6, 7][Math.floor(r() * 10)], mins = []; for (let i = 0; i < n; i++) mins.push(Math.round(6 + (i + .15 + r() * .7) * 82 / n));
   const ev = [], free = () => { let q; do q = 3 + Math.floor(r() * 86); while (mins.some(z => Math.abs(z - q) < 2) || ev.some(z => z.m === q)); return q; };
-  const so = squadOf(club(C, m.opp)), su = squadOf(club(C, side(C, m)));
+  const { them: so, us: su } = duo(club(C, side(C, m)), club(C, m.opp));
   // Leurs buts sont écrits d'avance (k: 'them') : un au plus avant chacune de nos occasions, et toujours moins que d'occasions, donc on peut toujours revenir. Les nôtres se jouent tous dans les occasions.
   const pc = clamp(.25 * Math.exp((op - us) / 24) + (m.home ? -.03 : .03), .08, .6), how = ['de la tête sur corner', 'd’une frappe de loin', 'en contre', 'au bout d’une belle action', 'd’un tir croisé', 'sur un ballon relâché', m.t === 'L' ? 'à bout portant' : 'sur penalty']; let nb = 0; // jamais de penalty en championnat
   mins.forEach((q, i) => { const a = i ? mins[i - 1] + 1 : 2, x = r(), z = r(), w = r(), c = r(); if (x < pc && nb < Math.min(n - 1, 4)) { nb++; ev.push({ m: a + Math.floor(z * (q - a)), k: 'them', n: so[1 + Math.floor(w * w * 9)].n, c: how[Math.floor(c * how.length)] }); } });
@@ -246,18 +254,18 @@ function played(C, m, x) {
   C.day++; return { note, p, dr: Math.round((dr + (vi ? vi.rep : 0)) * 10) / 10, win, cf, jal: J, vi };
 }
 /* ---------- Vie de la carrière : consigne du coach, objectif du club, faits marquants, journal ---------- */
-// Consigne : [texte, réussie ?, possible ?]. x = bilan du match (us, them, pen, g, a, miss, n, gl = nos buts), P = plan du match, d = écart de niveau.
+// Consigne : [texte, réussie ?, possible ?]. « Un but … » compte pour toute l'équipe : c'est le joueur qui trace, quel que soit le buteur. x = bilan du match (us, them, pen, g, a, miss, n, gl = nos buts), P = plan du match, d = écart de niveau.
 const CONS = {
   win: ['Gagne ce match', x => x.us > x.them || x.pen > 0],
-  tot: ['Marque avant la mi-temps', x => x.gl.some(b => b.h && b.m <= 45)],
-  dou: ['Marque deux buts', x => x.g > 1, P => P.n > 4],
+  tot: ['Un but avant la mi-temps', x => x.gl.some(b => b.m <= 45)],
+  dou: ['Marque deux fois avec ton joueur', x => x.g > 1, P => P.n > 4],
   pas: ['Fais marquer un coéquipier', x => x.a > 0, P => P.n > 2],
-  loi: ['Marque à plus de 18 mètres', x => x.gl.some(b => b.h && b.S.dist >= 18), P => P.k.some(k => ['cf', 'tir', 'bas', 'loin', 'place', 'vite', 'avance', 'long'].includes(k))],
-  enr: ['Marque d’un tir enroulé', x => x.gl.some(b => b.h && b.S.curve > 1.2)],
-  pot: ['Marque près d’un poteau', x => x.gl.some(b => b.h && Math.abs(b.S.ex) > 2.4)],
-  vol: ['Marque de volée ou de la tête', x => x.gl.some(b => b.S.volley), P => P.k.some(k => k === 'corner' || k === 'centre' || k === 'cfx' || k === 'melee')],
-  cf: ['Marque sur coup franc', x => x.gl.some(b => b.k === 'cf'), P => P.k.includes('cf')],
-  col: ['Marquez après au moins 2 passes', x => x.gl.some(b => b.S.passes > 1), P => P.n > 2],
+  loi: ['Un but à plus de 18 mètres', x => x.gl.some(b => b.S.dist >= 18), P => P.k.some(k => ['cf', 'tir', 'bas', 'loin', 'place', 'vite', 'avance', 'long'].includes(k))],
+  enr: ['Un but d’un tir enroulé', x => x.gl.some(b => b.S.curve > 1.2)],
+  pot: ['Un but près d’un poteau', x => x.gl.some(b => Math.abs(b.S.ex) > 2.4)],
+  vol: ['Un but de volée ou de la tête', x => x.gl.some(b => b.S.volley), P => P.k.some(k => k === 'corner' || k === 'centre' || k === 'cfx' || k === 'melee')],
+  cf: ['Un but sur coup franc', x => x.gl.some(b => b.k === 'cf'), P => P.k.includes('cf')],
+  col: ['Un but après au moins 2 passes', x => x.gl.some(b => b.S.passes > 1), P => P.n > 2],
   moi: ['Réussis la moitié de tes occasions', x => x.us * 2 >= x.n, P => P.n > 2],
   eca: ['Gagne avec deux buts d’écart', x => x.us - x.them > 1, (P, d) => d > 2 && P.n > 3]
 };
@@ -318,5 +326,5 @@ function finish(C, name) {
 }
 function sign(C, id, sal) { C.club = id; C.season++; C.age = age(C) + 1; start(C); if (sal && C.vi) C.vi.sal = sal; }
 
-Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, clash, squadOf, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { meteo, consigne, consOk, objectif, suite, une, create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
+Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, clash, squadOf, duo, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { meteo, consigne, consOk, objectif, suite, une, create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
 })(typeof window !== 'undefined' ? window : globalThis);
