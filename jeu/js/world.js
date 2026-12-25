@@ -2,7 +2,7 @@
 (function (root) {
 'use strict';
 const T = root.TG, THREE = root.THREE;
-const { clamp, lerp, GW, GH, BR, LZ, rng } = T, MZ = LZ / 2; // MZ : milieu du terrain
+const { clamp, lerp, GW, GH, BR, LZ, rng } = T, MZ = LZ / 2, BV = .128; // MZ : milieu du terrain ; BV : rayon du ballon à l'image (un vrai : 11 cm)
 
 const V = [
   { sky: ['#38406a', '#4e5471', '#6c5e6d', '#b87052'], fog: '#b87650', fd: [55, 190], hemi: ['#ffd9b8', '#5d6b55', 1.55], sun: ['#ffc080', 3.3, [-17, 17, 13]], turf: ['#47703a', '#527e42'], tm: '#21403a', line: '#f6eedd', out: '#445c30', led: ['#b5260f', '#fff3df'], fans: ['#c9381c', '#f3ead6', '#2a5d63', '#d8973c', '#39434a'] },
@@ -23,7 +23,7 @@ const lam = (color, o) => new THREE.MeshLambertMaterial(Object.assign({ color },
 /* ---------- Trait : ruban face caméra, grain de craie ---------- */
 class Ribbon {
   constructor(scene, o) {
-    this.max = o.max || 64; this.w = o.w || .3;
+    this.max = o.max || 64; this.w = o.w || .3; this.px = o.px || 0; this.kp = .002; // px : largeur à l'écran, la même partout ; kp : mètres par pixel à un mètre
     const g = this.g = new THREE.BufferGeometry(), n = this.max * 2;
     g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 3), 3).setUsage(THREE.DynamicDrawUsage));
     g.setAttribute('a', new THREE.BufferAttribute(new Float32Array(n * 3), 3).setUsage(THREE.DynamicDrawUsage));
@@ -31,11 +31,16 @@ class Ribbon {
     g.setIndex(ix);
     this.m = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, depthTest: !o.over, side: THREE.DoubleSide,
-      uniforms: { col: { value: new THREE.Color(o.color || '#fff') }, t: { value: 0 }, dash: { value: o.dash ? 1 : 0 }, op: { value: o.op ?? 1 }, solid: { value: o.solid ? 1 : 0 } },
+      uniforms: { col: { value: new THREE.Color(o.color || '#fff') }, t: { value: 0 }, dash: { value: o.dash ? 1 : 0 }, op: { value: o.op ?? 1 }, solid: { value: o.solid ? 1 : 0 }, fin: { value: o.px ? 1 : 0 } },
       vertexShader: 'attribute vec3 a;varying vec3 v;void main(){v=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-      fragmentShader: `uniform vec3 col;uniform float t,dash,op,solid;varying vec3 v;
+      fragmentShader: `uniform vec3 col;uniform float t,dash,op,solid,fin;varying vec3 v;
         float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
-        void main(){float e=abs(v.y);float al=smoothstep(1.0,.62,e);
+        void main(){float e=abs(v.y);
+        if(fin>.5){float b=smoothstep(1.0,.80,e),c=smoothstep(.62,.46,e),f=1.0;if(dash>.5){float q=fract((v.x-t*1.6)/.62);f=smoothstep(.0,.10,q)*smoothstep(.60,.50,q);}
+         float g=smoothstep(.35,1.0,sin(v.x*1.5-t*9.0));gl_FragColor=vec4(mix(vec3(.02,.05,.04),mix(col,vec3(1.0),g*.35*(1.0-dash)),c),mix(b*.34,1.0,c)*op*v.z*f);
+         #include <colorspace_fragment>
+         return;}
+        float al=smoothstep(1.0,.62,e);
         float n=h(floor(vec2(v.x*26.0,v.y*7.0)));al*=mix(.72+.28*step(.22,n+(1.0-e)*.5),1.0,solid);
         if(dash>.5){float f=fract((v.x-t*2.6)/1.5);al*=smoothstep(.0,.08,f)*smoothstep(.62,.54,f);}
         float w=.5+.5*sin(v.x*.9-t*8.0);vec3 c=mix(col,vec3(1.0),pow(w,6.0)*.55*(1.0-solid));
@@ -54,7 +59,7 @@ class Ribbon {
       const tx = pts[b] - pts[a], ty = pts[b + 1] - pts[a + 1], tz = pts[b + 2] - pts[a + 2];
       const vx = cam.x - pts[j], vy = cam.y - pts[j + 1], vz = cam.z - pts[j + 2];
       let sx = ty * vz - tz * vy, sy = tz * vx - tx * vz, sz = tx * vy - ty * vx; const l = Math.hypot(sx, sy, sz) || 1;
-      const u = i / (n - 1), w = this.w * .5 * (taper ? taper(u) : 1) / l; sx *= w; sy *= w; sz *= w;
+      const u = i / (n - 1), w = (this.px ? this.px * this.kp * Math.hypot(vx, vy, vz) : this.w) * .5 * (taper ? taper(u) : 1) / l; sx *= w; sy *= w; sz *= w;
       if (i) L += Math.hypot(pts[j] - pts[j - 3], pts[j + 1] - pts[j - 2], pts[j + 2] - pts[j - 1]);
       const q = i * 6, f = fade ? fade(u) : 1;
       P[q] = pts[j] + sx; P[q + 1] = pts[j + 1] + sy; P[q + 2] = pts[j + 2] + sz; P[q + 3] = pts[j] - sx; P[q + 4] = pts[j + 1] - sy; P[q + 5] = pts[j + 2] - sz;
@@ -97,38 +102,17 @@ class World {
   /* ---------- But et filet ---------- */
   goal() {
     const g = this.goalG = new THREE.Group(), m = this.postM = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: .35 });
-    const bar = (len, x, y, z, rz, rx, r) => { const q = new THREE.Mesh(new THREE.CylinderGeometry(r || .085, r || .085, len, 12), m); q.position.set(x, y, z); q.rotation.set(rx || 0, 0, rz || 0); q.castShadow = true; g.add(q); return q; };
-    const w = GW + .085, h = GH + .085;
-    bar(h, -w, h / 2, 0); bar(h, w, h / 2, 0); bar(w * 2 + .17, 0, h, 0, Math.PI / 2);
-    bar(1.05, -w, h - .02, -.5, 0, Math.PI / 2, .035); bar(1.05, w, h - .02, -.5, 0, Math.PI / 2, .035);
-    const [c, x] = canvas(64, 64); x.strokeStyle = 'rgba(255,255,255,.95)'; x.lineWidth = 5; x.strokeRect(0, 0, 64, 64);
-    const nt = (a, b) => { const t = tex(c, [a, b]); t.anisotropy = 4; return t; };
-    const nm = (a, b, o) => new THREE.MeshBasicMaterial({ map: nt(a, b), transparent: true, opacity: o || .62, side: THREE.DoubleSide, depthWrite: false });
-    const quad = (P, nx, ny, mat) => {
-      const pg = new THREE.PlaneGeometry(1, 1, nx, ny), p = pg.attributes.position;
-      for (let i = 0; i < p.count; i++) { const u = p.getX(i) + .5, v = p.getY(i) + .5, a = i3(P[0], P[1], u), b = i3(P[2], P[3], u); p.setXYZ(i, lerp(a[0], b[0], v), lerp(a[1], b[1], v), lerp(a[2], b[2], v)); }
-      const q = new THREE.Mesh(pg, mat); q.renderOrder = 2; q.frustumCulled = false; g.add(q); return q;
-    };
-    const i3 = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
-    const zt = -1.02, zb = -2;
-    this.back = quad([[-w, 0, zb], [w, 0, zb], [-w, h, zt], [w, h, zt]], 26, 9, nm(34, 12));
-    this.back.userData.b = this.back.geometry.attributes.position.array.slice();
-    quad([[-w, h, zt], [w, h, zt], [-w, h, 0], [w, h, 0]], 1, 1, nm(34, 4, .5));
-    for (const k of [-w, w]) quad([[k, 0, zb], [k, 0, 0], [k, h, zt], [k, h, 0]], 1, 1, nm(7, 12, .42));
-    this.hits = []; this.scene.add(g); { const b = this.goalB = g.clone(); b.rotation.y = Math.PI; b.position.z = LZ; b.children.forEach(o => { o.frustumCulled = true; o.castShadow = false; }); this.scene.add(b); } // notre cage, de l'autre côté
+    const bar = (len, x, y, z, rz, rx, r) => { const q = new THREE.Mesh(new THREE.CylinderGeometry(r || .07, r || .07, len, 12), m); q.position.set(x, y, z); q.rotation.set(rx || 0, 0, rz || 0); q.castShadow = true; g.add(q); return q; };
+    const w = GW + .07, h = GH + .065;
+    bar(h, -w, h / 2, 0); bar(h, w, h / 2, 0); bar(w * 2 + .14, 0, h, 0, Math.PI / 2);
+    for (const s of [-w, w]) bar(-T.FZ.ZT, s, h - .02, T.FZ.ZT / 2, 0, Math.PI / 2, .026);
+    { const Z = T.FZ, r = .03, X = w; for (const s of [-X, X]) { bar(-Z.ZB, s, r, Z.ZB / 2, 0, Math.PI / 2, r); bar(Math.hypot(h, Z.ZB - Z.ZT), s, h / 2, (Z.ZT + Z.ZB) / 2, 0, Math.atan2(Z.ZT - Z.ZB, h), .022); } bar(X * 2, 0, r, Z.ZB, Math.PI / 2, 0, r); } // cadre au sol et haubans
+    const f = this.filet = new T.Filet(), q = new THREE.Mesh(f.g, f.m); q.renderOrder = 2; q.frustumCulled = false; g.add(q); this.nt = 1;
+    this.scene.add(g); { const b = this.goalB = g.clone(); b.rotation.y = Math.PI; b.position.z = LZ; b.children.forEach(o => { o.frustumCulled = true; o.castShadow = false; }); this.scene.add(b); } // notre cage, de l'autre côté
   }
-  hitNet(x, y, p) { this.hits.push({ x, y, p: p || 1, t: 0 }); }
-  netStep(dt) {
-    if (!this.hits.length && this.netStill) return;
-    const a = this.back.geometry.attributes.position, b = this.back.userData.b; this.netStill = !this.hits.length;
-    for (const h of this.hits) h.t += dt; this.hits = this.hits.filter(h => h.t < 2.2);
-    for (let i = 0; i < a.count; i++) {
-      let z = b[i * 3 + 2], y = b[i * 3 + 1], x = b[i * 3];
-      for (const h of this.hits) { const dx = x - h.x, dy = y - h.y, q = Math.exp(-(dx * dx + dy * dy) * .42), e = Math.exp(-h.t * 2.1); z -= q * e * h.p * (1.05 * Math.cos(h.t * 9) + .25); y -= q * e * .15; }
-      a.setXYZ(i, x, Math.max(0, y), z);
-    }
-    a.needsUpdate = true;
-  }
+  hitNet(x, y, p) { this.filet.secoue(x, y, p || 1); }
+  calme() { this.filet.raz(); this.nt = 1; }
+  netStep(dt) { const b = this.ballM; this.bp.x = b.position.x; this.bp.y = this.by; this.bp.z = b.position.z; this.filet.step(dt * this.nt, this.bp, this.t); } // nt : vitesse du temps (ralenti)
 
   /* ---------- Ballon ---------- */
   ball() {
@@ -145,31 +129,36 @@ class World {
       }
       g.putImageData(im, 0, 0); this.ballM.material.map.needsUpdate = true;
     };
-    this.ballM = new THREE.Mesh(new THREE.SphereGeometry(BR * 1.1, 24, 16), new THREE.MeshStandardMaterial({ map: tex(c), roughness: .4 })); this.ballM.castShadow = true; this.scene.add(this.ballM);
+    this.ballM = new THREE.Mesh(new THREE.SphereGeometry(BV, 24, 16), new THREE.MeshStandardMaterial({ map: tex(c), roughness: .4 })); this.ballM.castShadow = true; this.scene.add(this.ballM);
     this.ballImg('#ffffff', '#171412', '#d8341a');
-    this.trail = new Ribbon(this.scene, { max: 34, w: .2, order: 4, solid: 1 }); this.tp = new Float32Array(34 * 3); this.tn = 0;
-    this.shade = new THREE.Mesh(new THREE.CircleGeometry(.24, 20), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .3, depthWrite: false })); this.shade.rotation.x = -Math.PI / 2; this.shade.renderOrder = 1; this.scene.add(this.shade);
-    this.q = new THREE.Quaternion(); this.ax = new THREE.Vector3();
+    this.trail = new Ribbon(this.scene, { max: 34, w: BV * 1.7, order: 4, solid: 1 }); this.tp = new Float32Array(34 * 3); this.tn = 0;
+    this.shade = new THREE.Mesh(new THREE.CircleGeometry(.19, 20), new THREE.MeshBasicMaterial({ color: '#000', transparent: true, opacity: .3, depthWrite: false })); this.shade.rotation.x = -Math.PI / 2; this.shade.renderOrder = 1; this.scene.add(this.shade);
+    this.q = new THREE.Quaternion(); this.ax = new THREE.Vector3(); this.bp = { x: 0, y: -9, z: 0 }; this.by = -9;
   }
   setBall(x, y, z, dt, cam, trailOn) {
     const b = this.ballM, dx = x - b.position.x, dz = z - b.position.z, d = Math.hypot(dx, dz);
     if (this.spin !== null && this.spin !== undefined && y > .3 && this.sdt > 0) { // en l'air : l'effet du pied, sans aucune rotation pour une flottante
       const s = this.spin, k = Math.hypot(1.2, s) || 1; if (s === 0 || d < 1e-4) { /* flottante */ } else { this.ax.set(-dz / d * 1.2 / k, -s / k, dx / d * 1.2 / k); this.q.setFromAxisAngle(this.ax, this.sdt * (9 + Math.min(4, Math.abs(s)) * 5)); b.quaternion.premultiply(this.q); }
     } else if (d > 1e-4 && d < 4) { this.ax.set(dz / d, 0, -dx / d); this.q.setFromAxisAngle(this.ax, d / BR * .7); b.quaternion.premultiply(this.q); }
-    b.position.set(x, y + BR * .1, z); this.shade.position.set(x, .03, z); this.shade.scale.setScalar(clamp(1.25 - y * .12, .5, 1.25)); this.shade.material.opacity = clamp(.34 - y * .03, .1, .34);
+    b.position.set(x, y - BR + BV, z); this.by = y; this.shade.position.set(x, .03, z); this.shade.scale.setScalar(clamp(1.25 - y * .12, .5, 1.25)); this.shade.material.opacity = clamp(.34 - y * .03, .1, .34);
     if (d > 4) this.tn = 0;
     const P = this.tp, n = 34;
-    if (trailOn && d > .02) { if (this.tn < n) this.tn++; P.copyWithin(3, 0, (n - 1) * 3); P[0] = x; P[1] = y + BR * .1; P[2] = z; } else if (this.tn > 0 && dt > 0) this.tn = Math.max(0, this.tn - 1);
-    if (this.tn > 2) this.trail.set(P, this.tn, cam, u => (1 - u) * .8, u => 1.15 - u * .9); else this.trail.hide();
+    if (trailOn && d > .02) { if (this.tn < n) this.tn++; P.copyWithin(3, 0, (n - 1) * 3); P[0] = x; P[1] = y - BR + BV; P[2] = z; } else if (this.tn > 0 && dt > 0) this.tn = Math.max(0, this.tn - 1);
+    if (this.tn > 2) this.trail.set(P, this.tn, cam, u => (1 - u) * (1 - u) * .55, u => 1 - u * .85); else this.trail.hide();
   }
 
   /* ---------- Cercles au sol ---------- */
   marks() {
-    const ring = (inner) => { const [c, g] = canvas(128, 128); g.strokeStyle = '#fff'; g.lineWidth = 9; g.beginPath(); g.arc(64, 64, 56, 0, 7); g.stroke(); if (inner) { g.globalAlpha = .28; g.fillStyle = '#fff'; g.beginPath(); g.arc(64, 64, 54, 0, 7); g.fill(); } return tex(c); };
+    const ring = (inner) => { const [c, g] = canvas(128, 128); g.strokeStyle = '#fff'; g.lineWidth = 8; g.beginPath(); g.arc(64, 64, 57, 0, 7); g.stroke(); if (inner) { const q = g.createRadialGradient(64, 64, 20, 64, 64, 56); q.addColorStop(0, 'rgba(255,255,255,0)'); q.addColorStop(1, 'rgba(255,255,255,.30)'); g.fillStyle = q; g.beginPath(); g.arc(64, 64, 56, 0, 7); g.fill(); } return tex(c); };
+    // point d'arrivée : un anneau fin, quatre crans et le point où le ballon touchera
+    const cible = () => { const [c, g] = canvas(256, 256); g.translate(128, 128); g.lineCap = 'round'; for (const [s, w] of [['rgba(5,14,10,.42)', 26], ['#fff', 13]]) { g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.arc(0, 0, 84, 0, 7); g.stroke(); for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(0, -84); g.lineTo(0, -112); g.stroke(); g.rotate(Math.PI / 2); } g.fillStyle = s; g.beginPath(); g.arc(0, 0, w > 20 ? 30 : 21, 0, 7); g.fill(); } return tex(c); };
+    this.cible = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: cible(), transparent: true, depthWrite: false, depthTest: false })); this.cible.renderOrder = 7; this.cible.visible = false; this.scene.add(this.cible);
     const pg = new THREE.PlaneGeometry(2, 2); pg.rotateX(-Math.PI / 2);
     const im = (t, col, op) => { const m = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ map: t, color: col, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }), 24); m.renderOrder = 1; m.frustumCulled = false; m.count = 0; this.scene.add(m); return m; };
-    this.mMate = im(ring(1), '#ffffff', .9); this.mDef = im(ring(1), '#ff2d12', .62); this.mGhost = im(ring(1), '#ffffff', .95); this.mx = new THREE.Matrix4();
+    this.mMate = im(ring(1), '#ffffff', .82); this.mDef = im(ring(0), '#ff4a2e', .55); this.mGhost = im(ring(1), '#ffffff', .95); this.mx = new THREE.Matrix4();
   }
+  // Où le ballon arrive : à plat sur la pelouse (passe), ou debout dans la cage (tir). r : taille ; col : couleur
+  viseur(x, y, z, r, col, cam) { const c = this.cible; c.visible = true; c.material.color.set(col); c.scale.setScalar(r); c.position.set(x, y, z); if (y > .1 || z < .1) c.quaternion.copy(cam.quaternion); else c.rotation.set(-Math.PI / 2, 0, 0); }
   putMarks(m, list) { m.count = Math.min(24, list.length); for (let i = 0; i < m.count; i++) { const p = list[i]; this.mx.makeScale(p.r, 1, p.r).setPosition(p.x, .035, p.z); m.setMatrixAt(i, this.mx); } m.instanceMatrix.needsUpdate = true; }
 
   /* ---------- Confettis, poussière ---------- */

@@ -114,6 +114,7 @@ claude-share{pointer-events:auto;grid-column:1/-1;justify-self:center;--claude-b
 #geste.on{opacity:1;transform:rotate(-2deg)}
 #gb{position:absolute;left:50%;bottom:calc(66px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);min-width:104px;min-height:44px;padding:0 14px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:22px;background:#10252acc;color:#fff6e3;font:700 16px/1 var(--cond);border:2px solid #fff6e355;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap}
 #gb.on{opacity:1;transform:translateX(-50%)}
+.ep{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:#10252ad9;border:2px solid #fff6e388;color:#fff6e3;display:flex;align-items:center;justify-content:center;font:700 18px/1 var(--cond);opacity:0;pointer-events:none;transition:opacity .2s}.ep.on{opacity:1}.ep.v{background:var(--k);color:#10252a;border-color:#fff}.ep i{position:absolute;left:-13px;top:14px;border:7px solid transparent;border-right-color:#ffd24a;border-left:0}.ep.d i{left:auto;right:-13px;border:7px solid transparent;border-left-color:#ffd24a;border-right:0}
 @media (orientation:portrait){#gb.haut{bottom:calc(150px + env(safe-area-inset-bottom))}}
 #gb i{width:0;height:0;border:7px solid transparent;border-top-color:#ffd24a;border-bottom:0}
 #hand,#hand2{position:fixed;left:0;top:0;width:54px;height:54px;margin:-6px 0 0 -14px;pointer-events:none;display:none;filter:drop-shadow(0 3px 4px #0007)}
@@ -279,7 +280,7 @@ table.t{width:100%;border-collapse:collapse;font:600 17px/1.15 var(--cond);font-
 <script>
 {
   // Bibliothèque 3D, avec une seconde adresse si la première ne répond pas.
-  const files = ['js/sim.js', 'js/levels.js', 'js/ligues.js', 'js/club.js', 'js/vie.js', 'js/audio.js', 'js/avatar.js', 'js/world.js', 'js/menus.js', 'js/game.js'];
+  const files = ['js/sim.js', 'js/levels.js', 'js/ligues.js', 'js/club.js', 'js/vie.js', 'js/audio.js', 'js/avatar.js', 'js/filet.js', 'js/world.js', 'js/menus.js', 'js/game.js'];
   const add = (src, ok, ko) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = ok; s.onerror = ko; document.head.appendChild(s); };
   const rest = () => files.forEach(f => add(f, null, fail));
   const fail = () => { document.getElementById('loadT').textContent = 'Le chargement a échoué. Vérifie ta connexion et rouvre la page.'; };
