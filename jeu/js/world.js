@@ -235,7 +235,7 @@ class World {
     x.strokeRect(-30, 0, 60, MZ + 5); x.strokeRect(-16.5, 0, 33, 14.5); x.strokeRect(-8, 0, 16, 5); x.beginPath(); x.moveTo(-30, MZ); x.lineTo(30, MZ); x.stroke();
     x.beginPath(); x.arc(0, MZ, 8.5, Math.PI, 2 * Math.PI); x.stroke(); x.beginPath(); x.arc(0, 9.8, 7.6, Math.asin(4.7 / 7.6), Math.PI - Math.asin(4.7 / 7.6)); x.stroke();
     for (const s of [-1, 1]) { x.beginPath(); x.arc(s * 30, 0, 1.1, s > 0 ? Math.PI / 2 : 0, s > 0 ? Math.PI : Math.PI / 2); x.stroke(); }
-    x.fillStyle = C.line; x.beginPath(); x.arc(0, 9.8, .13, 0, 7); x.fill(); x.beginPath(); x.arc(0, MZ, .15, 0, 7); x.fill(); x.restore(); x.globalAlpha = 1;
+    x.fillStyle = C.line; x.globalAlpha *= .5; x.beginPath(); x.arc(0, 9.8, .1, 0, 7); x.fill(); /* petit et pâle : on le prenait pour un ballon */ x.globalAlpha *= 2; x.beginPath(); x.arc(0, MZ, .15, 0, 7); x.fill(); x.restore(); x.globalAlpha = 1;
     const geo = new THREE.PlaneGeometry(W0, H0), mat = this.turfMat(tex(c), i), m = new THREE.Mesh(geo, mat), m2 = new THREE.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; m.position.set(0, 0, MZ - H0 / 2); m2.rotation.set(-Math.PI / 2, 0, Math.PI); m2.position.set(0, 0, MZ + H0 / 2); m.receiveShadow = m2.receiveShadow = true; g.add(m, m2); this.turf = m;
     m.material.map.anisotropy = this.r.capabilities.getMaxAnisotropy();
     const o = new THREE.Mesh(new THREE.PlaneGeometry(460, 460), lam(C.out)); o.rotation.x = -Math.PI / 2; o.position.set(0, -.05, MZ); g.add(o);

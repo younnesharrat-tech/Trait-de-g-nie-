@@ -1,0 +1,18 @@
+// Le jeu en une touche : remises automatiques d'un joueur serré, passes et reprises tracées pendant le vol, contrôle en courant. node cash.js [actions]
+require('../jeu/js/sim.js'); require('../jeu/js/levels.js'); const T = globalThis.TG, n = +process.argv[2] || 90, K = Object.keys(T.SIT).filter(k => !['cf', 'pen'].includes(k)), r = T.rng(5), pk = { tir: 1, eff: 1, effv: 3, vis: 1.1, vit: 1, enc: 1 };
+const pas = s => { s.step(1 / 60); for (const e of s.drain()) if (e.e === 'cash') V.push(e); }; let V = [];
+const A = { passes: 0, remises: 0, ok: 0, coupe: 0, autre: 0 }, B = { ordres: 0, touche: 0, enchaine: 0, ok: 0, but: 0, tirs: 0, coupe: 0 }, C = { n: 0, v: 0, d: 0, temps: 0 };
+const d0 = +process.argv[3] || 0; for (let i = d0; i < d0 + n; i++) for (const mode of ['auto', 'ordre']) {
+  const L = T.action(.15 + .5 * (i % 7) / 6, 900 + i * 37, { v: 3, kind: K[i % K.length], hero: 1, pk }), s = new T.Sim(L); if (s.phase !== 'aim' && T.runOut(s) !== 'aim') continue; for (let q = 0; q < 40; q++) s.step(1 / 60 * L.slow); if (s.phase !== 'aim') continue;
+  let best = null, bv = -1e9; for (const o of T.options(s)) if (!o.path.shot) { const j = new T.Prevu(s, o.path); j.pas(1e3); if (j.r !== 'ok') continue; const v = j.note(s) + r() * 3; if (v > bv) { bv = v; best = o.path; } } if (!best) continue;
+  s.strike(best); let g = 0; while (s.phase === 'aim' && g++ < 200) s.step(1 / 60); if (s.phase !== 'fly') continue; V = [];
+  if (mode === 'ordre') { // pendant le vol : une frappe si le but est à portée, sinon une passe vers le mieux placé
+    for (let q = 0; q < 14 && s.phase === 'fly'; q++) pas(s); const F = s.futur(); if (!F) continue; const O = T.options(F).filter(o => o.path.shot ? Math.hypot(F.b.x, F.b.z) < 19 : true); let P = null, pv = -1e9; for (const o of O) { const j = new T.Prevu(s, o.path); j.pas(1e3); const v = j.r !== 'ok' ? -50 : o.path.shot ? 30 : j.note(F) + r(); if (v > pv) { pv = v; P = o.path; } } if (!P || pv < -40) continue;
+    if (!s.prepare(P)) continue; B.ordres++; if (P.shot) B.tirs++; s.cash.K ? B.touche++ : B.enchaine++; g = 0; const h = s.hist.length; while (g++ < 900 && !(s.phase === 'goal' || s.phase === 'fail' || s.phase === 'aim' && !s.prep && !s.suite && !s.tm && s.hist.length > h + (P.shot ? 0 : 1))) pas(s); if (s.phase === 'goal') B.but++; if (s.phase === 'aim' && !P.shot) B.ok++; else if (!P.shot) B.coupe++; continue;
+  }
+  A.passes++; const av = s.pr && s.pr.k === 7; g = 0; while (s.phase === 'fly' && g++ < 700) pas(s); if (V.some(e => e.auto)) { A.remises++; if (s.phase === 'aim') A.ok++; else if (s.phase === 'fail') A.coupe++; else A.autre++; } void av;
+  if (s.phase === 'aim') { while (s.tm && s.phase === 'aim') s.step(1 / 60); const c = s.P[s.c], z0 = c.z, x0 = c.x; let vm = 0, t = 0; for (let q = 0; q < 90 && s.phase === 'aim'; q++) { s.step(1 / 60); vm = Math.max(vm, c.v); t += 1 / 60; } C.n++; C.v += vm; C.d += Math.hypot(c.x - x0, c.z - z0); C.temps += t; }
+}
+console.log('sans ordre :', A.passes, 'passes,', A.remises, 'remises', (100 * A.remises / A.passes).toFixed(0) + ' % | réussies', (100 * A.ok / (A.remises || 1)).toFixed(0) + ' % coupées', (100 * A.coupe / (A.remises || 1)).toFixed(0) + ' %');
+console.log('après le contrôle : pointe', (C.v / C.n).toFixed(1), 'm/s, avance', (C.d / C.n).toFixed(1), 'm en', (C.temps / C.n).toFixed(1), 's');
+console.log('ordre pendant le vol :', B.ordres, '| en une touche', B.touche, 'contrôle enchaîné', B.enchaine, '| tirs', B.tirs, 'buts', (100 * B.but / (B.tirs || 1)).toFixed(0) + ' % | passes réussies', (100 * B.ok / ((B.ordres - B.tirs) || 1)).toFixed(0) + ' %');

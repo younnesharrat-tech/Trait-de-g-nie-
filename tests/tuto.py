@@ -1,4 +1,4 @@
-# Tutoriel : proposition au premier match, les 18 leçons au doigt (avec un geste raté), carte de fin, liste des leçons, puis pastille des points dans « Mon joueur ». Captures u_*.png
+# Tutoriel : proposition au premier match, les 19 leçons au doigt (avec un geste raté), carte de fin, liste des leçons, puis pastille des points dans « Mon joueur ». Captures u_*.png
 # python3 tuto.py [largeur hauteur] [première dernière] pour ne jouer qu'une partie des leçons
 import asyncio
 from shot import *
@@ -11,8 +11,12 @@ MONTRE="()=>{const A=TG.api,G=TG.G;let n=0;while(G.sim.phase!=='aim'&&n++<400)A.
 # le doigt suit le geste montré, écran contre écran
 DOIGT="""()=>{const A=TG.api,G=TG.G,cv=document.getElementById('cv');let n=0;while(G.sim.phase!=='aim'&&n++<400)A.tick(1/60);for(n=0;n<60;n++)A.tick(1/60);const P=G.dem&&G.dem.P;if(!P)return 'pas de démonstration';A.render();const e=(t,q)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:6,clientX:q.x,clientY:q.y,bubbles:true})),b=G.sim.b,p0=A.toScreen(b.x,b.y,b.z),X=[];for(let i=2;i<49;i+=2){const q=A.toScreen(P.X[i],0,P.Z[i]);X.push({x:q.x,y:q.y})}e('pointerdown',{x:p0.x,y:p0.y});for(const q of X){e('pointermove',q);A.tick(1/60);A.tick(1/60)}const g=document.getElementById('geste').textContent;A.render();e('pointerup',X[X.length-1]);return g}"""
 GB="()=>{const A=TG.api,cv=document.getElementById('cv');for(let i=0;i<80;i++)A.tick(1/60);A.render();const e=document.getElementById('gb'),r=e.getBoundingClientRect(),h=document.getElementById('hand');if(!e.classList.contains('on'))return 'pas de pastille';const o={pointerId:3,clientX:r.left+r.width/2,clientY:r.top+r.height/2,bubbles:true};cv.dispatchEvent(new PointerEvent('pointerdown',o));cv.dispatchEvent(new PointerEvent('pointerup',o));return [r.height,h.style.display,!!TG.G.sim.prep]}"
+# la passe montrée, puis la suite tracée pendant qu'elle roule
+CASH="""()=>{const A=TG.api,G=TG.G;let n=0;for(;n<60;n++)A.tick(1/60);const P=G.dem&&G.dem.P;if(!P)return 'pas de démonstration';G.sim.strike(P);G.pend={P};G.acted=true;for(n=0;n<200&&!(G.sim.phase==='fly'&&G.dem&&G.dem.v===G.sim.path);n++)A.tick(1/60);for(n=0;n<14;n++)A.tick(1/60);
+ const Q=G.dem&&G.dem.P,F=G.sim.futur();if(!Q||!F)return 'pas de démonstration en vol '+G.sim.phase;A.render();const cv=document.getElementById('cv'),e=(t,q)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:6,clientX:q.x,clientY:q.y,bubbles:true}));const X=[];for(let i=3;i<Q.X.length;i+=3)X.push(A.toScreen(Q.X[i],Q.Y[i],Q.Z[i]));const h=document.getElementById('hand').style.display;e('pointerdown',A.toScreen(F.b.x,F.b.y,F.b.z));for(const q of X){e('pointermove',q);A.tick(1/60)}window.__fin=X[X.length-1];A.render();return [h,G.sim.phase,document.getElementById('geste').textContent]}"""
+LACHE="""()=>document.getElementById('cv').dispatchEvent(new PointerEvent('pointerup',{pointerId:6,clientX:__fin.x,clientY:__fin.y,bubbles:true}))"""
 async def main():
-    if len(sys.argv)==3 and int(sys.argv[1])<19: sys.argv[1:1]=['360','740'] # « tuto.py 1 5 » : seulement des leçons
+    if len(sys.argv)==3 and int(sys.argv[1])<20: sys.argv[1:1]=['360','740'] # « tuto.py 1 5 » : seulement des leçons
     async with async_playwright() as p:
         w,h=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (360,740)
         b,pg,logs=await boot(p,w,h,storage={'seen':{'av':1,'tuto':0}}); ev=pg.evaluate; tag='u_' if w<h else 'up_'
@@ -25,8 +29,8 @@ async def main():
         r=await ev("()=>{const c=TG.api.save.car,a=c.at.tir;document.querySelector('[data-q=tir]').click();return [a,c.at.tir,c.pts,document.querySelector('#edn u').textContent]}"); print('point placé',r); assert r[1]==r[0]+1 and r[2]==2 and r[3]=='2'
         await ev("()=>document.getElementById('edb').click()"); await ev("()=>document.getElementById('bTr').click()"); await shot('entrainement')
         await ev("()=>{TG.UI.hub('Match');document.getElementById('cPl').click()}"); await shot('proposition'); await ev("()=>document.getElementById('aT').click()"); await pg.wait_for_timeout(900)
-        L=[('ball',[[0,19],[3.8,14.3]],None,.5),('ball',[[1.5,9]],[3.4,.5],.95),('ball',[[-1,10]],[-3.1,.8],.95),('ball',[[3.4,17],[5.6,12.5],[5,6]],[2.8,.9],.5),('ball',[[.6,19],[1,12]],None,.3),'appel','effet','zoom','vue','montre','montre','montre','cond','cote','gb','montre','montre','action']
-        a=[int(x) for x in sys.argv[3:5]] or [1,18]
+        L=[('ball',[[0,19],[3.8,14.3]],None,.5),('ball',[[1.5,9]],[3.4,.5],.95),('ball',[[-1,10]],[-3.1,.8],.95),('ball',[[3.4,17],[5.6,12.5],[5,6]],[2.8,.9],.5),('ball',[[.6,19],[1,12]],None,.3),'appel','effet','zoom','vue','montre','montre','montre','cond','cote','cash','gb','montre','montre','action']
+        a=[int(x) for x in sys.argv[3:5]] or [1,19]
         if a[0]>1: await ev("i=>TG.api.startTuto(i)",a[0]-1); await pg.wait_for_timeout(300)
         for i in range(a[0]-1,a[1]):
             g=L[i]; await ev(T_,40 if i==10 else 150); await shot(f'lecon{i+1}'); k=0; z0=await ev("()=>[TG.G.z0,TG.api.save.vue|0]")
@@ -43,14 +47,15 @@ async def main():
                 elif g=='montre': print('geste montré',await ev(MONTRE)); await shot(f'geste{i+1}')
                 elif g in('cond','cote'): print(g,await ev(DOIGT)); await shot(f'geste{i+1}'); await ev(T_,60)
                 elif g=='gb': print('pastille',await ev(GB))
+                elif g=='cash': print('une touche',await ev(CASH)); await shot('cash1'); await ev(LACHE); await ev(T_,30); await shot('cash2')
                 elif g=='action': print('action',await ev(JOUE))
                 else: await geste(*g)
                 await fin(14)
                 if i==1 and k==1: await shot('rate')
                 await pg.wait_for_timeout(2000); await ev(T_,100)
                 if await ev("i=>TG.G.scr==='sheet'||TG.G.lv!==i",i): break
-            r=await ev("()=>[TG.G.mode,TG.G.lv,TG.G.scr,TG.api.save.seen.tl,TG.api.save.zm,TG.api.save.vue|0]"); print('leçon',i+1,'essais',k,z0,r); assert (r[3] or 0)>>([12,13,14,17,18,15,19,16,11][i-9] if i>8 else i)&1,'leçon pas validée'
-        if a[1]<18: await b.close(); print([x[:300] for x in logs if x.startswith('ERR')]); return
+            r=await ev("()=>[TG.G.mode,TG.G.lv,TG.G.scr,TG.api.save.seen.tl,TG.api.save.zm,TG.api.save.vue|0]"); print('leçon',i+1,'essais',k,z0,r); assert (r[3] or 0)>>([12,13,14,17,18,20,15,19,16,11][i-9] if i>8 else i)&1,'leçon pas validée'
+        if a[1]<19: await b.close(); print([x[:300] for x in logs if x.startswith('ERR')]); return
         await shot('fin'); await ev("()=>document.getElementById('aO').click()"); await pg.wait_for_timeout(900); print('après',await ev("()=>[TG.G.scr,TG.G.mode,!!TG.G.match,TG.G.flow]"))
         await ev("()=>{TG.G.match=null;TG.G.flow=0;TG.api.home();document.getElementById('bHelp').click()}"); await shot('liste'); print('liste',await ev("()=>[document.querySelectorAll('.lec button').length,document.querySelectorAll('.lec .ok').length,Math.min(...[...document.querySelectorAll('.lec button')].map(b=>b.offsetHeight)),document.getElementById('card').scrollHeight-document.getElementById('card').clientHeight]"))
         await b.close(); print('\n'.join(x[:500] for x in logs if 'GPU' not in x and 'deprec' not in x))

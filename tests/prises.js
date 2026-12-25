@@ -1,5 +1,5 @@
 // Prises de balle : quelle part de chaque contrôle, et rien ne saute (ballon, corps) pendant le geste. node prises.js [nombre d'actions]
-require('../jeu/js/sim.js'); require('../jeu/js/levels.js'); const T = globalThis.TG, n = +process.argv[2] || 40, K = {}, NOM = ['dans sa course', 'il s’ouvre', 'dos au but', 'il se retourne', 'il laisse filer', 'dans les pieds', 'en l’air']; let tot = 0, dj = 0, wj = 0, dist = 0, perdu = 0, coup = 0, att = [];
+require('../jeu/js/sim.js'); require('../jeu/js/levels.js'); const T = globalThis.TG, n = +process.argv[2] || 40, K = {}, NOM = ['dans sa course', 'il s’ouvre', 'dos au but', 'il se retourne', 'il laisse filer', 'dans les pieds', 'en l’air', 'il remise']; let tot = 0, dj = 0, wj = 0, dist = 0, perdu = 0, coup = 0, att = [];
 for (let i = 0; i < n; i++) for (const kind of ['place', 'bas', 'loin', 'dosdef', 'contre', 'tir']) {
   const L = T.action(.4, i * 17 + 3, { v: 3, kind, hero: 1 }), s0 = new T.Sim(L); for (let k = 0; k < 40 && s0.phase === 'aim'; k++) s0.step(1 / 60); if (s0.phase !== 'aim') continue;
   for (const p of s0.P) if (p.team === 0 && !p.g && p.i !== s0.c) att.push(Math.abs(T.wrap(p.yaw - Math.atan2(s0.b.x - p.x, s0.b.z - p.z))));
