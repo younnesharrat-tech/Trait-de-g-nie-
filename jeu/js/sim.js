@@ -101,7 +101,7 @@ function makePath(o) {
   const len = plen(P), cur = P.cur;
   if (len < 1.5) return null;
   const y0 = Math.max(BR, o.y || BR), pw = o.pw ?? .5;
-  const v0 = shot ? (o.volley ? SPD.volley : o.high ? SPD.loft : SPD.shot) * (o.k || 1) * (1 - .8 * cur) * (o.mort ? .93 + .33 * pw : 1.06 + .30 * pw) : o.main ? 11.5 + len * .2 : o.high ? SPD.lob * (o.tac ? clamp(.86 + len * .011, 1, 1.5) : 1) : SPD.ground * (.93 + .22 * pw) * (o.k || 1);
+  const v0 = shot ? (o.volley ? SPD.volley : o.high ? SPD.loft : SPD.shot) * (o.k || 1) * (1 - .8 * cur) * (o.mort ? .93 + .33 * pw : 1.06 + .30 * pw) : o.main ? 11.5 + len * .2 : o.high ? SPD.lob * (o.tac ? clamp(.86 + len * .011, 1, 1.5) : 1) : SPD.ground * (o.tac ? .89 + .3 * pw : .93 + .22 * pw) * (o.k || 1);
   const T = [0], X = [], Y = [], Z = [];
   let peak = o.high ? (shot ? clamp(len * .13, 1.6, 3.6) : clamp(len * .22, 2.6, o.tac ? 8.5 : 6)) : (shot ? lerp(.3 + len * .024, .1 + len * .008, pw) : 0), ex = shot ? lerp(1.45, 1.05, pw) : 1; // placée : petite cloche qui retombe ; puissante : tendue
   if (o.main) peak = clamp(.25 + len * .085, .4, 2.1);
@@ -154,11 +154,16 @@ function geste(s, o) {
   if (o.goal && !o.volley) q.flot = tremble([{ x: b.x, z: b.z }].concat(o.pts || [], [{ x: o.goal.x, z: 0 }]));
   let P = makePath(q); if (P && o.goal && !o.volley && s.L.tac && !q.mort) P = contourne(s, q, P); const shut = !!P && !!o.goal && s.L.tac && s.crosses(P, .55).some(u => u * P.len <= (s.P[s.k].z > 3.2 ? 3 : 5)); if (P) P.shut = shut;
   if (P && !o.goal && centre(s, P)) { q.high = true; q.over = s.crosses(P, 1.4); q.ov = 2.75; return makePath(q) || P; }
-  if (!P || pw > .6 || (o.goal && o.volley)) return P;
+  if (P && !o.goal) dose(s, P); if (!P || pw > .6 || (o.goal && o.volley)) return P;
   let c = s.crosses(P), lob = false; const k = s.P[s.k]; if (o.goal && s.L.tac && k.z > 3.2 && !c.length) for (let i = 2; i < N - 2; i++) if (hyp(P.X[i] - k.x, P.Z[i] - k.z) < .8) { c = [i / (N - 1)]; lob = true; break; } // gardien sorti : un trait qui passe sur lui le lobe
   if (o.goal && s.L.tac) c = c.filter(u => u * P.len > (k.z > 3.2 ? 3 : 5)); // impossible de lober quelqu'un qui est collé au ballon : on frappe à côté de lui
   if (!c.length) return P;
   q.high = true; q.over = c; q.flot = false; q.ov = lob ? 3.35 : s.L.kind === 'cf' && o.goal ? 3 : 2.75; const Q = makePath(q) || P; Q.shut = shut; return Q;
+}
+// Passe dosée : tracée devant un coéquipier, elle ralentit juste assez pour qu'il arrive dessus en même temps qu'elle. Doigt vif : elle reste tendue, à lui de courir.
+function dose(s, P) {
+  if (!s.L.tac || P.high || P.main || s.phase !== 'aim') return; const r = s.findReceiver(P); if (r < 0 || r === s.c) return; const p = s.P[r], dx = P.ex - p.x, dz = P.ez - p.z, e = hyp(dx, dz); if (e < 1.1) return; for (const q of s.P) if (q.team && q.role === 'f' && hyp(q.x + q.vx * .3 - P.ex, q.z + q.vz * .3 - P.ez) < e + .6) return; // un défenseur y serait avant lui : on ne ralentit pas
+  const v = clamp((p.vx * dx + p.vz * dz) / e, 0, 7), t = .1 + (Math.sqrt(v * v + 12 * (e - .7)) - v) / 6, f = clamp(t / P.dur, 1, P.pw > .6 ? 1.08 : 1.42); if (f > 1.01) { for (let i = 0; i < N; i++) P.T[i] *= f; P.dur *= f; P.ds = f; }
 }
 // Un corner ou un centre vers la surface part toujours en l'air : personne ne centre à ras de terre au milieu de six joueurs. Court ou en retrait, il reste au sol.
 function centre(s, P) {
@@ -166,9 +171,28 @@ function centre(s, P) {
   return Math.abs(b.x) > 13 && b.z < 20 && s.crosses(P, 1.8).length > 0;
 }
 // Aide à la visée : un trait qui finit juste à côté du poteau ou de la barre est ramené dans la cage. Au-delà, c'est raté.
+// Tracé au cordeau, au ras du poteau (jusqu'à l), il est joué au centimètre : la finesse paie un peu plus que l'aide. Jamais de saut quand le doigt glisse d'une zone à l'autre.
 function viser(g) {
-  const pull = (v, m, w) => v <= m ? v : v < m + w ? m : v - w * .5, a = Math.abs(g.x);
-  return { x: Math.sign(g.x) * pull(a, GW - .45, 1.5), y: pull(g.y, GH - .4, 1.1) };
+  const pull = (v, l, m, b, w) => v <= l ? v : v < b ? lerp(l, m, (v - l) / (b - l)) : v < m + w ? m : Math.min(v - w * .5, m + (v - m - w) * 1.6), a = Math.abs(g.x);
+  return { x: Math.sign(g.x) * pull(a, GW - .3, GW - .45, GW + .1, 1.5), y: pull(g.y, GH - .28, GH - .4, GH - .05, 1.1) };
+}
+/* Le doigt n'est pas le trait. On enlève ce que la main ajoute sans le vouloir, sans jamais toucher à ce qu'elle dessine. */
+// Doigt posé à côté du ballon : l'écart (o) fond le long du trait. Un trait droit reste droit, le ballon ne prend plus une courbe que personne n'a dessinée.
+function redresse(pts, o, goal) {
+  if (!o || !pts.length || hyp(o.x, o.z) < .12) return pts; let L = 0; const l = [0]; for (let i = 1; i < pts.length; i++) l.push(L += hyp(pts[i].x - pts[i - 1].x, pts[i].z - pts[i - 1].z)); if (goal) { const e = pts[pts.length - 1]; L += hyp(goal.x - e.x, e.z); }
+  return L < .5 ? pts : pts.map((p, i) => { const k = Math.pow(1 - l[i] / L, 1.35); return { x: p.x - o.x * k, z: p.z - o.z * k }; });
+}
+// Passe : le bout du trait est attiré vers le coéquipier, ou vers sa course s'il court. Fort dans ses pieds, plus rien à un peu plus de deux mètres : une passe devant lui part vraiment devant lui. r : largeur du doigt à cet endroit, en mètres.
+function aimant(s, e, r) {
+  let m = null, md = 9, mx = 0, mz = 0; for (const p of s.P) if (p.team === 0 && p.i !== s.c && !p.run) {
+    const w = Math.min(.7, hyp(p.x - s.b.x, p.z - s.b.z) / 22), vx = p.vx * w, vz = p.vz * w, l = vx * vx + vz * vz, u = l > .04 ? clamp(((e.x - p.x) * vx + (e.z - p.z) * vz) / l, 0, 1) : 0, x = p.x + vx * u, z = p.z + vz * u, d = hyp(e.x - x, e.z - z); if (d < md) { md = d; m = p; mx = x; mz = z; } }
+  const g = clamp((r || 0) / .7, 1, 1.5), k = m ? .82 * (1 - doux(md, .7 * g, 2.2 * g)) : 0; if (!m || md > 5) return null; // vl : écart avec lui au moment du tracé ; le contrôle annoncé ne change plus, même s'il a déjà démarré
+  return { x: lerp(e.x, mx, k), z: lerp(e.z, mz, k), vl: { i: m.i, x: e.x - m.x, z: e.z - m.z } };
+}
+// Trait lâché juste devant la cage : c'est une frappe, dans le sens du trait. Plus il s'arrête près de la ligne, plus elle est au ras du sol.
+function versCage(pts) {
+  const n = pts.length, e = pts[n - 1]; if (n < 2 || e.z >= 5) return null; let i = n - 2, l = hyp(e.x - pts[i].x, e.z - pts[i].z); while (i > 0 && l < 2.6) { i--; l += hyp(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z); }
+  const a = pts[i], dz = e.z - a.z; if (dz > -.2) return null; const x = e.x + clamp((e.x - a.x) / dz, -2.2, 2.2) * -e.z; return Math.abs(x) < GW + .8 ? { x, y: .2 + .08 * e.z } : null;
 }
 // Au moins trois changements de côté bien marqués autour de la ligne droite.
 function tremble(P) {
@@ -535,6 +559,7 @@ class Sim {
     const x1 = bx - sy * t.z + cy * t.x * s, z1 = bz - cy * t.z - sy * t.x * s, l = hyp(x1 - c.x, z1 - c.z), T = Math.max(K.tt + (mort ? this.L.kind === 'pen' ? .72 : tac ? path.shot ? .5 : .36 : .62 : t.e), l / 5.2) /* coup de pied arrêté : court, l'attente se voyait. Plus court encore, le pied d'appui patine (frappes.py) */, gx = mort ? (x1 - c.x) / (l || 1) : lerp(sy, ux, .5), gz = mort ? (z1 - c.z) / (l || 1) : lerp(cy, uz, .5), v = mort ? Math.max(3.4, t.v) : t.v;
     this.prep = { path: decale(path, bx - b.x, bz - b.z, tac ? t.k * (K.kf === (c.lf ? 1 : 0) || K.st > 5 ? 1 : .95) : 1), K, t: 0, T, tt: K.tt, x0: c.x, z0: c.z, y0: c.yaw, vx: c.vx, vz: c.vz, x1, z1, gx: gx * v, gz: gz * v, b0: b.x, b1: b.z, bx, bz };
     if (Math.abs(wrap(K.ky - c.yaw)) > 1.9) this.S.dos = 1;
+    this.prep.r = tac && !mort && !path.shot ? this.findReceiver(path) : -1; // celui qui va la recevoir part dès que le passeur arme
     this.play(c, K.st === 0 || K.st === 8 ? 'pass' : 'kick', K.st, K.kf); c.at = -T; c.wind = 0; c.hb = b.y; c.kx = bx; c.kz = bz; c.kd = K.st === 8 ? K.ys : K.ky; this.touch = null; this.vise = false; // kx, kz, kd : où et dans quel sens le pied rencontre le ballon
   }
   // Lancer à la main : il recule le ballon derrière la tête, puis le jette dans l'axe du trait.
@@ -732,6 +757,7 @@ class Sim {
   }
   // Attaque : les avants jouent sur la ligne de hors-jeu, les milieux proposent une passe courte ou se projettent, le latéral dédouble.
   support(p, dt) {
+    const Q = this.prep; if (Q && Q.r === p.i && p.i !== this.c && this.phase === 'aim') { const a = Q.path, x = a.ex, z = this.libre() ? a.ez : Math.max(a.ez, this.offLine() + .25), e = hyp(x - p.x, z - p.z); if (e > .9) { this.move(p, x, z, clamp(e / Math.max(.2, Q.T - Q.t + a.dur - .15), 1.6, 8.2 * this.pk.vit), dt, p.v > 2.5 ? 0 : 1); if (p.v > 2.5) this.faceMove(p, dt); else this.faceBall(p, dt); return; } }
     if (this.L.fixe && this.hist.length < 2) { this.freine(p, dt); return this.regard(p, dt); } // leçon : chacun attend le ballon à sa place
     this.lit(p, dt); const bx = p.px, bz = p.pz, fly = this.phase !== 'aim', l = p.sl.l, tir = this.path && this.path.shot && this.phase === 'fly'; let x, z, sp;
     if (p.hold) { x = p.x; z = Math.max(p.z, this.on); this.move(p, x, z, 5, dt); return this.regard(p, dt); } // course demandée au doigt : il reste là où on l'a envoyé, sans être hors jeu
@@ -1302,5 +1328,5 @@ class Prevu {
   }
 }
 Prevu.W = [.8, 1.4, 5];
-root.TG = Object.assign(root.TG || {}, { Prevu, TK, wrap, hauteur: v => { LH = v || 0; }, geste, viser, lineOf, placeDef, placeAtt, nomGeste, options, runOut, Sim, stride, makePath, pathAt, solve, rng, clamp, lerp, hyp, resample, smooth, plen, GW, GH, BR, FX, LZ, N });
+root.TG = Object.assign(root.TG || {}, { Prevu, TK, wrap, hauteur: v => { LH = v || 0; }, geste, viser, redresse, aimant, versCage, lineOf, placeDef, placeAtt, nomGeste, options, runOut, Sim, stride, makePath, pathAt, solve, rng, clamp, lerp, hyp, resample, smooth, plen, GW, GH, BR, FX, LZ, N });
 })(typeof window !== 'undefined' ? window : globalThis);

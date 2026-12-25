@@ -1,5 +1,5 @@
 # Tutoriel. Sans numéro : proposition au premier match, l'essentiel joué d'une traite au doigt (avec un geste raté à l'étape 3), filmé dans tuto.png avec sa durée, carte de fin, liste, départ au match.
-# python3 tuto.py [largeur hauteur] [premier dernier] : les gestes en plus, un par un (7 à 21), chacun ramène à la liste. À lancer en morceaux : 7 10, 11 14, 15 18, 19 21. Captures u_*.png
+# python3 tuto.py [largeur hauteur] [premier dernier] : les gestes en plus, un par un (7 à 22), chacun ramène à la liste. À lancer en morceaux : 7 10, 11 14, 15 18, 19 22. Captures u_*.png
 import asyncio,io
 from PIL import Image
 from shot import *
@@ -57,7 +57,7 @@ async def main():
             await shot('fin'); await ev("()=>document.getElementById('aA').click()"); await shot('liste'); print('liste',await ev("()=>[document.querySelectorAll('.lec button').length,document.querySelectorAll('.lec .ok').length,Math.min(...[...document.querySelectorAll('.lec button')].map(b=>b.offsetHeight)),document.getElementById('card').scrollHeight-document.getElementById('card').clientHeight,document.getElementById('aO').textContent]"))
             await ev("()=>document.getElementById('aO').click()"); await pg.wait_for_timeout(900); r=await ev("()=>[TG.G.scr,TG.G.mode,!!TG.G.match]"); print('après',r); assert r[2],'le match ne démarre pas'
         else:
-            L=['cond','cote','cash','montre','appel','gb','montre','annule',('ball',[[-1,10]],[-3.1,.8],.95),'effet','montre','montre','montre','zoom','vue']
+            L=['cond','cote','cote','cash','montre','appel','gb','montre','annule',('ball',[[-1,10]],[-3.1,.8],.95),'effet','montre','montre','montre','zoom','vue']
             for i in range(a[0]-1,a[1]):
                 g=L[i-6]; await ev("i=>TG.api.startTuto(i)",i); await pg.wait_for_timeout(300); bit=await ev("i=>TG.TUTO[i].b",i); await ev(T_,40 if bit==13 else 150); await shot(f'lecon{i+1}'); k=0; z0=await ev("()=>[TG.G.z0,TG.api.save.vue|0,TG.G.L.n]")
                 while k<5:

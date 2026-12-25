@@ -153,6 +153,8 @@ class World {
     // point d'arrivée : un anneau fin, quatre crans et le point où le ballon touchera
     const cible = () => { const [c, g] = canvas(256, 256); g.translate(128, 128); g.lineCap = 'round'; for (const [s, w] of [['rgba(5,14,10,.42)', 26], ['#fff', 13]]) { g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.arc(0, 0, 84, 0, 7); g.stroke(); for (let i = 0; i < 4; i++) { g.beginPath(); g.moveTo(0, -84); g.lineTo(0, -112); g.stroke(); g.rotate(Math.PI / 2); } g.fillStyle = s; g.beginPath(); g.arc(0, 0, w > 20 ? 30 : 21, 0, 7); g.fill(); } return tex(c); };
     this.cible = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: cible(), transparent: true, depthWrite: false, depthTest: false })); this.cible.renderOrder = 7; this.cible.visible = false; this.scene.add(this.cible);
+    // Le pouce cache l'endroit visé : deux fils dans le plan de la cage dépassent de chaque côté et donnent la hauteur et le côté exacts. Un seul maillage, huit sommets déplacés.
+    { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(24), 3).setUsage(THREE.DynamicDrawUsage)); g.setIndex([0, 1, 2, 2, 1, 3, 4, 5, 6, 6, 5, 7]); this.fils = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .7, depthWrite: false, depthTest: false, side: THREE.DoubleSide, toneMapped: false, fog: false })); this.fils.frustumCulled = false; this.fils.renderOrder = 6; this.fils.visible = false; this.scene.add(this.fils); }
     { const [c, g] = canvas(128, 128); g.lineJoin = g.lineCap = 'round'; for (const [s, w] of [['rgba(5,14,10,.42)', 30], ['#fff', 15]]) { g.strokeStyle = s; g.lineWidth = w; for (const o of [0, 34]) { g.beginPath(); g.moveTo(32, 24 + o); g.lineTo(64, 54 + o); g.lineTo(96, 24 + o); g.stroke(); } } this.chev = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false, depthTest: false })); this.chev.renderOrder = 7; this.chev.visible = false; this.scene.add(this.chev); }
     const pg = new THREE.PlaneGeometry(2, 2); pg.rotateX(-Math.PI / 2);
     const im = (t, col, op) => { const m = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ map: t, color: col, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }), 24); m.renderOrder = 1; m.frustumCulled = false; m.count = 0; this.scene.add(m); return m; };
@@ -167,6 +169,11 @@ class World {
   // Où le ballon arrive : à plat sur la pelouse (passe), ou debout dans la cage (tir). r : taille ; col : couleur
   pancarte(map, o) { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, depthTest: false, toneMapped: false, fog: false })); m.renderOrder = o; m.visible = false; this.scene.add(m); return m; } // petite image toujours face à l'objectif
   montre(m, x, y, z, r, cam) { m.visible = true; m.position.set(x, y, z); m.scale.setScalar(r); m.quaternion.copy(cam.quaternion); }
+  mire(x, y, e, col) { // e : demi-épaisseur en mètres
+    this.fils.material.color.set(col);
+    const f = this.fils, w = 3.9, h = 2.6; if (Math.abs(x) > w || y > h) { f.visible = false; return; } const p = f.geometry.attributes.position, a = p.array, v = (i, X, Y) => { a[i * 3] = X; a[i * 3 + 1] = Y; a[i * 3 + 2] = .06; };
+    v(0, -w, y - e); v(1, w, y - e); v(2, -w, y + e); v(3, w, y + e); v(4, x - e, 0); v(5, x + e, 0); v(6, x - e, h); v(7, x + e, h); p.needsUpdate = true; f.visible = true;
+  }
   viseur(x, y, z, r, col, cam) { const c = this.cible; c.visible = true; c.material.color.set(col); c.scale.setScalar(r); c.position.set(x, y, z); if (y > .1 || z < .1) c.quaternion.copy(cam.quaternion); else c.rotation.set(-Math.PI / 2, 0, 0); }
   putMarks(m, list) { m.count = Math.min(24, list.length); for (let i = 0; i < m.count; i++) { const p = list[i]; this.mx.makeScale(p.r, 1, p.r).setPosition(p.x, .035, p.z); m.setMatrixAt(i, this.mx); } m.instanceMatrix.needsUpdate = true; }
 
