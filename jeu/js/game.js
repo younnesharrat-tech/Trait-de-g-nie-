@@ -97,13 +97,18 @@ function frame(pts, dx, dz, vw, d0, d1, pp = 0) { // pp : plongée en plus
 }
 // Zoom : on se rapproche en gardant le ballon au même endroit de l'écran.
 function zoomed(c, bx, bz) { const z = zoom(); if (Math.abs(z - 1) < .01) return c; const dx = c.p.x - c.l.x, dy = c.p.y - c.l.y, dz = c.p.z - c.l.z; if (z > 1) c.l.lerp(v3.set(bx, 0, bz), 1 - 1 / z); c.p.set(c.l.x + dx / z, c.l.y + dy / z, c.l.z + dz / z); return c; }
+// La distance ne fait pas l'accordéon : pendant une occasion on ne garde qu'une partie de chaque rapprochement, autour du ballon, qui reste au même endroit de l'écran.
+function stable(c, x, z) {
+  if (!G.sim || !G.sim.L.tac) return c; const d = c.p.distanceTo(c.l), m = W < H ? 31 : 22; G.zr = Math.max(G.zr || 0, Math.min(d, m)); if (d >= G.zr) return c;
+  const f = lerp(G.zr, d, .5) / d; v3.set(x, 0, z); c.p.sub(v3).multiplyScalar(f).add(v3); c.l.sub(v3).multiplyScalar(f).add(v3); return c;
+}
 // De loin, on cadre le jeu devant soi ; près du but, la cage aussi.
 const wide1 = (s, bx, bz) => s.L.tac && Math.abs(bx) > 22 && bz < 5 ? Math.atan2(-bx, bz - 5) : 0; // corner en vue épaule
 function aimCam(bx, bz, skip) {
   const s = G.sim, vw = vue();
   const kl = clamp((bz - 30.2) / 5, 0, 1), xl = lerp(-GW, bx * .8 - 7, kl), xr = lerp(GW, bx * .8 + 7, kl), zl = lerp(0, bz - 19, kl), yl = GH * (1 - kl), pts = [[bx, 0, bz], [xl, yl, zl], [xr, yl, zl], [xl, 0, zl], [xr, 0, zl], [bx, 2, bz + .6], [bx - 1.7, 0, bz], [bx + 1.7, 0, bz]]; // de loin on cadre la suite du terrain, de près la cage ; entre les deux, passage progressif
   let fx = 0, fz = 0, n = 1;
-  if (vw === 1) { const am = s.L.tac && bz < 14 ? 1.2 : .8, a = wide1(s, bx, bz) || clamp(Math.atan2(-bx * .85, bz), -am, am); const c = frame(pts, Math.sin(a), -Math.cos(a), 1); c.p.x += Math.cos(a) * .55; c.p.z += Math.sin(a) * .55; return zoomed(c, bx, bz); } // dans le dos du joueur, face au but
+  if (vw === 1) { const am = s.L.tac && bz < 14 ? 1.2 : .8, a = wide1(s, bx, bz) || clamp(Math.atan2(-bx * .85, bz), -am, am); const c = frame(pts, Math.sin(a), -Math.cos(a), 1); c.p.x += Math.cos(a) * .55; c.p.z += Math.sin(a) * .55; return zoomed(stable(c, bx, bz), bx, bz); } // dans le dos du joueur, face au but
   // derniers mètres : la caméra se rapproche. Le ballon et la cage restent entiers dans l'image, les coéquipiers éloignés comptent moins.
   const main = s.phase === 'aim' && s.main(), arr = s.L.tac && s.phase === 'aim' && (s.mort() || main) && skip !== undefined; if (main) for (let i = 1; i < 5; i++) pts[i] = [bx * (i & 1 ? .2 : .6), 0, Math.max(3, bz - (i < 3 ? 13 : 5))]; // touche : la zone de jeu, pas la cage // coup de pied arrêté : on voit le tireur et toute la surface
   const wide = s.L.tac ? Math.max(arr ? clamp((Math.abs(bx) - 9) / 4, 0, 1) : 0, clamp((Math.abs(bx) - 7) / 8, 0, 1) * clamp((19 - bz) / 8, 0, 1)) : 0; // de l'aile ou du corner, on regarde la surface de travers, depuis le poteau de corner
@@ -113,7 +118,7 @@ function aimCam(bx, bz, skip) {
   // dans notre camp, on recule un peu : la défense et le gardien entrent dans l'image
   const own = s.L.tac ? clamp((bz - 42) / 14, 0, 1) : 0; if (own > 0) { pts.push([bx * .7, 0, Math.min(T.LZ, bz + 5 * own)], [bx * .8, 0, bz - 22 * own]); const g = bz > 58 && s.P.find(p => p.g && p.i !== s.c); if (g) pts.push([lerp(bx, g.x, clamp((bz - 58) / 6, 0, 1)), 0, lerp(bz, g.z, clamp((bz - 58) / 6, 0, 1))]); }
   let dx = fx / n - bx, dz = Math.min(-3, fz / n - bz); let a = clamp(Math.atan2(dx, -dz), -.62, .62) * (vw === 2 ? .4 : .8); if (wide) a = lerp(a, Math.atan2(-bx, bz - 5) * (vw === 2 ? .8 : 1), wide); // loin du but, la distance reste presque la même d'une passe à l'autre : pas de zoom avant puis arrière
-  const tc = s.L.tac && vw !== 2; return zoomed(frame(pts, Math.sin(a), -Math.cos(a), vw, tc ? 13 + 13 * clamp((bz - 20) / 12, 0, 1) : 0, tc ? 42 - 7 * clamp((bz - 45) / 15, 0, 1) : 0, arr && vw !== 2 ? wide * (W < H ? .24 : 0) : 0), bx, bz);
+  const tc = s.L.tac && vw !== 2; return zoomed(stable(frame(pts, Math.sin(a), -Math.cos(a), vw, tc ? 13 + 13 * clamp((bz - 20) / 12, 0, 1) : 0, tc ? 42 - 7 * clamp((bz - 45) / 15, 0, 1) : 0, arr && vw !== 2 ? wide * (W < H ? .24 : 0) : 0), bx, bz), bx, bz);
 }
 // La caméra a un élan : elle accélère et freine sans à-coup, même quand sa cible change d'un coup. k = vivacité.
 const VP = V3(), VL = V3(), LP = V3();
@@ -150,19 +155,18 @@ function begin(L, opt) {
   if (s.phase === 'aim') { if (L.tac || L.kind === 'pen') s.place0(); else { const c = s.P[s.c]; if (c.lf) { c.x = s.b.x - s.aim.x * .55 - s.aim.z * .30; c.z = s.b.z - s.aim.z * .55 + s.aim.x * .30; } } } disp.length = 0; tag.userData.draw(save.av.name || 'Toi', INKS[save.ink].k); world.conf.visible = false; world.cOn = 0; world.calme(); world.hype = .35;
   line.px = 6.5; cacheTrait(); runL.hide(); sent.hide(); demoL.hide(); snap();
   $('tip').classList.remove('on'); if (L.tip && (G.mode === 'career' || G.mode === 'tuto')) { $('tip').textContent = L.cam === 'zoom' && !matchMedia('(pointer:coarse)').matches ? 'Fais tourner la molette de la souris : tu te rapproches.' : L.tip; $('tip').classList.add('on'); }
-  $('bCam').classList.toggle('pulse', L.cam === 'vue'); G.tz = 0; G.cam = aimCam(s.b.x, s.b.z, s.c);
+  $('bCam').classList.toggle('pulse', L.cam === 'vue'); G.tz = G.zr = 0; G.cam = aimCam(s.b.x, s.b.z, s.c);
   G.cp.copy(G.cam.p).add(V3(s.b.x > 0 ? -3 : 3, 3.5, 6)); G.cl.copy(G.cam.l); G.c0 = G.c1 = G.cf = G.intro = null; if (isM() && L.tac && !calm && s.phase === 'aim') entree(s); // on arrive en se rapprochant, le ballon déjà à l'image
   gesture(null); hud();
   $('mid').innerHTML = ''; snd.play('whistle');
 }
-// Entrée en scène : on part au ras du sol, derrière le ballon ou au côté du porteur, puis la caméra s'élève vers la vue de jeu. Toucher l'écran y va tout de suite.
+// Entrée en scène : la caméra glisse autour du ballon, ou descend de la tribune, jusqu'à la vue de jeu. Toucher l'écran y va tout de suite.
 function entree(s) {
-  const b = s.b, c = s.P[s.c], m = s.mort(), mn = s.main(), l = hyp(b.x, b.z) || 1, gx = -b.x / l, gz = -b.z / l, sd = (c.x - b.x) * gz - (c.z - b.z) * gx > 0 ? 1 : -1, k = m ? 0 : 1 + (G.ni = (G.ni ?? G.match.seed % 3) + 1) % 3, I = G.intro = { t: 0, d: m ? 1.7 : 1.45, p: V3(), l: V3() };
-  if (mn) { const x = Math.sign(b.x); I.p.set(b.x + x * 1.9, 2.5, b.z + 2.7); I.l.set(b.x - x * 4, 1.3, b.z - 5); } // touche : juste derrière celui qui lance
-  else if (k === 0) { I.p.set(b.x - gx * 3.2 - gz * sd * .45, .95, b.z - gz * 3.2 + gx * sd * .45); I.l.set(b.x + gx * 5, W < H ? .45 : .8, b.z + gz * 5); } // derrière le ballon arrêté, face au mur
-  else if (k === 1) { I.p.set(b.x - gx * 4.4 - gz * 1.1, 2.1, b.z - gz * 4.4 + gx * 1.1); I.l.set(b.x + gx * 6, W < H ? .3 : .8, b.z + gz * 6); } // par-dessus l'épaule du porteur
-  else if (k === 2) { const x = b.x > 0 ? 1 : -1; I.p.set(b.x + x * 6, 1.3, b.z + 2.6); I.l.set(b.x - x * 1.5, 1, b.z - 1.4); } // depuis la touche
-  else { I.p.set(b.x * .6, 15, b.z + 25); I.l.set(b.x, 0, b.z - 9); } // d'en haut, comme depuis la tribune
+  const b = s.b, m = s.mort(), mn = s.main(), sd = b.x > 0 ? 1 : -1, k = m ? 0 : 1 + (G.ni = (G.ni ?? G.match.seed % 3) + 1) % 3, I = G.intro = { t: 0, d: m ? 1.6 : 1.4, p: V3(), l: V3() };
+  const lg = Math.abs(b.x) > 8; if (k === 3 && !lg) { I.p.set(b.x * .6, 15, b.z + 25); I.l.set(b.x, 0, b.z - 9); } // d'en haut, comme depuis la tribune
+  else { // la vue de jeu, un peu plus près, plus bas et tournée : la caméra glisse autour du ballon jusqu'à sa place, sans grand zoom
+    const f = mn || m || lg ? .78 : .68, w = lg ? -sd * .16 : (k === 2 ? -1 : 1) * sd * (m ? .24 : .4), /* sur le côté, on ne regarde jamais vers la tribune */ q = (V, o) => { const x = o.x - b.x, z = o.z - b.z; V.set(b.x + (x * Math.cos(w) - z * Math.sin(w)) * f, o.y * f * (V === I.p ? .74 : 1), b.z + (x * Math.sin(w) + z * Math.cos(w)) * f); }; q(I.p, G.cam.p); q(I.l, G.cam.l);
+  }
   G.cp.copy(I.p); G.cl.copy(I.l);
 }
 let envV = -1;
@@ -228,7 +232,7 @@ function setZoom(z) { save.zm = clamp(z, ZMIN, ZMAX); if (Math.abs(save.zm - 1) 
 function pinchDown(e) { fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (G.scr !== 'hud' || !G.sim || G.paused || fingers.size !== 2 || G.sim.phase !== 'aim') return false; const d = G.draw; if (d && (d.far || 0) > 60) return false; if (d) dropDraw(); G.pz = { d: spread(), z: zoom() }; return true; }
 function pinchMove(e) { const f = fingers.get(e.pointerId); if (f) { f.x = e.clientX; f.y = e.clientY; } if (!G.pz) return false; if (fingers.size === 2) setZoom(G.pz.z * spread() / G.pz.d); return true; }
 function pinchUp(e) { fingers.delete(e.pointerId); if (!G.pz) return false; if (!fingers.size) { G.pz = null; keep(); } return true; }
-function nextView() { save.vue = ((save.vue | 0) + 1) % VUES.length; save.zm = 1; keep(); G.cam = null; if (G.draw) dropDraw(); snd.play('tap'); if (G.L && G.L.cam) return tutoCam('vue'); call(VUES[save.vue].n); if (!save.seen.zoom && G.mode !== 'tuto') { save.seen.zoom = 1; keep(); setTimeout(() => G.scr === 'hud' && call('Deux doigts pour zoomer'), 900); } }
+function nextView() { save.vue = ((save.vue | 0) + 1) % VUES.length; save.zm = 1; keep(); G.zr = 0; G.cam = null; if (G.draw) dropDraw(); snd.play('tap'); if (G.L && G.L.cam) return tutoCam('vue'); call(VUES[save.vue].n); if (!save.seen.zoom && G.mode !== 'tuto') { save.seen.zoom = 1; keep(); setTimeout(() => G.scr === 'hud' && call('Deux doigts pour zoomer'), 900); } }
 function down(e) {
   if (pinchDown(e) || G.pz) return;
   snd.start(); if (G.replay) return endReplay(); if (G.scr !== 'hud' || !G.sim || G.paused) return; const x = e.clientX, y = e.clientY, s = G.sim;
@@ -415,7 +419,7 @@ function tick(raw) {
   G.t += raw; const dt = Math.min(raw, .05);
   if (G.rew) stepRewind(dt); else if (G.replay) stepReplay(dt); else if (G.fly) stepFly(dt); else if (G.bg || !G.sim) stepHome(dt); else stepPlay(dt); applyCam(dt); world.update(dt, cam); if ((G.sv = (G.sv || 0) - dt) < 0) { G.sv = .3; const s = G.sim, j = G.scr === 'hud' && s && !G.replay, z = j ? s.b.z : 40; snd.vie(G.bg || G.scr === 'club' ? -1 : world.v, world.mt, j && s.phase !== 'goal' ? clamp((30 - z) / 22, 0, 1) : 0, j); } { const k = 2 * Math.tan(cam.fov * Math.PI / 360) / H * Math.max(1, Math.min(W, H) / 430); for (const r of TRS) { r.m.uniforms.t.value = G.t; r.kp = k; } }
 }
-function poser(s, dt, live) { for (let i = 0; i < s.P.length; i++) { const p = s.P[i], d = disp[i] || (disp[i] = { i, v: p.v }); d.x = p.x; d.y = p.y; d.z = p.z; d.yaw = p.yaw; d.ph = p.ph; d.anim = p.anim; d.at = p.at; d.ax = p.ax; d.ay = p.ay; d.hb = p.hb; d.kx = p.kx; d.kz = p.kz; d.kd = p.kd; d.vx = p.vx; d.vz = p.vz; d.team = p.team; d.wind = p.wind; d.lf = p.lf; d.v += (p.v * (p.role === 'k' ? 1 : live) - d.v) * Math.min(1, dt * 9); } }
+function poser(s, dt, live) { for (let i = 0; i < s.P.length; i++) { const p = s.P[i], d = disp[i] || (disp[i] = { i, v: p.v }); d.x = p.x; d.y = p.y; d.z = p.z; d.yaw = p.yaw; d.ph = p.ph; d.anim = p.anim; d.at = p.at; d.ax = p.ax; d.ay = p.ay; d.hb = p.hb; d.kx = p.kx; d.kz = p.kz; d.kd = p.kd; d.vx = p.vx; d.vz = p.vz; d.team = p.team; d.wind = p.wind; d.dm = p.dm; d.lf = p.lf; d.v += (p.v * (p.role === 'k' ? 1 : live) - d.v) * Math.min(1, dt * 9); } }
 // Entre deux occasions, le match continue : les deux équipes jouent au milieu (Sim.vie). Avant le coup d'envoi, on part d'une composition toute prête.
 function vie(v) { let s = G.sim; G.vie = null; if (G.match && G.match.so) return; if (!s || !s.L.tac) { const L = T.decor(v); s = new Sim(L); habille(s, L); } disp.length = 0; G.vie = s; }
 // Survol du stade entre deux occasions
@@ -508,9 +512,9 @@ function camera(s, dt) {
     const u = tir ? clamp((s.ft + .07) / (P.dur + .07), 0, 1) : clamp(1 - (hyp(b.x - P.ex, b.z - P.ez) - s.path.len * .10 * clamp(s.ft / .35, 0, 1)) / (P.len || 1), 0, 1), e = u * u * (3 - 2 * u);
     // passe : en route, le ballon ET celui qui l'attend restent à l'image, pendant que l'angle tourne vers la vue d'arrivée
     if (!tir && s.L.tac && P.len > 5) {
-      if (calc || !G.cm) { const r = s.recv >= 0 ? s.P[s.recv] : null, a0 = Math.atan2(G.c0.l.x - G.c0.p.x, G.c0.l.z - G.c0.p.z), a1 = Math.atan2(G.c1.l.x - G.c1.p.x, G.c1.l.z - G.c1.p.z), v = clamp((u - .3) / .7, 0, 1), a = a0 + Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0)) * v * v * (3 - 2 * v), rs = hyp(P.ex - b.x, P.ez - b.z), av = rs > 28 ? 28 / rs : 1, fx = b.x + (P.ex - b.x) * av, fz = b.z + (P.ez - b.z) * av, q = [[b.x, 0, b.z], [b.x, Math.min(b.y, 6) + .4, b.z], [fx - 1.5, 0, fz], [fx + 1.5, 2, fz]]; if (r && hyp(r.x - b.x, r.z - b.z) < 32) q.push([r.x - .8, 0, r.z], [r.x + .8, 2.1, r.z]); G.cq = frame(q, Math.sin(a), Math.cos(a), vue(), 17, 44); if (!G.cm) G.cm = { p: G.cq.p.clone(), l: G.cq.l.clone() }; }
+      if (calc || !G.cm) { const r = s.recv >= 0 ? s.P[s.recv] : null, a0 = Math.atan2(G.c0.l.x - G.c0.p.x, G.c0.l.z - G.c0.p.z), a1 = Math.atan2(G.c1.l.x - G.c1.p.x, G.c1.l.z - G.c1.p.z), v = clamp((u - .3) / .7, 0, 1), a = a0 + Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0)) * v * v * (3 - 2 * v), rs = hyp(P.ex - b.x, P.ez - b.z), av = rs > 28 ? 28 / rs : 1, fx = b.x + (P.ex - b.x) * av, fz = b.z + (P.ez - b.z) * av, q = [[b.x, 0, b.z], [b.x, Math.min(u < .6 ? Math.max(b.y, G.ap) : b.y, 8.5) + .5, b.z], [fx - 1.5, 0, fz], [fx + 1.5, 2, fz]]; if (r && hyp(r.x - b.x, r.z - b.z) < 32) q.push([r.x - .8, 0, r.z], [r.x + .8, 2.1, r.z]); G.cq = stable(frame(q, Math.sin(a), Math.cos(a), vue(), 17, 44), b.x, b.z); if (!G.cm) G.cm = { p: G.cq.p.clone(), l: G.cq.l.clone() }; }
       { const k = 1 - Math.exp(-dt * 7); G.cm.p.lerp(G.cq.p, k); G.cm.l.lerp(G.cq.l, k); }
-      const m = clamp(u / .4, 0, 1), n = clamp((u - .7) / .3, 0, 1), em = m * m * (3 - 2 * m), en = n * n * (3 - 2 * n);
+      const m = clamp(u / (vue() === 1 ? .3 : .4), 0, 1), n = clamp((u - .7) / .3, 0, 1), em = m * m * (3 - 2 * m), en = n * n * (3 - 2 * n);
       A.lerpVectors(G.c0.p, G.cm.p, em).lerp(G.c1.p, en); B.lerpVectors(G.c0.l, G.cm.l, em).lerp(G.c1.l, en); return suivre(A, B, 5.2, dt, b);
     }
     A.lerpVectors(G.c0.p, G.c1.p, e); B.lerpVectors(G.c0.l, G.c1.l, e); return suivre(A, B, 5.2, dt, b);
@@ -525,17 +529,18 @@ function camera(s, dt) {
     if (calc || !G.cf) G.cf = looseCam(s); return suivre(G.cf.p, G.cf.l, 3.8, dt, b);
   }
   G.cf = null; if (ph !== 'fail') return; const k = s.P[s.k];
-  if (s.L.tac && (s.held || s.why === 'gardien') && !s.gone) { A.set(k.x * .5 + (k.x > 0 ? -2.5 : 2.5), 2.5, k.z + 9.5); B.set(k.x, 1.1, k.z); return suivre(A, B, 1.9, dt, b); }
+  if (s.L.tac && (s.held || s.why === 'gardien') && !s.gone) { A.set(k.x * .5 + (k.x > 0 ? -3.5 : 3.5), 4.2, k.z + (W < H ? 16 : 13.5)); B.set(k.x * .8, 1.2, k.z); return suivre(A, B, 1.9, dt, b); }
   if (G.os) { OU.x = clamp(b.x, -31, 31); OU.y = b.y; OU.z = Math.max(-1.5, b.z); A.set(lerp(G.cp.x, OU.x * .7, .3), G.cp.y, Math.max(G.cp.z, OU.z + 12)); B.set(OU.x * .92, 1, OU.z + 1); return suivre(A, B, 1.8, dt, OU); } // corner ou touche pour nous : on suit le ballon qui sort
   if (manqueS(s)) { if (s.pt > (s.why === 'acote' ? .6 : .35)) return deFace(s, dt); A.copy(G.cp); B.set(lerp(G.cl.x, clamp(b.x, -5, 5), .5), 1.4, Math.min(G.cl.z, 1)); return moveCam(A, B, 1.6, dt); } // à côté : le ballon file, puis on voit le tireur se prendre la tête, jamais un coin vide
   if (s.why === 'acote' || s.why === 'sortie' || s.held) { A.copy(G.cp); B.set(lerp(G.cl.x, clamp(b.x, -9, 9), .6), 1.4, Math.min(G.cl.z, 1)); return moveCam(A, B, 1.6, dt); }
   A.set(lerp(G.cp.x, b.x, .3), G.cp.y, Math.max(G.cp.z, b.z + 11)); B.set(b.x, 1, b.z - 2); suivre(A, B, 2, dt, b); // ballon perdu : on recule avec celui qui repart
 }
 // Point de départ et d'arrivée du voyage
-function depart(P) { const s = G.sim, k = s.P[s.k]; G.cm = null; G.c0 = { p: G.cp.clone(), l: G.cl.clone() }; G.c1 = P.shot ? cageCam(P.ex, P.ey, k.x, P.Z[0], P.X[0]) : aimCam(P.ex, P.ez, s.recv); }
+function depart(P) { const s = G.sim, k = s.P[s.k]; G.cm = null; G.ap = 0; for (const y of P.Y) if (y > G.ap) G.ap = y; // le haut de la cloche doit tenir dans l'image
+  G.c0 = { p: G.cp.clone(), l: G.cl.clone() }; G.c1 = P.shot ? cageCam(P.ex, P.ey, k.x, P.Z[0], P.X[0]) : aimCam(P.ex, P.ez, s.recv); }
 // La cage vue de derrière la frappe : toujours entière, avec le gardien
-function cageCam(x, y, kx, z, bx) { return frame([[-GW - .2, 0, 0], [GW + .2, 0, 0], [clamp(x, -6, 6), Math.max(GH, y + .3), 0], [kx, 0, 1.6], [kx, 2, 1.6], [clamp(x, -6, 6) * .7 + kx * .3, 0, 4.5]], -(bx || 0) * .5, -Math.max(6, z), vue()); }
-function looseCam(s) { const b = s.b, v = s.bv, x = b.x + v.x * .35, z = Math.max(1, b.z + v.z * .35), k = s.P[s.k], q = [[x - 1, 0, z + 1], [x + 1, 1.8, z - 1], [b.x, Math.max(.2, b.y), b.z], [k.x, 0, k.z], [k.x, 2, k.z]]; for (const t of [0, 1]) { let m = null, d = 9; for (const p of s.P) if (p.team === t && p.role === 'f') { const e = hyp(p.x - x, p.z - z); if (e < d) { d = e; m = p; } } if (m) q.push([lerp(m.x, x, .3), 0, lerp(m.z, z, .3)]); } return frame(q, -x * .4, -Math.max(8, z), vue()); }
+function cageCam(x, y, kx, z, bx) { return frame([[-GW - .2, 0, 0], [GW + .2, 0, 0], [clamp(x, -6, 6), Math.max(GH, y + .3), 0], [kx, 0, 1.6], [kx, 2, 1.6], [clamp(x, -6, 6) * .7 + kx * .3, 0, 4.5]], -(bx || 0) * .5, -Math.max(6, z), vue(), (G.zr || 0) * .72); }
+function looseCam(s) { const b = s.b, v = s.bv, x = b.x + v.x * .35, z = Math.max(1, b.z + v.z * .35), k = s.P[s.k], q = [[x - 1, 0, z + 1], [x + 1, 1.8, z - 1], [b.x, Math.max(.2, b.y), b.z], [k.x, 0, k.z], [k.x, 2, k.z]]; for (const t of [0, 1]) { let m = null, d = 9; for (const p of s.P) if (p.team === t && p.role === 'f') { const e = hyp(p.x - x, p.z - z); if (e < d) { d = e; m = p; } } if (m) q.push([lerp(m.x, x, .3), 0, lerp(m.z, z, .3)]); } return frame(q, -x * .4, -Math.max(8, z), vue(), (G.zr || 0) * .86, 44); } // ballon repoussé : on ne fonce pas dessus
 const mains = v => { $('hand').style.display = $('hand2').style.display = v ? 'block' : 'none'; };
 // Démonstration du geste : un doigt trace la solution tant que le joueur n'a rien fait.
 // Leçons fabriquées par le moteur : on cherche une fois un geste qui réussit vraiment, et c'est lui qu'on montre.
