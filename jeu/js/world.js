@@ -156,11 +156,15 @@ class World {
     { const [c, g] = canvas(128, 128); g.lineJoin = g.lineCap = 'round'; for (const [s, w] of [['rgba(5,14,10,.42)', 30], ['#fff', 15]]) { g.strokeStyle = s; g.lineWidth = w; for (const o of [0, 34]) { g.beginPath(); g.moveTo(32, 24 + o); g.lineTo(64, 54 + o); g.lineTo(96, 24 + o); g.stroke(); } } this.chev = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false, depthTest: false })); this.chev.renderOrder = 7; this.chev.visible = false; this.scene.add(this.chev); }
     const pg = new THREE.PlaneGeometry(2, 2); pg.rotateX(-Math.PI / 2);
     const im = (t, col, op) => { const m = new THREE.InstancedMesh(pg, new THREE.MeshBasicMaterial({ map: t, color: col, transparent: true, opacity: op, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 }), 24); m.renderOrder = 1; m.frustumCulled = false; m.count = 0; this.scene.add(m); return m; };
+    { const [c, g] = canvas(128, 128); g.lineCap = 'round'; for (const [s, w] of [['#1a0d0a', 40], ['#ff3b26', 26], ['#fff', 9]]) { g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.moveTo(32, 32); g.lineTo(96, 96); g.moveTo(96, 32); g.lineTo(32, 96); g.stroke(); } this.croixM = this.pancarte(tex(c), 8); }
+    { const [c, g] = canvas(128, 128); g.lineJoin = 'round'; for (const [s, w] of [['#10252a', 26], ['#fff6e3', 12]]) { g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.moveTo(26, 34); g.lineTo(102, 34); g.lineTo(64, 96); g.closePath(); g.stroke(); } g.fillStyle = '#fff6e3'; g.fill(); this.fleche = this.pancarte(tex(c), 7); }
     this.mMate = im(ring(1), '#ffffff', .82); this.mDef = im(ring(0), '#ff4a2e', .55); this.mGhost = im(ring(1), '#ffffff', .95); this.mOff = im(ring(1), '#ffe04a', .85); this.mx = new THREE.Matrix4();
   }
   // Sens de la prise de balle : un chevron au sol, à la sortie du contrôle.
   sens(x, z, y, r, col) { const f = this.chev; f.visible = true; f.material.color.set(col); f.scale.setScalar(r); f.position.set(x, .05, z); f.rotation.set(-Math.PI / 2, 0, y); }
   // Où le ballon arrive : à plat sur la pelouse (passe), ou debout dans la cage (tir). r : taille ; col : couleur
+  pancarte(map, o) { const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.MeshBasicMaterial({ map, transparent: true, depthWrite: false, depthTest: false, toneMapped: false, fog: false })); m.renderOrder = o; m.visible = false; this.scene.add(m); return m; } // petite image toujours face à l'objectif
+  montre(m, x, y, z, r, cam) { m.visible = true; m.position.set(x, y, z); m.scale.setScalar(r); m.quaternion.copy(cam.quaternion); }
   viseur(x, y, z, r, col, cam) { const c = this.cible; c.visible = true; c.material.color.set(col); c.scale.setScalar(r); c.position.set(x, y, z); if (y > .1 || z < .1) c.quaternion.copy(cam.quaternion); else c.rotation.set(-Math.PI / 2, 0, 0); }
   putMarks(m, list) { m.count = Math.min(24, list.length); for (let i = 0; i < m.count; i++) { const p = list[i]; this.mx.makeScale(p.r, 1, p.r).setPosition(p.x, .035, p.z); m.setMatrixAt(i, this.mx); } m.instanceMatrix.needsUpdate = true; }
 

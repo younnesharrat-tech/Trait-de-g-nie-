@@ -128,7 +128,7 @@ function endless(n, seed) { const k = Object.keys(SIT).length, D = tirer(rng(see
 // h : difficulté de 0 à 1. o : { v stade, n rang, kind situation, kinds (tirage libre), pen (penaltys permis), pk qualités du joueur, hero }
 function action(h, seed, o) {
   const r = rng(seed), r2 = rng(seed + 77003), R = (a, b) => a + (b - a) * r(), n = o.n ?? 9, pk = o.pk, vk = pk ? pk.vis : 1, un = L => L[Math.floor(r() * L.length)];
-  const base = v => ({ v: o.v || 0, react: .23 - h * .09, dsp: 7.6 + h * 1.4, run: 5.8 + h, tight: 1.2, cover: 1, off: 1, k: { read: .36 + h * .09, dive: 4.15 + h * 1.25, reach: 2.16 + h * .56, trick: .8 - h * .4, fast: 2 + h * .5, wait: .20 - h * .07, hand: .95 + h * .1, slip: .6 - h * .25, fix: .3 + h * .3 }, pk, endless: true });
+  const base = v => ({ v: o.v || 0, h, react: .27 - h * .13, dsp: 7.4 + h * 1.6, run: 5.8 + h, tight: 1.2, cover: 1, off: 1, k: { read: .37 + h * .08, dive: 3.9 + h * 1.5, reach: 2.02 + h * .70, trick: .85 - h * .45, fast: 1.9 + h * .6, wait: .21 - h * .08, hand: .92 + h * .13, slip: .72 - h * .37, fix: .25 + h * .35 }, pk, endless: true });
   const u = r(); let kind = o.kind || (o.kinds ? (u < .04 && o.pen ? 'pen' : tirer(r, 1)[0]) : tirer(r, 1).map(q => ['place', 'loin', 'aile', 'bas', 'dosdef'].includes(q) ? q : 'place')[0]);
   if (kind === 'pen') { // le gardien n'attend pas toujours au même endroit : au centre, décalé, avancé ou collé à sa ligne
     const w = r(), sd = r() < .5 ? -1 : 1, kp = w < .4 ? [0, .5] : w < .62 ? [sd * R(.5, .95), .5] : w < .82 ? [R(-.3, .3), R(1.4, 2.3)] : [R(-.5, .5), .15], so = o.so ? 1 : 0;
@@ -137,7 +137,7 @@ function action(h, seed, o) {
   // Chaque équipe part dans son système (voir « Systèmes de jeu » dans sim.js) : 4-3-3 pour nous, 4-4-2 en face.
   const BK = [-1.5, -.5, .5, 1.5], K0 = kind; let bx, bz, on;
   for (let t = 0; t < 14; t++) {
-    if (t > 10 && K0 !== 'cf') kind = 'place'; const is = (...q) => q.includes(kind), ease = t > 9 ? .5 : 1, sd = (r() < .5 ? -1 : 1) * (o.at ? 0 : 1) || (o.at[0] < 0 ? -1 : 1), cote = sd < 0 ? 'gauche' : 'droit', E = { slow: (n < 2 ? .2 : .32 + h * .16) * vk, carry: 2, hot: .4 + h * .35, hl: 0 }; let nb = 4, nm = clamp(Math.round((.3 + h * 2.6 + R(-.4, .6)) * ease), 0, 4), nf = 0, jx = 1, txt, x0, z0;
+    if (t > 10 && K0 !== 'cf') kind = 'place'; const is = (...q) => q.includes(kind), ease = t > 9 ? .5 : 1, sd = (r() < .5 ? -1 : 1) * (o.at ? 0 : 1) || (o.at[0] < 0 ? -1 : 1), cote = sd < 0 ? 'gauche' : 'droit', E = { slow: (n < 2 ? .2 : .25 + h * .21) * vk, carry: 2, hot: .4 + h * .35, hl: 0 }; let nb = 4, nm = clamp(Math.round((.3 + h * 2.6 + R(-.4, .6)) * ease), 0, 4), nf = 0, jx = 1, txt, x0, z0;
     // 1. Où est le ballon, et comment est leur équipe
     if (is('place')) { bx = R(-9, 9); bz = R(18.5, 22 + h * 5); txt = nm > 1 ? 'Attaque placée, leur bloc est en place.' : 'Attaque placée, leur milieu est en retard.'; }
     if (is('bas')) { bx = R(-10, 10); bz = R(19, 24); E.hl = -2.6; nm = Math.min(4, nm + 2); txt = un(['Ils sont tous derrière. Il faut trouver le trou.', 'Bloc très bas, dix joueurs dans leur camp.']); }
@@ -254,5 +254,7 @@ const WHY = {
   perdu: ['Ballon perdu', 'La défense a récupéré le ballon.']
 };
 
-Object.assign(T, { SIT, NOM, tirer, VENUES, GOALS, TUTO, LEVELS, endless, action, decor, RANKS, WHY });
+// Une consigne courte par situation : ce qu'il y a à faire, en quelques mots
+const AIDE = { place: 'Trouve un coéquipier libre', dosdef: 'Lance un attaquant dans leur dos', bas: 'Fais circuler, puis frappe', loin: 'Remonte le terrain passe après passe', relance: 'Joue court, du côté libre', aile: 'Déborde, puis centre', contre: 'Vite, vers l’avant !', cf: 'Contourne le mur', cfx: 'Mets-la dans la surface', corner: 'Cherche un coéquipier dans la surface', centre: 'Reprends le ballon en l’air !', duel: 'Avance, puis choisis ton côté', dos: 'Remets en retrait, ou retourne-toi', vol: 'Attaque vite, ils sont mal placés', second: 'Frappe sans attendre !', tir: 'Tente ta chance', pen: 'Vise près d’un poteau', touche: 'Lance à la main vers un joueur libre', deuxun: 'Attire le défenseur, puis donne', retrait: 'Donne en retrait, vers l’arrière', piege: 'Attends que son cercle soit blanc', avance: 'Le gardien est sorti : par-dessus !', long: 'Contrôle, puis joue simple', melee: 'Trouve le trou, ou décale', renverse: 'Change de côté : il est seul là-bas', vite: 'Joue tout de suite !', dedouble: 'Donne à ton latéral lancé' };
+Object.assign(T, { AIDE, SIT, NOM, tirer, VENUES, GOALS, TUTO, LEVELS, endless, action, decor, RANKS, WHY });
 })(typeof window !== 'undefined' ? window : globalThis);

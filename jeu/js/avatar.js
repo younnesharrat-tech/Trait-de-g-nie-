@@ -454,7 +454,7 @@ class Squad {
     for (let i = 0; i < this.n; i++) {
       const f = F[i], h = this.h[i];
       if (cam) { // hors champ, ou collé devant la caméra : ni calcul ni dessin
-        const dx = f.x - cam.position.x, dz = f.z - cam.position.z, fl = Math.hypot(this.cd.x, this.cd.z) || 1, w = (dx * this.cd.x + dz * this.cd.z) / fl, l = Math.abs(dx * this.cd.z - dz * this.cd.x) / fl, w3 = w * fl + (f.y + 1 - cam.position.y) * this.cd.y, tv = Math.tan(cam.fov * Math.PI / 360), off = w < (h.bg ? cam.position.y > 8 ? 1 : 9 : -2) || w3 > 3 && (l > w3 * tv * cam.aspect * 1.06 + 1.1 || Math.abs((f.y + 1 - cam.position.y) * fl - w * this.cd.y) > w3 * tv * 1.06 + 1.3) || this.clair > 0 && f.team === 1 && w > 0 && w < this.clair && l < 2.6 || this.pres > 0 && !h.gk && dx * dx + dz * dz < this.pres * this.pres;
+        const dx = f.x - cam.position.x, dz = f.z - cam.position.z, fl = Math.hypot(this.cd.x, this.cd.z) || 1, w = (dx * this.cd.x + dz * this.cd.z) / fl, l = Math.abs(dx * this.cd.z - dz * this.cd.x) / fl, w3 = w * fl + (f.y + 1 - cam.position.y) * this.cd.y, tv = Math.tan(cam.fov * Math.PI / 360), off = w < (h.bg ? h.off ? 3 : 1 : -2) || w3 > 3 && (l > w3 * tv * cam.aspect * 1.06 + 1.1 || Math.abs((f.y + 1 - cam.position.y) * fl - w * this.cd.y) > w3 * tv * 1.06 + 1.3) || this.clair > 0 && f.team === 1 && w > 0 && w < this.clair && l < 2.6 || this.pres > 0 && !h.gk && dx * dx + dz * dz < this.pres * this.pres;
         if (off !== h.off) { h.off = off; h.show(!off); h.pose = null; h.cle = ''; } if (off) { h.px = undefined; continue; }
       }
       // sens et distance vraiment parcourus depuis l'image précédente : ce sont eux qui font tourner les jambes

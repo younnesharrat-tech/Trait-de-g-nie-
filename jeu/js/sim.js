@@ -1040,8 +1040,8 @@ class Sim {
   fete(c) {
     const s = c.x > .5 ? 1 : c.x < -.5 ? -1 : this.b.x > 0 ? -1 : 1, av = this.cel === 'plane' ? 8 : this.cel === 'knees' ? 7 : 4.6, F = this.fe = { x: clamp(c.x + s * av, -21, 21), z: clamp(c.z + av * .55, 9, 40), k: 0 }, A = [], ac = Math.atan2(F.x - this.P[this.k].x * .4, Math.max(4, F.z)), a0 = Math.atan2(c.x - F.x, c.z - F.z);
     if (Math.abs(F.x - c.x) < 2.5) F.x = c.x - s * av; F.cam = ac; const M = this.P.filter(p => p.team === 0 && p !== c && !p.g && (this.L.tac || !p.bg)).sort((a, b) => hyp(a.x - F.x, a.z - F.z) - hyp(b.x - F.x, b.z - F.z));
-    M.forEach((p, i) => { const pr = i < 4; let a = Math.atan2(p.x - F.x, p.z - F.z), ok = false; for (let k = 0; k < 24 && !ok; k++) { const t = a + (k & 1 ? 1 : -1) * Math.ceil(k / 2) * .27; ok = Math.abs(wrap(t - ac)) > (pr ? .75 : .95) && Math.abs(wrap(t - a0)) > (i < 2 ? .35 : .5) && A.every(q => Math.abs(wrap(t - q[0])) > (q[1] === pr ? pr ? 1.05 : .5 : 0)); if (ok) a = t; }
-      p.fg = i < 9 && hyp(p.x - F.x, p.z - F.z) < 34 ? i : 99; A.push([a, pr]); p.fa = a; p.fr = i < 2 ? .84 : pr ? 1.35 : 3.1 + (i % 3) * .5; p.fd = .3 + (i * 5 % 4) * .09; p.fo = 0; });
+    M.forEach((p, i) => { const pr = i < 4; let a = Math.atan2(p.x - F.x, p.z - F.z), ok = false; for (let n = 0; n < 96 && !ok; n++) { const k = n % 24, e = 1 - (n / 24 | 0) * .27; /* plus de place ? on se serre, mais jamais devant l'objectif */ const t = a + (k & 1 ? 1 : -1) * Math.ceil(k / 2) * .27; ok = Math.abs(wrap(t - ac)) > (pr ? .8 : .95) && Math.abs(wrap(t - a0)) > (i < 2 ? .35 : .5) * e && A.every(q => Math.abs(wrap(t - q[0])) > (q[1] === pr ? pr ? 1.05 : .5 : 0) * e); if (ok) a = t; }
+      const d0 = hyp(p.x - F.x, p.z - F.z); p.fg = i < 9 && d0 < 34 && !(i > 3 && d0 > 5 && Math.abs(wrap(Math.atan2(p.x - F.x, p.z - F.z) - ac)) < .8) ? i : 99; /* ceux qui passeraient devant l'objectif fêtent de loin */ A.push([a, pr]); p.fa = a; p.fr = i < 2 ? .84 : pr ? 1.35 : 3.1 + (i % 3) * .5; p.fd = .3 + (i * 5 % 4) * .09; p.fo = 0; });
   }
   buteur(p, F, dt) {
     const d = hyp(F.x - p.x, F.z - p.z), cel = this.cel;
@@ -1053,14 +1053,15 @@ class Sim {
   joie(p, c, F, dt) {
     if (this.pt < p.fd || p.anim === 'kick' && p.at < .4) return this.freine(p, dt); const saut = a => { if (p.anim !== a || a === 'clap' && p.at > .9) this.play(p, a); };
     if (p.fg > 8 || p.g || p.fg === undefined) { this.freine(p, dt); this.face(p, Math.atan2(c.x - p.x, c.z - p.z), dt, 4); return saut(['poing', 'cheer', 'clap', 'cheer'][p.g ? 0 : p.i % 4]); } // trop loin : il fête sur place
-    const x = F.x + Math.sin(p.fa) * p.fr, z = F.z + Math.cos(p.fa) * p.fr; if (!p.fo) { if (p.anim !== 'move') this.play(p, 'move'); p.fo = this.court(p, x, z, p.fg < 4 ? 7 : 5.8, dt) || hyp(x - p.x, z - p.z) < .45 && p.v < 1.3 ? 1 : 0; return; }
+    const o = c.cd ? c : F, x = o.x + Math.sin(p.fa) * p.fr, z = o.z + Math.cos(p.fa) * p.fr; if (!p.fo) { if (p.anim !== 'move') this.play(p, 'move'); p.fo = this.court(p, x, z, p.fg < 4 ? 7 : 5.8, dt) || hyp(x - p.x, z - p.z) < .45 && p.v < 1.3 ? 1 : 0; return; }
     this.freine(p, dt); this.face(p, Math.atan2(c.x - p.x, c.z - p.z), dt, 7, 6); const pr = hyp(p.x - c.x, p.z - c.z); saut(p.fg < 2 && c.cd && pr < 1.25 && this.cel !== 'knees' && this.cel !== 'spin' ? 'acc' : p.fg < 4 ? ['poing', 'cheer', 'clap', 'poing'][p.fg] : p.i & 1 ? 'poing' : 'cheer');
   }
 
   // Corps du gardien pendant et après l'envol : les mains arrivent sur le ballon à l'instant k.T.
   keeperBody(k, dt) {
+    if (k.kt > 0 && k.bx !== undefined && Math.abs(k.x - k.bx) > .01) k.x0 += k.x - k.bx; // il a bougé entre-temps : il finit son geste d'où il est, sans se recaler d'un coup
     k.kt += dt; const u = Math.min(1, k.kt / k.T), e = u * (1.4 - .4 * u), m = Math.abs(k.d), dv = k.anim === 'dive';
-    k.x = k.x0 + (dv ? Math.sign(k.d) * Math.max(.3 * m, m - 1.15) : k.d * .85) * e;
+    k.x = k.x0 + (dv ? Math.sign(k.d) * Math.max(.3 * m, m - 1.15) : k.d * .85) * e; k.bx = k.x;
     const h = dv && k.guess.y > .95 ? Math.max(-.3, (k.guess.y - 1.25) * .85) : 0, t = k.kt - k.T; k.y = t < 0 ? h * Math.sin(u * Math.PI / 2) : Math.max(0, h - 7 * t * t);
     if (t >= 0) k.ar = 1;
   }
@@ -1180,5 +1181,23 @@ function solve(sim, opt) {
   return R;
 }
 
-root.TG = Object.assign(root.TG || {}, { TK, wrap, hauteur: v => { LH = v || 0; }, geste, viser, lineOf, placeDef, placeAtt, nomGeste, options, runOut, Sim, stride, makePath, pathAt, solve, rng, clamp, lerp, hyp, resample, smooth, plen, GW, GH, BR, FX, LZ, N });
+// Prévision d'un trait pendant qu'on le dessine : la partie est jouée en avance sur une copie, quelques pas par image.
+// r : 'ok' (i = receveur), 'coupe' (x, z = où, i = par qui), 'hj', 'vide' (personne au bout). Pour un tir, on ne dit jamais si le gardien l'arrête.
+class Prevu {
+  constructor(s, path) { const k = this.k = s.clone(); k.rec = 0; k.keeperLive = () => {}; this.c = s.c; this.tir = !!path.shot; this.cond = !this.tir && !!s.conduit(path); this.n = 0; this.r = null; this.i = -1; this.x = this.z = 0; k.strike(path); }
+  fin(r, i) { this.r = r; this.i = i ?? -1; this.x = this.k.b.x; this.z = this.k.b.z; return true; }
+  // Une passe est bonne si elle rapproche du but et si le receveur a de la place quand il l'a dans les pieds
+  note(s) { const k = this.k, w = Prevu.W; let m = 7; for (const e of k.P) if (e.team && e.role === 'f') m = Math.min(m, hyp(e.x - this.x, e.z - this.z)); return (hyp(s.b.x, s.b.z) - hyp(this.x, this.z)) * w[0] + m * w[1] + (hyp(this.x, this.z) < 18 ? w[2] : 0); }
+  pas(n) {
+    const k = this.k; if (this.r) return true;
+    while (n-- > 0) {
+      if (this.n++ > 420) return this.fin('vide'); k.step(1 / 60); let bl = null; for (const e of k.events) if (e.e === 'block') bl = e; k.events.length = 0;
+      if (bl) return this.fin('coupe', bl.i); if (k.phase === 'fail') return k.why === 'horsjeu' ? this.fin('hj') : k.win >= 0 ? this.fin('coupe', k.win) : this.fin(this.tir ? 'ok' : k.why === 'faute' ? 'coupe' : 'vide');
+      if (this.tir) { if (k.phase !== 'fly' && k.phase !== 'aim' || k.phase === 'fly' && k.b.z < 2.6) return this.fin('ok'); }
+      else if (k.phase === 'loose') return this.fin('vide'); else if (k.phase === 'aim' && !k.prep && !k.porte) return this.fin(this.cond || k.c !== this.c ? 'ok' : 'vide', k.c);
+    } return false;
+  }
+}
+Prevu.W = [.8, 1.4, 5];
+root.TG = Object.assign(root.TG || {}, { Prevu, TK, wrap, hauteur: v => { LH = v || 0; }, geste, viser, lineOf, placeDef, placeAtt, nomGeste, options, runOut, Sim, stride, makePath, pathAt, solve, rng, clamp, lerp, hyp, resample, smooth, plen, GW, GH, BR, FX, LZ, N });
 })(typeof window !== 'undefined' ? window : globalThis);
