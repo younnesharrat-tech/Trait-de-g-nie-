@@ -1,0 +1,15 @@
+// Conduire le ballon est-il trop fort ? Trois façons de jouer la même action : tirer d'où on est, foncer balle au pied puis tirer, contourner puis tirer.
+// node conduite.js [actions] [forces]
+require('../jeu/js/sim.js'); require('../jeu/js/levels.js'); const T = globalThis.TG, n = +process.argv[2] || 60, HS = (process.argv[3] || '.1,.5,.9').split(',').map(Number), pk = { tir: .96, eff: .8, effv: 3, vis: 1.15, vit: .97, enc: .94 };
+for (const h of HS) for (const mode of ['tirer', 'foncer', 'contourner']) {
+  const r = T.rng(5), gs = () => (r() + r() + r() + r() - 2) * 1.73, O = {}; let c = 0, dz = 0;
+  for (let i = 0; i < n; i++) { const L = T.action(h, 900 + i * 31, { v: 0, kinds: 1, hero: 1, pk }), s = new T.Sim(L); if (s.phase !== 'aim' && T.runOut(s) !== 'aim' || s.mort()) continue; if (s.b.z > 34) continue; c++;
+    const viv = t => { for (let k = 0; k < t * 60 && s.phase === 'aim'; k++) s.step(1 / 60); }; viv(.35); const z0 = s.b.z;
+    if (mode !== 'tirer') for (let k = 0; k < 5 && s.phase === 'aim' && s.b.z > 11; k++) { // un trait de 7 m vers le but, en évitant (ou non) le défenseur le plus proche
+      const b = s.b, g = Math.atan2(-b.x * .7, -b.z); let best = 0, bm = -9; if (mode === 'contourner') for (const a of [0, .35, -.35, .7, -.7, 1.05, -1.05]) { let m = 4; for (const p of s.P) if (p.team === 1 && p.role === 'f') for (let j = 1; j < 8; j++) m = Math.min(m, Math.hypot(b.x + Math.sin(g + a) * j - p.x, b.z + Math.cos(g + a) * j - p.z)); m -= Math.abs(a) * .8; if (m > bm) { bm = m; best = a; } }
+      const pts = []; for (let j = 1; j < 8; j++) pts.push({ x: b.x + Math.sin(g + best) * j, z: Math.max(3, b.z + Math.cos(g + best) * j) }); const P = T.geste(s, { pts, pw: .4 }); if (!P || !s.conduit(P)) break; s.strike(P); let q = 0; while (s.porte && s.phase === 'aim' && q++ < 300) s.step(1 / 60); viv(.18); }
+    if (s.phase === 'aim') { dz += z0 - s.b.z; const D = Math.hypot(s.b.x, s.b.z), k = s.P[s.k], tx = (k.x > 0 ? -1 : 1) * 3, er = .045 * D, g = T.viser({ x: tx + gs() * er, y: Math.max(.15, (r() < .6 ? .6 : 1.9) + gs() * er * .6) }); let bp = null, bm = -9; for (const cv of [0, .08, -.08, .14, -.14]) { const pts = []; for (let j = 1; j < 10; j++) { const u = j / 10, w = cv * 4 * u * (1 - u); pts.push({ x: s.b.x + (tx - s.b.x) * u + s.b.z * w, z: s.b.z * (1 - u) + (tx - s.b.x) * w }); } let m = 2; for (const p of s.P) if (p.team === 1 && p.role === 'f') for (const q of pts) m = Math.min(m, Math.hypot(q.x - p.x, q.z - p.z)); m -= Math.abs(cv); if (m > bm) { bm = m; bp = pts; } }
+      const P = T.geste(s, { pts: bp, goal: g, pw: r() * .8 }); if (P) { s.strike(P); let q = 0; while (s.phase === 'aim' && s.prep && q++ < 200) s.step(1 / 60); T.runOut(s); } }
+    const w = s.phase === 'goal' ? 'BUT' : s.why || s.phase; O[w] = (O[w] || 0) + 1; }
+  console.log('force', h, mode.padEnd(11), Object.entries(O).sort((a, b) => b[1] - a[1]).map(([k, v]) => k + ' ' + (100 * v / c | 0) + ' %').join(' '), '| gagné', (dz / c).toFixed(1), 'm (' + c + ')');
+}
