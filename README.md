@@ -36,7 +36,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 ## Reste à faire
 
 1. **Fluidité** : environ 50 images par seconde sur la vidéo d'une vraie partie (36 sur un corner) ; pas encore mesurée sur un téléphone plus modeste. Les Réglages du jeu affichent les images par seconde.
-2. **Prise en main** : corrigée d'après cette vidéo (voir « Au doigt ») ; à revoir sur une nouvelle partie filmée.
+2. **Prise en main** : corrigée d'après cette vidéo (voir « Au doigt ») ; à revoir sur une nouvelle partie filmée, avec la nouvelle vue de frappe.
 
 ## Fait
 
@@ -56,7 +56,8 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Caméra** : vues télé, épaule et tactique, zoom à deux doigts ; elle voyage avec le ballon sur les passes et les tirs, sans à-coup ni zoom brusque.
 - **Ralenti** : les beaux buts sont revus sous un ou deux angles (derrière le filet, au ras du sol, de côté, depuis le poteau) ; un toucher le passe, un réglage le coupe.
 - **Entre les occasions** : les deux équipes jouent au milieu du terrain, au lieu d'un stade vide.
-- **Prise en main** : tutoriel en 20 leçons (gestes, conduite, choix du contrôle, une touche, zoom, vues, coup franc, centre, talonnade, passe au gardien, touche, penalty, annuler un trait, vraie action), menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
+- **Vue de frappe** : près du but, la caméra se place toute seule derrière le porteur et la cage s'allume quand la frappe est ouverte. Une suggestion : on peut toujours passer, revenir à la vue d'ensemble avec le bouton caméra, ou la couper dans les réglages.
+- **Prise en main** : tutoriel court en six étapes qui s'enchaînent (avancer, passer, tirer, par-dessus, contourner, vraie action), puis 15 gestes en plus au choix, menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
 - **Coiffures** : 12 coupes refaites en vraies mèches (dreads, tresses, crête, mi-long, chignon…), afro et barbe en poils ; les vignettes de l'éditeur montrent la vraie coupe.
 - **Têtes** : nouveau visage, d'après deux modèles CC-BY de Peter Charles (crédits dans `sources/tete/LISEZ-MOI.txt`).
 

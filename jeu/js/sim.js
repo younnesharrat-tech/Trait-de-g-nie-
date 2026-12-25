@@ -923,6 +923,7 @@ class Sim {
       const d = hyp(p.x - b.x, p.z - b.z);
       if (b.y < 2.25 || p.nearSet) { if (d < p.near) { p.near = d; p.nearY = b.y; p.nearSet = true; } }
       else if (d < 1.1 && !p.over) { p.over = true; S.sombrero++; this.ev('sombrero', { i: p.i }); }
+      if (p.type === 'w' && p.w0 && this.L.tac && !a.shot && p.react < 0) { p.type = 't'; p.sl = p.w0; p.br = 1; p.tx = NaN; } // coup franc joué en passe : le mur se défait aussitôt
       if (p.type === 'w') {
         if (a.shot && p.react < 0 && p.anim !== 'jump' && d < 14) this.play(p, 'jump');
         const jy = p.anim === 'jump' ? Math.max(0, Math.sin(Math.min(1, p.at / .62) * Math.PI)) * .5 : 0; p.y = jy;
@@ -932,7 +933,7 @@ class Sim {
       if (p.react <= 0) {
         if (p.tx === null) { const it = this.intercept(p); if (it) { p.tx = it.x; p.tz = it.z; p.hot = true; } else { p.tx = NaN; } }
         if (p.tx === p.tx) this.move(p, p.tx, p.tz, this.L.dsp * 1.05, dt);
-        else if (this.cpa) { this.arret(p, dt); continue; } else if (this.L.tac && p.sl) this.block(p, dt);
+        else if (this.cpa && !p.br) { this.arret(p, dt); continue; } else if (this.L.tac && p.sl) this.block(p, dt);
         else if (!this.L.cover) { if (this.recv >= 0) { const gd = hyp(a.ex, a.ez) || 1; this.move(p, a.ex - a.ex / gd * 2.2, a.ez - a.ez / gd * 2.2, this.L.dsp * .8, dt); } else this.move(p, p.x, p.z, 0, dt); } // niveaux d'entraînement : réglés sur ce placement simple
         else if (this.recv >= 0) { // le plus proche sort sur le receveur, les autres ferment l'axe du but
           const gd = hyp(a.ex, a.ez) || 1, rk = this.rank(p, a.ex, a.ez), c = rk === 0, m = c ? 1.7 : 5, sx = c ? 0 : clamp(p.hx - a.ex, -2.4, 2.4) * .8;
