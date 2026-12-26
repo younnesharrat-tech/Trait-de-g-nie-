@@ -15,10 +15,10 @@ async def main():
     a=[int(x) for x in sys.argv[1:]]; w,h=(a+[390,780])[:2] if len(a)>1 else (390,780); ko=0
     async with async_playwright() as p:
         b,pg,logs=await boot(p,w,h,storage={'seen':{'av':1,'tuto':1,'cash':9}}); ev=pg.evaluate; await ev(GO); t='an_' if w<h else 'anp_'
-        for n,k,sd,q,parti in (('corner','corner',5,[-1,6,42,'lache'],0),('corner_repart','corner',5,[-1,6,30,'repart'],1),('corner_tire','corner',5,[-1,6,0,'tire'],1),('jeu','place',5,[0,3,44,'lache'],0),('cfx','cfx',5,[0,7,40,'lache'],0)):
-            f=await ev(AIM,[k,sd]); r=await ev(JS,q); await pg.wait_for_timeout(120); await pg.screenshot(path=f'{t}{n}.png')
+        for n,k,sd,q,parti in (('corner','corner',5,[-1,6,42,'lache'],0),('corner_repart','corner',5,[-1,6,30,'repart'],1),('corner_tire','corner',5,[-1,6,0,'tire'],1),('vers la cage : feinte','place',5,[0,3,44,'lache'],0),('cfx','cfx',5,[0,7,40,'lache'],0)):
+            f=await ev(AIM,[k,sd]); r=await ev(JS,q); await pg.wait_for_timeout(120); await pg.screenshot(path=f'{t}{n[:13].strip()}.png')
             if q[3]=='tire': r['parti']=await ev("()=>!!TG.G.pend")
-            bon=r['parti']==bool(parti) and (q[3]!='lache' or 'annuler' in r['retour']) and (k!='corner' or r['haut']); ko+=not bon; print('ok ' if bon else 'KO ',n,f,r)
+            bon=r['parti']==bool(parti) and (q[3]!='lache' or ('feinte' if k=='place' else 'annuler') in r['retour']) and (k!='corner' or r['haut']); ko+=not bon; print('ok ' if bon else 'KO ',n,f,r)
         r=await ev(PASSER,['tir',5,.3]); await ev("()=>{const A=TG.api,s=TG.G.sim;let n=0;while(s.phase==='fly'&&s.ft<.15&&n++<60)A.tick(1/60);A.render()}"); r=await ev(JS,[13,14,40,'lache']); bon=not r['parti']; ko+=not bon; print('ok ' if bon else 'KO ','pendant la passe',r)
         c=await ev("()=>{const A=TG.api;A.call('Dans le vent !');A.call('Intercepté');const q=[...document.querySelectorAll('.call')],r=q[q.length-1].getBoundingClientRect(),u=A.toScreen(0,2.6,0);return [q.length,Math.round(r.top),Math.round(r.bottom),Math.round(u.y)]}"); print('mots affichés',c[0],'de',c[1],'à',c[2],'px, barre de la cage à',c[3]); await pg.wait_for_timeout(200); await pg.screenshot(path=t+'mot.png')
         print('erreurs',ko,[x[:300] for x in logs if x.startswith('ERR')]); await b.close()
