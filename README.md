@@ -1,4 +1,6 @@
-# Trait de génie
+# KickLine Soccer
+
+(ancien nom : Trait de génie)
 
 Jeu de foot 3D pour téléphone : trace la trajectoire du ballon au doigt, marque, mène ta carrière de club.
 
@@ -38,7 +40,18 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 1. **Fluidité** : environ 50 images par seconde sur la vidéo d'une vraie partie (36 sur un corner) ; pas encore mesurée sur un téléphone plus modeste. Les Réglages du jeu affichent les images par seconde.
 2. **Prise en main** : corrigée d'après cette vidéo (voir « Au doigt ») ; à revoir sur une nouvelle partie filmée, avec les vues automatiques près du but, les nouveaux lobs et les nouveaux duels.
 
+3. **Carrière : défauts mesurés sur des carrières entières, à corriger quand l'utilisateur aura choisi comment**
+   - qualités toutes à 10 vers 18 à 21 ans, réputation à 100 vers 18 à 20 ans : plus rien à gagner ensuite (168 à 527 points inutiles) ;
+   - 31 à 97 trophées par carrière, Coupe du monde tous les 2 ans, jusqu'à 14 Traits d'or ;
+   - « Meilleur buteur » et duel avec le rival : tous nos buts comptés contre les seuls buts de championnat des autres ;
+   - coupes : tirs au but juste après 90 minutes (23 % des matchs à élimination), un penalty prévu dans 55 % des matchs de coupe, d'Europe et de sélection, même en groupe ; en Coupe nationale, un club battu peut revenir dans la même édition (31 à 43 %) ;
+   - finales affichées « À domicile » 2 fois sur 3 ; le journal ne parle jamais d'un titre gagné ;
+   - moments répétés 8 à 14 fois par carrière (« Tu ne parles pas encore bien la langue » des années après) ;
+   - 69 à 192 M€ à la fin sans rien à acheter ; retraite jamais obligatoire, niveau 95 à 61 ans.
+
 ## Fait
+
+- **Langues** : tout le jeu (menus, tutoriel, commentaires, carrière) dans la langue du téléphone ou au choix, avec un drapeau ; arabe de droite à gauche. Liste dans `jeu/js/langue.js`.
 
 - **Carrière** : clubs inspirés des vrais (Royal Madrid, Paris Club, Olympus Massilia…), 32 championnats dont 3 proposés selon la nationalité, Europe obligatoire à 21 ans, Coupes d’Europe 1, 2 et 3, espoirs, tournoi continental et Coupe du monde avec tirage au sort animé.
 - **Vie de la carrière** : consigne du coach à chaque match, objectif du club sur la saison, journal après le match, prochains matchs, faits marquants, buteurs sur la feuille de match.

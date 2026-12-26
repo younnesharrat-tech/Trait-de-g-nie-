@@ -1,4 +1,4 @@
-// Trait de génie — clubs, blasons, saisons, coupe, transferts et progression du joueur (aucun rendu).
+// KickLine Soccer — clubs, blasons, saisons, coupe, transferts et progression du joueur (aucun rendu).
 (function (root) {
 'use strict';
 const T = root.TG, { rng, clamp } = T;
@@ -46,7 +46,7 @@ T.LGD.forEach(([k, n, co, lv, D], L) => {
     const c = { id, n: nm, s: (w.length > 1 ? w[0].slice(0, 2) + w[w.length - 1][0] : nm.slice(0, 3)).toUpperCase(), a: A, b: B, sh: [B, A, '#f7f9fa'][(i + L) % 3], pt: +pt, cf: [0, 1, 3, 0, 2, 0, 3, 1][(i * 3 + L) % 8], cs: SK[cs], v: str >= 86 ? 4 : /[avob]/.test(cs) && str < 80 ? 1 : cs === 'p' ? 2 : str >= 66 ? 3 : 0, sp: SPS[(i * 7 + L * 3) % 16], str }; CLUBS.push(c); BY[id] = c; return id;
   }); return { n: D.length === 1 ? 'Championnat' : `Division ${D.length - t}`, lo, hi, ids }; }) };
 });
-const PATTERNS = ['Uni', 'Rayures', 'Cercles', 'Moitiés', 'Écharpe', 'Chevron', 'Fines rayures', 'Dégradé', 'Damier', 'Épaules', 'Bande centrale', 'Bande poitrine'];
+const PATTERNS = ['Uni', 'Rayures', 'Cercles', 'Moitiés', 'Écharpe', 'Chevron', 'Fines rayures', 'Couleurs fondues', 'Damier', 'Épaules', 'Bande centrale', 'Bande poitrine'];
 const SHAPES = ['Écu', 'Rond', 'Losange', 'Blason carré'];
 const SYM = {
   star: '<path d="m50 27 6.500 14 15.500 1.800-11.500 10.400 3.200 15.300L50 60.800l-13.700 7.700 3.200-15.300L28 42.800 43.500 41Z"/>', anchor: '<path d="M50 28a6 6 0 1 1 0 12 6 6 0 0 1 0-12Zm-3 12h6v5h10v6H53v14c7-1 12-5 14-11l-5 1 7-12 5 13-4-1c-3 11-11 17-20 17s-17-6-20-17l-4 1 5-13 7 12-5-1c2 6 7 10 14 11V51H37v-6h10Z"/>', leaf: '<path d="M50 25c17 12 20 26 12 37-3 4-7 6-10 6l1 7h-6l1-7c-3 0-7-2-10-6-8-11-5-25 12-37Zm0 12v24" stroke-width="3"/>', drop: '<path d="M50 24c10 15 17 23 17 33a17 17 0 0 1-34 0c0-10 7-18 17-33Z"/>', wheel: '<path fill-rule="evenodd" d="M50 28a21 21 0 1 1 0 42 21 21 0 0 1 0-42Zm-3 7a14.500 14.500 0 0 0-11 11h11Zm6 0v11h11a14.500 14.500 0 0 0-11-11ZM36 52a14.500 14.500 0 0 0 11 11V52Zm17 0v11a14.500 14.500 0 0 0 11-11Z"/>',
@@ -114,6 +114,14 @@ function flag(c, w, h) {
     else if (k === 'feuille') o += `<g transform="translate(${x} ${y}) scale(${r / 20}) translate(-50 -46)" fill="${p}">${SYM.leaf}</g>`; else if (k === 'coin') o += `<rect width="${w * .34}" height="${h * .5}" fill="${p}"/><path d="${star(w * .17, h * .25, r * .5)}" fill="${q}"/>`;
     else if (k === 'yin') o += `<path d="M${x - r} ${y}a${r} ${r} 0 0 1 ${2 * r} 0Z" fill="${p}"/><path d="M${x - r} ${y}a${r} ${r} 0 0 0 ${2 * r} 0Z" fill="${q}"/>`; else if (k === 'barre') o += `<rect x="${w * .25}" y="${h * .62}" width="${w * .5}" height="${h * .07}" fill="${p}"/>`; else if (k === 'mat') o += `<rect width="${w * .25}" height="${h}" fill="${p}"/>`;
     else if (k === 'bande') o += `<path d="M0 ${h}V${h * .66}L${w * .8} 0H${w}V${h * .34}L${w * .2} ${h}Z" fill="${p}"/><path d="M0 ${h}V${h * .76}L${w * .9} 0H${w}V${h * .24}L${w * .1} ${h}Z" fill="${q}"/>`;
+    else if (k === 'nord') { const Z = (e, z) => `<path d="M${w * .36 - e} 0h${e * 2}v${h}h${-e * 2}ZM0 ${y - e}h${w}v${e * 2}H0Z" fill="${z}"/>`; o += Z(h * .13, p) + (q ? Z(h * .062, q) : ''); }
+    else if (k === 'tri') o += `<path d="M0 0L${w * .46} ${y}L0 ${h}Z" fill="${p}"/>`; else if (k === 'anneau') o += `<circle cx="${x}" cy="${y}" r="${r * .52}" fill="none" stroke="${p}" stroke-width="${r * .16}"/>`;
+    else if (k === 'union') o += `<path d="M0 0L${w} ${h}M${w} 0L0 ${h}" stroke="#fff" stroke-width="${h * .2}"/><path d="M0 0L${w} ${h}M${w} 0L0 ${h}" stroke="${p}" stroke-width="${h * .075}"/><path d="M${x} 0V${h}M0 ${y}H${w}" stroke="#fff" stroke-width="${h * .32}"/><path d="M${x} 0V${h}M0 ${y}H${w}" stroke="${p}" stroke-width="${h * .19}"/>`;
+    else if (k === 'ecu') o += `<path d="M${w * .2} ${h * .2}h${w * .22}v${h * .34}q0 ${h * .16} ${-w * .11} ${h * .24}q${-w * .11} ${-h * .08} ${-w * .11} ${-h * .24}Z" fill="${p}" stroke="#fff" stroke-width="${h * .03}"/><path d="M${w * .31} ${h * .27}V${h * .66}M${w * .24} ${h * .42}h${w * .14}" stroke="${q}" stroke-width="${h * .07}"/>`;
+    else if (k === 'bih') { o += `<path d="M${w * .28} 0H${w * .8}V${h}Z" fill="${p}"/>`; for (let i = 0; i < 6; i++) o += `<path d="${star(w * (.2 + i * .094), h * (.06 + i * .176), r * .28)}" fill="#fff"/>`; }
+    else if (k === 'soy') o += `<path d="M${w * .08} ${h * .42}h${w * .035}v${h * .4}h${-w * .035}ZM${w * .22} ${h * .42}h${w * .035}v${h * .4}h${-w * .035}ZM${w * .125} ${h * .72}h${w * .085}v${h * .08}h${-w * .085}Z" fill="${p}"/><circle cx="${w * .167}" cy="${h * .55}" r="${h * .1}" fill="${p}"/><circle cx="${w * .167}" cy="${h * .3}" r="${h * .065}" fill="${p}"/><path d="M${w * .167} ${h * .08}l${h * .06} ${h * .14}h${-h * .12}Z" fill="${p}"/>`;
+    else if (k === 'cantlune') o += `<rect width="${w * .5}" height="${h * .57}" fill="${p}"/><path d="M${w * .25} ${h * .13}A${h * .165} ${h * .165} 0 1 0 ${w * .25} ${h * .43}A${h * .135} ${h * .135} 0 1 1 ${w * .25} ${h * .13}Z" fill="${q}"/><path d="${star(w * .34, h * .28, r * .5)}" fill="${q}"/>`;
+    else if (k === 'cantcroix') o += `<rect width="${w * .37}" height="${h * .555}" fill="${p}"/><path d="M${w * .185} 0V${h * .555}M0 ${h * .278}H${w * .37}" stroke="${q}" stroke-width="${h * .111}"/>`;
     else if (k === 'canton') { o += `<rect width="${w * .44}" height="${h * .55}" fill="${p}"/>`; for (let i = 0; i < 9; i++) o += `<circle cx="${w * (.08 + i % 3 * .14)}" cy="${h * (.1 + Math.floor(i / 3) * .17)}" r="${r * .13}" fill="#fff"/>`; }
     else if (k === 'damier') { const u = r * .4; o += `<rect x="${x - u * 2}" y="${y - u * 2}" width="${u * 4}" height="${u * 4}" fill="#fff"/>`; for (let i = 0; i < 16; i++) if ((i + (i >> 2)) % 2 === 0) o += `<rect x="${x - u * 2 + i % 4 * u}" y="${y - u * 2 + (i >> 2) * u}" width="${u}" height="${u}" fill="${p}"/>`; }
   }

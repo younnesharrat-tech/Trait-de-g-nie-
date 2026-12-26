@@ -1,0 +1,18 @@
+// Les traductions tiennent-elles debout ? Même nombre de lignes, mêmes repères, et chaque phrase des données du jeu est connue dans chaque langue.
+// node langues.js        → toutes les langues ; node langues.js en Saison 3 · contre Paris Club → traduit une phrase
+const fs = require('fs'), J = __dirname + '/../jeu/js/'; global.window = undefined;
+for (const f of ['sim', 'levels', 'ligues', 'club', 'vie']) require(J + f + '.js'); const T = globalThis.TG, V = T.Vie, K = T.Car;
+const lx = f => { const w = { TG: T }; new Function('window', fs.readFileSync(J + 'langues/' + f + '.js', 'utf8'))(w); }; T.LX = {}; lx('cles'); lx('noms'); require(J + 'langue.js'); const L = T.Langue, A = process.argv.slice(2);
+if (A.length > 1) { lx(A[0]); L.prepare(A[0]); console.log(L.tr(A.slice(1).join(' '))); process.exit(); }
+const sec = t => { const o = {}; let s = ''; for (const l of t.split('\n').map(x => x.trim())) if (l[0] === '@') o[s = l] = []; else if (l) o[s].push(l); return o; };
+const D = [], add = (...x) => x.flat(9).forEach(t => typeof t === 'string' && t.trim() && D.push(t)), rem = t => t.replace(/\{(g|sg|z)\}/g, '4').replace(/\{\w?\}|<[eg]>/g, 'Vascari');
+add(V.MOM.map(m => [rem(m[2]), m[3].map(c => [c[0], c[1], c[4]])]), Object.values(V.ENT).map(e => e.slice(0, 2)), Object.values(V.PRO).map(p => [p[0], p[1], p[4]]), V.REL.map(r => r[1]), T.PATTERNS, T.ATTR.map(a => a.slice(1)), Object.values(T.CUPR), Object.values(T.RN), T.NATS.map(n => n.n), T.VENUES.map(v => [v.n, v.s]), Object.values(T.LG).map(l => [l.n, l.D.map(d => d.n)]), Object.values(T.CONT).map(c => Object.values(c)));
+add((T.TUTO || []).map(t => JSON.stringify(t, (k, v) => typeof v === 'function' ? undefined : v).match(/"[^"]*[a-zé] [^"]*"/g).map(s => JSON.parse(s))));
+for (let s = 0; s < 40; s++) { const C = K.create(s * 7 % 40, null, ['fr', 'ma', 'br', 'jp'][s % 4]); C.seed = s * 77 + 1; C.rep = 20 + s * 2; K.start(C); let m, i = 0; const y = () => { for (let k = 0; k < 2; k++) { while ((m = K.next(C))) { V.moment(C, m); const P = K.plan(C, m); add(m.label, m.sub, K.consigne(C, m, P).t, K.objectif(C).t, P.ev.map(e => e.k === 'txt' ? e.n + '.' : e.c)); K.suite(C, 3).forEach(q => add(q.s)); const g = (s + i++) % 4, th = (i * 7 + s) % 4, r = K.played(C, m, { us: g, them: th, g: Math.max(0, g - (i % 2)), a: 1, style: 1, miss: 1, pen: g === th && m.ko ? (i % 2 ? 1 : -1) : 0, co: 1, ck: 'win' }), u = K.une(C, 'Génial'); add(r.jal.map(t => t + ' !'), u.t, u.s); } const f = K.finish(C, 'Moi'); add(f.ob, f.tr, f.dv, V.grade(C)); K.sign(C, f.off[0] || C.club); } }; y(); }
+let bad = 0; const F = fs.readdirSync(J + 'langues').map(f => f.slice(0, -3)).filter(f => !['cles', 'noms'].includes(f)), ks = sec(T.LX.cles);
+for (const [c] of L.LIST) if (c !== 'fr' && !F.includes(c)) { bad++; console.log('ERR', c, 'manque'); }
+for (const l of F) {
+  lx(l); const vs = sec(T.LX[l]); let n = 0; for (const s in ks) { if ((vs[s] || []).length !== ks[s].length) { bad++; console.log('ERR', l, s, ks[s].length, 'lignes attendues,', (vs[s] || []).length); } ks[s].forEach((k, i) => { const v = (vs[s] || [])[i] || ''; n++; const a = (k.match(/\{[noxgl]\}/g) || []).length; for (let j = 0; j < a; j++) if (v !== '=' && !v.includes('{' + j)) { bad++; console.log('ERR', l, k, '→', v); } }); }
+  L.prepare(l); for (const t of new Set(D)) L.tr(t); const M = [...L.miss].filter(t => !/^[A-Z]{2,3}$/.test(t)); if (M.length) { bad += M.length; console.log('ERR', l, 'inconnues :', M.slice(0, 30)); } console.log(l, n, 'phrases,', new Set(D).size, 'textes du jeu vérifiés');
+}
+console.log(bad ? bad + ' ERR' : 'Toutes les langues sont complètes.');

@@ -1,4 +1,4 @@
-// Trait de génie — les cinq stades, le but, le public, le ballon, les traits et les effets.
+// KickLine Soccer — les cinq stades, le but, le public, le ballon, les traits et les effets.
 (function (root) {
 'use strict';
 const T = root.TG, THREE = root.THREE;
@@ -261,7 +261,7 @@ class World {
 
   led(g, C, i) {
     const [c, x] = canvas(2048, 96); x.fillStyle = C.led[0]; x.fillRect(0, 0, 2048, 96); x.fillStyle = C.led[1]; x.textBaseline = 'middle';
-    x.font = 'italic 800 60px Kanit, Arial, sans-serif'; x.fillText('Trait de génie', 40, 52); x.font = '700 58px "Barlow Condensed", "Arial Narrow", sans-serif'; x.fillText('ENCRE VIVE', 620, 52); x.fillText('LA DERNIÈRE PASSE', 1000, 52); x.fillText('CRAIE & FILS', 1580, 52);
+    x.font = 'italic 800 60px Kanit, Arial, sans-serif'; x.fillText('KickLine Soccer', 40, 52); x.font = '700 58px "Barlow Condensed", "Arial Narrow", sans-serif'; x.fillText('LIVE INK', 620, 52); x.fillText('THE LAST PASS', 1000, 52); x.fillText('CHALK & SONS', 1580, 52);
     for (const px of [560, 940, 1520, 1970]) { x.beginPath(); x.arc(px, 50, 13, 0, 7); x.fill(); }
     const mk = (len) => { const t = tex(c, [len / 26, 1]); this.tick.push(dt => { t.offset.x += dt * .018; }); return C.night ? new THREE.MeshBasicMaterial({ map: t, toneMapped: false }) : lam('#fff', { map: t }); };
     const top = lam('#22282a'), b = (len, px, pz, ry) => { const m = mk(len), q = new THREE.Mesh(new THREE.BoxGeometry(len, .95, .22), [top, top, top, top, m, m]); q.position.set(px, .5, pz); q.rotation.y = ry; q.castShadow = false; g.add(q); };

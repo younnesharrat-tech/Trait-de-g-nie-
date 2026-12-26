@@ -1,4 +1,4 @@
-// Trait de génie — boucle de jeu, caméra, dessin au doigt, modes et menus.
+// KickLine Soccer — boucle de jeu, caméra, dessin au doigt, modes et menus.
 (async function () {
 'use strict';
 const T = window.TG, THREE = window.THREE;
@@ -44,7 +44,7 @@ const I = {
 const star = on => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.800 3.100 6.600 7.200.9-5.300 5 1.400 7.200L12 18l-6.400 3.500L7 14.300l-5.300-5 7.200-.9Z" fill="${on ? '#f0a92b' : '#0000'}" stroke="${on ? '#b8720c' : '#8a9696'}" stroke-width="1.600" stroke-linejoin="round"/></svg>`;
 
 /* ---------------- Rendu ---------------- */
-try { await Promise.race([Promise.all(['italic 800 60px Kanit', '700 40px "Barlow Condensed"', '600 16px Barlow'].map(f => document.fonts.load(f, 'Trait de génie é'))), new Promise(r => setTimeout(r, 3500))]); } catch (e) {}
+try { await Promise.race([Promise.all(['italic 800 60px Kanit', '700 40px "Barlow Condensed"', '600 16px Barlow'].map(f => document.fonts.load(f, 'KickLine Soccer é'))), new Promise(r => setTimeout(r, 3500))]); } catch (e) {}
 let R; try { R = new THREE.WebGLRenderer({ canvas: $('cv'), antialias: true, powerPreference: 'high-performance' }); } catch (e) { $('loadT').textContent = 'Ce navigateur n’affiche pas la 3D. Essaie avec Chrome ou Safari à jour.'; return; }
 $('loadB').style.setProperty('--p', '35%'); await T.loadImages([['plis', 'img/plis.webp'], ['peau', 'img/peau.webp'], ['cheveux', 'img/cheveux.webp', 1], ['tatouages', 'img/tatouages.webp', 1], ['public', 'img/public.webp'], ...[0, 1, 2, 3].map(i => ['sol-' + i, `img/sol-${i}.webp`, 1]), ...[0, 1, 2, 3, 4].map(i => ['decor-' + i, `img/decor-${i}.webp`])]); if (T.TX.plis) { T.TX.plis.colorSpace = THREE.NoColorSpace; } for (const k of ['cheveux', 'tatouages']) if (T.TX[k]) { T.TX[k].colorSpace = THREE.NoColorSpace; T.TX[k].wrapS = T.TX[k].wrapT = THREE.MirroredRepeatWrapping; T.TX[k].anisotropy = 4; } if (T.TX.peau) { T.TX.peau.colorSpace = THREE.NoColorSpace; T.TX.peau.flipY = false; T.TX.peau.anisotropy = 4; } $('loadB').style.setProperty('--p', '65%');
 try { await T.loadHumans(() => { $('loadT').textContent = 'Les joueurs s’échauffent…'; $('loadB').style.setProperty('--p', '92%'); }); } catch (e) { $('loadT').textContent = 'Le chargement a échoué. Vérifie ta connexion et rouvre la page.'; return; }
@@ -177,7 +177,7 @@ function begin(L, opt) {
   opt = opt || {}; if (G.qNext !== undefined) { const q = G.qNext; G.qNext = undefined; if (q !== Q) { quality(q, true); save.qa = q; keep(); } } G.L = L; const s = G.sim = new Sim(L); G.draw = G.pend = G.att = null; G.po = 0; anneau(); G.cs.s = null; world.croixM.visible = world.fleche.visible = false; G.rec = []; G.recT = 0; G.over = false; G.playT = 0; G.tm = G.par = 0; G.replay = null; G.rew = null; G.lastRun = null; G.acted = false; G.settle = 0; G.wind = 0; G.cz = 0; G.vent = 0; G.slowTold = false;
   G.fly = 0; squad.group.visible = world.ballM.visible = world.shade.visible = true; fingers.clear(); G.pz = null; stage(L.v); const M = G.mode === 'match' && G.match; s.hero = L.hero >= 0 && L.hero !== undefined ? L.hero : 0; 
   if (L.faute && (isEnd() || M && M.n && M.n.t !== 'L')) s.L.faute = 2; G.vie = null; habille(s, L); G.sf = 0; G.rp = 1; G.ph0 = G.out = G.os = null; s.rec = L.tac && (isM() || isEnd()) ? 1 : 0;
-  if (s.phase === 'aim') { if (L.tac || L.kind === 'pen') s.place0(); else { const c = s.P[s.c]; if (c.lf) { c.x = s.b.x - s.aim.x * .55 - s.aim.z * .30; c.z = s.b.z - s.aim.z * .55 + s.aim.x * .30; } } } disp.length = 0; tag.userData.draw(save.av.name || 'Toi', INKS[save.ink].k); world.conf.visible = false; world.cOn = 0; world.calme(); world.hype = .35;
+  if (s.phase === 'aim') { if (L.tac || L.kind === 'pen') s.place0(); else { const c = s.P[s.c]; if (c.lf) { c.x = s.b.x - s.aim.x * .55 - s.aim.z * .30; c.z = s.b.z - s.aim.z * .55 + s.aim.x * .30; } } } disp.length = 0; tag.userData.draw(T.tr(save.av.name || 'Toi'), INKS[save.ink].k); world.conf.visible = false; world.cOn = 0; world.calme(); world.hype = .35;
   line.px = 7.4; cacheTrait(); runL.hide(); sent.hide(); demoL.hide(); snap();
   $('tip').classList.remove('on'); $('ici').className = ''; G.pq = ''; if (L.tip && (G.mode === 'career' || G.mode === 'tuto')) dis(L.tip, L.pq);
   if (G.mode !== 'tuto') { G.ex = null; cine(); } $('bCam').classList.toggle('pulse', !!L.cam); G.zr = G.vx = G.vd = G.gk = G.gt1 = 0; G.vt = false; G.hv = null; G.cam = aimCam(s.b.x, s.b.z, s.c); G.fc = -1;
@@ -817,8 +817,8 @@ function gestures() {
 // Entraînement : tout ce qui n'est pas la carrière
 function training() {
   const g = save.best.g, d = save.day.d === today() ? save.day.g : -1, s_ = n => `${n} but${n > 1 ? 's' : ''}`, b = (id, t, x) => `<button class="tr" id="${id}"><b>${t}</b><span>${x}</span></button>`;
-  card(`<h2>Entraînement</h2>${b('tL', '25 niveaux', `${stars()} étoiles sur 75`)}${b('tE', 'Sans fin', g ? `Record : ${s_(g)}` : 'Une erreur, c’est fini')}${b('tD', 'Défi du jour', d < 0 ? 'La même série pour tout le monde' : `Aujourd’hui : ${s_(d)}`)}<div class="acts"><button class="btn" id="tG">Les gestes</button><button class="btn" id="tV">Vestiaire</button><button class="btn red w" id="aO">Retour</button></div>`);
-  on('tL', () => show('map')); on('tE', () => wipe(() => { G.bg = false; startEndless(false); })); on('tD', () => wipe(() => { G.bg = false; startEndless(true); })); on('tG', gestures); on('tV', locker); on('aO', () => show('home'));
+  card(`<h2>Entraînement</h2>${b('tNv', '25 niveaux', `${stars()} étoiles sur 75`)}${b('tE', 'Sans fin', g ? `Record : ${s_(g)}` : 'Une erreur, c’est fini')}${b('tD', 'Défi du jour', d < 0 ? 'La même série pour tout le monde' : `Aujourd’hui : ${s_(d)}`)}<div class="acts"><button class="btn" id="tG">Les gestes</button><button class="btn" id="tV">Vestiaire</button><button class="btn red w" id="aO">Retour</button></div>`);
+  on('tNv', () => show('map')); on('tE', () => wipe(() => { G.bg = false; startEndless(false); })); on('tD', () => wipe(() => { G.bg = false; startEndless(true); })); on('tG', gestures); on('tV', locker); on('aO', () => show('home'));
 }
 $('bPause').innerHTML = I.pause; $('bBack').innerHTML = I.back; on('bPause', pause); $('bCam').innerHTML = I.cam; on('bCam', nextView); $('bEx').innerHTML = I.voir; on('bEx', revoir); on('bBack', () => { if (!G.bg) homeScene(); show('home'); training(); }); on('bTr', training); on('bHelp', tutoList); on('skip', endReplay);
 document.addEventListener('visibilitychange', () => { snd.pause(document.hidden); if (document.hidden) pause(); }); addEventListener('resize', size); addEventListener('resize', () => { if (matchMedia('(orientation:landscape) and (max-height:520px) and (min-width:560px)').matches) pause(); }); new ResizeObserver(size).observe(document.body);

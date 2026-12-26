@@ -1,4 +1,4 @@
-// Trait de génie — stades, niveaux de carrière, objectifs et générateur du mode sans fin.
+// KickLine Soccer — stades, niveaux de carrière, objectifs et générateur du mode sans fin.
 (function (root) {
 'use strict';
 const T = root.TG, { Sim, solve, rng, clamp, GW, GH, LZ } = T;

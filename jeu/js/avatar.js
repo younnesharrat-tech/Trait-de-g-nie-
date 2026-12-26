@@ -1,4 +1,4 @@
-// Trait de génie — joueurs : maillage humain à squelette, matières, visages, tenues et animations.
+// KickLine Soccer — joueurs : maillage humain à squelette, matières, visages, tenues et animations.
 (function (root) {
 'use strict';
 const T = root.TG, THREE = root.THREE;
@@ -444,7 +444,7 @@ class Squad {
     P.forEach((p, i) => {
       const gk = p.role === 'k', h = this.h[i], hero = i === o.hero, g = !!p.g && !p.team, k = gk ? kits.gk : g ? kits.gk2 || (kits.gk2 = tenueGB(kits)) : p.team ? kits.them : kits.us, team = p.team ? o.them : o.us; let L = look(r, gk || g), nm = NAMES[Math.floor(r() * NAMES.length)], nu = gk || g ? 1 : p.team ? dn[d++ % 11] : nums[a++ % 11];
       if (team && team.length) { const q = gk || g ? team[0] : team[1 + (p.team ? d - 1 : ia++) % (team.length - 1)]; if (q) { L = look(T.rng(q.s), gk || g); nm = q.n; nu = q.k; } }
-      if (hero && o.av) { L = o.av; nm = o.av.name; nu = o.av.num; } else if (o.av && !p.team && nu === o.av.num) nu = nu % 28 + 2;
+      if (hero && o.av) { L = o.av; nm = o.av.name === 'Toi' && T.tr ? T.tr('Toi') : o.av.name; nu = o.av.num; } else if (o.av && !p.team && nu === o.av.num) nu = nu % 28 + 2;
       h.gk = gk; h.cle = ''; h.px = h.yw = undefined; h.dress(k, L, { gk: gk || g, num: nu, name: nm }); h.pose = null; h.hero = hero; h.bg = !!p.bg; h.off = false; h.body.castShadow = h.head.castShadow = h.hair.castShadow = !p.bg; p.nm = nm; p.nu = nu; p.lf = L.foot ? 1 : 0; p.cel = hero ? L.cel : null;
     });
     this.glow();

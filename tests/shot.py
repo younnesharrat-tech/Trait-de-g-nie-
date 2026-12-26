@@ -3,7 +3,12 @@ import sys,os,glob,asyncio,json
 ICI=os.path.dirname(os.path.abspath(__file__))
 from playwright.async_api import async_playwright
 three=open(ICI+'/node_modules/three/build/three.min.js').read()
-CSS=''.join("@font-face{font-family:'%s';font-weight:%s;src:url(https://fonts.gstatic.com/%s-latin-%s-normal.woff2) format('woff2')}"%(f,w,f.lower().replace(' ','-'),w) for f,ws in (('Barlow',[500,600,700]),('Barlow Condensed',[600,700])) for w in ws)+"@font-face{font-family:'Kanit';font-style:italic;font-weight:800;src:url(https://fonts.gstatic.com/kanit-latin-800-italic.woff2) format('woff2')}"
+# Polices servies localement, par alphabet comme chez Google Fonts.
+RG={'latin':'U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212','latin-ext':'U+0100-0130,U+0132-0151,U+0154-02AF,U+1E00-1EFF','cyrillic':'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116','devanagari':'U+0900-097F,U+200C-200D,U+20B9,U+25CC,U+A830-A839','arabic':'U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+FB50-FDFF,U+FE70-FEFF'}
+FC=lambda f,ws,al,st='normal':''.join("@font-face{font-family:'%s';font-style:%s;font-weight:%s;src:url(https://fonts.gstatic.com/%s-%s-%s-%s.woff2) format('woff2');unicode-range:%s}"%(f,st,w,f.lower().replace(' ','-'),a,w,st,RG[a]) for w in ws for a in al)
+CSS=FC('Barlow',[500,600,700],['latin','latin-ext'])+FC('Barlow Condensed',[600,700],['latin','latin-ext'])+FC('Kanit',[800],['latin','latin-ext'],'italic')
+CSSL={'Exo+2':FC('Exo 2',[800],['cyrillic'],'italic')+FC('Roboto Condensed',[600,700],['cyrillic'])+FC('Roboto',[500,700],['cyrillic']),'Khand':FC('Khand',[600,700],['devanagari'])+FC('Mukta',[500,600,700,800],['devanagari']),'Cairo':FC('Cairo',[500,600,700,800],['arabic','latin'])}
+LANGUE=os.environ.get('LANGUE','fr') # LANGUE=ar python3 menus.py : le même test dans une autre langue
 PORT=8123
 def servir(): # le jeu est servi par le test lui-même si serve.py ne tourne pas
     global PORT
@@ -17,7 +22,7 @@ def servir(): # le jeu est servi par le test lui-même si serve.py ne tourne pas
     threading.Thread(target=h.serve_forever,daemon=True).start()
 servir()
 async def boot(p,w=390,h=780,dpr=1,storage=None):
-    storage=dict(storage or {}); storage['seen']=dict({'tuto':1},**storage.get('seen',{})) # pas de proposition de tutoriel pendant les tests
+    storage=dict({'lang':LANGUE},**(storage or {})); storage['seen']=dict({'tuto':1},**storage.get('seen',{})) # pas de proposition de tutoriel pendant les tests
     b=await p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     c=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=dpr,has_touch=True)
     pg=await c.new_page()
@@ -25,7 +30,7 @@ async def boot(p,w=390,h=780,dpr=1,storage=None):
         u=route.request.url
         if 'three' in u: await route.fulfill(body=three,content_type='application/javascript')
         elif '127.0.0.1' in u: await route.continue_()
-        elif 'fonts.googleapis' in u: await route.fulfill(body=CSS,content_type='text/css')
+        elif 'fonts.googleapis' in u: await route.fulfill(body=next((CSSL[k] for k in CSSL if k in u),CSS),content_type='text/css')
         elif 'fonts.gstatic' in u:
             n=u.split('/')[-1]; f=glob.glob(ICI+'/node_modules/@fontsource/*/files/'+n)[0]; await route.fulfill(body=open(f,'rb').read(),content_type='font/woff2',headers={'access-control-allow-origin':'*'})
         else: await route.abort()

@@ -1,4 +1,4 @@
-// Trait de génie — vie hors du terrain : moments à choix, relations, rival, derbys, brassard, argent, entourage, projets, Trait d'or, historique.
+// KickLine Soccer — vie hors du terrain : moments à choix, relations, rival, derbys, brassard, argent, entourage, projets, Trait d'or, historique.
 // Tout est rangé dans C.vi, créé au besoin : une ancienne partie marche sans lui. Aucun rendu ici.
 (function (root) {
 'use strict';

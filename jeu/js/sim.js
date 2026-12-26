@@ -1,4 +1,4 @@
-// Trait de génie — moteur de jeu pur (aucun rendu, testable dans Node).
+// KickLine Soccer — moteur de jeu pur (aucun rendu, testable dans Node).
 // Repère : ligne de but adverse en z = 0, on attaque vers z négatif, x vers la droite, y vers le haut.
 (function (root) {
 'use strict';
@@ -24,7 +24,7 @@ const TK = [
   { n: 'Extérieur', o: -.22, z: .36, x: .13, e: .22, v: 2.6, al: .8, pu: .26, k: .97 }, // 4 extérieur du pied
   { n: 'Piquée', o: .22, z: .36, x: .16, e: .21, v: 1.8, al: .8, pu: .16, k: 1 },       // 5 ballon levé
   { n: 'Volée', o: .75, z: .40, x: .34, e: .16, v: 1.2, al: 1.1, pu: 0, k: 1 },         // 6 volée
-  { n: 'Tête', o: 0, z: .30, x: 0, e: .16, v: 2, al: 1.0, pu: 0, k: .80 },              // 7 tête
+  { n: 'De la tête', o: 0, z: .30, x: 0, e: .16, v: 2, al: 1.0, pu: 0, k: .80 },              // 7 tête
   { n: 'Talonnade', o: 0, z: .12, x: .15, e: .15, v: .8, al: 1.0, pu: 0, k: .84 },      // 8 talon
   { n: 'Flottante', o: .30, z: .36, x: .16, e: .25, v: 2.6, al: .75, pu: .34, k: 1 },   // 9 frappe sèche, sans accompagner
   { n: 'Retourné', o: 0, z: -.30, x: .12, e: .30, v: .4, al: .9, pu: 0, k: .92 }        // 10 retourné

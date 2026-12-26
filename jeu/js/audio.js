@@ -1,4 +1,4 @@
-// Trait de génie — sons synthétisés : frappe, public (rumeur, chants, mains, tambour), vagues, vent, pluie, sifflet, filet, crayon.
+// KickLine Soccer — sons synthétisés : frappe, public (rumeur, chants, mains, tambour), vagues, vent, pluie, sifflet, filet, crayon.
 (function (root) {
 'use strict';
 let ac = null, out = null, noise = null, crowd = null, crowdF = null, pen = null, on = true, base = .05, bus = null, nat = null, natF = null;

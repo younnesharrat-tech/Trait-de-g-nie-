@@ -1,4 +1,4 @@
-// Trait de génie — championnats du monde du jeu : pays, niveaux, clubs (données seules).
+// KickLine Soccer — championnats du monde du jeu : pays, niveaux, clubs (données seules).
 // Clubs inspirés des vrais (ville, surnom, couleurs), noms et blasons inventés : aucun écusson réel n'est copié.
 // Une ligne par club, du plus fort au plus faible : nom:couleur A:couleur B:motif:symbole. « #30 » reprend un club de RAW (club.js).
 (function (root) {
