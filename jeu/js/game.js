@@ -77,15 +77,13 @@ let F = [], homeP = [];
 const pc = new THREE.PerspectiveCamera(), v3 = V3(), fwd = V3(), rgt = V3(), up = V3(0, 1, 0), upv = V3(), AX = ['x', 'y', 'z'];
 // Vues au choix : p = inclinaison, max = inclinaison la plus forte, d = distance la plus courte
 const VUES = [{ n: 'Vue télé', p: .50, max: .80, d: 13 }, { n: 'Vue épaule', p: .23, max: .30, d: 9 }, { n: 'Vue tactique', p: .92, max: 1.05, d: 18 }], ZMIN = .65, ZMAX = 1.9;
-// Vue de frappe : à portée de tir, la caméra descend toute seule derrière le porteur, face à la cage. Rien n'est imposé : on peut toujours passer. G.vt : on y est ; G.vx : le joueur l'a refusée pour cette occasion.
-const TIR = { p: .34, max: .44, d: 15 }, lisse = u => u * u * (3 - 2 * u), autoTir = () => save.vt !== 0;
-// Au premier ballon, quand la consigne est de passer (PREM), elle ne vient franchement qu'à moins de 18 m, là où l'on peut tirer aussi. G.gk : il a dribblé sur ce ballon, on le suit de plus près, et on y reste jusqu'à la passe suivante.
-const PREM = { retrait: 0, renverse: .3, relance: 0, loin: 0, aile: .3, dos: .35 };
-function tirF(s, x, z) {
-  if (vue() === 1 || G.vx || !autoTir()) return 0; if (s.L.kind === 'pen') return 1; if (!s.L.tac) return 0; const m = s.phase === 'aim' && s.mort(); if (m && s.L.kind !== 'cf' || s.phase === 'aim' && s.main()) return 0;
-  const r = hyp(x * .6, z), p = m || G.acted || !isM() || SUIT[s.L.kind] === non ? 1 : (PREM[s.L.kind] ?? 1) * lerp(.3, 1, clamp((21 - r) / 6, 0, 1)), e = (G.vt ? 3 : 0) + 5 * (G.gk || 0); // une fois en place, elle y reste un peu : pas de va-et-vient
-  return p * lisse(clamp(((m ? 31 : 28) + e - r) / (m ? 5 : 7), 0, 1)) * lisse(clamp((1.02 + (G.vt ? .12 : 0) - Math.atan2(Math.abs(x), Math.max(.5, z))) / .2, 0, 1));
+// Aux abords de la surface, la caméra descend toute seule derrière le porteur et choisit la meilleure vue (procheCam). f : 0 = vue d'ensemble, 1 = on y est. G.vt : on y est ; G.vx : choix à la main pour cette occasion (1 vue large, 2 de dos).
+const TIR = { p: .34, max: .44, d: 15 }, lisse = u => u * u * (3 - 2 * u), auPres = () => G.vx < 0 ? 0 : G.vx || (save.vt === 0 ? 1 : save.vt === 2 ? 2 : 0), PRES = ['Vue auto', 'Vue large', 'Vue de dos'];
+function presF(s, x, z) {
+  if (s.L.kind === 'pen') return 1; if (G.L && G.L.cam === 'zoom') return 0; const e = (G.vt ? 3 : 0) + 5 * (G.gk || 0); // une fois en place, elle y reste un peu : pas de va-et-vient. G.gk : il dribble, on le suit de plus près
+  return lisse(clamp((31 + e - hyp(x * .6, z)) / 7, 0, 1));
 }
+const tirF = (s, x, z) => auPres() === 1 ? 0 : presF(s, x, z);
 const vue = () => save.vue | 0, zoom = () => clamp(save.zm || 1, ZMIN, ZMAX);
 // Angle de l'objectif. Debout, le téléphone est étroit : en jeu on ouvre plus grand pour voir ses coéquipiers.
 const fovJeu = () => 55, fovVue = () => 47;
@@ -115,11 +113,21 @@ function stable(c, x, z) {
 const wide1 = (s, bx, bz) => s.L.tac && Math.abs(bx) > 22 && bz < 5 ? Math.atan2(-bx, bz - 5) : 0; // corner en vue épaule
 // fo : part de la vue de frappe imposée. Pendant qu'on a le ballon, elle glisse peu à peu (G.fs) : on se rapproche en marchant, jamais d'un bond.
 function aimCam(bx, bz, skip, fo) {
-  const f = fo ?? tirF(G.sim, bx, bz); if (f <= 0) return jeuCam(bx, bz, skip); const c = tirCam(bx, bz); c.f = f; if (f >= 1) return c; const d = jeuCam(bx, bz, skip); d.p.lerp(c.p, f); d.l.lerp(c.l, f); d.f = f; return d;
+  const f = fo ?? tirF(G.sim, bx, bz); if (f <= 0) return jeuCam(bx, bz, skip); const c = procheCam(bx, bz, skip); c.f = f; if (f >= 1) return c; const d = jeuCam(bx, bz, skip); d.p.lerp(c.p, f); d.l.lerp(c.l, f); d.f = f; return d;
 }
-// Derrière le ballon, un peu décalée, la cage entière en face
-function tirCam(x, z) {
-  const a = clamp(Math.atan2(-x * .55, z + 1), -.7, .7), c = frame([[x, 0, z], [x, 2, z + .6], [x - 1.7, 0, z], [x + 1.7, 0, z], [-GW, GH, 0], [GW, GH, 0], [-GW, 0, 0], [GW, 0, 0]], Math.sin(a), -Math.cos(a), 3); c.p.x += Math.cos(a) * .5; c.p.z += Math.sin(a) * .5; return zoomed(c, x, z, .5);
+// Combien de monde entre le ballon et la cage : 0 = la voie est libre, on se met juste derrière ; 1 = c'est bouché, on monte pour voir à qui passer. Près de la cage, on reste toujours en bas.
+function foule(s, x, z) {
+  if (s.L.kind === 'cf' || s.L.kind === 'pen' || z < 1) return 0; let n = 0; for (const p of s.P) if (p.team === 1 && p.role === 'f' && p.z < z - .5 && p.z > 0) { const k = p.z / z; n += clamp((3.9 * (1 - k) + 1.6 - Math.abs(p.x - x * k)) / 1.4, 0, 1); }
+  return clamp((n - .5) / 1.8, 0, 1) * clamp((z - 8) / 6, 0, 1) * (1 - .7 * (G.gk || 0));
+}
+/* La meilleure vue près du but, sans jamais couper : tout glisse d'une vue à l'autre.
+   En face, voie libre : juste derrière, la cage entière. Du monde devant : plus haut, avec les coéquipiers proches. De l'aile : derrière lui, tourné vers la surface. Corner, coup franc excentré, touche : derrière le tireur, avec toute la surface. */
+function procheCam(x, z, skip) {
+  const s = G.sim, dos = auPres() === 2, arr = s.phase === 'aim' && (s.mort() || s.main()) && s.L.kind !== 'cf' && s.L.kind !== 'pen' && skip !== undefined, h = dos || arr ? 0 : G.hv ?? foule(s, x, z), ax = Math.abs(x);
+  const w = arr ? clamp((ax - 9) / 4, 0, 1) : clamp((Math.atan2(ax, Math.max(.1, z)) - .72) / .45, 0, 1) * clamp((ax - 5) / 3.5, 0, 1) * clamp((21 - z) / 5, 0, 1), c0 = skip >= 0 ? s.P[skip] : null, pts = [[x, 0, z], [x, 2, z + .6], [x - 1.7, 0, z], [x + 1.7, 0, z], [-GW, GH, 0], [GW, GH, 0], [-GW, 0, 0], [GW, 0, 0]];
+  let a = clamp(Math.atan2(-x * .55, z + 1), -.7, .7); if (w) a = lerp(a, Math.atan2(-x, z - 5) * (arr ? 1 : .78), w); if (arr && c0) pts.push([c0.x, 0, c0.z], [c0.x, 2, c0.z]);
+  const k = Math.max(h * .7, w * (arr ? .92 : .85), s.L.tac || dos ? 0 : .6); if (k > 0) for (const p of s.P) if (p.team === 0 && !p.g && !p.bg && p.i !== skip) { const d = hyp(p.x - x, p.z - z), g = k * clamp((z + (w ? 14 : 5) - p.z) / 4, 0, 1) * (arr ? 1 : clamp((24 - d) / 6, 0, 1)); if (g <= 0) continue; const m = 7 + (arr ? ax * .85 : 12) * w, u = clamp(p.x - x, -m, m), qx = x + u * g, qz = lerp(z, p.z, g); pts.push([qx, 0, qz], [qx, 2 * g, qz]); }
+  const c = frame(pts, Math.sin(a), -Math.cos(a), 3, 0, 0, .2 * h + (arr ? .16 : .06) * w); c.p.x += Math.cos(a) * .5; c.p.z += Math.sin(a) * .5; return zoomed(c, x, z, .5);
 }
 function jeuCam(bx, bz, skip) {
   const s = G.sim, vw = vue();
@@ -172,7 +180,7 @@ function begin(L, opt) {
   if (s.phase === 'aim') { if (L.tac || L.kind === 'pen') s.place0(); else { const c = s.P[s.c]; if (c.lf) { c.x = s.b.x - s.aim.x * .55 - s.aim.z * .30; c.z = s.b.z - s.aim.z * .55 + s.aim.x * .30; } } } disp.length = 0; tag.userData.draw(save.av.name || 'Toi', INKS[save.ink].k); world.conf.visible = false; world.cOn = 0; world.calme(); world.hype = .35;
   line.px = 7.4; cacheTrait(); runL.hide(); sent.hide(); demoL.hide(); snap();
   $('tip').classList.remove('on'); $('ici').className = ''; G.pq = ''; if (L.tip && (G.mode === 'career' || G.mode === 'tuto')) dis(L.cam === 'zoom' && !matchMedia('(pointer:coarse)').matches ? 'Fais tourner la molette de la souris.' : L.tip, L.pq);
-  $('bCam').classList.toggle('pulse', L.cam === 'vue'); G.tz = G.zr = G.vx = G.vd = G.gk = G.gt1 = 0; G.vt = false; G.cam = aimCam(s.b.x, s.b.z, s.c); G.fc = -1;
+  $('bCam').classList.toggle('pulse', L.cam === 'vue'); G.tz = G.zr = G.vx = G.vd = G.gk = G.gt1 = 0; G.vt = false; G.hv = null; G.cam = aimCam(s.b.x, s.b.z, s.c); G.fc = -1;
   G.cp.copy(G.cam.p).add(V3(s.b.x > 0 ? -3 : 3, 3.5, 6)); G.cl.copy(G.cam.l); G.c0 = G.c1 = G.cf = G.intro = null; if (isM() && L.tac && !calm && s.phase === 'aim') entree(s); // on arrive en se rapprochant, le ballon déjà à l'image
   gesture(null); hud();
   $('mid').innerHTML = ''; snd.play('whistle');
@@ -279,7 +287,12 @@ function setZoom(z) { save.zm = clamp(z, ZMIN, ZMAX); if (Math.abs(save.zm - 1) 
 function pinchDown(e) { fingers.set(e.pointerId, { x: e.clientX, y: e.clientY }); if (G.scr !== 'hud' || !G.sim || G.paused || fingers.size !== 2 || G.sim.phase !== 'aim' && !(G.draw && G.draw.vol)) return false; if (G.gd) { if (G.gd.on || G.gd.age > .3) return false; G.gd = null; } const d = G.draw; if (d && (d.far || 0) > 60) return false; if (d) dropDraw(); G.pz = { d: spread(), z: zoom() }; return true; }
 function pinchMove(e) { const f = fingers.get(e.pointerId); if (f) { f.x = e.clientX; f.y = e.clientY; } if (!G.pz) return false; if (fingers.size === 2) setZoom(G.pz.z * spread() / G.pz.d); return true; }
 function pinchUp(e) { fingers.delete(e.pointerId); if (!G.pz) return false; if (!fingers.size) { G.pz = null; keep(); } return true; }
-function nextView() { if (G.vt && G.sim && G.sim.phase === 'aim') { G.vx = 1; G.vt = false; G.zr = 0; G.cam = null; if (G.draw) dropDraw(); snd.play('tap'); return call(VUES[vue()].n); } /* il préfère la vue d'ensemble pour cette occasion */ save.vue = ((save.vue | 0) + 1) % VUES.length; save.zm = 1; keep(); G.zr = 0; G.cam = null; if (G.draw) dropDraw(); snd.play('tap'); if (G.L && G.L.cam) return tutoCam('vue'); call(VUES[save.vue].n); if (!save.seen.zoom && G.mode !== 'tuto') { save.seen.zoom = 1; keep(); setTimeout(() => G.scr === 'hud' && call('Deux doigts pour zoomer'), 900); } }
+// Bouton caméra. Près du but : auto, vue large, vue de dos, pour cette occasion. Loin du but : les trois vues du match, gardées en mémoire.
+function nextView() {
+  const s = G.sim, near = s && s.phase === 'aim' && s.L.kind !== 'pen' && !(G.L && G.L.cam === 'vue' && G.tz > 1) && presF(s, s.b.x, s.b.z) > .5; G.zr = 0; G.cam = null; if (G.draw) dropDraw(); snd.play('tap');
+  if (near) { const o = [0, 1, 2], v = o[(o.indexOf(auPres()) + 1) % 3]; G.vx = v || (save.vt === 0 || save.vt === 2 ? -1 : 0); return G.L && G.L.cam ? tutoCam('vue') : call(PRES[v]); }
+  save.vue = ((save.vue | 0) + 1) % VUES.length; save.zm = 1; keep(); if (G.L && G.L.cam) return tutoCam('vue'); call(VUES[save.vue].n); if (!save.seen.zoom && G.mode !== 'tuto') { save.seen.zoom = 1; keep(); setTimeout(() => G.scr === 'hud' && call('Deux doigts pour zoomer'), 900); }
+}
 // Écart au sol entre le doigt qui se pose et le ballon : T.redresse le fait fondre le long du trait.
 function pose(x, y, b) { const p = pick(x, y); return !p || p.goal || hyp(p.x - b.x, p.z - b.z) > 9 ? null : { x: p.x - b.x, z: p.z - b.z }; }
 /* Dribble au doigt. Le doigt posé n'importe où hors du ballon dirige le joueur en direct (Sim.guider) : loin de son point d'appui il sprinte, un coup de doigt de côté fait le crochet, on lève et il garde le ballon.
@@ -566,7 +579,7 @@ function stepPlay(dt) {
 // Coéquipiers hors de l'image : une pastille au bord de l'écran, avec leur numéro. On la touche, ou on y finit son trait, pour leur passer le ballon.
 const EP = [0, 1, 2].map(() => { const e = document.createElement('div'); e.className = 'ep'; e.innerHTML = '<i></i><b></b>'; $('hud').append(e); return { e, i: -1, x: -1, y: -1, n: '', c: '' }; });
 function bords(s) {
-  let n = 0; const V = []; if (s.L.tac && s.phase === 'aim' && !s.prep && !s.mort() && G.scr === 'hud' && (G.mode !== 'tuto' || libreT()) && !G.over) { const l = s.libre() ? -9 : s.offLine(); for (const p of s.P) { if (p.team || p.g || p.i === s.c || p.z < l || hyp(p.x - s.b.x, p.z - s.b.z) > 32) continue; const q = toScreen(p.x, 1, p.z); if (q.v && q.x > 6 && q.x < W - 6 && q.y > 58 && q.y < H - 12) continue; if (p.z > s.b.z + 14) continue; let a = (p.x - s.b.x) * rgtX() + (p.z - s.b.z) * rgtZ(); V.push([hyp(p.x - s.b.x, p.z - s.b.z) + (p.bg ? 9 : 0) + (p.z - s.b.z) * .5 - (G.cs.i === p.i && world.fleche.visible ? 40 : 0), p, a > 0 ? 1 : -1, q.v ? q.y : H * .8]); } V.sort((a, b) => a[0] - b[0]); }
+  let n = 0; const V = []; if ((s.L.tac || G.mode === 'career') && s.phase === 'aim' && !s.prep && !(s.L.tac && s.mort()) && G.scr === 'hud' && (G.mode !== 'tuto' || libreT()) && !G.over) { const l = s.libre() || !s.L.off ? -9 : s.offLine(); for (const p of s.P) { if (p.team || p.g || p.i === s.c || p.z < l || hyp(p.x - s.b.x, p.z - s.b.z) > 32) continue; const q = toScreen(p.x, 1, p.z); if (q.v && q.x > 6 && q.x < W - 6 && q.y > 58 && q.y < H - 12) continue; if (p.z > s.b.z + 14) continue; let a = (p.x - s.b.x) * rgtX() + (p.z - s.b.z) * rgtZ(); V.push([hyp(p.x - s.b.x, p.z - s.b.z) + (p.bg ? 9 : 0) + (p.z - s.b.z) * .5 - (G.cs.i === p.i && world.fleche.visible ? 40 : 0), p, a > 0 ? 1 : -1, q.v ? q.y : H * .8]); } V.sort((a, b) => a[0] - b[0]); }
   const py = [[], []]; for (const [, p, sd, y] of V) { if (n >= 2) break; let Y = clamp(y, 120, H - 150); const L = py[sd > 0 ? 1 : 0]; if (L.some(v => Math.abs(v - Y) < 52)) continue; L.push(Y); const E = EP[n++], x = sd > 0 ? W - 32 : 32; E.i = p.i; if (Math.abs(E.x - x) + Math.abs(E.y - Y) > 1.5) { E.x = x; E.y = Y; E.e.style.transform = `translate(${x - 22}px,${Y - 22 | 0}px)`; } const c = 'ep on' + (sd > 0 ? ' d' : '') + (G.draw && G.draw.recv === p.i ? ' v' : G.cs.i === p.i && world.fleche.visible ? ' c' : ''); if (E.c !== c) E.e.className = E.c = c; const t = '' + p.nu; if (E.n !== t) E.e.lastChild.textContent = E.n = t; }
   for (; n < 3; n++) if (EP[n].i >= 0) { EP[n].i = -1; EP[n].e.className = EP[n].c = 'ep'; }
 }
@@ -615,9 +628,9 @@ const OU = { x: 0, y: 0, z: 0 }, manqueS = s => (s.L.tac || s.L.kind === 'pen') 
 function camera(s, dt) {
   squad.clair = squad.pres = 0; const b = s.b, ph = s.phase, tir = ph === 'fly' && s.path.shot; G.cn = (G.cn || 0) - dt; const calc = G.cn <= 0; if (calc) G.cn = .12;
   if (ph !== G.ph0) { G.rp = G.ph0 && (ph === 'loose' || ph === 'aim') ? .35 : 1; G.ph0 = ph; } else G.rp = Math.min(1, G.rp + dt * 2.2); // changement de cadrage : le ressort se tend petit à petit
-  if (G.gh !== s.hist.length) { G.gh = s.hist.length; G.gt1 = 0; } if (s.porte && s.porte.lib) G.gt1 = 1; G.gk = clamp((G.gk || 0) + (G.gt1 ? dt * 1.6 : -dt * 2), 0, 1);
+  if (G.gh !== s.hist.length) { G.gh = s.hist.length; G.gt1 = 0; } if (s.porte && s.porte.lib) G.gt1 = 1; G.gk = clamp((G.gk || 0) + (G.gt1 ? dt * 1.6 : -dt * 2), 0, 1); if (G.hv >= 0 && ph === 'aim' && !G.draw && !G.pend) G.hv += clamp(foule(s, b.x, b.z) - G.hv, -.7 * dt, .5 * dt); // la hauteur suit le monde devant lui, lentement
   if (ph === 'aim') { G.c0 = G.c1 = G.cf = null; // construction. Pendant le tracé l'image ne bouge plus, sinon le trait glisserait sous le doigt
-    if (!G.cam) { G.cam = aimCam(b.x, b.z, s.c); G.fc = -1; } G.vt = (G.cam.f || 0) > .5; if (G.vt) G.vd = G.cam.p.distanceTo(G.cam.l); if (G.draw || G.pend) return freeze(dt); if (G.fc !== s.hist.length || !(G.fs >= 0)) { G.fc = s.hist.length; G.fs = G.cam.f || 0; G.fv = 0; } { const q = tirF(s, b.x, b.z) - G.fs, w = clamp(q * 2.4, -.62, .62); G.fv += clamp(w - G.fv, -1.5 * dt, 1.5 * dt); G.fs = clamp(G.fs + G.fv * dt, 0, 1); } if (calc && (s.running() || s.L.tac)) G.cam = aimCam(b.x, b.z, s.c, G.fs);
+    if (!G.cam) { G.cam = aimCam(b.x, b.z, s.c); G.fc = -1; } G.vt = (G.cam.f || 0) > .5; if (G.vt) G.vd = G.cam.p.distanceTo(G.cam.l); if (G.draw || G.pend) return freeze(dt); if (G.fc !== s.hist.length || !(G.fs >= 0)) { G.fc = s.hist.length; G.fs = G.cam.f || 0; G.fv = 0; G.hv = foule(s, b.x, b.z); } { const q = tirF(s, b.x, b.z) - G.fs, w = clamp(q * 2.4, -.62, .62); G.fv += clamp(w - G.fv, -1.5 * dt, 1.5 * dt); G.fs = clamp(G.fs + G.fv * dt, 0, 1); } if (calc && (s.running() || s.L.tac)) G.cam = aimCam(b.x, b.z, s.c, G.fs);
     if (G.intro) { const I = G.intro; I.t += dt; const u = clamp((I.t - .25) / (I.d - .25), 0, 1), e = u * u * (3 - 2 * u); if (u >= 1 || G.acted) G.intro = null; A.lerpVectors(I.p, G.cam.p, e); B.lerpVectors(I.l, G.cam.l, e); A.y += Math.sin(e * Math.PI) * 1.2; return moveCam(A, B, 11, dt); }
     return moveCam(G.cam.p, G.cam.l, G.pz ? 14 : G.playT < 1.6 && !G.acted ? 2.6 : 3.6, dt);
   }
@@ -628,7 +641,7 @@ function camera(s, dt) {
     if (!tir && s.L.tac && P.len > 5) {
       if (calc || !G.cm) { const r = s.recv >= 0 ? s.P[s.recv] : null, a0 = Math.atan2(G.c0.l.x - G.c0.p.x, G.c0.l.z - G.c0.p.z), a1 = Math.atan2(G.c1.l.x - G.c1.p.x, G.c1.l.z - G.c1.p.z), v = clamp((u - .3) / .7, 0, 1), a = a0 + Math.atan2(Math.sin(a1 - a0), Math.cos(a1 - a0)) * v * v * (3 - 2 * v), rs = hyp(P.ex - b.x, P.ez - b.z), av = rs > 28 ? 28 / rs : 1, fx = b.x + (P.ex - b.x) * av, fz = b.z + (P.ez - b.z) * av, q = [[b.x, 0, b.z], [b.x, Math.min(u < .6 ? Math.max(b.y, G.ap) : b.y, 8.5) + .5, b.z], [fx - 1.5, 0, fz], [fx + 1.5, 2, fz]]; if (r && hyp(r.x - b.x, r.z - b.z) < 32) q.push([r.x - .8, 0, r.z], [r.x + .8, 2.1, r.z]); const g = lerp(G.c0.f, G.c1.f || 0, lisse(v)), sa = Math.sin(a), ca = Math.cos(a); G.cq = g < 1 ? stable(frame(q, sa, ca, vue(), 17, 44), b.x, b.z) : null; if (g > 0) { const t = frame(q, sa, ca, 3, 14, 44); if (G.cq) { G.cq.p.lerp(t.p, g); G.cq.l.lerp(t.l, g); } else G.cq = t; } if (!G.cm) G.cm = { p: G.cq.p.clone(), l: G.cq.l.clone() }; }
       { const k = 1 - Math.exp(-dt * 7); G.cm.p.lerp(G.cq.p, k); G.cm.l.lerp(G.cq.l, k); }
-      const m = clamp(u / (vue() === 1 ? .3 : .4), 0, 1), n0 = .7 - .3 * (G.c1.f || 0), n = clamp((u - n0) / (1 - n0), 0, 1), em = m * m * (3 - 2 * m), en = n * n * (3 - 2 * n);
+      const m = clamp(u / (vue() === 1 ? .3 : .4 - .16 * G.c0.f), 0, 1), n0 = .7 - .3 * (G.c1.f || 0), n = clamp((u - n0) / (1 - n0), 0, 1), em = m * m * (3 - 2 * m), en = n * n * (3 - 2 * n);
       A.lerpVectors(G.c0.p, G.cm.p, em).lerp(G.c1.p, en); B.lerpVectors(G.c0.l, G.cm.l, em).lerp(G.c1.l, en); return suivre(A, B, 5.2, dt, b);
     }
     A.lerpVectors(G.c0.p, G.c1.p, e); B.lerpVectors(G.c0.l, G.c1.l, e); return suivre(A, B, 5.2, dt, b);
@@ -650,7 +663,7 @@ function camera(s, dt) {
   A.set(lerp(G.cp.x, b.x, .3), G.cp.y, Math.max(G.cp.z, b.z + 11)); B.set(b.x, 1, b.z - 2); suivre(A, B, 2, dt, b); // ballon perdu : on recule avec celui qui repart
 }
 // Point de départ et d'arrivée du voyage
-function depart(P) { const s = G.sim, k = s.P[s.k]; G.cm = null; G.ap = 0; for (const y of P.Y) if (y > G.ap) G.ap = y; // le haut de la cloche doit tenir dans l'image
+function depart(P) { const s = G.sim, k = s.P[s.k]; G.cm = null; G.hv = null; if (!P.shot) G.hv = foule(s, P.ex, P.ez); G.ap = 0; for (const y of P.Y) if (y > G.ap) G.ap = y; // le haut de la cloche doit tenir dans l'image
   G.c0 = { p: G.cp.clone(), l: G.cl.clone(), f: G.vt ? 1 : 0 }; G.c1 = P.shot ? cageCam(P.ex, P.ey, k.x, P.Z[0], P.X[0]) : aimCam(P.ex, P.ez, s.recv); }
 // La cage vue de derrière la frappe : toujours entière, avec le gardien
 function cageCam(x, y, kx, z, bx) { return frame([[-GW - .2, 0, 0], [GW + .2, 0, 0], [clamp(x, -6, 6), Math.max(GH, y + .3), 0], [kx, 0, 1.6], [kx, 2, 1.6], [clamp(x, -6, 6) * .7 + kx * .3, 0, 4.5]], -(bx || 0) * .5, -Math.max(6, z), G.vt ? 3 : vue(), G.vt ? G.vd * .9 : (G.zr || 0) * .72); }

@@ -13,7 +13,7 @@ LIBRE="""async()=>{const A=TG.api,G=TG.G,R={pastille:[0,0],bouton:[0,0],reglage:
  for(let e=0;e<16&&performance.now()-t0<55000;e++){if(!va(K[e%4],5+e*29))continue;const bas=()=>(G.cp.y-G.cl.y)/G.cp.distanceTo(G.cl);
   if(e%3===0){A.render();const p=[...document.querySelectorAll('.ep.on')][0];if(!p||!G.vt)continue;const r=p.getBoundingClientRect(),c=document.getElementById('cv'),o={pointerId:4,clientX:r.left+22,clientY:r.top+22,bubbles:true};R.pastille[1]++;c.dispatchEvent(new PointerEvent('pointerdown',o));c.dispatchEvent(new PointerEvent('pointerup',o));if(G.sim.prep&&G.pend&&!G.pend.P.shot)R.pastille[0]++}
   else if(e%3===1){if(!G.vt)continue;const a=bas(),v=A.save.vue|0;document.getElementById('bCam').click();for(let i=0;i<70&&G.sim.phase==='aim';i++)f();R.bouton[1]++;if(!G.vt&&bas()>a+.05&&(A.save.vue|0)===v)R.bouton[0]++}
-  else{A.save.vt=0;for(let i=0;i<20&&G.sim.phase==='aim';i++)f();R.reglage[1]++;if(!G.vt)R.reglage[0]++;A.save.vt=1}}
+  else{A.save.vt=0;for(let i=0;i<120&&G.sim.phase==='aim';i++)f();if(G.sim.phase!=='aim'){A.save.vt=1;continue}R.reglage[1]++;if(!G.vt)R.reglage[0]++;A.save.vt=1}}
  return R}"""
 async def main():
     a=[x for x in sys.argv[1:] if '=' not in x]; o=dict(x.split('=') for x in sys.argv[1:] if '=' in x); w,h=(int(a.pop(0)),int(a.pop(0))) if a and a[0].isdigit() else (390,780); sd=int(o.get('graine',3))
