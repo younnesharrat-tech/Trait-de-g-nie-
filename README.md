@@ -36,7 +36,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 ## Reste à faire
 
 1. **Fluidité** : environ 50 images par seconde sur la vidéo d'une vraie partie (36 sur un corner) ; pas encore mesurée sur un téléphone plus modeste. Les Réglages du jeu affichent les images par seconde.
-2. **Prise en main** : corrigée d'après cette vidéo (voir « Au doigt ») ; à revoir sur une nouvelle partie filmée, avec la nouvelle vue de frappe.
+2. **Prise en main** : corrigée d'après cette vidéo (voir « Au doigt ») ; à revoir sur une nouvelle partie filmée, avec les vues automatiques près du but, les nouveaux lobs et les nouveaux duels.
 
 ## Fait
 
@@ -52,10 +52,11 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Au doigt** : ramener le doigt sur le ballon annule le trait ; un tir tracé à côté d'un défenseur passe à côté ; les centres et les corners partent en l'air tout seuls ; le ballon part plus vite après le doigt ; l'image reste face au but au lieu de tourner à chaque passe ; plus aucun mot écrit sur la cage.
 - **Balle levée progressive** : le ballon monte juste ce qu'il faut pour passer le défenseur, sans basculer d'un coup entre « au sol » et « en l'air ».
 - **Frappes** : le joueur se place, pose son appui et touche vraiment le ballon ; 11 gestes (placée, puissante, enroulée, extérieur, piquée, volée, tête, talonnade, flottante, retourné, passe) et demi-tour quand il est dos au jeu.
-- **Dribble au doigt** : le doigt posé n'importe où à l'écart du ballon dirige le joueur, coup sec sur le côté pour un crochet ; le doigt sur le ballon trace une passe ou un tir.
+- **Dribble au doigt** : le doigt posé n'importe où à l'écart du ballon dirige le joueur, coup sec sur le côté pour un crochet, doigt ramené en arrière pour protéger le ballon ; un cercle rouge se referme sur le défenseur qui va se jeter. Le doigt sur le ballon trace une passe ou un tir.
 - **Dribble au trait** : le joueur suit le trait avec le ballon ; crochet, double crochet, petit pont, accélération et feinte de frappe se tracent au doigt, le défenseur temporise puis se jette, et le bon moment fait la différence.
 - **Finesse du tir** : le gardien lit le début du trait ; une courbe qui change de côté, un tir masqué par un défenseur ou frappé à contre-pied le fait partir trop tard.
 - **Clarté** : une consigne courte à chaque occasion, une croix rouge là où ton ballon serait coupé, une flèche sur le coéquipier le mieux placé si tu hésites, « Tu peux tirer ! » quand c'est ouvert. Réglable (« Avec les conseils »). Plus aucun joueur n'apparaît d'un coup à l'image.
+- **Championnat** : jamais de penalty ni de tirs au but ; la compétition est écrite au-dessus du score.
 - **Buts adverses** : racontés dans le fil du match, avec les occasions qu'il te reste pour revenir. Tu ne joues jamais le gardien.
 - **Mouvements** : foulée calculée pied par pied (marche, trot, sprint, reculons, pas de côté), vrais appels des attaquants, défenseurs qui suivent leur homme sans lui marcher dessus, accélérations et freinages d'un vrai corps, chacun réagit à son rythme, faux appels, une-deux, coéquipiers libres qui lèvent le bras, gardiens vivants, gestes différents pour la passe, la frappe placée et la frappe puissante.
 - **Animations** : raccord entre tous les gestes (plus de membre qui saute), 10 célébrations, coéquipiers qui viennent embrasser le buteur, réactions différentes après une occasion manquée.
@@ -63,8 +64,9 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Ralenti** : les beaux buts sont revus sous un ou deux angles (derrière le filet, au ras du sol, de côté, depuis le poteau) ; un toucher le passe, un réglage le coupe.
 - **Entre les occasions** : les deux équipes jouent au milieu du terrain, au lieu d'un stade vide.
 - **Précision du doigt** : un trait droit reste droit même si on part à côté du ballon, une passe tracée devant un joueur part vraiment devant lui (dosée pour qu'il arrive avec elle), lever le doigt ne décale plus le tir, deux fils dans la cage montrent l'endroit visé sous le pouce.
-- **Vue de frappe** : près du but, la caméra se place toute seule derrière le porteur et la cage s'allume quand la frappe est ouverte. Une suggestion : on peut toujours passer, revenir à la vue d'ensemble avec le bouton caméra, ou la couper dans les réglages.
-- **Prise en main** : tutoriel court en six étapes qui s'enchaînent (avancer, passer, tirer, par-dessus, contourner, vraie action), puis 20 gestes en plus au choix, menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
+- **Caméra près du but** : aux abords de la surface, dans tous les modes, elle prend toute seule la meilleure vue selon la situation (juste derrière le joueur, plus haut s'il y a du monde, tournée vers la surface sur l'aile). Le bouton en haut à droite en change : vue auto, vue large, vue de dos. Leçon « La caméra » dans le tutoriel.
+- **Lobs** : le ballon monte, plane et retombe comme un vrai, le receveur a le temps d'arriver dessous ; un gardien sorti se fait lober, ou revient claquer le ballon.
+- **Prise en main** : tutoriel court en six étapes qui s'enchaînent (avancer, passer, tirer, par-dessus, contourner, vraie action), puis 22 gestes en plus au choix, menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
 - **Coiffures** : 12 coupes refaites en vraies mèches (dreads, tresses, crête, mi-long, chignon…), afro et barbe en poils ; les vignettes de l'éditeur montrent la vraie coupe.
 - **Têtes** : nouveau visage, d'après deux modèles CC-BY de Peter Charles (crédits dans `sources/tete/LISEZ-MOI.txt`).
 
