@@ -65,7 +65,7 @@ Vrati normalan zum
 Isključi zvuk
 Uključi zvuk
 Gotovo
-Lica prilagođena prema 3D modelima Petera Charlesa (Sketchfab), licenca CC BY 4.0.
+Lica prilagođena prema 3D modelima autora Peter Charles (Sketchfab), licenca CC BY 4.0.
 Klubovi, grbovi i igrači su izmišljeni.
 @joueur1
 Vještine
@@ -75,8 +75,8 @@ Oprema
 Država
 Već imaš {0} {0|nastup|nastupa|nastupa} za reprezentaciju: sportsko državljanstvo je konačno.
 Ono određuje lige u kojima možeš da počneš i tvoju reprezentaciju: mlada, kontinentalni turnir, Svjetsko prvenstvo.
-{0} {0|poen|poena|poena} za raspodelu
-Ukupno {0}. Ocena 6,8 donosi 1 poen, ocena 8,5 donosi 2.
+{0} {0|poen|poena|poena} za raspodjelu
+Ukupno {0}. Ocjena 6,8 donosi 1 poen, ocjena 8,5 donosi 2.
 nivo {0} od 10
 Boja
 Brada
@@ -201,7 +201,7 @@ Svake druge sezone, uz ugled {0}.
 Dvije grupe po četiri, pa polufinala i finale.
 32 zemlje, osam izvučenih grupa, sedam utakmica do titule.
 Što je tvoja zemlja jača, to je zahtjevnija.
-Dobre ocene i pobjede podižu tvoj ugled.
+Dobre ocjene i pobjede podižu tvoj ugled.
 Šešir {0}
 Ti si u grupi {0}
 Evo tvoje utakmice
@@ -265,7 +265,7 @@ Tvoje sezone
 Godine
 Mjesto
 Golovi
-Ocena
+Ocjena
 Važni trenuci
 na tvom računu
 po utakmici
@@ -287,7 +287,7 @@ U gostima
 po kiši
 pod reflektorima
 na tabeli
-pros. ocena
+prosj. ocjena
 Posljednje utakmice
 Od 2 do 7 šansi po utakmici da postigneš gol.
 I protivnik daje golove, ali ti uvijek ostaje šansa da odgovoriš.
@@ -345,7 +345,7 @@ Gol: {0} ({1}) {2}.
 Gol: {0} ({1}). Naš golman {2} gubi loptu, a mreža je prazna.
 {0}, izjednačeno: treba nam pobjednik.
 Penali!
-Kraj: nerešeno, svakom po bod.
+Kraj: neriješeno, svakom po bod.
 Kraj.
 Gol: {0}, asistencija: {1}.
 Gol: {0}.
@@ -388,14 +388,14 @@ Penal izvodi {0}, ekipa {1}.
 Prvaci svijeta!
 {0}: osvojeno!
 Pobjeda
-Nerešeno
+Neriješeno
 Poraz
 Penali: {0}–{1}
 igrač utakmice
-tvoja ocena
+tvoja ocjena
 Zadatak ispunjen
 Zadatak promašen
-{0} {0|poen|poena|poena} za raspodelu
+{0} {0|poen|poena|poena} za raspodjelu
 Obećanje ispunjeno
 Obećanje prekršeno
 Nastavi
@@ -414,7 +414,7 @@ Imaš 21 godinu: vrijeme je za Evropu. Izaberi klub.
 Imaš 33 godine: posljednja avantura, u Sjevernoj Americi ili Zalivu.
 Ovi klubovi te žele. Izaberi gdje ćeš igrati sljedeće sezone.
 Nema ponuda ove sezone: podigni svoj ugled.
-{0} {0|gol|gola|golova}, {1} {1|asistencija|asistencije|asistencija}, prosečna ocena {2}.
+{0} {0|gol|gola|golova}, {1} {1|asistencija|asistencije|asistencija}, prosječna ocjena {2}.
 {0}, idete gore!
 {0}, ispadanje
 {0}. mjesto
@@ -448,7 +448,7 @@ Zlatna linija
 kamera bira umjesto tebe
 vidiš sve
 odmah iza tvog igrača
-Blizu gola se sama namešta. Ovo dugme bira umjesto nje.
+Blizu gola se sama namješta. Ovo dugme bira umjesto nje.
 Jedna loša akcija i gotovo je.
 Korner!
 Naš aut
@@ -481,7 +481,7 @@ Broj na ivici ekrana
 Saigrač koji je dalje: dodirni ga i dobija pas.
 Tvoj golman ima loptu
 Igraj brzo: ako je izgubi, primaš gol.
-Kamera se sama namešta
+Kamera se sama namješta
 Za promjenu pogleda: ikona kamere, gore. Za zum: dva prsta.
 Jasno
 Znaš da igraš
@@ -772,7 +772,7 @@ Nacrtaj luk koji ide pored živog zida
 Lopta skreće kao tvoja linija
 Penal
 Crtaj od lopte tik do stative.
-Golman se baca nasumice na jednu stranu: izbegavaj sredinu.
+Golman se baca nasumice na jednu stranu: izbjegavaj sredinu.
 Bliže stativi, ali u okviru gola.
 @niveaux4
 Golman će izabrati stranu
@@ -1185,7 +1185,7 @@ Teren u tvom kraju
 Nema više igranja između automobila.
 Škola fudbala sa tvojim imenom
 Dvjesto djece tamo uči svoju liniju.
-Dječije krilo bolnice
+Dječje krilo bolnice
 Ideš tamo svakog mjeseca, bez kamera.
 Nova tribina tvog prvog kluba
 Tvoje ime je na zidu.
@@ -1201,7 +1201,7 @@ Legenda
 Genije linije
 @moments1
 Prvi dan. U svlačionici stariji traže od tebe govor.
-Otpevaj pjesmu
+Otpjevaj pjesmu
 Svi se smiju. Sad si njihov.
 „Ovdje sam da dajem golove“
 Trener se smiješi, stariji podižu obrvu.
@@ -1221,7 +1221,7 @@ Golman ostaje poslije treninga i predlaže ti vježbu šuta.
 Ostani sat vremena
 Šutevi ti idu bolje.
 Idi na spavanje
-Sveže noge za sljedeću utakmicu.
+Svježe noge za sljedeću utakmicu.
 Veče pred utakmicu. Neki saigrači izlaze.
 Idi nakratko
 Sjajno veče, teško jutro.
@@ -1335,12 +1335,12 @@ Pomozi mu
 Restoran je uvijek pun. Vraća ti sve, i više od toga.
 Restoran se zatvara poslije dva mjeseca.
 Ljubazno odbij
-Razumije. Večerate na drugom mestu.
+Razumije. Večerate na drugom mjestu.
 Prodavac ti pokazuje jarkocrveni sportski auto.
 Kupi ga
 Svi saigrači žele krug.
 Zadrži bicikl
-Navijači te sreću na semaforu.
+Navijači te sretnu na semaforu.
 Selektor je bio na tribini na posljednjoj utakmici.
 Uradi sve da zablistaš
 Želiš svaku loptu.

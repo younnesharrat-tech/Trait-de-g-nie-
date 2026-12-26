@@ -10,7 +10,7 @@ async def main():
         W,H=360,640; b,pg,l=await boot(p,W,H); ev=pg.evaluate; I=[]
         await ev("()=>{TG.api.save.seen.tuto=1;TG.api.save.seen.dri=9;TG.api.startTuto(0,null,2);TG.G.paused=true}")
         for c in sys.argv[1:] or await ev("()=>TG.Langue.LIST.map(q=>q[0])"):
-            await ev("l=>TG.Langue.mettre(l)",c); await pg.wait_for_timeout(900 if await ev("()=>!!document.getElementById('f-'+TG.Langue.code)") else 150); await ev("()=>document.fonts.ready.then(()=>1)")
+            await ev("l=>TG.Langue.mettre(l)",c); await pg.wait_for_timeout(900 if await ev("()=>!!document.getElementById('f-'+TG.Langue.ALPHA[TG.Langue.code])") else 150); await ev("()=>document.fonts.ready.then(()=>1)")
             a=await ev(TIP); q=await ev(CONS); print(c,'tutoriel :',a or 'ok','· match :',q[1] or 'ok (%d)'%q[0])
             for i in (4,6): await ev("i=>{TG.G.over=false;TG.api.startTuto(i,null,2);for(let k=0;k<30;k++)TG.api.tick(1/60);TG.G.paused=true}",i); await pg.wait_for_timeout(60); I.append(Image.open(io.BytesIO(await pg.screenshot())).convert('RGB'))
         print([x[:200] for x in l if x.startswith('ERR')]); n=8; h=-(-len(I)//n); im=Image.new('RGB',(n*(W+6),h*(H+6)))

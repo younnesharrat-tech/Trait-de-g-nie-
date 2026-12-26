@@ -41,8 +41,8 @@ function settings() {
 // Langues : chacune écrite dans sa propre langue.
 const drL = q => q[2][0] === '=' ? `<i class="fl lt">${q[2].slice(1)}</i>` : T.flagSvg({ fl: q[2] });
 function langues(retour) {
-  const L = T.Langue, fin = typeof retour === 'function' ? retour : () => A.show('home');
-  A.card(`<h2>Langue</h2><div class="lg" id="ql">${L.LIST.map(q => `<button data-k="${q[0]}" lang="${q[0]}" aria-pressed="${L.code === q[0]}">${drL(q)}<span>${q[1]}</span></button>`).join('')}</div><div class="acts fix"><button class="btn red w" id="aO">C’est bon</button></div>`);
+  const L = T.Langue, fin = typeof retour === 'function' ? retour : () => A.show('home'), H = (navigator.languages || []).map(q => q.split('-')[0]), rg = q => H.includes(q[0]) ? H.indexOf(q[0]) : q[0] === 'en' ? 90 : 99; // celles du téléphone d'abord, l'anglais, puis l'ordre alphabétique
+  A.card(`<h2>Langue</h2><div class="lg" id="ql">${L.LIST.slice().sort((a, b) => rg(a) - rg(b) || a[1].localeCompare(b[1], 'fr')).map(q => `<button data-k="${q[0]}" lang="${L.HL[q[0]] || q[0]}" aria-pressed="${L.code === q[0]}">${drL(q)}<span>${q[1]}</span></button>`).join('')}</div><div class="acts fix"><button class="btn red w" id="aO">C’est bon</button></div>`);
   $('ql').onclick = async e => { const b = e.target.closest('button'); if (!b) return; A.snd.play('tap'); const y = $('card').scrollTop; save.lang = await L.mettre(b.dataset.k); A.keep(); langues(retour); $('card').scrollTop = y; }; A.on('aO', fin);
 }
 

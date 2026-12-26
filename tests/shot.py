@@ -4,10 +4,11 @@ ICI=os.path.dirname(os.path.abspath(__file__))
 from playwright.async_api import async_playwright
 three=open(ICI+'/node_modules/three/build/three.min.js').read()
 # Polices servies localement, par alphabet comme chez Google Fonts.
-RG={'latin':'U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212','latin-ext':'U+0100-0130,U+0132-0151,U+0154-02AF,U+1E00-1EFF','cyrillic':'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116','devanagari':'U+0900-097F,U+200C-200D,U+20B9,U+25CC,U+A830-A839','arabic':'U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+FB50-FDFF,U+FE70-FEFF'}
+RG={'latin':'U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212','latin-ext':'U+0100-0130,U+0132-0151,U+0154-02AF,U+1E00-1EFF','cyrillic':'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116','cyrillic-ext':'U+0460-048F,U+0492-04AF,U+04B2-052F,U+20B4','greek':'U+0370-03FF','thai':'U+0E01-0E5B,U+200C-200D,U+25CC','vietnamese':'U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB','georgian':'U+10A0-10FF,U+1C90-1CBA,U+1CBD-1CBF','armenian':'U+0530-058F','bengali':'U+0951-0952,U+0964-0965,U+0980-09FE,U+200C-200D,U+25CC','devanagari':'U+0900-097F,U+200C-200D,U+20B9,U+25CC,U+A830-A839','arabic':'U+0600-06FF,U+0750-077F,U+200C-200E,U+2010-2011,U+204F,U+FB50-FDFF,U+FE70-FEFF'}
 FC=lambda f,ws,al,st='normal':''.join("@font-face{font-family:'%s';font-style:%s;font-weight:%s;src:url(https://fonts.gstatic.com/%s-%s-%s-%s.woff2) format('woff2');unicode-range:%s}"%(f,st,w,f.lower().replace(' ','-'),a,w,st,RG[a]) for w in ws for a in al)
-CSS=FC('Barlow',[500,600,700],['latin','latin-ext'])+FC('Barlow Condensed',[600,700],['latin','latin-ext'])+FC('Kanit',[800],['latin','latin-ext'],'italic')
-CSSL={'Exo+2':FC('Exo 2',[800],['cyrillic'],'italic')+FC('Roboto Condensed',[600,700],['cyrillic'])+FC('Roboto',[500,700],['cyrillic']),'Khand':FC('Khand',[600,700],['devanagari'])+FC('Mukta',[500,600,700,800],['devanagari']),'Cairo':FC('Cairo',[500,600,700,800],['arabic','latin'])}
+LA=['latin','latin-ext','vietnamese']; CY=['cyrillic','cyrillic-ext']
+CSS=FC('Barlow',[500,600,700],LA)+FC('Barlow Condensed',[600,700],LA)+FC('Kanit',[800],LA+['thai'],'italic')
+CSSL={'Exo+2':FC('Exo 2',[800],CY,'italic')+FC('Roboto Condensed',[600,700],CY)+FC('Roboto',[500,700],CY),'Roboto+Condensed:ital':FC('Roboto Condensed',[600,700],['greek'])+FC('Roboto Condensed',[800],['greek'],'italic')+FC('Roboto',[500,700],['greek']),'Sarabun':FC('Sarabun',[500,600,700,800],['thai','latin']),'Vazirmatn':FC('Vazirmatn',[500,600,700,800],['arabic','latin']),'Khand':FC('Khand',[600,700],['devanagari'])+FC('Mukta',[500,600,700,800],['devanagari']),'Cairo':FC('Cairo',[500,600,700,800],['arabic','latin'])}
 LANGUE=os.environ.get('LANGUE','fr') # LANGUE=ar python3 menus.py : le même test dans une autre langue
 PORT=8123
 def servir(): # le jeu est servi par le test lui-même si serve.py ne tourne pas

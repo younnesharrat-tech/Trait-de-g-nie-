@@ -2,1406 +2,1406 @@
 (window.TG = window.TG || {}).LX = Object.assign(window.TG.LX || {}, { sr: String.raw`
 @accueil1
 KickLine Soccer
-Okreni telefon uspravno
-Iscrtavamo linije terena…
-Igrači se zagrevaju…
-Učitavanje nije uspelo. Proveri vezu i ponovo otvori stranicu.
-Ovaj pregledač ne prikazuje 3D. Probaj sa novijim Chrome ili Safari.
-Klupska karijera
-32 lige, kupovi i reprezentacije
-protiv: {0}
-bilans i transferi
-Moj igrač
-Trening
-Nivoi, bez kraja, izazov
-Obuka
-Podešavanja
-Ti
-Nazad
-Pauza
-Jezik
-Promeni jezik
-Teren za igru
-Boja {0}
-Kopačke {0}
-Poboljšaj: {0}
-Promeni pogled
-Pogledaj primer ponovo
-Preskoči
-Usporeni snimak
-Dodirni ekran da preskočiš
+Окрени телефон усправно
+Исцртавамо линије терена…
+Играчи се загревају…
+Учитавање није успело. Провери везу и поново отвори страницу.
+Овај прегледач не приказује 3D. Пробај са новијим Chrome или Safari.
+Клупска каријера
+32 лиге, купови и репрезентације
+против: {0}
+биланс и трансфери
+Мој играч
+Тренинг
+Нивои, без краја, изазов
+Обука
+Подешавања
+Ти
+Назад
+Пауза
+Језик
+Промени језик
+Терен за игру
+Боја {0}
+Копачке {0}
+Побољшај: {0}
+Промени поглед
+Погледај пример поново
+Прескочи
+Успорени снимак
+Додирни екран да прескочиш
 @reglages1
-Grafika
-Automatski
-Tečno
-Srednje
-Detaljno
-{0} {0|slika|slike|slika} u sekundi
-izmereno upravo sada.
-Igra meri koliko je tečna i sama podešava grafiku.
-Bez senki, manje publike: najbrže.
-Senke i odsjaji, srednja rezolucija.
-Puna rezolucija. Za noviji telefon.
-Kamera
+Графика
+Аутоматски
+Течно
+Средње
+Детаљно
+{0} {0|слика|слике|слика} у секунди
+измерено управо сада.
+Игра мери колико је течна и сама подешава графику.
+Без сенки, мање публике: најбрже.
+Сенке и одсјаји, средња резолуција.
+Пуна резолуција. За новији телефон.
+Камера
 TV
-Rame
-Taktika
-U igri menjaj pogled dugmetom gore desno, a zumiraj sa dva prsta.
-Blizu gola
-: ostaje gore, vidiš sve.
-: ostaje odmah iza tvog igrača.
-: bira najbolji pogled za situaciju.
-Automatski pogled
-Široki pogled
-Pogled s leđa
-TV pogled
-Pogled preko ramena
-Taktički pogled
-Usporeni snimak lepih golova
-Bez usporenog snimka
-Sa savetima
-Bez saveta
-Vrati normalan zum
-Isključi zvuk
-Uključi zvuk
-Gotovo
-Lica prilagođena prema 3D modelima Petera Charlesa (Sketchfab), licenca CC BY 4.0.
-Klubovi, grbovi i igrači su izmišljeni.
+Раме
+Тактика
+У игри мењај поглед дугметом горе десно, а зумирај са два прста.
+Близу гола
+: остаје горе, видиш све.
+: остаје одмах иза твог играча.
+: бира најбољи поглед за ситуацију.
+Аутоматски поглед
+Широки поглед
+Поглед с леђа
+TV поглед
+Поглед преко рамена
+Тактички поглед
+Успорени снимак лепих голова
+Без успореног снимка
+Са саветима
+Без савета
+Врати нормалан зум
+Искључи звук
+Укључи звук
+Готово
+Лица прилагођена према 3D моделима аутора Peter Charles (Sketchfab), лиценца CC BY 4.0.
+Клубови, грбови и играчи су измишљени.
 @joueur1
-Veštine
-Glava
-Telo
-Oprema
-Država
-Već imaš {0} {0|nastup|nastupa|nastupa} za reprezentaciju: sportsko državljanstvo je konačno.
-Ono određuje lige u kojima možeš da počneš i tvoju reprezentaciju: mlada, kontinentalni turnir, Svetsko prvenstvo.
-{0} {0|poen|poena|poena} za raspodelu
-Ukupno {0}. Ocena 6,8 donosi 1 poen, ocena 8,5 donosi 2.
-nivo {0} od 10
-Boja
-Brada
-Kosa
-Koža
-Oči
-Obrve
-Tanke
-Prirodne
-Guste
-Vilica
-Nos
-Visina: {0} m
-Građa
-Tetovaže
-Bez
-Leva ruka
-Obe ruke
-Motiv
-Talasi
-Lav
-Jača noga
-Desna
-Leva
-Ime na dresu
-Broj
-Kopačke
-Dodaci
-Dugi rukavi
-Rukavice
-Traka za glavu
+Вештине
+Глава
+Тело
+Опрема
+Држава
+Већ имаш {0} {0|наступ|наступа|наступа} за репрезентацију: спортско држављанство је коначно.
+Оно одређује лиге у којима можеш да почнеш и твоју репрезентацију: млада, континентални турнир, Светско првенство.
+{0} {0|поен|поена|поена} за расподелу
+Укупно {0}. Оцена 6,8 доноси 1 поен, оцена 8,5 доноси 2.
+ниво {0} од 10
+Боја
+Брада
+Коса
+Кожа
+Очи
+Обрве
+Танке
+Природне
+Густе
+Вилица
+Нос
+Висина: {0} m
+Грађа
+Тетоваже
+Без
+Лева рука
+Обе руке
+Мотив
+Таласи
+Лав
+Јача нога
+Десна
+Лева
+Име на дресу
+Број
+Копачке
+Додаци
+Дуги рукави
+Рукавице
+Трака за главу
 @joueur2
-Znojnica
-Traka oko ruke
-Proslava
-Tvoj igrač je izvodi posle svakog svog gola.
-br. {0}
+Знојница
+Трака око руке
+Прослава
+Твој играч је изводи после сваког свог гола.
+бр. {0}
 @carriere1
-Izaberi klub
-Imaš 17 godina
-Gde da počneš?
-Sa 21 godinom Evropa je obavezna. Sa 33 završavaš u Severnoj Americi ili Zalivu. Između toga odlučuju tvoje utakmice.
-Prvenstvo
-Divizija 1
-Divizija 2
-Divizija 3
-Tvoji bivši igrači
-{0} {0|gol|gola|golova}
-{0} {0|trofej|trofeja|trofeja}
-Izaberi moj klub
-Sezona {0}
-Godine: {0}
-Utakmica
-Takmičenja
-Igrač
-Klub
-Kup
-Evropa
-Reprezentacija
-{0}–{1} pen.
-Pobeda!
-Ispao
-Ugled {0} od {1}
-Grupa {0}, utakmica {1}
-Grupa {0}
-Utakmica {0}
-Žreb
-Samo do 21 godine
-Pozvan, na kraju sezone
-Već igraš sa seniorima
-Sledeća sezona
-{0}. posle {1} {1|kola|kola|kola}
-početak sezone
-Nacionalni kup
-Budi među prva 3 da bi ga igrao
-Evropa {0}
-Zaključano
-Reprezentacije
+Изабери клуб
+Имаш 17 година
+Где да почнеш?
+Са 21 годином Европа је обавезна. Са 33 завршаваш у Северној Америци или Заливу. Између тога одлучују твоје утакмице.
+Првенство
+Дивизија 1
+Дивизија 2
+Дивизија 3
+Твоји бивши играчи
+{0} {0|гол|гола|голова}
+{0} {0|трофеј|трофеја|трофеја}
+Изабери мој клуб
+Сезона {0}
+Године: {0}
+Утакмица
+Такмичења
+Играч
+Клуб
+Куп
+Европа
+Репрезентација
+{0}–{1} пен.
+Победа!
+Испао
+Углед {0} од {1}
+Група {0}, утакмица {1}
+Група {0}
+Утакмица {0}
+Жреб
+Само до 21 године
+Позван, на крају сезоне
+Већ играш са сениорима
+Следећа сезона
+{0}. после {1} {1|кола|кола|кола}
+почетак сезоне
+Национални куп
+Буди међу прва 3 да би га играо
+Европа {0}
+Закључано
+Репрезентације
 @carriere2
-Prvo izaberi državljanstvo
-Mlada
-A reprezentacija
-Svetsko prvenstvo
-Kup Evrope {0}
-Kup Evrope
-Osmina finala
-Osmina finala
-Četvrtfinale
-Četvrtfinale
-Polufinale
-Polufinale
-Finale
-Tabela
-U
-M
-Raz
-Bod
-Strelci
-Prva 2 idu gore: {0}.
-Najbolji igraju: {0}.
-Od 1. do 3.: Kup Evrope 1. 4. i 5.: Kup Evrope 2. 6.: Kup Evrope 3.
-1.: Kup Evrope 1. 2.: Kup Evrope 2. 3.: Kup Evrope 3.
-Poslednja 2 ispadaju.
-Osvojili ste Kup.
-Ispali: {0}.
-Sledeće kolo: {0}, protivnik: {1}.
-Pobednik igra Kup Evrope 2 sledeće sezone.
-Pogledaj žreb ponovo
-Plasirali ste se. Žreb stiže pre vaše prve utakmice.
-Prvo moraš da potpišeš za evropski klub.
-Tvoj klub se nije plasirao ove sezone.
-Španija, Engleska, Italija, Nemačka, Francuska: prva 3.
-Španija, Engleska, Italija, Nemačka, Francuska: 4., 5. i osvajač Kupa.
-Španija, Engleska, Italija, Nemačka, Francuska: 6.
-Ostale zemlje: {0}. mesto.
-Budi među prvima u prvenstvu da bi igrao sledeće sezone.
-Grupe
-Na kraju svake sezone do 21 godine, uz ugled {0}.
-Osam ekipa, direktno ispadanje.
+Прво изабери држављанство
+Млада
+А репрезентација
+Светско првенство
+Куп Европе {0}
+Куп Европе
+Осмина финала
+Осмина финала
+Четвртфинале
+Четвртфинале
+Полуфинале
+Полуфинале
+Финале
+Табела
+У
+М
+Раз
+Бод
+Стрелци
+Прва 2 иду горе: {0}.
+Најбољи играју: {0}.
+Од 1. до 3.: Куп Европе 1. 4. и 5.: Куп Европе 2. 6.: Куп Европе 3.
+1.: Куп Европе 1. 2.: Куп Европе 2. 3.: Куп Европе 3.
+Последња 2 испадају.
+Освојили сте Куп.
+Испали: {0}.
+Следеће коло: {0}, противник: {1}.
+Победник игра Куп Европе 2 следеће сезоне.
+Погледај жреб поново
+Пласирали сте се. Жреб стиже пре ваше прве утакмице.
+Прво мораш да потпишеш за европски клуб.
+Твој клуб се није пласирао ове сезоне.
+Шпанија, Енглеска, Италија, Немачка, Француска: прва 3.
+Шпанија, Енглеска, Италија, Немачка, Француска: 4., 5. и освајач Купа.
+Шпанија, Енглеска, Италија, Немачка, Француска: 6.
+Остале земље: {0}. место.
+Буди међу првима у првенству да би играо следеће сезоне.
+Групе
+На крају сваке сезоне до 21 године, уз углед {0}.
+Осам екипа, директно испадање.
 @carriere3
-Svake druge sezone, uz ugled {0}.
-Dve grupe po četiri, pa polufinala i finale.
-32 zemlje, osam izžrebanih grupa, sedam utakmica do titule.
-Što je tvoja zemlja jača, to je zahtevnija.
-Dobre ocene i pobede podižu tvoj ugled.
-Šešir {0}
-Ti si u grupi {0}
-Evo tvoje utakmice
-Tvoji protivnici, grupa {0}
-Tvoj protivnik
-Igraj
-Zatvori
+Сваке друге сезоне, уз углед {0}.
+Две групе по четири, па полуфинала и финале.
+32 земље, осам изжребаних група, седам утакмица до титуле.
+Што је твоја земља јача, то је захтевнија.
+Добре оцене и победе подижу твој углед.
+Шешир {0}
+Ти си у групи {0}
+Ево твоје утакмице
+Твоји противници, група {0}
+Твој противник
+Играј
+Затвори
 @club1
-{0} od 4
-Zadatak trenera
-Glasnik Linije
-Cilj kluba
-Sledi
-ako prođete
-Kući
-Gosti
-Pre utakmice
-Derbi
-Protiv tebe tvoj rival: {0}
-Šut {0}
-Felš {0}
-Pregled {0}
-Brzina {0}
-Obećao si pobedu
-Obećao si gol
-Tvoj rival
-Tvoj rival te prati. Njegov novi klub: {0}
-{0}, {1} {1|gol|gola|golova}
-Kapitenska traka je sve bliže
-Čeka da ispuniš njegove zadatke
-Više ti ne veruje
-Saigrači više trče za tebe
-Asistencija uvek prija
-Ređe se otvaraju za tebe
-Tvoji dresovi se prodaju: +20% plate
-Postigni gol i pevaće
-Tribina ti zviždi
-Tvoji odnosi
-Ti si njegov kapiten
-Sastav
-Kapiten
-Golman
-Napadač
-Vezni
-Odbrana
-{s|utakmica|utakmice}
-{s|gol|golovi}
-{s|asist.|asist.}
+{0} од 4
+Задатак тренера
+Гласник Линије
+Циљ клуба
+Следи
+ако прођете
+Кући
+Гости
+Пре утакмице
+Дерби
+Против тебе твој ривал: {0}
+Шут {0}
+Фелш {0}
+Преглед {0}
+Брзина {0}
+Обећао си победу
+Обећао си гол
+Твој ривал
+Твој ривал те прати. Његов нови клуб: {0}
+{0}, {1} {1|гол|гола|голова}
+Капитенска трака је све ближе
+Чека да испуниш његове задатке
+Више ти не верује
+Саиграчи више трче за тебе
+Асистенција увек прија
+Ређе се отварају за тебе
+Твоји дресови се продају: +20% плате
+Постигни гол и певаће
+Трибина ти звижди
+Твоји односи
+Ти си његов капитен
+Састав
+Капитен
+Голман
+Нападач
+Везни
+Одбрана
+{s|утакмица|утакмице}
+{s|гол|голови}
+{s|асист.|асист.}
 @club2
-{s|nastup|nastupi}
-{0}. kolo
-Uspesi
-Rekordi
-Golova na jednoj utakmici
-Utakmica zaredom sa golom
-Golova u jednoj sezoni
-Sezone ispred: {0}
-{0} od {1}
-Zasad prazno.
-Tvoje sezone
-Godine
-Mesto
-Golovi
-Ocena
-Važni trenuci
-na tvom računu
-po utakmici
-{0} po utakmici
-Gol donosi 25% više. Pobeda takođe.
-Tvoji ljudi
-Tvoji projekti
-Nivo {0} od 3
-Popunjeno
-Urađeno
-Pogledaj žreb
-{0} te je pozvala
-{0}: plasman
-Nivo {0}
-Igraj utakmicu
-Neutralan teren
-Kod kuće
-U gostima
-po kiši
-pod reflektorima
-na tabeli
-pros. ocena
-Poslednje utakmice
-Od 2 do 7 šansi po utakmici da postigneš gol.
-I protivnik daje golove, ali ti uvek ostaje šansa da odgovoriš.
+{s|наступ|наступи}
+{0}. коло
+Успеси
+Рекорди
+Голова на једној утакмици
+Утакмица заредом са голом
+Голова у једној сезони
+Сезоне испред: {0}
+{0} од {1}
+Засад празно.
+Твоје сезоне
+Године
+Место
+Голови
+Оцена
+Важни тренуци
+на твом рачуну
+по утакмици
+{0} по утакмици
+Гол доноси 25% више. Победа такође.
+Твоји људи
+Твоји пројекти
+Ниво {0} од 3
+Попуњено
+Урађено
+Погледај жреб
+{0} те је позвала
+{0}: пласман
+Ниво {0}
+Играј утакмицу
+Неутралан терен
+Код куће
+У гостима
+по киши
+под рефлекторима
+на табели
+прос. оцена
+Последње утакмице
+Од 2 до 7 шанси по утакмици да постигнеш гол.
+И противник даје голове, али ти увек остаје шанса да одговориш.
 @club3
-Sva takmičenja
-Nazad u klub
-Stadion: {0}
-Tvoj golman:
-ukupno
-ugled
-{s|gol|golova} ukupno
-{s|trofej|trofeji}
-Počni novu karijeru
-Novac i ljudi
-Moja karijera
-{0} {0|sezona|sezone|sezona}, uspesi, rekordi
-Uspesi, rekordi, važni trenuci
-Tvoji saigrači
-{0} {0|nastup|nastupa|nastupa} za A tim, {1} {1|gol|gola|golova}
-{0} za mladu
-Mlada uz ugled {0}, A tim uz {1}
-Početi sve iznova?
-Klupska karijera, uspesi i veštine biće obrisani. Avatar i nivoi ostaju.
-Zadrži
-Obriši
-Prva utakmica
-Deset brzih vežbi, svaka sa primerom. Možeš da staneš kad god hoćeš.
-Nauči da igraš
-Igraj odmah
+Сва такмичења
+Назад у клуб
+Стадион: {0}
+Твој голман:
+укупно
+углед
+{s|гол|голова} укупно
+{s|трофеј|трофеји}
+Почни нову каријеру
+Новац и људи
+Моја каријера
+{0} {0|сезона|сезоне|сезона}, успеси, рекорди
+Успеси, рекорди, важни тренуци
+Твоји саиграчи
+{0} {0|наступ|наступа|наступа} за А тим, {1} {1|гол|гола|голова}
+{0} за младу
+Млада уз углед {0}, А тим уз {1}
+Почети све изнова?
+Клупска каријера, успеси и вештине биће обрисани. Аватар и нивои остају.
+Задржи
+Обриши
+Прва утакмица
+Десет брзих вежби, свака са примером. Можеш да станеш кад год хоћеш.
+Научи да играш
+Играј одмах
 @match1
-{0}, {1}: počinje.
-Zadatak trenera: {0}.
-Danas je derbi.
-Na drugoj strani je {0}.
-Nosiš kapitensku traku.
-Šanse
-Penali {0}–{1}
-Penal {0}
-Šansa {0} od {1}
-Treba gol!
-Ostalo ti je još {0} {0|šansa|šanse|šansi} da se vratiš.
-Ostala ti je jedna šansa da se vratiš.
-Izjednačeno, još {0} {0|šansa|šanse|šansi} za vođstvo.
-Izjednačeno, još jedna šansa za vođstvo.
-Poluvreme, {0}–{1}.
-Trener: „Kontrolišemo, ali se ne povlačimo.“
-Trener se smeši: „Još jedan i gotovo je.“
-Trener: „Drugi gol i možemo da dišemo.“
-Trener: „Ništa nije gotovo, ostanite ozbiljni.“
-Trener: „Utakmica je tu, idite po nju.“
-Trener: „Igrajte im iza leđa, umaraju se.“
-Trener diže glas: „Probudite se!“
-Trener: „Svuda kasnimo. Idemo da stignemo!“
-Gol: {0} ({1}) {2}.
-Gol: {0} ({1}). Naš golman {2} gubi loptu, a mreža je prazna.
-{0}, izjednačeno: treba nam pobednik.
-Penali!
-Kraj: nerešeno, svakom po bod.
-Kraj.
-Gol: {0}, asistencija: {1}.
-Gol: {0}.
-Gol: {0}
-Asistencija
-Kakva akcija
-Zadatak trenera ispunjen!
-{0} hvata šut, pucao je {1}
-{0} brani, pucao je {1}
-{0} na putanji lopte, pucao je {1}
-{0} šutira pored gola
-{0}: šut pored gola
+{0}, {1}: почиње.
+Задатак тренера: {0}.
+Данас је дерби.
+На другој страни је {0}.
+Носиш капитенску траку.
+Шансе
+Пенали {0}–{1}
+Пенал {0}
+Шанса {0} од {1}
+Треба гол!
+Остало ти је још {0} {0|шанса|шансе|шанси} да се вратиш.
+Остала ти је једна шанса да се вратиш.
+Изједначено, још {0} {0|шанса|шансе|шанси} за вођство.
+Изједначено, још једна шанса за вођство.
+Полувреме, {0}–{1}.
+Тренер: „Контролишемо, али се не повлачимо.“
+Тренер се смеши: „Још један и готово је.“
+Тренер: „Други гол и можемо да дишемо.“
+Тренер: „Ништа није готово, останите озбиљни.“
+Тренер: „Утакмица је ту, идите по њу.“
+Тренер: „Играјте им иза леђа, умарају се.“
+Тренер диже глас: „Пробудите се!“
+Тренер: „Свуда каснимо. Идемо да стигнемо!“
+Гол: {0} ({1}) {2}.
+Гол: {0} ({1}). Наш голман {2} губи лопту, а мрежа је празна.
+{0}, изједначено: треба нам победник.
+Пенали!
+Крај: нерешено, сваком по бод.
+Крај.
+Гол: {0}, асистенција: {1}.
+Гол: {0}.
+Гол: {0}
+Асистенција
+Каква акција
+Задатак тренера испуњен!
+{0} хвата шут, пуцао је {1}
+{0} брани, пуцао је {1}
+{0} на путањи лопте, пуцао је {1}
+{0} шутира поред гола
+{0}: шут поред гола
 @match2
-{0} promašuje okvir gola
-Ofsajd, lopta: {0}
-Zastavica je gore: ofsajd
-{0} seče pas, dodavao je {1}
-Pas ({0}) preseca {1}
-{0} oduzima loptu, izgubio je {1}
-Čist start: {0}
-{0} izlazi i hvata pas
-{0} čita pas, dodavao je {1}
-{0} prebacuje šut preko prečke, pucao je {1}
-{0} vadi šut vrhovima rukavica, pucao je {1}
-{0}: šut završava napolju
-Pas odlazi napolje
-Lopta je izašla, aut za njih
-{0} odbija, {1} čisti
-{0} osvaja loptu
-{0} blokira i nastavlja igru, pucao je {1}
-Šansa je propala
-Daješ gol iz penala!
-Promašuješ penal.
-Prolazite!
-Gotovo je.
-Penal izvodi {0}, ekipa {1}.
-{0} pogađa.
-{0} brani!
-{0} šutira pored!
-Prvaci sveta!
-{0}: osvojeno!
-Pobeda
-Nerešeno
-Poraz
-Penali: {0}–{1}
-igrač utakmice
-tvoja ocena
-Zadatak ispunjen
-Zadatak promašen
-{0} {0|poen|poena|poena} za raspodelu
-Obećanje ispunjeno
-Obećanje prekršeno
-Nastavi
+{0} промашује оквир гола
+Офсајд, лопта: {0}
+Заставица је горе: офсајд
+{0} сече пас, додавао је {1}
+Пас ({0}) пресеца {1}
+{0} одузима лопту, изгубио је {1}
+Чист старт: {0}
+{0} излази и хвата пас
+{0} чита пас, додавао је {1}
+{0} пребацује шут преко пречке, пуцао је {1}
+{0} вади шут врховима рукавица, пуцао је {1}
+{0}: шут завршава напољу
+Пас одлази напоље
+Лопта је изашла, аут за њих
+{0} одбија, {1} чисти
+{0} осваја лопту
+{0} блокира и наставља игру, пуцао је {1}
+Шанса је пропала
+Дајеш гол из пенала!
+Промашујеш пенал.
+Пролазите!
+Готово је.
+Пенал изводи {0}, екипа {1}.
+{0} погађа.
+{0} брани!
+{0} шутира поред!
+Прваци света!
+{0}: освојено!
+Победа
+Нерешено
+Пораз
+Пенали: {0}–{1}
+играч утакмице
+твоја оцена
+Задатак испуњен
+Задатак промашен
+{0} {0|поен|поена|поена} за расподелу
+Обећање испуњено
+Обећање прекршено
+Настави
 @match3
-Nastavi igru
-Kako se igra
-Napusti utakmicu
-Napuštena utakmica se ne računa: igraćeš je ponovo.
+Настави игру
+Како се игра
+Напусти утакмицу
+Напуштена утакмица се не рачуна: играћеш је поново.
 @saison1
-Bilans sezone {0}
-{0}: pobeda.
-{0}: ispadanje.
-{0}: ispadanje u prvom kolu.
-Bez reprezentacije: potreban je ugled {0}.
-Imaš 21 godinu: vreme je za Evropu. Izaberi klub.
-Imaš 33 godine: poslednja avantura, u Severnoj Americi ili Zalivu.
-Ovi klubovi te žele. Izaberi gde ćeš igrati sledeće sezone.
-Nema ponuda ove sezone: podigni svoj ugled.
-{0} {0|gol|gola|golova}, {1} {1|asistencija|asistencije|asistencija}, prosečna ocena {2}.
-{0}, idete gore!
-{0}, ispadanje
-{0}. mesto
-Cilj ispunjen
-Cilj promašen
-+2 poena napretka.
-Dvoboj strelaca, protivnik: {0}
-Završavaš ispred
-On završava ispred tebe
-Izjednačeno
-Ti si najbolji igrač sveta
-Među deset si najboljih igrača sveta
-Pogledaj svečanost
-Trofeji
-Pravac Evropa
-Kraj karijere
-Tvoja budućnost
-Ostani
-Završi karijeru
-nastupi
-trofeji
-Hvala ti, {0}! Tvoja karijera je završena, godine: {1}. Možeš da počneš novu, i za drugu zemlju ako hoćeš.
-Okači kopačke
-Najbolji igrač sezone
-Ostala su dvojica…
-A Zlatnu liniju osvaja…
-To si ti!
-Pobeđuje {0}. Ti završavaš kao {1}.
-Zlatna linija
+Биланс сезоне {0}
+{0}: победа.
+{0}: испадање.
+{0}: испадање у првом колу.
+Без репрезентације: потребан је углед {0}.
+Имаш 21 годину: време је за Европу. Изабери клуб.
+Имаш 33 године: последња авантура, у Северној Америци или Заливу.
+Ови клубови те желе. Изабери где ћеш играти следеће сезоне.
+Нема понуда ове сезоне: подигни свој углед.
+{0} {0|гол|гола|голова}, {1} {1|асистенција|асистенције|асистенција}, просечна оцена {2}.
+{0}, идете горе!
+{0}, испадање
+{0}. место
+Циљ испуњен
+Циљ промашен
++2 поена напретка.
+Двобој стрелаца, противник: {0}
+Завршаваш испред
+Он завршава испред тебе
+Изједначено
+Ти си најбољи играч света
+Међу десет си најбољих играча света
+Погледај свечаност
+Трофеји
+Правац Европа
+Крај каријере
+Твоја будућност
+Остани
+Заврши каријеру
+наступи
+трофеји
+Хвала ти, {0}! Твоја каријера је завршена, године: {1}. Можеш да почнеш нову, и за другу земљу ако хоћеш.
+Окачи копачке
+Најбољи играч сезоне
+Остала су двојица…
+А Златну линију осваја…
+То си ти!
+Побеђује {0}. Ти завршаваш као {1}.
+Златна линија
 @jeu1
-kamera bira umesto tebe
-vidiš sve
-odmah iza tvog igrača
-Blizu gola se sama namešta. Ovo dugme bira umesto nje.
-Jedna loša akcija i gotovo je.
-Korner!
-Naš aut
-Ti si na redu!
-Dug pritisak: to je dribling!
-Za pas ili šut crtaj odmah, bez čekanja.
-Nema veze, idemo dalje.
-Možeš da joj se vratiš iz menija Obuka.
-Linija je previše prava
-Golman ju je uhvatio
-Skoro!
-Bravo!
-Crtaj odmah: pas ili šut
-Do saigrača: pas. U gol: šut.
-Utrčavanje: crtaj od saigrača
-On trči duž linije da primi tvoj pas.
-Iz prve: crtaj tokom pasa
-Lopta se još kotrlja? Crtaj nastavak od onoga ko će je primiti.
-Drži, pa crtaj: dribling
-Prsten se puni, igrač prati liniju. Oštar ugao: finta.
-Crtaj kroz odbranu
-Lopta se diže i prelazi preko igrača.
-Predomislio si se?
-Vrati se na loptu i pusti. Neko već trči? Pošalji drugog.
-Žuti krug: ofsajd
-Sačekaj da opet bude beo, pa mu dodaj.
-Crveno: pažnja
-Krug: dolazi na tebe. Krst: tu bi izgubio loptu.
-Broj na ivici ekrana
-Saigrač koji je dalje: dodirni ga i dobija pas.
-Tvoj golman ima loptu
-Igraj brzo: ako je izgubi, primaš gol.
-Kamera se sama namešta
-Za promenu pogleda: ikona kamere, gore. Za zum: dva prsta.
-Jasno
-Znaš da igraš
+камера бира уместо тебе
+видиш све
+одмах иза твог играча
+Близу гола се сама намешта. Ово дугме бира уместо ње.
+Једна лоша акција и готово је.
+Корнер!
+Наш аут
+Ти си на реду!
+Дуг притисак: то је дриблинг!
+За пас или шут цртај одмах, без чекања.
+Нема везе, идемо даље.
+Можеш да јој се вратиш из менија Обука.
+Линија је превише права
+Голман ју је ухватио
+Скоро!
+Браво!
+Цртај одмах: пас или шут
+До саиграча: пас. У гол: шут.
+Утрчавање: цртај од саиграча
+Он трчи дуж линије да прими твој пас.
+Из прве: цртај током паса
+Лопта се још котрља? Цртај наставак од онога ко ће је примити.
+Држи, па цртај: дриблинг
+Прстен се пуни, играч прати линију. Оштар угао: финта.
+Цртај кроз одбрану
+Лопта се диже и прелази преко играча.
+Предомислио си се?
+Врати се на лопту и пусти. Неко већ трчи? Пошаљи другог.
+Жути круг: офсајд
+Сачекај да опет буде бео, па му додај.
+Црвено: пажња
+Круг: долази на тебе. Крст: ту би изгубио лопту.
+Број на ивици екрана
+Саиграч који је даље: додирни га и добија пас.
+Твој голман има лопту
+Играј брзо: ако је изгуби, примаш гол.
+Камера се сама намешта
+За промену погледа: икона камере, горе. За зум: два прста.
+Јасно
+Знаш да играш
 @jeu2
-Na utakmici ti pomaže pet znakova:
-Ponovi vežbu
-Idemo
-Ponovi sve
-Počni
-Vežba {0} od {1}: {2}
-Vežbi: {0}, svaka sa primerom
-Kako se igra, u slikama
-Na utakmicu
-Izazov dana
-Bez kraja
-Primer
-Vežba {0} od {1}
-bod.
-{0} bod.
-Ofsajd!
-Uhvaćen
-Presečeno
-{0}: prolazi!
-okret
-zaklonjen
-Šut blokiran
-Pas presečen
-Uzima ti loptu
-Pusti da otkažeš
-Dva prsta za zum
-Dribling: crtaj!
-Pusti: finta
-Iz prve
-Iz jednog dodira
-Prijem, pa šut
-Prijem, pa pas
-Crtaj već sledeći pas
-Drugi pogled: ikona kamere, gore
-Možeš da šutiraš!
-Drži, pa crtaj: dribluješ
-Pas otkazan
-U rašlje
-Glavom!
-Petom!
+На утакмици ти помаже пет знакова:
+Понови вежбу
+Идемо
+Понови све
+Почни
+Вежба {0} од {1}: {2}
+Вежби: {0}, свака са примером
+Како се игра, у сликама
+На утакмицу
+Изазов дана
+Без краја
+Пример
+Вежба {0} од {1}
+бод.
+{0} бод.
+Офсајд!
+Ухваћен
+Пресечено
+{0}: пролази!
+окрет
+заклоњен
+Шут блокиран
+Пас пресечен
+Узима ти лопту
+Пусти да откажеш
+Два прста за зум
+Дриблинг: цртај!
+Пусти: финта
+Из прве
+Из једног додира
+Пријем, па шут
+Пријем, па пас
+Цртај већ следећи пас
+Други поглед: икона камере, горе
+Можеш да шутираш!
+Држи, па цртај: дриблујеш
+Пас отказан
+У рашље
+Главом!
+Петом!
 @jeu3
-Makazice!
-Igra ide dalje!
-Uzmi je nazad!
-Prevaren!
-Finta
-Za dlaku
-Sombrero
-Prečka
-Stativa
-Prebačena preko!
-Odbijeno
-Blokirano
-Penal!
-Na vrh mreže
-Bočna mreža!
-Primljen gol
-Osvojena nazad!
-Odbijeno u korner!
-Izbačeno u aut
-Presečeno
-Oduzeta
-Lopta izgubljena
-Golman brani
-Golman izlazi
-Pored
-Faul!
-Savršen volej
-Iz velike daljine
-Sa felšom
-Kašičica
-Iz odbitka
-Gol!
-u trk
-otvara se
-leđima ka golu
-okreće se
-pušta loptu da prođe
-u noge
-u vazduhu
-vraća loptu
+Маказице!
+Игра иде даље!
+Узми је назад!
+Преварен!
+Финта
+За длаку
+Сомбреро
+Пречка
+Статива
+Пребачена преко!
+Одбијено
+Блокирано
+Пенал!
+На врх мреже
+Бочна мрежа!
+Примљен гол
+Освојена назад!
+Одбијено у корнер!
+Избачено у аут
+Пресечено
+Одузета
+Лопта изгубљена
+Голман брани
+Голман излази
+Поред
+Фаул!
+Савршен волеј
+Из велике даљине
+Са фелшом
+Кашичица
+Из одбитка
+Гол!
+у трк
+отвара се
+леђима ка голу
+окреће се
+пушта лопту да прође
+у ноге
+у ваздуху
+враћа лопту
 @jeu4
-Vraća loptu
-Snažan
-Plasiran
-Sa felšom
-Spoljnom
-Lob
-Volej
-Glavom
-Petom
-Lelujavi
-Makazice
-Kroz noge
-Dupla finta
-Finta
-Zatvoreno
-Visoka
-Oštra
-Sečena
-Po zemlji
-Nivo {0}, {1}, zaključan
-Nivo {0}, {1}
-Postignut gol
-Postigni gol iz prvog pokušaja
-Pogledaj akciju ponovo
-Igraj ponovo
-Genijalna linija!
-Sjajno
-U mreži je
-Otključano u svlačionici:
-{0} i {1}.
-Osvojio si finale. Ostalo je još zvezdica i režim bez kraja.
-Pogledaj put
-Sledeći nivo
-Završi seriju
-Počni ponovo
-Početna
-Novi rekord
-Kraj serije
-Najbolje danas: {0} {0|gol|gola|golova}.
-Tvoj rekord: {0} {0|gol|gola|golova}.
+Враћа лопту
+Снажан
+Пласиран
+Са фелшом
+Спољном
+Лоб
+Волеј
+Главом
+Петом
+Лелујави
+Маказице
+Кроз ноге
+Дупла финта
+Финта
+Затворено
+Висока
+Оштра
+Сечена
+По земљи
+Ниво {0}, {1}, закључан
+Ниво {0}, {1}
+Постигнут гол
+Постигни гол из првог покушаја
+Погледај акцију поново
+Играј поново
+Генијална линија!
+Сјајно
+У мрежи је
+Откључано у свлачионици:
+{0} и {1}.
+Освојио си финале. Остало је још звездица и режим без краја.
+Погледај пут
+Следећи ниво
+Заврши серију
+Почни поново
+Почетна
+Нови рекорд
+Крај серије
+Најбоље данас: {0} {0|гол|гола|голова}.
+Твој рекорд: {0} {0|гол|гола|голова}.
 @jeu5
-Druga akcija
-Sledeća akcija
-Izađi
-Zasad {0} {0|gol|gola|golova}.
-{0} {0|zvezdica|zvezdice|zvezdica}
-Svlačionica
-{0} {0|zvezdica|zvezdice|zvezdica} iz 25 nivoa. Ova oprema važi van klupske karijere.
-Nosiš dres svog kluba
-Nosi dres mog kluba
-Cinober
-Kreda
-Laguna
-Sunce
-Asfalt
-Grenadin
-Glečer
-Crvena
-More
-Žuta
-Roze
-Potezi
-Lopta tačno između nogu mirnog igrača odbrane je „kroz noge“. Na metar od njega je „za dlaku“.
-Pas, šut
-Crtaj od lopte. Završi u golu da šutneš. Brza linija daje snažan šut.
-Preko igrača
-Crtaj preko odbrane, bez žurbe: lopta se diže. Brza linija: ostaje na zemlji.
-Igra iz prve
-Pas je na putu? Crtaj nastavak od primaoca: igra bez prijema.
-Pošalji u trk
-Crtaj od saigrača. Njegov čuvar ide za njim.
-Dodaj felš
-Zakrivi liniju za felš. Neka zadrhti za lelujavi šut. U letu prevuci prst: lopta skreće.
-Zum
-Raširi dva prsta da se približiš, skupi ih da se udaljiš. Ikona kamere menja pogled.
-Potezi
-25 nivoa
-{0} od 75 zvezdica
-Rekord: {0}
-Jedna greška i gotovo je
-Ista serija za sve
+Друга акција
+Следећа акција
+Изађи
+Засад {0} {0|гол|гола|голова}.
+{0} {0|звездица|звездице|звездица}
+Свлачионица
+{0} {0|звездица|звездице|звездица} из 25 нивоа. Ова опрема важи ван клупске каријере.
+Носиш дрес свог клуба
+Носи дрес мог клуба
+Цинобер
+Креда
+Лагуна
+Сунце
+Асфалт
+Гренадин
+Глечер
+Црвена
+Море
+Жута
+Розе
+Потези
+Лопта тачно између ногу мирног играча одбране је „кроз ноге“. На метар од њега је „за длаку“.
+Пас, шут
+Цртај од лопте. Заврши у голу да шутнеш. Брза линија даје снажан шут.
+Преко играча
+Цртај преко одбране, без журбе: лопта се диже. Брза линија: остаје на земљи.
+Игра из прве
+Пас је на путу? Цртај наставак од примаоца: игра без пријема.
+Пошаљи у трк
+Цртај од саиграча. Његов чувар иде за њим.
+Додај фелш
+Закриви линију за фелш. Нека задрхти за лелујави шут. У лету превуци прст: лопта скреће.
+Зум
+Рашири два прста да се приближиш, скупи их да се удаљиш. Икона камере мења поглед.
+Потези
+25 нивоа
+{0} од 75 звездица
+Рекорд: {0}
+Једна грешка и готово је
+Иста серија за све
 @jeu6
-Danas: {0}
+Данас: {0}
 @niveaux1
-Kraj
-Zgrade gledaju
-Plaža
-Bosi, oseka
-Skijalište
-Padao je sneg celu noć
-Veliki stadion
-Pod reflektorima
-Finale
-Dovoljna je jedna linija
-Postigni gol uz stativu
-Postigni gol u rašlje
-Postigni gol posle pasa
-Postigni gol posle 2 pasa
-Postigni gol posle 3 pasa
-Postigni gol bez pasa
-Postigni gol sa samo jednim pasom
-Postigni gol iz voleja
-Prođi za dlaku pored igrača
-Prođi za dlaku pored 2 igrača
-Prođi za dlaku pored 3 igrača
-Postigni gol posle utrčavanja
-Dodaj felš u letu
-Postigni gol sa felšom
-Postigni gol preko igrača odbrane
-Postigni gol sa više od 22 m
-Postigni gol bez visokog pasa
-Izvedi sombrero
-Prva linija
-Stavi prst na loptu i crtaj do gola.
-Udvoje
-Put je zatvoren. Crtaj ka saigraču, pa šutiraj.
-Preko
-Crtaj preko živog zida, bez žurbe: lopta se diže. Onda šutiraj pre odskoka.
-Zaobilazak
-Lopta prati tvoju krivinu. Zaobiđi ih.
-Utrčavanje
-Prevuci od saigrača: kreće u trk. Dodaj mu ispred njega.
-Kasni felš
-U letu prevuci prst u stranu: lopta skreće i vara golmana.
+Крај
+Зграде гледају
+Плажа
+Боси, осека
+Скијалиште
+Падао је снег целу ноћ
+Велики стадион
+Под рефлекторима
+Финале
+Довољна је једна линија
+Постигни гол уз стативу
+Постигни гол у рашље
+Постигни гол после паса
+Постигни гол после 2 паса
+Постигни гол после 3 паса
+Постигни гол без паса
+Постигни гол са само једним пасом
+Постигни гол из волеја
+Прођи за длаку поред играча
+Прођи за длаку поред 2 играча
+Прођи за длаку поред 3 играча
+Постигни гол после утрчавања
+Додај фелш у лету
+Постигни гол са фелшом
+Постигни гол преко играча одбране
+Постигни гол са више од 22 m
+Постигни гол без високог паса
+Изведи сомбреро
+Прва линија
+Стави прст на лопту и цртај до гола.
+Удвоје
+Пут је затворен. Цртај ка саиграчу, па шутирај.
+Преко
+Цртај преко живог зида, без журбе: лопта се диже. Онда шутирај пре одскока.
+Заобилазак
+Лопта прати твоју кривину. Заобиђи их.
+Утрчавање
+Превуци од саиграча: креће у трк. Додај му испред њега.
+Касни фелш
+У лету превуци прст у страну: лопта скреће и вара голмана.
 @niveaux2
-Plima
-Patrola
-Ovde vreme teče usporeno. Sačekaj prostor.
-Slobodan udarac
-Zamak od peska
-Presing
-Igrač odbrane juri na tebe. Crtaj brzo.
-Terenac
-Mamac
-Utrčavanje odvlači čuvara. Iskoristi to da oslobodiš drugu stranu.
-Slalom
-Lavina
-Rašlje
-Volej za kraj
-Zvučni zid
-Sat
-Izlazak na scenu
-U kontranogu
-Lavirint
-Poslednji minut
-Genijalna linija
-Dribling
-Drži prst, pa crtaj oko igrača odbrane.
-Prsten pun: prati tvoju liniju do kruga.
-Sačekaj pun prsten, pa prođi dalje od njega.
-Drži bez pomeranja: prsten se puni
-Prsten pun: zaobiđi igrača odbrane
-Prati tvoju liniju, lopta uz nogu
-Pas
-Crtaj odmah, od lopte do saigrača.
-Podigneš prst: pas ide.
-Crtaj bez čekanja i završi na saigraču.
-Pas: crtaj odmah
-Od lopte do saigrača
-Podigneš prst: pas ide
-Pošalji u trk
-Stavi prst na saigrača i nacrtaj mu trk.
-Trči kuda ti hoćeš, da se otvori.
-Prvo njegov trk, pa mu dodaj.
-Trči! Sada mu dodaj loptu.
+Плима
+Патрола
+Овде време тече успорено. Сачекај простор.
+Слободан ударац
+Замак од песка
+Пресинг
+Играч одбране јури на тебе. Цртај брзо.
+Теренац
+Мамац
+Утрчавање одвлачи чувара. Искористи то да ослободиш другу страну.
+Слалом
+Лавина
+Рашље
+Волеј за крај
+Звучни зид
+Сат
+Излазак на сцену
+У контраногу
+Лавиринт
+Последњи минут
+Генијална линија
+Дриблинг
+Држи прст, па цртај око играча одбране.
+Прстен пун: прати твоју линију до круга.
+Сачекај пун прстен, па прођи даље од њега.
+Држи без померања: прстен се пуни
+Прстен пун: заобиђи играча одбране
+Прати твоју линију, лопта уз ногу
+Пас
+Цртај одмах, од лопте до саиграча.
+Подигнеш прст: пас иде.
+Цртај без чекања и заврши на саиграчу.
+Пас: цртај одмах
+Од лопте до саиграча
+Подигнеш прст: пас иде
+Пошаљи у трк
+Стави прст на саиграча и нацртај му трк.
+Трчи куда ти хоћеш, да се отвори.
+Прво његов трк, па му додај.
+Трчи! Сада му додај лопту.
 @niveaux3
-Predomislio si se? Pošalji drugog igrača: prvi staje.
-Pas zatvoren: stavi prst na saigrača
-Nacrtaj mu trk u slobodan prostor
-Kreće duž tvoje linije
-Trči da se otvori
-Dodaj mu loptu
-Prima je u trku
-Iz prve
-Dodaj, pa odmah crtaj sledeći pas.
-Kreni od onoga ko će primiti: igra bez čekanja.
-Crtaj nastavak ranije, dok se lopta kotrlja.
-Lopta se kotrlja: crtaj nastavak od onoga ko je prima
-Dodaj loptu
-Lopta se kotrlja…
-Lopta se kotrlja: pritisni onoga ko je prima
-Crtaj već sledeći pas
-Igra bez čekanja
-Crtaj kroz igrača odbrane, do saigrača.
-Kad linija pređe preko igrača, lopta se diže.
-Pređi tačno preko igrača odbrane, bez žurbe.
-Zatvaraju prolaz
-Crtaj kroz njih, do saigrača
-Lopta se diže i prelazi preko
-Šut
-Crtaj odmah, od lopte u gol.
-Lopta ide tamo gde linija završi: ciljaj ugao.
-Ciljaj ugao, daleko od golmana.
-Šut: crtaj odmah
-Od lopte do ugla gola
-Podigneš prst: šutira
-Zaobiđi živi zid lukom, sve do gola.
-Lopta skreće kao tvoja linija.
-Prođi pored živog zida, pa se vrati ka golu.
-Živi zid zatvara sredinu
-Nacrtaj luk koji ide pored živog zida
-Lopta skreće kao tvoja linija
-Penal
-Crtaj od lopte tik do stative.
-Golman se baca nasumice na jednu stranu: izbegavaj sredinu.
-Bliže stativi, ali u okviru gola.
+Предомислио си се? Пошаљи другог играча: први стаје.
+Пас затворен: стави прст на саиграча
+Нацртај му трк у слободан простор
+Креће дуж твоје линије
+Трчи да се отвори
+Додај му лопту
+Прима је у трку
+Из прве
+Додај, па одмах цртај следећи пас.
+Крени од онога ко ће примити: игра без чекања.
+Цртај наставак раније, док се лопта котрља.
+Лопта се котрља: цртај наставак од онога ко је прима
+Додај лопту
+Лопта се котрља…
+Лопта се котрља: притисни онога ко је прима
+Цртај већ следећи пас
+Игра без чекања
+Цртај кроз играча одбране, до саиграча.
+Линија преко играча: лопта се диже.
+Пређи тачно преко њега, без журбе.
+Затварају пролаз
+Цртај кроз њих, до саиграча
+Лопта се диже и прелази преко
+Шут
+Цртај одмах, од лопте у гол.
+Лопта иде тамо где линија заврши: циљај угао.
+Циљај угао, далеко од голмана.
+Шут: цртај одмах
+Од лопте до угла гола
+Подигнеш прст: шутира
+Заобиђи живи зид луком, све до гола.
+Лопта скреће као твоја линија.
+Прођи поред зида, па се врати ка голу.
+Живи зид затвара средину
+Нацртај лук који иде поред живог зида
+Лопта скреће као твоја линија
+Пенал
+Цртај од лопте тик до стативе.
+Голман се баца насумице на једну страну: избегавај средину.
+Ближе стативи, али у оквиру гола.
 @niveaux4
-Golman će izabrati stranu
-Crtaj tik do stative
-Predaleko za golmana
-Felš
-Sa strane: nacrtaj luk do gola.
-Što je linija krivlja, to lopta više skreće.
-Napravi luk: kreni pored njega, vrati se u gol.
-Igrač odbrane zatvara direktan put
-Nacrtaj krivinu: kreni sa strane, vrati se u gol
-Kamera
-Dodirni ikonu kamere, gore desno.
-Pogled se menja. Za zum: dva prsta.
-Pozicioni napad
-Visoka odbrana
-Nizak blok
-Duga akcija
-Lopta kod golmana
-Prodor po krilu
-Kontranapad
-Bočni slobodan udarac
-Korner
-Centaršut
-Jedan na jedan
-Leđima ka golu
-Osvojena lopta
-Druga lopta
-Šut iz daljine
-Aut
-Dva na jednog
-Povratna lopta
-Ofsajd zamka
-Golman daleko od gola
-Dugo ispucavanje
-Gužva
-Promena strane
-Brzi slobodan udarac
-Preklapanje
-Faul u šesnaestercu, penal! Ti izvodiš.
-Ruka u šesnaestercu! Penal za nas.
-Penal! Ti šutiraš.
+Голман ће изабрати страну
+Цртај тик до стативе
+Предалеко за голмана
+Фелш
+Са стране: нацртај лук до гола.
+Што је линија кривља, то лопта више скреће.
+Направи лук: крени поред њега, врати се у гол.
+Играч одбране затвара директан пут
+Нацртај кривину: крени са стране, врати се у гол
+Камера
+Додирни икону камере, горе десно.
+Поглед се мења. За зум: два прста.
+Позициони напад
+Висока одбрана
+Низак блок
+Дуга акција
+Лопта код голмана
+Продор по крилу
+Контранапад
+Бочни слободан ударац
+Корнер
+Центаршут
+Један на један
+Леђима ка голу
+Освојена лопта
+Друга лопта
+Шут из даљине
+Аут
+Два на једног
+Повратна лопта
+Офсајд замка
+Голман далеко од гола
+Дуго испуцавање
+Гужва
+Промена стране
+Брзи слободан ударац
+Преклапање
+Фаул у шеснаестерцу, пенал! Ти изводиш.
+Рука у шеснаестерцу! Пенал за нас.
+Пенал! Ти шутираш.
 @niveaux5
-Pozicioni napad, njihov blok je postavljen.
-Pozicioni napad, njihova sredina kasni.
-Svi su iza lopte. Nađi prostor.
-Vrlo nizak blok, desetorica na svojoj polovini.
-Njihova odbrana stoji visoko: iza njih ima mesta.
-Krećemo sa sredine, treba graditi napad.
-Lopta osvojena na našoj polovini, sve je pred nama.
-Tvoj golman ima loptu. Krećemo skroz od pozadi.
-Prodor po {0|levoj|desnoj} strani, zauzimaju mesta ispred gola.
-Slobodan udarac sa {0} m. Pogledaj živi zid i golmana.
-Bočni slobodan udarac sa {0|leve|desne} strane: svi idu u šesnaesterac.
-Korner sa {0|leve|desne} strane. Nađi nečiju glavu.
-Prodor sa {0|leve|desne} strane, centaršut stiže na tebe!
-Ideš sam ka golu, golman izlazi!
-Odbrana je probijena. Jedan na jedan!
-Traže te leđima ka golu, uz tebe je igrač odbrane.
-Lopta osvojena visoko! Nisu na mestima.
-Pogrešili su u izgradnji, lopta je naša!
-Golman odbija, lopta se vraća tebi!
-Loše ispucavanje, lopta je na ivici šesnaesterca.
-Niko ne izlazi na tebe. Šutiraj ili dodaj u stranu.
-Aut sa {0|leve|desne} strane. Rukom: nema šuta, ali nema ni ofsajda.
-Dva na jednog! Veži igrača odbrane, pa dodaj u pravom trenutku.
-Jedan igrač odbrane na dvojicu. Dodaj ili zadrži.
-Na liniji si, sa {0|leve|desne} strane. Stižu u trku: povratna lopta?
-Igraju na ofsajd, vrlo visoko. Sačekaj da se napadač vrati, pa ga pošalji.
-Njihova linija se penje do sredine. Sav prostor je iza.
-Njihov golman je daleko od gola. Lopta preko njega?
-Golman je izašao predaleko!
-Tvoj golman ispucava daleko. Osvoji tu loptu!
-Duga lopta ka tebi, igrač odbrane iza leđa.
-Gužva ispred gola! Brzo!
-Gužva u šesnaestercu, lopta je slobodna!
-Svi su došli na {0|levu|desnu} stranu. Na drugoj je jedan sam.
-Dosuđen faul, raspravljaju se sa sudijom. Igraj brzo!
-Slobodan udarac odmah, okrenuli su leđa!
-Tvoj bek se preklapa po {0|levoj|desnoj} strani. Dodaj mu u trk ili uđi unutra.
-Odbijeno, korner! Ostajemo u njihovom šesnaestercu.
-Korner! Akcija nije gotova.
-Izbacuju u aut. Lopta je naša.
+Позициони напад, њихов блок је постављен.
+Позициони напад, њихова средина касни.
+Сви су иза лопте. Нађи простор.
+Врло низак блок, десеторица на својој половини.
+Њихова одбрана стоји високо: иза њих има места.
+Крећемо са средине, треба градити напад.
+Лопта освојена на нашој половини, све је пред нама.
+Твој голман има лопту. Крећемо скроз од позади.
+Продор по {0|левој|десној} страни, заузимају места испред гола.
+Слободан ударац са {0} m. Погледај живи зид и голмана.
+Бочни слободан ударац са {0|леве|десне} стране: сви иду у шеснаестерац.
+Корнер са {0|леве|десне} стране. Нађи нечију главу.
+Продор са {0|леве|десне} стране, центаршут стиже на тебе!
+Идеш сам ка голу, голман излази!
+Одбрана је пробијена. Један на један!
+Траже те леђима ка голу, уз тебе је играч одбране.
+Лопта освојена високо! Нису на местима.
+Погрешили су у изградњи, лопта је наша!
+Голман одбија, лопта се враћа теби!
+Лоше испуцавање, лопта је на ивици шеснаестерца.
+Нико не излази на тебе. Шутирај или додај у страну.
+Аут са {0|леве|десне} стране. Руком: нема шута, али нема ни офсајда.
+Два на једног! Вежи играча одбране, па додај у правом тренутку.
+Један играч одбране на двојицу. Додај или задржи.
+На линији си, са {0|леве|десне} стране. Стижу у трку: повратна лопта?
+Играју на офсајд, врло високо. Сачекај да се нападач врати, па га пошаљи.
+Њихова линија се пење до средине. Сав простор је иза.
+Њихов голман је далеко од гола. Лопта преко њега?
+Голман је изашао предалеко!
+Твој голман испуцава далеко. Освоји ту лопту!
+Дуга лопта ка теби, играч одбране иза леђа.
+Гужва испред гола! Брзо!
+Гужва у шеснаестерцу, лопта је слободна!
+Сви су дошли на {0|леву|десну} страну. На другој је један сам.
+Досуђен фаул, расправљају се са судијом. Играј брзо!
+Слободан ударац одмах, окренули су леђа!
+Твој бек се преклапа по {0|левој|десној} страни. Додај му у трк или уђи унутра.
+Одбијено, корнер! Остајемо у њиховом шеснаестерцу.
+Корнер! Акција није готова.
+Избацују у аут. Лопта је наша.
 @niveaux6
-Faul! Slobodan udarac sa {0} m.
-Korner sa {0|leve|desne} strane. Saigrač se nudi na kratko.
-Korner sa {0|leve|desne} strane. Niko ne čuva ivicu šesnaesterca.
-Korner sa {0|leve|desne} strane. Juriš na prvu stativu.
-Rezerva
-Talenat
-Starter
-Organizator
-Desetka
-Maestro
-Genije
-Tvoj golman je izgubio loptu blizu gola. Sa njim igraj brzo i kratko.
-Presečeno
-Igrač odbrane je presekao putanju. Dodaj dalje od njega ili preko njega.
-Faul
-Igra se nastavlja slobodnim udarcem.
-Predugo si držao loptu.
-Odbranjeno
-Ciljaj dalje od golmana ili promeni felš u letu.
-Pas je prošao preblizu njemu.
-Falilo je par centimetara.
-Lopta je izašla sa terena.
-Ofsajd
-Saigrač je bio iza poslednjeg igrača odbrane u trenutku pasa.
-Odbrana je osvojila loptu.
-Dodaj slobodnom saigraču
-Dodaj iza leđa odbrane
-Dodaj brzo, pa šutiraj
-Napreduj ka njihovom golu, pas po pas
-Igraj brzo: ako je izgubi, primaš gol
-Dribluj po krilu, pa centriraj
-Brzo, napred!
-Zaobiđi živi zid ili pređi preko njega
-Crtaj ka saigraču ispred gola
-Šutiraj pre nego što lopta padne!
-Sam pred golmanom: šutiraj ili ga predribluj
-Dodaj iza sebe ili se okreni
-Napadni brzo, loše su postavljeni
-Šutiraj odmah!
-Šutiraj, dobro stojiš
+Фаул! Слободан ударац са {0} m.
+Корнер са {0|леве|десне} стране. Саиграч се нуди на кратко.
+Корнер са {0|леве|десне} стране. Нико не чува ивицу шеснаестерца.
+Корнер са {0|леве|десне} стране. Јуриш на прву стативу.
+Резерва
+Таленат
+Стартер
+Организатор
+Десетка
+Маестро
+Геније
+Твој голман је изгубио лопту близу гола. Са њим играј брзо и кратко.
+Пресечено
+Играч одбране је пресекао путању. Додај даље од њега или преко њега.
+Фаул
+Игра се наставља слободним ударцем.
+Предуго си држао лопту.
+Одбрањено
+Циљај даље од голмана или промени фелш у лету.
+Пас је прошао преблизу њему.
+Фалило је пар центиметара.
+Лопта је изашла са терена.
+Офсајд
+Саиграч је био иза последњег играча одбране у тренутку паса.
+Одбрана је освојила лопту.
+Додај слободном саиграчу
+Додај иза леђа одбране
+Додај брзо, па шутирај
+Напредуј ка њиховом голу, пас по пас
+Играј брзо: ако је изгуби, примаш гол
+Дриблуј по крилу, па центрирај
+Брзо, напред!
+Заобиђи живи зид или пређи преко њега
+Цртај ка саиграчу испред гола
+Шутирај пре него што лопта падне!
+Сам пред голманом: шутирај или га предриблуј
+Додај иза себе или се окрени
+Нападни брзо, лоше су постављени
+Шутирај одмах!
+Шутирај, добро стојиш
 @niveaux7
-Ciljaj uz stativu
-Baci slobodnom saigraču
-Dribluj ka igraču odbrane, pa dodaj
-Dodaj unazad: saigrač stiže
-Žuti krug, ofsajd: čekaj beli
-Golman je izašao: šutiraj preko njega!
-Dodaj onome ko je najslobodniji
-Šutiraj kroz prostor ili dodaj u stranu
-Dodaj na drugu stranu: sam je
-Igraj odmah!
-Dodaj onome ko trči po krilu
-Igrač odbrane je bio na tvojoj liniji
-Predugo si držao loptu
-Igrač odbrane je bio na putu driblinga
-Preblizu golmanu: ciljaj ugao
-Golman je uzeo loptu pre tebe
-Linija mora da završi u golu
-Lopta je izašla sa terena
-Bio je u ofsajdu: krug mu je bio žut
-Igrač odbrane je prvi stigao do lopte
-Tvoj golman je izgubio loptu: primaš gol
-Kontranapad! Pozadi su samo dvojica.
-Kontranapad! Pozadi su samo trojica.
+Циљај уз стативу
+Баци слободном саиграчу
+Дриблуј ка играчу одбране, па додај
+Додај уназад: саиграч стиже
+Жути круг, офсајд: чекај бели
+Голман је изашао: шутирај преко њега!
+Додај ономе ко је најслободнији
+Шутирај кроз простор или додај у страну
+Додај на другу страну: сам је
+Играј одмах!
+Додај ономе ко трчи по крилу
+Играч одбране је био на твојој линији
+Предуго си држао лопту
+Играч одбране је био на путу дриблинга
+Преблизу голману: циљај угао
+Голман је узео лопту пре тебе
+Линија мора да заврши у голу
+Лопта је изашла са терена
+Био је у офсајду: круг му је био жут
+Играч одбране је први стигао до лопте
+Твој голман је изгубио лопту: примаш гол
+Контранапад! Позади су само двојица.
+Контранапад! Позади су само тројица.
 @club21
-Šut
-Brži šutevi
-Lopta više skreće u letu
-Pregled
-Vreme se više usporava dok crtaš
-Brzina
-Brža utrčavanja i trčanje
-Brži pasovi
-{0} šutira preko gola
-Korner za {0}, {1} boksuje loptu
-{0} pogađa stativu
-{0} se lepo baca, pucao je {1}
-{0} šutira slobodnjak u živi zid
-{0} šutira predaleko od gola
-{0} je u ofsajdu
-{0} glavom šalje pored
-{0} izlazi u noge, loptu gubi {1}
-Žuti karton: {0}
-{0} za malo promašuje gol
-Opasan centaršut, {0}. Niko ne stiže
-{0} osvaja vruću loptu
-Odličan start: {0}
-Dug posed: {0}
-{0} ubrzava, {1} čisti u poslednji čas
-Publika skandira ime: {0}
-{0} traži ruku, sudija pušta igru
-{0} spasava na gol-liniji
-{0} se čarka sa svojim čuvarom
-Ceo stadion gura napred
-Trener traži viši presing
-{0} izboruje korner, bez posledica
-{0} provlači loptu kroz noge, tribina uživa
-Ritam pada, ekipe se odmeravaju
-glavom posle kornera
-šutem iz daljine
-iz kontranapada
-posle lepe akcije
-šutem u dalji ugao
-posle odbijene lopte
-iz neposredne blizine
+Шут
+Бржи шутеви
+Лопта више скреће у лету
+Преглед
+Време се више успорава док црташ
+Брзина
+Бржа утрчавања и трчање
+Бржи пасови
+{0} шутира преко гола
+Корнер за {0}, {1} боксује лопту
+{0} погађа стативу
+{0} се лепо баца, пуцао је {1}
+{0} шутира слободњак у живи зид
+{0} шутира предалеко од гола
+{0} је у офсајду
+{0} главом шаље поред
+{0} излази у ноге, лопту губи {1}
+Жути картон: {0}
+{0} за мало промашује гол
+Опасан центаршут, {0}. Нико не стиже
+{0} осваја врућу лопту
+Одличан старт: {0}
+Дуг посед: {0}
+{0} убрзава, {1} чисти у последњи час
+Публика скандира име: {0}
+{0} тражи руку, судија пушта игру
+{0} спасава на гол-линији
+{0} се чарка са својим чуваром
+Цео стадион гура напред
+Тренер тражи виши пресинг
+{0} изборује корнер, без последица
+{0} провлачи лопту кроз ноге, трибина ужива
+Ритам пада, екипе се одмеравају
+главом после корнера
+шутем из даљине
+из контранапада
+после лепе акције
+шутем у даљи угао
+после одбијене лопте
+из непосредне близине
 @club22
-iz penala
-Pobedi na ovoj utakmici
-Gol pre poluvremena
-Daj dva gola svojim igračem
-Neka saigrač postigne gol
-Gol sa više od 18 metara
-Gol sa felšom
-Gol uz stativu
-Gol iz voleja ili glavom
-Gol iz slobodnog udarca
-Gol posle bar 2 pasa
-Iskoristi polovinu šansi
-Pobedi sa dva gola razlike
-Završiti među prva 2
-Završiti među prvih 5
-Ostati u ligi
-Završiti među prvih 8
-Prvi profesionalni gol
-Prva četiri gola na utakmici
-Prvi het-trik
-Prvi gol u kontinentalnom kupu
-Prvi nastup za reprezentaciju
-Prvi gol za mladu
-Prvi gol za reprezentaciju
-{0} nezaustavljiv, golova: {1}
-Predstava koju daje {0}
-{0} je nemoćan, jači je {1}
-{0} daje dva gola, slavi {1}
-{0} pogađa dvaput
-Dva gola daje {0}, slavi {1}
-{0} donosi pobedu
-{0} pobeđuje, junak je {1}
-{0} obara protivnika, a to je {1}
-{0} daje odlučujući pas
-{0} časti saigrače
-{0} pobeđuje, diriguje {1}
-{0} pobeđuje, {1} bez sjaja
-{0} radi svoj posao
-Pobeda: {0}, {1} neprimetan
-{0} i {1} bez pobednika
+из пенала
+Победи на овој утакмици
+Гол пре полувремена
+Дај два гола својим играчем
+Нека саиграч постигне гол
+Гол са више од 18 метара
+Гол са фелшом
+Гол уз стативу
+Гол из волеја или главом
+Гол из слободног ударца
+Гол после бар 2 паса
+Искористи половину шанси
+Победи са два гола разлике
+Завршити међу прва 2
+Завршити међу првих 5
+Остати у лиги
+Завршити међу првих 8
+Први професионални гол
+Прва четири гола на утакмици
+Први хет-трик
+Први гол у континенталном купу
+Први наступ за репрезентацију
+Први гол за младу
+Први гол за репрезентацију
+{0} незаустављив, голова: {1}
+Представа коју даје {0}
+{0} је немоћан, јачи је {1}
+{0} даје два гола, слави {1}
+{0} погађа двапут
+Два гола даје {0}, слави {1}
+{0} доноси победу
+{0} побеђује, јунак је {1}
+{0} обара противника, а то је {1}
+{0} даје одлучујући пас
+{0} части саиграче
+{0} побеђује, диригује {1}
+{0} побеђује, {1} без сјаја
+{0} ради свој посао
+Победа: {0}, {1} неприметан
+{0} и {1} без победника
 @club23
-Podela bodova
-Remi koji ostavlja žal
-{0} spasava bod
-{0} daje gol, {1} osvaja samo bod
-Gol daje {0}, ali remi
-{0} pada, bolji je {1}
-Veče za zaborav: {0}
-{0} prejak
-Gol nije dovoljan, dao ga je {0}
-{0} daje gol, {1} gubi
-{0} usamljen, protivnik {1}
-{0} prolazi posle penala
-Hladna glava: {0} ide dalje
-Okrutni penali: {0} ispada
-{0} puca na penalima
-Derbi dobija {0}
-{0} diže grad na noge
-Derbi: {0} i drugovi u raju
-Derbi izgubljen, {0} odlazi pognute glave
-Grad je promenio boju
-{0} dobija dvoboj, iza ostaje {1}
-{0} ćuti, {1} se smeši
-{0} je bolji, iza ostaje {1}
-Ovog puta {0} se smeje poslednji
-tvoja reprezentacija
-Najbolji strelac
-Igrač sezone
-Ući u viši rang: {0}
-{0}. profesionalni gol
-{0}. profesionalna utakmica
-{0} {0|utakmica|utakmice|utakmica} zaredom sa golom
-{0}–{1}, protivnik {2}
-{0}. u prvenstvu
-Šampion
-Tvoja reprezentacija
-{0}, mlada
+Подела бодова
+Реми који оставља жал
+{0} спасава бод
+{0} даје гол, {1} осваја само бод
+Гол даје {0}, али реми
+{0} пада, бољи је {1}
+Вече за заборав: {0}
+{0} прејак
+Гол није довољан, дао га је {0}
+{0} даје гол, {1} губи
+{0} усамљен, противник {1}
+{0} пролази после пенала
+Хладна глава: {0} иде даље
+Окрутни пенали: {0} испада
+{0} пуца на пеналима
+Дерби добија {0}
+{0} диже град на ноге
+Дерби: {0} и другови у рају
+Дерби изгубљен, {0} одлази погнуте главе
+Град је променио боју
+{0} добија двобој, иза остаје {1}
+{0} ћути, {1} се смеши
+{0} је бољи, иза остаје {1}
+Овог пута {0} се смеје последњи
+твоја репрезентација
+Најбољи стрелац
+Играч сезоне
+Ући у виши ранг: {0}
+{0}. професионални гол
+{0}. професионална утакмица
+{0} {0|утакмица|утакмице|утакмица} заредом са голом
+{0}–{1}, противник {2}
+{0}. у првенству
+Шампион
+Твоја репрезентација
+{0}, млада
 @maillots1
-Jednobojni
-Pruge
-Krugovi
-Polovine
-Lenta
-Ševron
-Tanke pruge
-Preliv
-Šahovnica
-Ramena
-Srednja traka
-Traka na grudima
+Једнобојни
+Пруге
+Кругови
+Половине
+Лента
+Шеврон
+Танке пруге
+Прелив
+Шаховница
+Рамена
+Средња трака
+Трака на грудима
 @nations1
-Francuska
-Alžir
-Maroko
-Tunis
-Senegal
-Obala Slonovače
-Mali
-Kamerun
-Gvineja
-DR Kongo
-Nigerija
-Gana
-Portugal
-Španija
-Italija
-Belgija
-Švajcarska
-Nemačka
-Engleska
-Holandija
-Turska
-Poljska
-Hrvatska
-Rumunija
-Brazil
-Argentina
-Kolumbija
-SAD
-Japan
-Egipat
-Meksiko
-Kanada
-Kostarika
-Gvatemala
-Honduras
-Salvador
-Haiti
-Urugvaj
-Čile
-Ekvador
+Француска
+Алжир
+Мароко
+Тунис
+Сенегал
+Обала Слоноваче
+Мали
+Камерун
+Гвинеја
+ДР Конго
+Нигерија
+Гана
+Португал
+Шпанија
+Италија
+Белгија
+Швајцарска
+Немачка
+Енглеска
+Холандија
+Турска
+Пољска
+Хрватска
+Румунија
+Бразил
+Аргентина
+Колумбија
+САД
+Јапан
+Египат
+Мексико
+Канада
+Костарика
+Гватемала
+Хондурас
+Салвадор
+Хаити
+Уругвај
+Чиле
+Еквадор
 @nations2
-Peru
-Paragvaj
-Južna Koreja
-Saudijska Arabija
-Iran
-Irak
-Katar
-Emirati
-Uzbekistan
-Zaliv
-Evropsko prvenstvo
-Mlado Evropsko prvenstvo
-Afrika
-Kup Afrike
-Mladi Kup Afrike
-Klupski kup Afrike
-Severna Amerika
-Kup Severne Amerike
-Severna Amerika, mladi
-Klupski kup Severne Amerike
-Južna Amerika
-Kup Južne Amerike
-Južna Amerika, mladi
-Klupski kup Južne Amerike
-Azija
-Kup Azije
-Mladi Kup Azije
-Klupski kup Azije
+Перу
+Парагвај
+Јужна Кореја
+Саудијска Арабија
+Иран
+Ирак
+Катар
+Емирати
+Узбекистан
+Залив
+Европско првенство
+Младо Европско првенство
+Африка
+Куп Африке
+Млади Куп Африке
+Клупски куп Африке
+Северна Америка
+Куп Северне Америке
+Северна Америка, млади
+Клупски куп Северне Америке
+Јужна Америка
+Куп Јужне Америке
+Јужна Америка, млади
+Клупски куп Јужне Америке
+Азија
+Куп Азије
+Млади Куп Азије
+Клупски куп Азије
 @allures1
-Ćelav
-Obrijan
-Fejd
-Kratka
-Kovrdžava
-Afro
-Šiške
-Čirokana
-Dredovi
-Punđa
-Srednja
-Pletenice
-Bez brade
-Brada od 3 dana
-Jareća bradica
-Brkovi
-Kratka
-Puna
-Avion
-Klizanje
-Pesnice u nebo
-Prekrštene ruke
-Ništa ne čujem
-Skok sa okretom
-Ples
-Prsti u nebo
-Bes
-Srce
+Ћелав
+Обријан
+Фејд
+Кратка
+Коврџава
+Афро
+Шишке
+Чирокана
+Дредови
+Пунђа
+Средња
+Плетенице
+Без браде
+Брада од 3 дана
+Јарећа брадица
+Бркови
+Кратка
+Пуна
+Авион
+Клизање
+Песнице у небо
+Прекрштене руке
+Ништа не чујем
+Скок са окретом
+Плес
+Прсти у небо
+Бес
+Срце
 @vie1
-Trener {0}
-Svlačionica {0}
-Navijači {0}
-Ugled {0}
-Šut {0} na sledećoj utakmici
-Felš {0} na sledećoj utakmici
-Pregled {0} na sledećoj utakmici
-Brzina {0} na sledećoj utakmici
-Obećanje: pobediti
-Obećanje: dati gol
-Kapiten: {0}
-Najbolji mladi igrač
+Тренер {0}
+Свлачионица {0}
+Навијачи {0}
+Углед {0}
+Шут {0} на следећој утакмици
+Фелш {0} на следећој утакмици
+Преглед {0} на следећој утакмици
+Брзина {0} на следећој утакмици
+Обећање: победити
+Обећање: дати гол
+Капитен: {0}
+Најбољи млади играч
 @relations1
-Trener
-Navijači
-Agent
-+10% plate po nivou i jedna ponuda više na kraju sezone
-Trener šuta
-Šut +1 po nivou
-Kondicioni trener
-Brzina +1 po nivou
-Mentalni trener
-Pregled +1 po nivou
-Dresovi za decu iz kluba
-Sto dresova i isto toliko osmeha.
-Sto dresova poklonjeno deci
-Kuća za roditelje
-Prvo što si sebi obećao.
-Teren u tvom kraju
-Nema više igranja između automobila.
-Škola fudbala sa tvojim imenom
-Dvesta dece tamo uči svoju liniju.
-Dečje krilo bolnice
-Ideš tamo svakog meseca, bez kamera.
-Nova tribina tvog prvog kluba
-Tvoje ime je na zidu.
-Tribina sa tvojim imenom
-Teren u sto sela širom sveta
-Svuda deca crtaju svoje prve golove.
-Sto terena širom sveta
-Pristojan igrač
-Dobar igrač
-Veliki igrač
-Zvezda
-Legenda
-Genije linije
+Тренер
+Навијачи
+Агент
++10% плате по нивоу и једна понуда више на крају сезоне
+Тренер шута
+Шут +1 по нивоу
+Кондициони тренер
+Брзина +1 по нивоу
+Ментални тренер
+Преглед +1 по нивоу
+Дресови за децу из клуба
+Сто дресова и исто толико осмеха.
+Сто дресова поклоњено деци
+Кућа за родитеље
+Прво што си себи обећао.
+Терен у твом крају
+Нема више играња између аутомобила.
+Школа фудбала са твојим именом
+Двеста деце тамо учи своју линију.
+Дечје крило болнице
+Идеш тамо сваког месеца, без камера.
+Нова трибина твог првог клуба
+Твоје име је на зиду.
+Трибина са твојим именом
+Терен у сто села широм света
+Свуда деца цртају своје прве голове.
+Сто терена широм света
+Пристојан играч
+Добар играч
+Велики играч
+Звезда
+Легенда
+Геније линије
 @moments1
-Prvi dan. U svlačionici stariji traže od tebe govor.
-Otpevaj pesmu
-Svi se smeju. Sad si njihov.
-„Ovde sam da dajem golove“
-Trener se smeši, stariji podižu obrvu.
-Ćuti
-Spuštaš torbu i bacaš se na posao.
-Stiže mikrofon: „Golova: {0}. Jesi li ti gazda?“
-„To je cela ekipa“
-Svlačionica je pročitala intervju. Dopada joj se.
-„Pogledajte rezultat“
-Rečenica obilazi ceo grad.
-Posle poraza navijači te čekaju ispred stadiona.
-Izađi da razgovaraš
-Dvadeset minuta po kiši. Neće to zaboraviti.
-Uđi u autobus
-Ekipa se vraća složna, tribina gunđa.
-Golman ostaje posle treninga i predlaže ti vežbu šuta.
-Ostani sat vremena
-Šutevi ti idu bolje.
-Idi na spavanje
-Sveže noge za sledeću utakmicu.
-Veče pred utakmicu. Neki saigrači izlaze.
-Idi nakratko
-Sjajno veče, teško jutro.
-Idi kući
-Trener je saznao. Klima glavom.
-Predloži večeru u klubu
-Došli su svi, čak i trener.
-Dete u bolnici sanja da te upozna.
-Provedi popodne tamo
-Odlaziš sa svojim portretom, prilično dobrim.
-Pošalji potpisan dres
-Spava sa njim.
-Izvođač slobodnjaka ti prepušta izbor: ko šutira na sledećoj utakmici?
-Cele nedelje vežbaš potez.
-On, zaslužio je
-Duguje ti kafu. Ili deset.
-Budilnik nije zvonio. Kasniš na trening.
-Izvini se svima
+Први дан. У свлачионици старији траже од тебе говор.
+Отпевај песму
+Сви се смеју. Сад си њихов.
+„Овде сам да дајем голове“
+Тренер се смеши, старији подижу обрву.
+Ћути
+Спушташ торбу и бацаш се на посао.
+Стиже микрофон: „Голова: {0}. Јеси ли ти газда?“
+„То је цела екипа“
+Свлачионица је прочитала интервју. Допада јој се.
+„Погледајте резултат“
+Реченица обилази цео град.
+После пораза навијачи те чекају испред стадиона.
+Изађи да разговараш
+Двадесет минута по киши. Неће то заборавити.
+Уђи у аутобус
+Екипа се враћа сложна, трибина гунђа.
+Голман остаје после тренинга и предлаже ти вежбу шута.
+Остани сат времена
+Шутеви ти иду боље.
+Иди на спавање
+Свеже ноге за следећу утакмицу.
+Вече пред утакмицу. Неки саиграчи излазе.
+Иди накратко
+Сјајно вече, тешко јутро.
+Иди кући
+Тренер је сазнао. Клима главом.
+Предложи вечеру у клубу
+Дошли су сви, чак и тренер.
+Дете у болници сања да те упозна.
+Проведи поподне тамо
+Одлазиш са својим портретом, прилично добрим.
+Пошаљи потписан дрес
+Спава са њим.
+Извођач слободњака ти препушта избор: ко шутира на следећој утакмици?
+Целе недеље вежбаш потез.
+Он, заслужио је
+Дугује ти кафу. Или десет.
+Будилник није звонио. Касниш на тренинг.
+Извини се свима
 @moments2
-Deset krugova oko terena i zaboravljeno je.
-Okrivi gužvu
-Trener ti veruje.
-Trener je išao istim putem. Bio je prazan.
-Klinac iz akademije drhti pred debi.
-Pozovi ga u stranu
-Ulazi i sve radi kako treba.
-Reci mu da trči umesto tebe
-Trči. Mnogo.
-Marka pahuljica želi tvoje lice na kutijama.
-Prihvati
-Saigrači ti poklanjaju ogromnu činiju.
-Pokloni sve
-Ček je velik, osmeh takođe.
-Odbij
-Trener više voli da te vidi na terenu.
-Mrežama kruži snimak koji ti se ruga.
-Odgovori sa humorom
-Tvoj odgovor je smešniji od snimka.
-Šala ne prolazi.
-Skloni telefon
-Spavaš kao beba.
-{0} kaže: „Videćemo ko je od nas dvojice bolji.“
-Odgovori na terenu
-Isecaš članak i kačiš ga u ormarić.
-Obećaj gol
-Sad te čeka ceo grad.
-Poželi mu sreću
-Klasa. To kažu čak i njegovi navijači.
-{0} opet daje gol ovog vikenda. Svi ti pričaju o tome.
-Pogledaj njegove golove
-Pokupio si dve-tri ideje.
-Ugasi televizor
-Ideš na trčanje.
-Nedelja derbija. U kafiću neće da platiš: „Računamo na tebe.“
-Obećaj pobedu
-Cela sala ustaje. Sad treba pobediti.
-„Borićemo se“
-Tapšanje po ramenu i na posao.
-Analitičar ima snimak njihovog golmana.
+Десет кругова око терена и заборављено је.
+Окриви гужву
+Тренер ти верује.
+Тренер је ишао истим путем. Био је празан.
+Клинац из академије дрхти пред деби.
+Позови га у страну
+Улази и све ради како треба.
+Реци му да трчи уместо тебе
+Трчи. Много.
+Марка пахуљица жели твоје лице на кутијама.
+Прихвати
+Саиграчи ти поклањају огромну чинију.
+Поклони све
+Чек је велик, осмех такође.
+Одбиј
+Тренер више воли да те види на терену.
+Мрежама кружи снимак који ти се руга.
+Одговори са хумором
+Твој одговор је смешнији од снимка.
+Шала не пролази.
+Склони телефон
+Спаваш као беба.
+{0} каже: „Видећемо ко је од нас двојице бољи.“
+Одговори на терену
+Исецаш чланак и качиш га у ормарић.
+Обећај гол
+Сад те чека цео град.
+Пожели му срећу
+Класа. То кажу чак и његови навијачи.
+{0} опет даје гол овог викенда. Сви ти причају о томе.
+Погледај његове голове
+Покупио си две-три идеје.
+Угаси телевизор
+Идеш на трчање.
+Недеља дербија. У кафићу неће да платиш: „Рачунамо на тебе.“
+Обећај победу
+Цела сала устаје. Сад треба победити.
+„Борићемо се“
+Тапшање по рамену и на посао.
+Аналитичар има снимак њиховог голмана.
 @moments3
-Pogledaj ga dvaput
-Znaš napamet njegov prvi korak.
-Ostani da igraš karte
-Gubiš, ali svlačionica se slatko nasmejala.
-Jutros te malo zateže butina.
-Reci lekaru
-Odmor, led i trener ti zahvaljuje.
-Stisni zube
-Sutradan se više ne oseća.
-Na dan utakmice i dalje zateže.
-Dva saigrača se svađaju. Ti si kapiten.
-Pomiri ih
-Na kraju se zajedno smeju.
-Sad su obojica ljuta na tebe.
-Prepusti treneru
-Rešava to u tri rečenice.
-Svlačionica želi bolju premiju za pobedu. Ti si kapiten.
-Prenesi zahtev
-Prihvaćeno. Trener uzdiše.
-Zamoli ih da sačekaju
-Uprava ti zahvaljuje, ekipa malo manje.
-Trener traži da više igraš odbranu.
-Trčiš za dvojicu.
-„Korisniji sam napred“
-Sleže ramenima. Sad to dokaži.
-Utakmica zaredom sa golom: {0}. Već te porede sa velikanima.
-Uživaj u tome
-Sat vremena deliš autograme.
-Ostani hladne glave
-Ništa nije gotovo. Treneru se to sviđa.
-Utakmica bez gola: {0}. Javlja se sumnja.
-Sto šuteva posle treninga
-Stoti ide u rašlje.
-Popričaj sa starijim
-„Meni se to desilo deset puta. Vrati se.“
-Uzmi dva slobodna dana
-More, tišina i želja se vraća.
-Pored terena devojčica drži natpis: „Tvoj dres, molim te!“
-Pokloni joj ga
-Fotografija je na naslovnoj strani lokalnih novina.
+Погледај га двапут
+Знаш напамет његов први корак.
+Остани да играш карте
+Губиш, али свлачионица се слатко насмејала.
+Јутрос те мало затеже бутина.
+Реци лекару
+Одмор, лед и тренер ти захваљује.
+Стисни зубе
+Сутрадан се више не осећа.
+На дан утакмице и даље затеже.
+Два саиграча се свађају. Ти си капитен.
+Помири их
+На крају се заједно смеју.
+Сад су обојица љута на тебе.
+Препусти тренеру
+Решава то у три реченице.
+Свлачионица жели бољу премију за победу. Ти си капитен.
+Пренеси захтев
+Прихваћено. Тренер уздише.
+Замоли их да сачекају
+Управа ти захваљује, екипа мало мање.
+Тренер тражи да више играш одбрану.
+Трчиш за двојицу.
+„Кориснији сам напред“
+Слеже раменима. Сад то докажи.
+Утакмица заредом са голом: {0}. Већ те пореде са великанима.
+Уживај у томе
+Сат времена делиш аутограме.
+Остани хладне главе
+Ништа није готово. Тренеру се то свиђа.
+Утакмица без гола: {0}. Јавља се сумња.
+Сто шутева после тренинга
+Стоти иде у рашље.
+Попричај са старијим
+„Мени се то десило десет пута. Врати се.“
+Узми два слободна дана
+Море, тишина и жеља се враћа.
+Поред терена девојчица држи натпис: „Твој дрес, молим те!“
+Поклони јој га
+Фотографија је на насловној страни локалних новина.
 @moments4
-Namigni joj
-Svima će pričati da si je video.
-Još ne govoriš dobro jezik svlačionice.
-Uzmi časove
-Prva uspešna šala posle mesec dana.
-Pričaj rukama
-Svi te imitiraju, od srca.
-Drug iz detinjstva želi da otvori restoran. Fali mu novca.
-Pomozi mu
-Restoran je uvek pun. Vraća ti sve, i više od toga.
-Restoran se zatvara posle dva meseca.
-Ljubazno odbij
-Razume. Večerate na drugom mestu.
-Prodavac ti pokazuje jarkocrveni sportski auto.
-Kupi ga
-Svi saigrači žele krug.
-Zadrži bicikl
-Navijači te sreću na semaforu.
-Selektor je bio na tribini na poslednjoj utakmici.
-Uradi sve da zablistaš
-Želiš svaku loptu.
-Igraj kao i obično
-Baš to je došao da vidi.
-Novine te vide u novom klubu: {0}.
-Demantuj
-„Dobro mi je ovde.“ Tribina odahne.
-Ostavi sumnju
-Cena ti raste. Zvižduci takođe.
-Tribina ti je napisala pesmu.
-Idi da pevaš sa njima
-Pevaš falš. Oduševljeni su.
-Mahni im
-Refren traje još deset minuta.
-Na sledećoj utakmici biće kiše. Koji krampon?
-Dugi
-Stojiš na nogama dok se drugi klizaju.
-Kratki
-Bolje osećaš loptu.
-Utakmica pod reflektorima. Cela porodica biće na tribini.
-Tvoja mlađa sestra javlja celom kraju.
+Намигни јој
+Свима ће причати да си је видео.
+Још не говориш добро језик свлачионице.
+Узми часове
+Прва успешна шала после месец дана.
+Причај рукама
+Сви те имитирају, од срца.
+Друг из детињства жели да отвори ресторан. Фали му новца.
+Помози му
+Ресторан је увек пун. Враћа ти све, и више од тога.
+Ресторан се затвара после два месеца.
+Љубазно одбиј
+Разуме. Вечерате на другом месту.
+Продавац ти показује јаркоцрвени спортски ауто.
+Купи га
+Сви саиграчи желе круг.
+Задржи бицикл
+Навијачи те срећу на семафору.
+Селектор је био на трибини на последњој утакмици.
+Уради све да заблисташ
+Желиш сваку лопту.
+Играј као и обично
+Баш то је дошао да види.
+Новине те виде у новом клубу: {0}.
+Демантуј
+„Добро ми је овде.“ Трибина одахне.
+Остави сумњу
+Цена ти расте. Звиждуци такође.
+Трибина ти је написала песму.
+Иди да певаш са њима
+Певаш фалш. Одушевљени су.
+Махни им
+Рефрен траје још десет минута.
+На следећој утакмици биће кише. Који крампон?
+Дуги
+Стојиш на ногама док се други клизају.
+Кратки
+Боље осећаш лопту.
+Утакмица под рефлекторима. Цела породица биће на трибини.
+Твоја млађа сестра јавља целом крају.
 @moments5
-Ništa ne menjaj
-Ista dremka, ista leva čarapa prva.
-Veče pred finale. Svlačionica ćuti.
-Ispričaj vic
-Svi prasnu u smeh. Strah je nestao.
-Niko se ne smeje. Dugo veče.
-Pusti snimak porodica
-Malo suza, mnogo snage.
-Koncentriši se sam
-Već igraš utakmicu u glavi.
-Niko ne veruje da možeš da pobediš: {0}.
-Okači članak u svlačionici
-Svi su ga pročitali. Niko ništa nije rekao.
-„Nemamo šta da izgubimo“
-To sve opušta.
-{0} deluje slabije. Ekipa se već šali.
-Pozovi na red
-Trener ti zahvaljuje pogledom.
-Šali se i ti
-Dobro raspoloženje. Možda i predobro, kaže trener.
-Mladi napadač te pita za tvoje tajne.
-Nauči ga svemu
-Već te zove „profesore“.
-Zadrži jednu-dve tajne
-Krišom vežbaš svoj felš.
-Traže da napišeš knjigu o svojoj karijeri.
-Prvo poglavlje: teren iza tvoje kuće.
-„Još nije gotovo“
-Trener uramljuje tu rečenicu.
-Takmičenje u šutu. Ko izgubi, skuplja lopte.
-Kladi se protiv golmana
-Tri puta u rašlje. On skuplja.
-Skupljaš četrdeset lopti uz opšti smeh.
-Ipak ih pokupi
-Trener ti pomaže. Dugo pričate.
-Kuvar kluba spremio je tvoje omiljeno jelo.
-Uzmi još jednom
-Bez kajanja. Dobro, malo.
-Daj svoj deo golmanu
-Činiće čuda za tebe.
+Ништа не мењај
+Иста дремка, иста лева чарапа прва.
+Вече пред финале. Свлачионица ћути.
+Испричај виц
+Сви прасну у смех. Страх је нестао.
+Нико се не смеје. Дуго вече.
+Пусти снимак породица
+Мало суза, много снаге.
+Концентриши се сам
+Већ играш утакмицу у глави.
+Нико не верује да можеш да победиш: {0}.
+Окачи чланак у свлачионици
+Сви су га прочитали. Нико ништа није рекао.
+„Немамо шта да изгубимо“
+То све опушта.
+{0} делује слабије. Екипа се већ шали.
+Позови на ред
+Тренер ти захваљује погледом.
+Шали се и ти
+Добро расположење. Можда и предобро, каже тренер.
+Млади нападач те пита за твоје тајне.
+Научи га свему
+Већ те зове „професоре“.
+Задржи једну-две тајне
+Кришом вежбаш свој фелш.
+Траже да напишеш књигу о својој каријери.
+Прво поглавље: терен иза твоје куће.
+„Још није готово“
+Тренер урамљује ту реченицу.
+Такмичење у шуту. Ко изгуби, скупља лопте.
+Клади се против голмана
+Три пута у рашље. Он скупља.
+Скупљаш четрдесет лопти уз општи смех.
+Ипак их покупи
+Тренер ти помаже. Дуго причате.
+Кувар клуба спремио је твоје омиљено јело.
+Узми још једном
+Без кајања. Добро, мало.
+Дај свој део голману
+Чиниће чуда за тебе.
 ` });
