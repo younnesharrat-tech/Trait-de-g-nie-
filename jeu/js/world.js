@@ -31,13 +31,13 @@ class Ribbon {
     g.setIndex(ix);
     this.m = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, depthTest: !o.over, side: THREE.DoubleSide,
-      uniforms: { col: { value: new THREE.Color(o.color || '#fff') }, t: { value: 0 }, dash: { value: o.dash ? 1 : 0 }, op: { value: o.op ?? 1 }, solid: { value: o.solid ? 1 : 0 }, fin: { value: o.px ? 1 : 0 } },
+      uniforms: { col: { value: new THREE.Color(o.color || '#fff') }, t: { value: 0 }, dash: { value: o.dash ? 1 : 0 }, op: { value: o.op ?? 1 }, solid: { value: o.solid ? 1 : 0 }, cut: { value: 0 }, fin: { value: o.px ? 1 : 0 } },
       vertexShader: 'attribute vec3 a;varying vec3 v;void main(){v=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
-      fragmentShader: `uniform vec3 col;uniform float t,dash,op,solid,fin;varying vec3 v;
+      fragmentShader: `uniform vec3 col;uniform float t,dash,op,solid,fin,cut;varying vec3 v;
         float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
         void main(){float e=abs(v.y);
-        if(fin>.5){float b=smoothstep(1.0,.80,e),c=smoothstep(.62,.46,e),f=1.0;if(dash>.5){float q=fract((v.x-t*1.6)/.62);f=smoothstep(.0,.10,q)*smoothstep(.60,.50,q);}
-         float g=smoothstep(.35,1.0,sin(v.x*1.5-t*9.0));gl_FragColor=vec4(mix(vec3(.02,.05,.04),mix(col,vec3(1.0),g*.35*(1.0-dash)),c),mix(b*.34,1.0,c)*op*v.z*f);
+        if(fin>.5){float b=smoothstep(1.0,.62,e),c=smoothstep(.70,.40,e),f=cut>0.0?smoothstep(cut,cut+1.4,v.x):1.0;if(dash>.5){float q=fract((v.x-t*1.6)/.62);f*=smoothstep(.0,.12,q)*smoothstep(.60,.48,q);}
+         float g=smoothstep(.0,1.0,sin(v.x*1.1-t*7.0))*(1.0-dash);gl_FragColor=vec4(mix(vec3(.02,.05,.04),mix(col,vec3(1.0),.05+g*.26),c),mix(b*.22,.82+.18*g,c)*op*v.z*f);
          #include <colorspace_fragment>
          return;}
         float al=smoothstep(1.0,.62,e);
