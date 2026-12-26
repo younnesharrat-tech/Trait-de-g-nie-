@@ -496,6 +496,7 @@ function handle(ev) {
     case 'cash': if (s.path) s.path.mot = ev.auto ? 'Il remise' : s.path.volley ? '' : ev.shot ? 'Reprise' : 'Une touche'; if (S.rebound) S.rebound = false; if (G.mode === 'tuto') tutoEnd(ev.auto ? 'remise' : 'cash'); if (!ev.auto && (save.seen.cash | 0) < 4) { save.seen.cash = (save.seen.cash | 0) + 1; keep(); } if (isEnd()) G.score += 80; break;
     case 'recv': if (S.rebound && G.mode !== 'tuto') { S.rebound = false; call('Ça continue !'); } if (G.mode === 'tuto') tutoEnd('recv'); gesture(null); snd.play('recv'); snap(); G.settle = Math.max(.32, (ev.T || 0) + .04); if (s.suite) { G.pend = { P: s.suite.path }; gesture(s.suite.path); } G.cam = aimCam(b.x, b.z, s.c); if (isEnd()) G.score += 50; if (ev.vol) call('Reprends-la !'); break;
     case 'porte': snd.play('kick', .3); break;
+    case 'arme': try { navigator.vibrate && navigator.vibrate(12); } catch (e) {} break; // il va se jeter
     case 'pousse': G.gd = null; world.chev.visible = false; shoot(ev.P); break;
     case 'porteFin': if (G.mode === 'tuto') tutoEnd('porte'); G.settle = .12; snap(); break;
     case 'feinte': if (ev.q !== undefined && ev.q < .42) break; snd.play('graze'); try { navigator.vibrate && navigator.vibrate(8); } catch (e) {} if (!G.vent) { G.vent = 1; call('Dans le vent !'); } break; // une seule fois par occasion
@@ -590,9 +591,11 @@ function marks(s) {
   if (aim && G.intro && G.intro.t < G.intro.d * .8) { world.putMarks(world.mMate, a); world.putMarks(world.mDef, b); tag.visible = false; return; } // pas de cercles pendant l'entrée en scène
   if (aim && !lb && s.L.kind !== 'pen') for (const p of s.P) if (p.team === 0 && !p.bg && p.i !== s.c && p.z < ol + 3.5) { offL.visible = true; offL.position.set(0, .04, ol + .3); }
   if (aim) for (const p of s.P) { if (p.team === 0 && p.i !== s.c && (!p.bg || p.z < s.b.z + 7)) (!lb && p.z < ol ? hj : a).push({ x: p.x, z: p.z, r: G.draw && G.draw.recv === p.i ? .01 : (p.bg ? .48 : .62) * pu }); else if (p.team === 1 && p.role === 'f' && (s.L.tac ? p.i === s.press && hyp(p.x - s.b.x, p.z - s.b.z) < 9 || G.draw && G.pv.r === 'coupe' && G.pv.i === p.i : !p.bg)) b.push({ x: p.x, z: p.z, r: p.type === 'w' ? .45 : p.type === 'p' || p.i === s.press ? .78 * pu : .58 }); }
+  { let n = 0; if (aim) for (const p of s.P) if (p.team === 1 && p.jt > 0) { const u = clamp((p.j0 - p.jt) / Math.max(.05, p.j0 - .2), 0, 1); JT[0].x = JT[1].x = p.x; JT[0].z = JT[1].z = p.z; JT[0].r = lerp(1.75, .62, u); JT[1].r = .62; n = 1; break; } if (n || world.mJet.count) world.putMarks(world.mJet, n ? JT : RIEN); } // il va se jeter : un cercle rouge vif se referme sur lui, c'est le moment du crochet
   if (s.phase === 'fly' && s.L.tac && !s.path.shot && s.recv >= 0 && s.recv !== s.last && !s.cash && (G.mode !== 'tuto' || G.L.vol)) a.push({ x: s.path.ex, z: s.path.ez, r: G.draw ? .5 : .4 + (G.t * 1.6 % 1) * .5 });
   if (aim && !G.draw && !s.porte) a.push({ x: s.b.x, z: s.b.z, r: .32 + (G.t * 1.1 % 1) * .42 }); world.putMarks(world.mMate, a); world.putMarks(world.mDef, b); if (hj.length || world.mOff.count) world.putMarks(world.mOff, hj); // cercle jaune : hors-jeu pour l'instant
 }
+const JT = [{ x: 0, z: 0, r: 1 }, { x: 0, z: 0, r: 1 }], RIEN = [];
 const A = V3(), B = V3(), HB = { x: 0, y: 0, z: 0 };
 // Le tireur vu de face, la cage et le gardien derrière lui : but fêté, ou occasion manquée.
 function deFace(s, dt) {

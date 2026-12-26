@@ -364,11 +364,11 @@ class Sim {
   }
   // Déplacement de placement (onze contre onze) : il part en marchant, accélère si c'est loin, arrondit ses virages, freine avant d'arriver et ne piétine pas une fois en place.
   // Un corps a une masse : il démarre fort, met plus d'une seconde à atteindre son sprint, freine avant de repartir dans l'autre sens et prend ses virages au large quand il va vite.
-  va(p, tx, tz, sp, dt, ac) {
+  va(p, tx, tz, sp, dt, ac, rc = .55) {
     for (const q of this.P) { const ex = p.x - q.x; if (ex > 3.6 || ex < -3.6 || q === p || q.role !== 'f') continue; const ez = p.z - q.z, e = ex * ex + ez * ez; const w = q.team === p.team, R = w ? 3.6 : p.team ? 2.1 : 3.3; if (e < R * R && e > 1e-4) { const r = Math.sqrt(e), k = (R - r) * (w ? 1.1 : p.team ? .55 : .95) / r; tx += ex * k; tz += ez * k; } } // chacun garde son espace ; un attaquant se démarque de l'adversaire qui le colle
     const dx = tx - p.x, dz = tz - p.z, d = hyp(dx, dz); if (d < .22) p.stop = true; else if (d > .75) p.stop = false;
     let want = p.stop ? 0 : Math.min(sp * vmax(p), 1.1 + d * 1.75); p.ix = d ? dx / d * want : 0; p.iz = d ? dz / d * want : 0; p.iv = want;
-    if (want > 1.8) want *= 1 - .55 * doux(Math.abs(wrap(Math.atan2(dx, dz) - p.yaw)), .8, 2.5); // à reculons ou de côté on va moins vite : il faut d'abord se tourner
+    if (want > 1.8) want *= 1 - rc * doux(Math.abs(wrap(Math.atan2(dx, dz) - p.yaw)), .8, 2.5); // à reculons ou de côté on va moins vite : il faut d'abord se tourner
     this.pousse(p, d ? dx / d * want : 0, d ? dz / d * want : 0, dt, ac || 9.2);
     p.x += p.vx * dt; p.z += p.vz * dt; p.v = hyp(p.vx, p.vz);
   }
@@ -495,7 +495,7 @@ class Sim {
   conduit(path) { return this.L.tac && !path.main && !path.shot && !path.high && path.len < (path.arc ? 17 : 13) && !this.mort() && this.volT <= 0 && this.seul(path); }
   // Portée d'un tacle sur un joueur qui conduit : ballon collé au pied, il faut venir plus près ; dans son dos, son corps fait écran.
   portee(p) {
-    const c = this.P[this.c], o = this.porte, r = (p.x - c.x) * Math.sin(c.yaw) + (p.z - c.z) * Math.cos(c.yaw); if (o.lib) return o.t < .2 ? 0 : (p.jt > 0 && p.jt <= .34 ? lerp(.86, 1.02, doux(o.path.pw, .15, .9)) + .16 * this.L.hot  : .5) - (r < -.2 ? .25 : 0) + .07 * clamp(this.pt - 4, 0, 4);
+    const c = this.P[this.c], o = this.porte, r = (p.x - c.x) * Math.sin(c.yaw) + (p.z - c.z) * Math.cos(c.yaw); if (o.lib) return o.t < .2 ? 0 : (p.jt > 0 && p.jt <= .34 ? lerp(.86, 1.02, doux(o.path.pw, .15, .9)) + .16 * this.L.hot  : .5) - (r < -.2 ? .25 : 0) - (o.k && p.jt > 0 ? .3 : 0) /* le crochet est parti : le ballon s'en va déjà */ + .07 * clamp(this.pt - 4, 0, 4);
     return o.t < .25 ? 0 : lerp(.92, 1.12, doux(o.path.pw, .15, .9)) + (.2 - this.L.react) * 1.4 - (r < -.2 ? .3 : 0);
   }
   // Personne pour recevoir au bout du trait : assez loin de tous, compte tenu de la longueur.
@@ -537,12 +537,13 @@ class Sim {
   lacher() { const o = this.porte; if (!o || !o.lib) return; const c = this.P[this.c]; this.porte = null; this.pt = Math.min(this.pt, .7); this.cf = this.t; c.dr = Math.min(c.v, this.L.carry || 0); this.cap = c.yaw; this.ev('porteFin', { lib: 1 }); }
   guideStep(dt) {
     const o = this.porte, c = this.P[this.c], b = this.b, P = o.path, ft = c.lf ? -1 : 1; o.t += dt; o.x += dt; o.xc += dt; o.f = Math.max(0, o.f - dt); P.pw = o.f > 0 ? .95 : lerp(.15, .54, o.m);
-    let ax = Math.sin(o.a), az = Math.cos(o.a); if (b.x * ax > 0) ax *= clamp((29 - Math.abs(b.x)) / 1.6, 0, 1); if (az < 0) az *= clamp((b.z - 2) / 1.6, 0, 1); const al = hyp(ax, az), a = al > .15 ? Math.atan2(ax, az) : o.y; let w = wrap(a - o.y), vc = 9; // il longe les lignes, il ne sort pas tout seul
+    let ax = Math.sin(o.a), az = Math.cos(o.a); if (b.x * ax > 0) ax *= clamp((29 - Math.abs(b.x)) / 1.6, 0, 1); if (az < 0) az *= clamp((b.z - 2) / 1.6, 0, 1); const al = hyp(ax, az), en = this.P[this.press], ex0 = en ? en.x - c.x : 9, ez0 = en ? en.z - c.z : 9, ed = hyp(ex0, ez0), pro = o.m < -.2 && en && !(en.stun > 0) && !o.k && ed < (o.pr ? 2.9 : 2.3); o.pr = pro ? (o.pr || 0) + dt : 0; const a = pro ? Math.atan2(-ex0, -ez0) : al > .15 ? Math.atan2(ax, az) : o.y; let w = wrap(a - o.y), vc = 9; // il longe les lignes, il ne sort pas tout seul
     if (o.k) { if (w * o.k > 0) o.k = clamp(w, -2.4, 2.4); vc = lerp(4.3, 2.1, clamp((Math.abs(o.k) - .7) / 1.1, 0, 1)); if ((o.kt -= dt) <= 0) { this.crochet(o, { a: o.k }); o.id = ++this.nf; o.y = wrap(o.y + o.k); o.k = 0; o.x = o.xc = 0; w = wrap(a - o.y); } }
-    else if (Math.abs(w) > .75 && o.xc > .3 && o.v > 1.8) { o.k = w; o.kt = .12; this.play(c, 'crochet', 0, w > 0 ? 0 : 1); c.at = -.12; }
-    else { const r = (o.v < 1.8 ? 11 : lerp(5.4, 3.4, clamp(o.v / 6.5, 0, 1))) * dt; o.y = wrap(o.y + clamp(w, -r, r)); }
-    if (o.f <= 0 && !o.k) { const e = this.P[this.press], x = e ? e.x - b.x : 9, z = e ? e.z - b.z : 9, d = hyp(x, z); if (e && !(e.stun > 0) && (x * Math.sin(o.y) + z * Math.cos(o.y)) > d * .78) vc = lerp(2.5, 9, clamp((d - 1.5) / 2.4, 0, 1)); } // un défenseur en face : il raccourcit sa foulée, le temps de choisir son côté
-    const want = Math.min(lerp(3, 6.4, o.m) * (o.f > 0 ? 1.1 : 1) * (c.g ? .9 : this.pk.vit) * clamp(1.25 - Math.abs(w) * .7, .35, 1) * Math.min(1, al + .1), vc); o.v += clamp(want - o.v, -16 * dt, (o.x < .5 || o.f > 0 ? 13 : 7.5) * dt); this.face(c, o.y, dt, 14, o.x < .3 || o.k ? 12 : 8);
+    else if (Math.abs(w) > .75 && o.xc > .3 && !pro && (o.v > 1.8 || o.pp && ed < 3.4)) { o.pp = 0; o.k = w; o.kt = .12; this.play(c, 'crochet', 0, w > 0 ? 0 : 1); c.at = -.12; }
+    else { const r = (o.v < 1.8 ? 11 : lerp(6.2, 4.2, clamp(o.v / 6.5, 0, 1))) * dt; o.y = wrap(o.y + clamp(w, -r, r)); }
+    if (pro) { o.pp = 1; if (c.anim === 'move' && o.pr > .12) this.play(c, 'ecran', 0, ft < 0 ? 1 : 0); } else if (c.anim === 'ecran') this.play(c, 'move'); // doigt au centre, défenseur tout près : il met son corps entre lui et le ballon
+    o.ex = Math.max(0, (o.ex || 0) - dt); if (o.f <= 0 && !o.k && !pro) { const e = this.P[this.press], x = e ? e.x - b.x : 9, z = e ? e.z - b.z : 9, d = hyp(x, z); if (e && !(e.stun > 0) && (x * Math.sin(o.y) + z * Math.cos(o.y)) > d * .78) vc = lerp(2.5, 9, clamp((d - 1.5) / 2.4, 0, 1)); } // un défenseur en face : il raccourcit sa foulée, le temps de choisir son côté
+    const want = Math.min(lerp(2.4, 6.4, o.m) * (o.f > 0 ? 1.1 : 1) * (o.ex > 0 ? 1.13 : 1) * (c.g ? .9 : this.pk.vit) * clamp(1.25 - Math.abs(w) * .7, .35, 1) * Math.min(1, al + .1), vc); o.v += clamp(want - o.v, -16 * dt, (o.x < .5 || o.f > 0 || o.ex > 0 ? 14 : 7.5) * dt); this.face(c, o.y, dt, 14, o.x < .3 || o.k ? 12 : 8);
     const sy = Math.sin(c.yaw), cy = Math.cos(c.yaw), dx = Math.sin(o.y), dz = Math.cos(o.y), v = o.v * clamp(Math.cos(wrap(o.y - c.yaw)), .3, 1); this.S.mene = (this.S.mene || 0) + v * dt; o.gx = clamp(o.gx + dx * v * dt, -29.3, 29.3); o.gz = Math.max(1.6, o.gz + dz * v * dt);
     let e = 0, av = 0; if (o.pi >= 0) { o.pt += dt; e = Math.sin(Math.PI * clamp(o.pt / .62, 0, 1)); av = 1.15 * e; if (o.pt > .62) o.pi = -1; } else this.pont(o, sy, cy);
     const f = c.ph - (c.lf ? .9 : .4), q = f - Math.floor(f), z = Math.max(av, lerp(.05, .12, doux(P.pw, .15, .9)) * (1 + o.v) * Math.pow(4 * q * (1 - q), .85) * (o.k ? .4 : 1)), m = Math.min(1, dt * 20), h = e * .62 * o.pd;
@@ -558,8 +559,8 @@ class Sim {
     if (o.lib) this.gardienBattu(g, lx, lz, sy, cy, wa);
     for (const p of this.P) if (p.team === 1 && p.role === 'f' && p.type !== 'w' && p.fz !== o.id * 9 + o.n) {
       const ax = p.x - c.x, az = p.z - c.z, d = hyp(ax, az); if (d > 3.8 || ax * sy + az * cy < -.3) continue; p.fz = o.id * 9 + o.n;
-      const vl = p.vx * lx + p.vz * lz, q = doux(d, .8, 1.4) * (1 - doux(d, 2.5, 3.7)) * wa * clamp(.88 - vl * .36, .1, 1.2); if (q < .18) continue;
-      p.stun = Math.max(p.stun || 0, .18 + .62 * q); p.vx -= lx * 1.5 * q; p.vz -= lz * 1.5 * q; if (q > .42) { this.play(p, 'heurt'); this.S.feinte = (this.S.feinte || 0) + 1; } this.ev('feinte', { i: p.i, q }); // son élan l'emporte du mauvais côté
+      const vl = p.vx * lx + p.vz * lz, q = doux(d, .8, 1.4) * (1 - doux(d, 2.5, 3.7)) * wa * clamp(.88 - vl * .36, .1, 1.2), sj = o.lib && p.jt > 0 && d > .55, Q = sj ? Math.max(q, .5 + .4 * wa) : q; if (Q < .18) continue; // il se jette : c'est le moment, il ne peut plus se reprendre
+      p.stun = Math.max(p.stun || 0, .18 + .62 * Q); if (sj) p.jt = 0; p.vx -= lx * 1.5 * Q; p.vz -= lz * 1.5 * Q; if (Q > .42) { if (o.lib) { o.ex = .7; o.dt = 0; } this.play(p, 'heurt'); this.S.feinte = (this.S.feinte || 0) + 1; } this.ev('feinte', { i: p.i, q: Q }); // son élan l'emporte du mauvais côté
     }
   }
   // Le gardien sorti à sa rencontre : même crochet, il plonge du mauvais côté et la cage est ouverte. Trop tôt il suit, trop tard il a le ballon.
@@ -863,8 +864,8 @@ class Sim {
       this.va(p, p.x + p.jx * 3, p.z + p.jz * 3, L.dsp * .92, dt, 18); this.faceMove(p, dt); if (p.jt <= 0) { p.jt = 0; o.dt = 0; if (d > .7) { p.stun = Math.max(p.stun || 0, .7 - .3 * H); this.ev('rate', { i: p.i }); } } return; } // …et se jette là où le ballon allait, sans plus corriger
     if (av < -.2 && d > .9) { o.dt = 0; this.move(p, b.x + c.vx * .3, b.z + c.vz * .3, L.dsp * .97, dt, 0); return this.regard(p, dt); } // dépassé : il court après
     if (o.su > 0 && d < 2.6) { o.su -= dt; this.va(p, p.x, p.z, 0, dt, 16); return this.faceBall(p, dt); } // changement de rythme : il reste planté un instant
-    o.dt = Math.max(0, (o.dt || 0) + (d < 2.7 ? dt : -dt)); if (d < 2.1 && o.dt > 1.35 - .8 * H || d < 1.1 && o.dt > .85 - .5 * H) { p.jt = .34 + (d < 1.15 ? .06 : .15); p.jx = p.jz = 0; return; }
-    const u = clamp(d / 9, .1, .45), qx = b.x + c.vx * u, qz = b.z + c.vz * u, g = hyp(qx, qz) || 1, m = 2.3 - .3 * H, x = lerp(p.px - b.x, 0, .3) + qx - qx / g * m, z = lerp(p.pz - b.z, 0, .3) + qz - qz / g * m; this.va(p, x, z, lerp(Math.min(3.8 + 1.6 * H, 1.4 + o.v), L.dsp * .9, doux(d, 3, 6)), dt, d < 2.4 ? 18 : 13); this.faceBall(p, dt); // il recule à son allure, et ferme l'axe
+    o.dt = Math.max(0, (o.dt || 0) + (d < 2.7 ? o.pr > .15 ? dt * (.4 + .3 * H) : dt : -dt)); if (d < 2.1 && o.dt > 1.35 - .8 * H || d < 1.1 && o.dt > .85 - .5 * H) { p.jt = p.j0 = .34 + (d < 1.15 ? .10 : .30 - .12 * H); this.ev('arme', { i: p.i }); p.jx = p.jz = 0; return; }
+    const u = clamp(d / 9, .1, .45), qx = b.x + c.vx * u, qz = b.z + c.vz * u, g = hyp(qx, qz) || 1, rp = ((p.x - b.x) * (c.vx - p.vx) + (p.z - b.z) * (c.vz - p.vz)) / (d || 1), m = 2.6 - .3 * H + clamp(rp * .3, 0, 2) /* ils se rapprochent vite : il recule déjà, sinon il se fait rentrer dedans */, x0 = lerp(p.px - b.x, 0, .3) + qx - qx / g * m - p.x, z0 = lerp(p.pz - b.z, 0, .3) + qz - qz / g * m - p.z, nx = (p.x - b.x) / (d || 1), nz = (p.z - b.z) / (d || 1), rn = x0 * nx + z0 * nz, la = (x0 * nz - z0 * nx) * lerp(.35, 1, doux(d, 2.6, 4.5)) /* de côté, il suit moins bien qu'il ne recule : c'est par là qu'on le passe */, x = p.x + nx * rn + nz * la, z = p.z + nz * rn - nx * la; this.va(p, x, z, lerp(Math.min(4 + 1.6 * H, 1.2 + o.v), L.dsp * .9, doux(d, 3, 6)), dt, d < 2.4 ? 18 : 13, .12); this.faceBall(p, dt); // il recule à son allure, et ferme l'axe
   }
   block(p, dt) {
     this.lit(p, dt); const L = this.L, pr = p.i === this.press, bx = pr ? this.rx : p.px, bz = pr ? this.rz : p.pz, fly = this.phase !== 'aim'; let x, z, sp;
