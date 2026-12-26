@@ -1217,11 +1217,6 @@ Gå og snakk med dem
 Tjue minutter i regnet. De glemmer det ikke.
 Gå på bussen
 Laget drar hjem samlet, tribunen murrer.
-Keeperen deres blir igjen etter trening og foreslår skuddøving.
-Bli en time
-Skuddene dine blir bedre.
-Dra hjem og sov
-Friske bein til neste kamp.
 Kvelden før kamp. Noen lagkamerater går ut på byen.
 Bli med en stund
 Fin kveld, tung morgen.
@@ -1238,13 +1233,7 @@ Frisparkspesialisten lar deg velge: hvem skyter i neste kamp?
 Du øver på bevegelsen hele uken.
 Han, han fortjener det
 Han skylder deg en kaffe. Eller ti.
-Vekkerklokken ringte ikke. Du kommer for sent til trening.
-Be alle om unnskyldning
 @moments2
-Ti runder rundt banen, så er det glemt.
-Skyld på trafikken
-Treneren tror deg.
-Treneren kjørte samme vei. Den var tom.
 En ung spiller skjelver før debuten.
 Ta ham til side
 Han kommer inn og lykkes med alt.
@@ -1257,12 +1246,6 @@ Gi alt til veldedighet
 Sjekken er stor, smilet også.
 Takk nei
 Treneren ser deg heller på banen.
-En video som gjør narr av deg, sprer seg på nettet.
-Svar med humor
-Svaret ditt er morsommere enn videoen.
-Vitsen din faller til jorden.
-Legg bort mobilen
-Du sover som en baby.
 {0} sier: «Vi får se hvem av oss som er best.»
 Svar på banen
 Du klipper ut artikkelen og henger den i skapet.
@@ -1270,22 +1253,12 @@ Lov et mål
 Nå venter hele byen på deg.
 Ønsk ham lykke til
 Klasse. Selv supporterne hans sier det.
-{0} scoret igjen i helgen. Alle snakker bare om ham.
-Se målene hans
-Du plukket opp et par ideer.
-Slå av TV-en
-Du går ut og løper.
 Derbyuke. På kafeen får du ikke betale: «Vi regner med deg.»
 Lov seier
 Hele lokalet reiser seg. Nå må dere vinne.
 «Vi skal kjempe»
 Et klapp på skulderen, så er det på jobb.
-Analytikeren har en video av keeperen deres.
 @moments3
-Se den to ganger
-Du kan det første steget hans utenat.
-Bli og spill kort
-Du taper, men garderoben lo godt.
 Låret strammer litt i dag tidlig.
 Si det til legen
 Hvile, is, og treneren takker deg.
@@ -1336,11 +1309,6 @@ Restauranten er alltid full. Du får tilbake alt, og mer.
 Restauranten stenger etter to måneder.
 Avslå pent
 Vennen din forstår. Dere spiser et annet sted.
-En selger viser deg en knallrød sportsbil.
-Kjøp den
-Alle lagkameratene vil ha en tur.
-Behold sykkelen
-Supporterne møter deg på rødt lys.
 Landslagssjefen satt på tribunen i siste kamp.
 Vis deg fram for enhver pris
 Du vil ha hver eneste ball.
@@ -1361,11 +1329,7 @@ Lange
 Du står på beina når de andre sklir.
 Korte
 Du kjenner ballen bedre.
-Kamp i flomlys. Hele familien sitter på tribunen.
-Lillesøsteren din forteller det til hele nabolaget.
 @moments5
-Ikke endre noe
-Samme høneblund, samme venstre sokk først.
 Kvelden før finalen. Garderoben er stille.
 Fortell en vits
 Alle ler. Frykten er borte.
@@ -1393,15 +1357,57 @@ Du blir bedt om å skrive en bok om karrieren.
 Første kapittel: banen bak huset ditt.
 «Den er ikke over»
 Treneren rammer inn setningen.
-Skuddkonkurranse. Taperen rydder alle ballene.
-Vedd mot keeperen
-Tre i krysset. Han rydder.
-Du rydder førti baller mens alle ler.
-Rydd uansett
-Treneren hjelper deg. Dere snakker lenge.
-Klubbens kokk har laget yndlingsretten din.
-Forsyn deg to ganger til
-Ingen anger. Vel, litt.
-Gi porsjonen til keeperen
-Han kommer til å gjøre mirakler for deg.
+@suite1
+Keeperen deres, {0}
+Komplett: ingen svakheter.
+Høy: tar krysset, sikt lavt.
+Veldig rask langs bakken: sikt høyt.
+Kommer ofte ut: tenk på lobben.
+Kaster seg tidlig: et skudd med skru eller en finte lurer ham.
+Slipper returer: en medspiller kan følge opp.
+Stang inn
+Tverrligger inn
+Denne sesongen: {0} poeng tjent, maks {1}.
+Sesongens maks er nådd.
+Jo høyere nivå, jo dyrere.
+Velg landet ditt
+Velg språket ditt
+Søk etter et land
+Alle språk
+Amerika
+Oseania
+Ny sesong. En journalist spør om målet ditt.
+Bli mester
+Sitatet havner på forsiden. Du blir minnet om det når sesongen er slutt.
+Bli toppscorer
+{0} har lest saken. Han smiler.
+Hjelpe laget
+Garderoben liker det.
+Tittelen avgjøres i de siste kampene. Gruppa venter på et ord fra deg.
+«Én kamp om gangen»
+Treneren kunne ikke sagt det bedre.
+Klubben ligger helt nederst på tabellen. Supporterne vil ha svar.
+Møte dem selv
+De går roligere hjem. De regner med deg.
+La treneren snakke
+Han tar alt på seg. Han kommer til å huske det.
+Klubben vil beholde deg: bedre lønn, men ingen overgang i sommer.
+Signere
+Lønna di stiger med en tredel. Tribunen synger navnet ditt.
+Vente til sommeren
+Treneren forstår. Tribunen litt mindre.
+Du møter {0}, gamleklubben din. Og hvis du scorer?
+Feire målet
+Piping fra den ene siden, jubel fra den andre.
+Ikke feire
+Begge tribunene applauderer deg.
+Klubben har hentet en spiss til. Avisene varsler en duell.
+Hjelpe ham på plass
+Dere spiller allerede i blinde.
+«La den beste spille»
+Treneren venter og ser. Nå må du score.
+Lønn: {0}
+Løfte: bli mester
+Løfte: bli toppscorer
+Du har forlenget: du blir en sesong til i klubben.
 ` });

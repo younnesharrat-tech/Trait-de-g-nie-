@@ -1217,11 +1217,6 @@ Menj, beszélj velük
 Húsz perc az esőben. Nem felejtik el.
 Szállj fel a buszra
 A csapat összetartva utazik, a lelátó morog.
-A kapusotok ott marad edzés után, és lövéseket javasol.
-Maradj egy órát
-Jobban mennek a lövéseid.
-Menj aludni
-Friss lábak a következő meccsre.
 Meccs előtti este. A társak a városba mennek.
 Nézz be egy kicsit
 Szép este, nehéz ébredés.
@@ -1238,13 +1233,7 @@ A szabadrúgások embere rád bízza: ki rúgja a következő meccsen?
 Egész héten gyakorlod a mozdulatot.
 Ő, megérdemli
 Jön neked egy kávéval. Vagy tízzel.
-Nem csörgött az óra. Elkésel az edzésről.
-Kérj bocsánatot mindenkitől
 @moments2
-Tíz kör a pálya körül, és el van felejtve.
-Fogd a dugóra
-Az edző hisz neked.
-Az edző ugyanazon az úton jött. Üres volt.
 Egy fiatal remeg az első meccse előtt.
 Vond félre
 Beáll, és minden sikerül neki.
@@ -1257,12 +1246,6 @@ Add az egészet jótékony célra
 Nagy a csekk, nagy a mosoly is.
 Utasítsd vissza
 Az edző inkább a pályán lát szívesen.
-Gúnyos videó terjed rólad a neten.
-Válaszolj humorral
-A válaszod viccesebb, mint a videó.
-Nem jött be a poén.
-Tedd le a telefont
-Úgy alszol, mint egy baba.
 {0} azt mondja: „Majd meglátjuk, melyikünk jobb.”
 Válaszolj a pályán
 Kivágod a cikket, és felragasztod a szekrényedre.
@@ -1270,22 +1253,12 @@ Kivágod a cikket, és felragasztod a szekrényedre.
 Most már az egész város téged vár.
 Kívánj neki sok sikert
 Elegáns. Még az ő szurkolói is mondják.
-{0} megint gólt lőtt a hétvégén. Mindenki róla beszél.
-Nézd meg a góljait
-Ellestél két-három ötletet.
-Kapcsold ki a tévét
-Elmész futni.
 Rangadó hete. A kávézóban nem engednek fizetni: „Számítunk rád.”
 Ígérj győzelmet
 Feláll az egész terem. Most már nyerni kell.
 „Harcolni fogunk”
 Egy vállveregetés, és munkára.
-Az elemzőnek van egy videója a kapusukról.
 @moments3
-Nézd meg kétszer
-Fejből tudod az első lépését.
-Maradj kártyázni
-Veszítesz, de jót nevetett az öltöző.
 Ma reggel húz egy kicsit a combod.
 Szólj az orvosnak
 Pihenés, jég, és az edző megköszöni.
@@ -1336,11 +1309,6 @@ Mindig tele az étterem. Visszafizeti, sőt többet is.
 Az étterem két hónap után bezár.
 Utasítsd vissza kedvesen
 Megérti. Máshol vacsoráztok.
-Egy eladó élénkpiros sportkocsit mutat.
-Vedd meg
-Minden társ kipróbálná.
-Marad a bicikli
-A szurkolók a piros lámpánál találkoznak veled.
 A szövetségi kapitány ott volt a legutóbbi meccsen.
 Mutasd meg magad mindenáron
 Minden labdát akarsz.
@@ -1361,11 +1329,7 @@ Hosszú
 Állva maradsz, amikor a többiek csúsznak.
 Rövid
 Jobban érzed a labdát.
-Villanyfényes meccs. Az egész családod ott lesz.
-A húgod az egész környéknek elmeséli.
 @moments5
-Ne változtass semmin
-Ugyanaz a szunyókálás, először a bal zokni.
 Döntő előtti este. Csend van az öltözőben.
 Mesélj egy viccet
 Mindenki nevet. Elszállt a félelem.
@@ -1393,15 +1357,57 @@ Könyvet írhatnál a karrieredről.
 Első fejezet: a pálya a házatok mögött.
 „Még nincs vége”
 Az edző bekeretezteti a mondatot.
-Lövőverseny. A vesztes szedi össze a labdákat.
-Fogadj a kapussal
-Három pipa. Ő szedi össze.
-Negyven labdát szedsz össze, nevetés közben.
-Szedd össze magadtól
-Az edző segít. Sokáig beszélgettek.
-A klub szakácsa a kedvenced főzte.
-Szedj kétszer is
-Nem bánod. Na jó, egy kicsit.
-Add a kapusnak a részed
-Csodákat fog tenni érted.
+@suite1
+Az ő kapusuk, {0}
+Teljes: nincs gyenge pontja.
+Magas: a sarkot is kiszedi, lőj alulra.
+Lent nagyon gyors: lőj magasra.
+Sokat jön ki: gondolj az emelésre.
+Korán indul: egy csavart lövés vagy egy csel becsapja.
+Kiejti a labdát: egy társad ráérhet.
+Kapufáról be
+Felső kapufáról be
+Ebben a szezonban: {0} pont, legfeljebb {1}.
+Elérted a szezon maximumát.
+Minél magasabb a szint, annál drágább.
+Válaszd ki az országod
+Válaszd ki a nyelved
+Ország keresése
+Minden nyelv
+Amerika
+Óceánia
+Új szezon. Egy újságíró a célodról kérdez.
+Bajnoknak lenni
+A mondat címlapra kerül. A szezon végén emlékeztetnek rá.
+Gólkirálynak lenni
+{0} olvasta a cikket. Mosolyog.
+Segíteni a csapatot
+Az öltözőnek tetszik.
+A bajnoki cím az utolsó meccseken dől el. A csapat egy szót vár tőled.
+„Meccsről meccsre”
+Az edző sem mondta volna jobban.
+A klub a tabella legalján áll. A szurkolók magyarázatot kérnek.
+Kiállni eléjük
+Nyugodtabban mennek el. Számítanak rád.
+Beszéljen az edző
+Mindent magára vállal. Emlékezni fog rá.
+A klub meg akar tartani: jobb fizetés, de nyáron nincs távozás.
+Aláírni
+A fizetésed egyharmaddal nő. A lelátó a nevedet énekli.
+Megvárni a nyarat
+Az edző megérti. A lelátó kevésbé.
+Régi klubod, {0} ellen játszol. És ha gólt lősz?
+Megünnepelni a gólt
+Az egyik oldalon fütty, a másikon ováció.
+Nem ünnepelni
+Mindkét lelátó megtapsol.
+A klub új csatárt vett. A sajtó párharcról ír.
+Segíteni a beilleszkedést
+Már csukott szemmel is értitek egymást.
+„Játsszon a jobbik”
+Az edző kivár. Rajtad a sor, lőj gólt.
+Fizetés: {0}
+Ígéret: bajnoki cím
+Ígéret: gólkirályi cím
+Hosszabbítottál: még egy szezont maradsz a klubnál.
 ` });

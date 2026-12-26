@@ -41,21 +41,21 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 2. **Prise en main** : corrigée d'après cette vidéo (voir « Au doigt ») ; à revoir sur une nouvelle partie filmée, avec les vues automatiques près du but, les nouveaux lobs et les nouveaux duels.
 
 3. **Carrière : défauts mesurés sur des carrières entières, à corriger quand l'utilisateur aura choisi comment**
-   - qualités toutes à 10 vers 18 à 21 ans, réputation à 100 vers 18 à 20 ans : plus rien à gagner ensuite (168 à 527 points inutiles) ;
-   - 31 à 97 trophées par carrière, Coupe du monde tous les 2 ans, jusqu'à 14 Traits d'or ;
-   - « Meilleur buteur » et duel avec le rival : tous nos buts comptés contre les seuls buts de championnat des autres ;
-   - coupes : tirs au but juste après 90 minutes (23 % des matchs à élimination), un penalty prévu dans 55 % des matchs de coupe, d'Europe et de sélection, même en groupe ; en Coupe nationale, un club battu peut revenir dans la même édition (31 à 43 %) ;
-   - finales affichées « À domicile » 2 fois sur 3 ; le journal ne parle jamais d'un titre gagné ;
-   - moments répétés 8 à 14 fois par carrière (« Tu ne parles pas encore bien la langue » des années après) ;
-   - 69 à 192 M€ à la fin sans rien à acheter ; retraite jamais obligatoire, niveau 95 à 61 ans.
+   - Coupe du monde tous les 2 ans, donc beaucoup de trophées ;
+   - coupes : tirs au but juste après 90 minutes (23 % des matchs à élimination), un penalty prévu dans 55 % des matchs de coupe, d'Europe et de sélection, même en groupe ;
+   - le journal ne parle jamais d'un titre gagné ;
+   - l'argent s'accumule sans rien à acheter après les projets ; retraite jamais obligatoire.
+4. **Langues** : 29 faites. À faire ensuite : lituanien, albanais, grec, kazakh, ouzbek, kirghize, mongol, slovène, croate, néerlandais, polonais, ukrainien, coréen, tchèque, slovaque, bulgare, macédonien, bengali, persan, ourdou, filipino, puis l'Afrique (swahili, haoussa, yoruba, igbo, amharique, somali, zoulou, xhosa, afrikaans, malgache…). Méthode : `outils/langues/LISEZ-MOI.md`.
 
 ## Fait
 
-- **Langues** : tout le jeu (menus, tutoriel, commentaires, carrière) dans la langue du téléphone ou au choix, avec un drapeau ; arabe de droite à gauche. Liste dans `jeu/js/langue.js`.
+- **Langues** : tout le jeu (menus, tutoriel, commentaires, carrière) en 29 langues ; on choisit son pays, puis sa langue ; arabe de droite à gauche. Drapeaux : `flag-icons` de Panayiotis Lipiridis, licence MIT.
+- **Gardiens et équipes** : six styles de gardien annoncés avant le match, écarts nets entre divisions, poteaux et barre qui rebondissent selon l'endroit touché, aide à la visée qui baisse contre les gros.
+- **Progression** : un nombre maximum de points par saison, des niveaux de plus en plus chers, une réputation limitée par le niveau du club.
 
 - **Carrière** : clubs inspirés des vrais (Royal Madrid, Paris Club, Olympus Massilia…), 32 championnats dont 3 proposés selon la nationalité, Europe obligatoire à 21 ans, Coupes d’Europe 1, 2 et 3, espoirs, tournoi continental et Coupe du monde avec tirage au sort animé.
 - **Vie de la carrière** : consigne du coach à chaque match, objectif du club sur la saison, journal après le match, prochains matchs, faits marquants, buteurs sur la feuille de match.
-- **Hors du terrain** : 37 moments à choix avant les matchs, relations avec le coach, le vestiaire et les supporters, un rival qui te suit, derbys, brassard de capitaine, salaire, entourage et projets, cérémonie du Trait d'or, historique et records, anciens joueurs gardés en mémoire.
+- **Hors du terrain** : 34 moments à choix avant les matchs, relations avec le coach, le vestiaire et les supporters, un rival qui te suit, derbys, brassard de capitaine, salaire, entourage et projets, cérémonie du Trait d'or, historique et records, anciens joueurs gardés en mémoire.
 - **Ambiance** : matchs sous la pluie, en nocturne ou par temps normal, annoncés avant le coup d'envoi ; tribune qui chante, tape des mains et joue du tambour, rumeur qui monte près du but, vagues à la plage et vent à la station, réaction différente au but adverse à domicile et à l'extérieur.
 - **Jeu** : tout se fait au trait (placée, puissante, enroulée, flottante, par-dessus). Frappes à vitesse réelle, gardien refait, plus de jauge, VAR coupée pour le moment, défenseurs plus rapides en match.
 - **Matchs** : onze contre onze organisé (4-3-3 contre 4-4-2, blocs qui bougent avec le ballon) sur un terrain entier, 2 à 7 occasions, 27 situations différentes (corner en quatre variantes, touche, deux contre un, centre en retrait, piège du hors-jeu, mêlée, changement d'aile…) sans répétition dans un match, attaquants parfois hors-jeu, corners et touches qui s'enchaînent, ballon perdu qu'on peut regagner aussitôt, fautes, coups francs variés, penaltys en coupe, passe possible à notre gardien.

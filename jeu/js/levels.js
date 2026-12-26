@@ -132,11 +132,19 @@ function tirer(r, n, deja, coupe) {
   if (coupe && r() < .55) { const i = Math.floor(r() * n); o[i] = 'pen'; if (n > 4 && r() < .12) o[(i + 2) % n] = 'pen'; } return o;
 }
 /* ------------- Mode sans fin : une action générée, vérifiée gagnable ------------- */
-function endless(n, seed) { const k = Object.keys(SIT).length, D = tirer(rng(seed * 3 + Math.floor((n - 1) / k) * 977 + 5), k); return action(1 - Math.exp(-n / 11), seed + n * 7919, { v: Math.floor(n / 4) % 5, n, kind: n < 1 ? 'place' : D[(n - 1) % k] }); }
+function endless(n, seed) { const k = Object.keys(SIT).length, D = tirer(rng(seed * 3 + Math.floor((n - 1) / k) * 977 + 5), k); return action(1 - Math.exp(-n / 11), seed + n * 7919, { v: Math.floor(n / 4) % 5, n, gk: { st: Math.floor(Math.abs(Math.sin(seed * 3.1 + n * 12.7)) * 997) % 6 }, kind: n < 1 ? 'place' : D[(n - 1) % k] }); }
+/* Chaque gardien a son niveau (h) et son style (st) : le même tir ne marche pas contre tous.
+   0 complet, 1 grand (fort en haut, lent au sol), 2 vif (fort au sol, court en haut), 3 avancé (ferme l'angle, laisse la place derrière lui), 4 joueur (part tôt : les feintes et l'effet le trompent), 5 fébrile (relâche le ballon). j : sa forme du jour, de -1 à 1. */
+function gardien(h, g) {
+  if (g && g.q) h = clamp(h + g.q, 0, 1);
+  const st = g ? g.st | 0 : 0, j = g ? g.j || 0 : 0, k = { read: .37 + h * .08, dive: 4.05 + h * 1.75 + j * .35, reach: 2.05 + h * .72 + j * .12, trick: .52 - h * .26, fast: 1.9 + h * .9, wait: .21 - h * .09, hand: .92 + h * .13, slip: .72 - h * .45 - j * .1, fix: .25 + h * .4, dos: .85 + h * 1.1, refl: .12 + h * .5 };
+  if (st === 1) { k.haut = .28; k.dive *= .97; } else if (st === 2) { k.haut = -.28; k.dive *= 1.04; k.refl += .2; } else if (st === 3) k.fix += .05; else if (st === 4) { k.wait *= .45; k.trick = k.trick * 1.6 + .45; k.slip *= .8; k.dos = 0; } else if (st === 5) { k.hand -= .1; k.slip += .12; k.lache = 1; }
+  return k;
+}
 // h : difficulté de 0 à 1. o : { v stade, n rang, kind situation, kinds (tirage libre), pen (penaltys permis), pk qualités du joueur, hero }
 function action(h, seed, o) {
   const r = rng(seed), r2 = rng(seed + 77003), R = (a, b) => a + (b - a) * r(), n = o.n ?? 9, pk = o.pk, vk = pk ? pk.vis : 1, un = L => L[Math.floor(r() * L.length)];
-  const base = v => ({ v: o.v || 0, h, react: .27 - h * .13, dsp: 7.4 + h * 1.6, run: 5.8 + h, tight: 1.2, cover: 1, off: 1, k: { read: .37 + h * .08, dive: 3.9 + h * 1.5, reach: 2.02 + h * .70, trick: .85 - h * .45, fast: 1.9 + h * .6, wait: .21 - h * .08, hand: .92 + h * .13, slip: .72 - h * .37, fix: .25 + h * .35 }, pk, endless: true });
+  const base = v => ({ v: o.v || 0, h, react: .27 - h * .13, dsp: 7.4 + h * 1.6, run: 5.8 + h, tight: 1.2, cover: 1, off: 1, va: clamp(.75 - h * .8, 0, 1), k: gardien(h, o.gk), pk, endless: true });
   const u = r(); let kind = o.kind || (o.kinds ? (u < .04 && o.pen ? 'pen' : tirer(r, 1)[0]) : tirer(r, 1).map(q => ['place', 'loin', 'aile', 'bas', 'dosdef'].includes(q) ? q : 'place')[0]);
   if (kind === 'pen') { // le gardien n'attend pas toujours au même endroit : au centre, décalé, avancé ou collé à sa ligne
     const w = r(), sd = r() < .5 ? -1 : 1, kp = w < .4 ? [0, .5] : w < .62 ? [sd * R(.5, .95), .5] : w < .82 ? [R(-.3, .3), R(1.4, 2.3)] : [R(-.5, .5), .15], so = o.so ? 1 : 0;
@@ -223,7 +231,7 @@ function action(h, seed, o) {
     if (is('centre', 'touche') || E.ouv) { bx = hx; bz = hz; }
     // 3. Le reste : gardien, temps de jeu, qui tu es
     const ko = is('avance') ? R(2.7, 3.9) : is('duel', 'deuxun') ? 1 : r() < .3 ? R(1.3, 1.9) : r() < .2 ? .5 : 1; // gardien parfois avancé, parfois collé à sa ligne
-    const L = Object.assign(base(), E, { a, d, xa, xd, ko, tac: 1, cpa: cpa ? 1 : 0, kind, label: NOM[kind], txt }); L.faute = o.at ? 0 : o.pen || o.kind ? 1 : 0; if (is('cf')) L.slow = 0; if (cpa) L.slow = .22 * vk; if (is('second', 'centre', 'melee')) L.slow *= .8; if (is('cf', 'cfx', 'corner', 'touche')) L.carry = 0;
+    const L = Object.assign(base(), E, { a, d, xa, xd, ko: o.gk && o.gk.st === 3 ? Math.max(ko, 2.6) : ko, tac: 1, cpa: cpa ? 1 : 0, kind, label: NOM[kind], txt }); L.faute = o.at ? 0 : o.pen || o.kind ? 1 : 0; if (is('cf')) L.slow = 0; if (cpa) L.slow = .22 * vk; if (is('second', 'centre', 'melee')) L.slow *= .8; if (is('cf', 'cfx', 'corner', 'touche')) L.carry = 0;
     if (is('cf')) { const k = L.k; k.dive += 1.2; k.fast += 2.2; k.slip *= .7; k.trick *= .6; k.wait *= .7; } // il a vu venir le coup : il est plus attentif
     L.hero = o.hero ? is('relance') ? 3 + Math.floor(r() * (a.length - 3)) : is('corner') ? 1 + Math.floor(r() * 3) : is('touche') ? 1 + Math.floor(r() * 2) : is('cf', 'centre', 'dos', 'second', 'duel', 'long', 'melee', 'deuxun') || r() < .74 ? 0 : 1 + Math.floor(r() * (a.length - 1)) : -1;
     // Son joueur est plus souvent celui qui finit : dans une attaque construite, il est six fois sur dix l'avant-centre plutôt que le premier passeur.

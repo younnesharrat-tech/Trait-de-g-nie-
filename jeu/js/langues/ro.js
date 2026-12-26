@@ -1217,11 +1217,6 @@ Du-te să vorbești cu ei
 Douăzeci de minute în ploaie. Nu vor uita.
 Urcă în autocar
 Grupul pleacă unit, tribuna mormăie.
-Portarul vostru rămâne după antrenament și îți propune o serie de șuturi.
-Rămâi o oră
-Șuturile tale merg mai bine.
-Du-te la culcare
-Picioare proaspete pentru meciul următor.
 Ajun de meci. Niște colegi ies în oraș.
 Mergi puțin
 Seară frumoasă, trezire grea.
@@ -1238,13 +1233,7 @@ Specialistul la lovituri libere te lasă să alegi: cine bate la meciul următor
 Îți repeți execuția toată săptămâna.
 El, o merită
 Îți datorează o cafea. Sau zece.
-Alarma n-a sunat. Ajungi târziu la antrenament.
-Cere-ți scuze în fața tuturor
 @moments2
-Zece ture de teren și nu mai vorbim.
-Dă vina pe trafic
-Antrenorul te crede.
-Antrenorul a venit pe același drum. Era gol.
 Un tânăr de la academie tremură înainte de debut.
 Ia-l deoparte
 Intră și îi iese totul.
@@ -1257,12 +1246,6 @@ Dă totul unei asociații
 Cecul e mare, zâmbetul la fel.
 Refuză
 Antrenorul preferă să te vadă pe teren.
-Un clip care râde de tine circulă peste tot.
-Răspunde cu umor
-Răspunsul tău e mai amuzant decât clipul.
-Gluma ta nu prinde.
-Lasă telefonul
-Dormi ca un bebeluș.
 {0} declară: „Vedem noi care e mai bun dintre noi doi.”
 Răspunde pe teren
 Decupezi articolul și îl lipești în dulap.
@@ -1270,22 +1253,12 @@ Promite un gol
 Acum te așteaptă tot orașul.
 Urează-i succes
 Clasă. O spun chiar și suporterii lui.
-{0} a marcat iar în weekend. Toți vorbesc numai despre el.
-Uită-te la golurile lui
-Ai prins două-trei idei.
-Stinge televizorul
-Te duci să alergi.
 Săptămână de derby. La cafenea nu te lasă să plătești: „Ne bazăm pe tine.”
 Promite victoria
 Toată sala se ridică. Acum trebuie să câștigi.
 „O să luptăm”
 O palmă pe umăr și la treabă.
-Analistul are un clip cu portarul lor.
 @moments3
-Uită-te de două ori
-Îi știi primul pas pe de rost.
-Rămâi la cărți
-Pierzi, dar vestiarul a râs bine.
 Te trage puțin coapsa în dimineața asta.
 Spune-i medicului
 Odihnă, gheață, iar antrenorul îți mulțumește.
@@ -1336,11 +1309,6 @@ Restaurantul e mereu plin. Îți dă banii înapoi, și ceva în plus.
 Restaurantul se închide după două luni.
 Refuză frumos
 Înțelege. Luați cina în altă parte.
-Un vânzător îți arată o mașină sport roșu aprins.
-Cumpăr-o
-Toți colegii vor o tură.
-Păstrează bicicleta
-Suporterii te întâlnesc la semafor.
 Selecționerul era în tribună la ultimul meci.
 Arată-te cu orice preț
 Vrei fiecare minge.
@@ -1361,11 +1329,7 @@ Lungi
 Stai în picioare când ceilalți alunecă.
 Scurte
 Simți mai bine mingea.
-Meci la nocturnă. Toată familia va fi în tribună.
-Sora ta mai mică povestește în tot cartierul.
 @moments5
-Nu schimba nimic
-Același somn, aceeași șosetă stângă prima.
 Ajunul finalei. Vestiarul e tăcut.
 Spune un banc
 Râd toți în hohote. Frica a dispărut.
@@ -1393,15 +1357,57 @@ Păstrează un secret sau două
 Primul capitol: terenul din spatele casei.
 „Nu s-a terminat”
 Antrenorul pune fraza în ramă.
-Concurs de șuturi. Cine pierde strânge mingile.
-Pariază cu portarul
-Trei în vinclu. Strânge el.
-Strângi patruzeci de mingi în râsete.
-Strânge-le tu
-Antrenorul te ajută. Vorbiți mult.
-Bucătarul clubului ți-a gătit felul preferat.
-Mai ia de două ori
-Niciun regret. Mă rog, puțin.
-Dă porția ta portarului
-Va face minuni pentru tine.
+@suite1
+Portarul lor, {0}
+Complet: niciun punct slab.
+Înalt: apără la vinclu, șutează jos.
+Foarte rapid jos: șutează sus.
+Iese des: gândește-te la scăriță.
+Pleacă devreme: un șut cu efect sau o fentă îl păcălește.
+Scapă mingea: un coechipier poate urmări faza.
+Bară și gol
+Bară transversală și gol
+Sezonul acesta: {0} puncte câștigate, cel mult {1}.
+Maximul sezonului a fost atins.
+Cu cât nivelul e mai înalt, cu atât costă mai mult.
+Alege-ți țara
+Alege-ți limba
+Caută o țară
+Toate limbile
+America
+Oceania
+Sezon nou. Un ziarist te întreabă ce obiectiv ai.
+Să fii campion
+Fraza ajunge pe prima pagină. Ți-o vor aminti la final de sezon.
+Să fii golgheter
+{0} a citit articolul. Zâmbește.
+Să ajuți echipa
+Vestiarul apreciază.
+Titlul se joacă în ultimele meciuri. Grupul așteaptă o vorbă de la tine.
+„Meci cu meci”
+Antrenorul n-ar fi spus-o mai bine.
+Clubul e pe ultimul loc în clasament. Suporterii cer explicații.
+Să ieși în fața lor
+Pleacă mai liniștiți. Se bazează pe tine.
+Să vorbească antrenorul
+Ia totul asupra lui. O să țină minte.
+Clubul vrea să te păstreze: contract mai bun, dar fără plecare vara asta.
+Semnezi
+Salariul crește cu o treime. Tribuna îți cântă numele.
+Aștepți vara
+Antrenorul înțelege. Tribuna, mai puțin.
+Joci cu {0}, fostul tău club. Și dacă marchezi?
+Sărbătorești golul
+Fluierături dintr-o parte, ovații din cealaltă.
+Nu sărbătorești
+Ambele tribune te aplaudă.
+Clubul a adus încă un atacant. Presa anunță un duel.
+Îl ajuți să se adapteze
+Jucați deja cu ochii închiși.
+„Să joace cel mai bun”
+Antrenorul așteaptă să vadă. E rândul tău să marchezi.
+Salariu: {0}
+Promisiune: campion
+Promisiune: golgheter
+Ai prelungit contractul: mai rămâi un sezon la club.
 ` });

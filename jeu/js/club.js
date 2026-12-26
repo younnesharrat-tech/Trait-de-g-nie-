@@ -171,26 +171,34 @@ const world = () => { const o = {}; for (const k in LG) o[k] = LG[k].D.map(d => 
 const loc = (C, id) => { for (const k in C.lgs) { const t = C.lgs[k].findIndex(d => d.includes(id)); if (t >= 0) return { k, t }; } return null; };
 const divn = (C, id) => { const q = loc(C, id); return q ? LG[q.k].D.length > 1 ? `${LG[q.k].D[q.t].n} · ${LG[q.k].n}` : `Championnat · ${LG[q.k].n}` : ''; };
 const top = (C, k) => C.lgs[k][C.lgs[k].length - 1], ranked = (C, k) => top(C, k).slice().sort((a, b) => (C.pos && C.pos[a] || 50) - (C.pos && C.pos[b] || 50) || str(C, b) - str(C, a));
+/* Progression : on ne devient pas une star en deux saisons.
+   PMAX(âge) = points gagnés au plus dans une saison : beaucoup à 17 ans, presque plus rien après 32. COUT[n] = prix du niveau n : les derniers coûtent cher. Tout à 10 demande une carrière parfaite.
+   La réputation a aussi un plafond, celui du club : personne n'est une star mondiale en deuxième division. Près du plafond, elle ne monte presque plus ; il faut changer de club, jouer l'Europe ou la sélection. */
+const PMAX = a => a <= 20 ? 16 : a <= 24 ? 15 : a <= 28 ? 12 : a <= 31 ? 9 : 5, COUT = [0, 1, 1, 2, 2, 3, 4, 5, 7, 9, 12];
+const cout = (C, k) => C.at[k] < 10 ? COUT[C.at[k] + 1] : 0, peut = C => ATTR.some(k => C.at[k[0]] < 10 && C.pts >= cout(C, k[0])), pmax = C => PMAX(age(C));
+function gagne(C, n) { const v = clamp(n, 0, Math.max(0, pmax(C) - (C.pg || 0))); C.pg = (C.pg || 0) + v; C.pts += v; return v; }
+function renom(C, d, haut) { const P = clamp(15 + (str(C, C.club) - 42) * 1.75 + (haut || 0), 28, 104), a = C.rep; C.rep = clamp(C.rep + (d > 0 ? d * clamp((P - C.rep) / 24, .04, 1) : d), 0, 100); return C.rep - a; }
 function create(clubId, own, nat) {
   const C = { v: 2, club: own ? 99 : clubId, own: own ? Object.assign({ id: 99, str: 45, v: 0, sp: 'CRAIE' }, own) : null, lgs: world(), season: 1, age: AGE0, nat: nat || null, caps: 0, ng: 0, ec: 0, rep: 14, pts: 2, at: { tir: 2, eff: 2, vis: 2, vit: 2, enc: 2 }, tot: { m: 0, g: 0, a: 0 }, pal: [], form: {}, seed: Math.floor(Math.random() * 1e9) };
   if (own) C.lgs.fr[0][9] = 99; C.rep = clamp(Math.round((str(C, C.club) - 48) * 2.1), 14, 72); start(C); if (T.Vie) T.Vie.vie(C); return C;
 }
 // Anciennes parties (v1, quatre divisions mélangées) : club, qualités, réputation et palmarès sont gardés, la saison en cours repart de zéro.
 function migrate(C) {
-  if (!C) return C; if (C.v === 2) return C.fin || ['en', 'it', 'de'].includes(C.lk) ? C : repare(C); const od = (C.divs || []).findIndex(d => d.includes(C.club)), end = !!C.fin; delete C.fin; C.v = 2; C.lgs = world(); C.form = {}; if (end) C.season++; C.age = Math.min(32, AGE0 + C.season - 1); C.ec = 0;
+  if (!C) return C; if (C.pg === undefined) { C.pg = 0; C.pts = Math.min(C.pts || 0, 12); } // parties d'avant le plafond : les niveaux restent, la réserve de points inutiles non
+  if (C.v === 2) return C.fin || ['en', 'it', 'de'].includes(C.lk) ? C : repare(C); const od = (C.divs || []).findIndex(d => d.includes(C.club)), end = !!C.fin; delete C.fin; C.v = 2; C.lgs = world(); C.form = {}; if (end) C.season++; C.age = Math.min(32, AGE0 + C.season - 1); C.ec = 0;
   if (C.own || C.club < 30) { const F = C.lgs.fr, t = clamp(od < 0 ? 0 : od, 0, 2), at = F.findIndex(d => d.includes(C.club)); if (at !== t) { const x = F[t][9]; F[t][9] = C.club; if (at >= 0) F[at][F[at].indexOf(C.club)] = x; } const D = LG.fr.D[t]; C.form[C.club] = clamp(club(C, C.club).str, D.lo, D.hi) - club(C, C.club).str; }
   delete C.divs; delete C.nt; start(C); return C;
 }
 // Trois clubs ont été rangés dans le mauvais pays jusqu'en décembre 2026 (Londres, Naples, Munich) : on les remet en place entre deux saisons, ou tout de suite si le championnat du joueur n'est pas concerné.
 function repare(C) { for (const [k, a, b] of [['de', 38, 35], ['it', 32, 38], ['en', 13, 32]]) { if (!C.lgs || !C.lgs[k]) continue; const d = C.lgs[k].find(q => q.includes(a)); if (d && !C.lgs[k].some(q => q.includes(b))) d[d.indexOf(a)] = b; } return C; }
 function start(C) {
-  repare(C);
+  repare(C); C.pg = 0;
   const w = loc(C, C.club); C.lk = w.k; C.div = w.t; C.day = 0; const ids = C.lgs[w.k][w.t].slice(), r = rng(C.seed + C.season * 97), lo = LG[w.k].D[w.t].lo; for (let i = 9; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; }
   C.fix = []; for (let k = 0; k < 9; k++) { const o = []; const a = [ids[0]].concat(ids.slice(1).map((_, i) => ids[1 + (i + k) % 9])); for (let i = 0; i < 5; i++) o.push((k + i) % 2 ? [a[i], a[9 - i]] : [a[9 - i], a[i]]); C.fix.push(o); }
   C.tab = {}; for (const i of ids) C.tab[i] = zero(); C.st = { m: 0, g: 0, a: 0, n: 0, best: 0 }; C.res = []; C.sc = ids.filter(i => i !== C.club).map(i => { const s = squadOf(club(C, i))[2]; return { n: s.n, c: i, g: 0, q: .25 + r() * .42 + (str(C, i) - lo) * .018 }; }); C.cup = { r: 0, out: false, won: false, opp: null }; drawCup(C); C.eu = euro(C); C.nt = null; if (T.Vie) T.Vie.debut(C);
 }
 const zero = () => ({ p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 });
-function drawCup(C) { const D = C.lgs[C.lk], r = rng(C.seed + C.season * 313 + C.cup.r * 17), lv = clamp(C.div + (r() < [.2, .4, .55, .7][C.cup.r] ? 1 : 0) - (C.cup.r === 0 && r() < .35 ? 1 : 0), 0, D.length - 1), p = D[lv].filter(i => i !== C.club); C.cup.opp = p[Math.floor(r() * p.length)]; C.cup.home = r() < .5; }
+function drawCup(C) { const D = C.lgs[C.lk], r = rng(C.seed + C.season * 313 + C.cup.r * 17), lv = clamp(C.div + (r() < [.2, .4, .55, .7][C.cup.r] ? 1 : 0) - (C.cup.r === 0 && r() < .35 ? 1 : 0), 0, D.length - 1), vu = C.res.filter(q => q.t === 'C').map(q => q.o), p = D[lv].filter(i => i !== C.club && !vu.includes(i)); C.cup.opp = p[Math.floor(r() * p.length)]; C.cup.home = r() < .5; }
 
 /* ---------- Coupes d'Europe et des autres continents ---------- */
 // Niveau (1, 2, 3) joué selon le rang de la saison passée ; 0 = pas qualifié. Grands championnats : 1-3, 4-5, 6 ; autres : 1, 2, 3.
@@ -247,9 +255,15 @@ function next(C) {
 const VIE = [[1, 'Frappe de {} au-dessus'], [1, 'Corner pour <e>, <g> boxe le ballon'], [1, '{} touche le poteau'], [1, '<g> se couche bien sur la frappe de {}'], [1, 'Coup franc de {} dans le mur'], [1, '{} croise trop sa frappe'], [1, '{} est signalé hors-jeu'], [1, 'Tête de {} à côté'], [1, '<g> sort dans les pieds de {}'], [1, 'Carton jaune pour {}'], [1, '{} manque le cadre de peu'], [1, 'Centre dangereux de {}, personne au bout'],
   [0, '{} récupère un ballon chaud'], [0, 'Beau tacle de {}'], [0, 'Longue possession pour <e>'], [0, '{} accélère, <g> dégage en catastrophe'], [0, 'Le public scande le nom de {}'], [0, '{} réclame une main, l’arbitre laisse jouer'], [0, 'Sauvetage de {} sur sa ligne'], [0, '{} se chauffe avec son défenseur'], [0, 'Tout le stade pousse'], [0, 'Le coach demande de presser plus haut'], [0, '{} provoque un corner, sans suite'], [0, 'Carton jaune pour {}'], [0, '{} fait un petit pont, la tribune adore'], [0, 'Le rythme baisse, les deux équipes se cherchent']];
 const goals = (r, a, b, h) => pois(r, clamp(1.28 * Math.exp((a - b) / 26) + (h ? .18 : 0), .15, 4.5));
+// Leur gardien : chaque club garde le sien toute la saison. st = son style (voir gardien() dans levels.js), q = un peu meilleur ou moins bon que son équipe, j = sa forme du jour.
+const GK = ['Complet : aucun point faible.', 'Grand : il prend les lucarnes, vise en bas.', 'Très vif au sol : vise en hauteur.', 'Il sort beaucoup : pense au ballon piqué.', 'Il part tôt : un tir enroulé ou une feinte le trompe.', 'Il relâche le ballon : un coéquipier peut suivre.'];
+function leurGardien(C, m) {
+  const r = rng(m.opp * 7919 + C.season * 131 + 17), x = r(), s = str(C, m.opp), w = s > 76 ? [3, 3, 3, 2, 1, .4] : s > 58 ? [1, 2, 2, 2, 2, 1.4] : [.4, 2, 2, 1.6, 2, 3], S = w.reduce((a, b) => a + b, 0); let k = 0, y = x * S; while (k < 5 && (y -= w[k]) > 0) k++;
+  const q = (r() - .5) * .2, d = rng(C.seed + C.season * 57 + dayKey(C) * 83)(); return { st: k, q, j: d * 2 - 1, n: squadOf(club(C, m.opp))[0].n, t: GK[k] };
+}
 const dayKey = C => C.day + (C.nt && C.nt.g ? C.nt.j * 40 : 0);
 function plan(C, m) { // déroulé d'un match : occasions du joueur, buts adverses, vie du match
-  const r = rng(C.seed + C.season * 1009 + dayKey(C) * 53 + 5), us = str(C, side(C, m)), op = str(C, m.opp), n = [2, 3, 3, 4, 4, 4, 5, 5, 6, 7][Math.floor(r() * 10)], mins = []; for (let i = 0; i < n; i++) mins.push(Math.round(6 + (i + .15 + r() * .7) * 82 / n));
+  const r = rng(C.seed + C.season * 1009 + dayKey(C) * 53 + 5), us = str(C, side(C, m)), op = str(C, m.opp), n = [2, 3, 3, 4, 4, 4, 5, 5, 6, 7][Math.floor(clamp(r() + (us - op) / 110, 0, .99) * 10)] /* le plus fort a un peu plus d'occasions */, mins = []; for (let i = 0; i < n; i++) mins.push(Math.round(6 + (i + .15 + r() * .7) * 82 / n));
   const ev = [], free = () => { let q; do q = 3 + Math.floor(r() * 86); while (mins.some(z => Math.abs(z - q) < 2) || ev.some(z => z.m === q)); return q; };
   const { them: so, us: su } = duo(club(C, side(C, m)), club(C, m.opp));
   // Leurs buts sont écrits d'avance (k: 'them') : un au plus avant chacune de nos occasions, et toujours moins que d'occasions, donc on peut toujours revenir. Les nôtres se jouent tous dans les occasions.
@@ -264,13 +278,13 @@ function rate(x) { return clamp(5.4 + x.g * 1.05 + x.a * .75 + (x.o || 0) * .5 +
 function add(t, a, b) { t.p++; t.gf += a; t.ga += b; if (a > b) { t.w++; t.pts += 3; } else if (a === b) { t.d++; t.pts++; } else t.l++; }
 // x : { us, them, g, a, style, miss, pen } → bilan
 function played(C, m, x) {
-  const note = Math.round(rate(x) * 10) / 10, win = x.us > x.them || !!x.pen && x.pen > 0; x.note = note; if (x.k) C.km = x.k; C.st.m++; C.st.g += x.g; C.st.a += x.a; C.st.n += note; C.st.best = Math.max(C.st.best, note); C.tot.m++; C.tot.g += x.g; C.tot.a += x.a; const p = note >= 8.5 ? 2 : note >= 6.8 ? 1 : 0; C.pts += p; const dr = Math.round(.55 * ((note - 6.2) * 1.5 + (win ? 1 : x.us === x.them ? .2 : -.7) + (m.t !== 'L' && win ? 1 : 0)) * 10) / 10; C.rep = clamp(C.rep + dr, 0, 100); C.res.push({ t: m.t, o: m.opp, h: m.home, us: x.us, th: x.them, pen: x.pen || 0, n: note, g: x.g, a: x.a });
+  const note = Math.round(rate(x) * 10) / 10, win = x.us > x.them || !!x.pen && x.pen > 0; x.note = note; if (x.k) C.km = x.k; C.st.m++; C.st.g += x.g; C.st.a += x.a; C.st.n += note; C.st.best = Math.max(C.st.best, note); C.tot.m++; C.tot.g += x.g; C.tot.a += x.a; const p = gagne(C, note >= 8.5 ? 2 : note >= 6.8 ? 1 : 0), rp = C.rep; renom(C, Math.round(.45 * ((note - 6.2) * 1.5 + (win ? 1 : x.us === x.them ? .2 : -.7) + (m.t !== 'L' && win ? 1 : 0)) * 10) / 10, m.t === 'N' || m.t === 'E' ? 12 : 0); C.res.push({ t: m.t, o: m.opp, h: m.home, us: x.us, th: x.them, pen: x.pen || 0, n: note, g: x.g, a: x.a });
   const r = rng(C.seed + C.season * 77 + dayKey(C) * 1931); if (m.t === 'L') { for (const [a, b] of C.fix[m.j]) { let ga, gb; if (a === C.club || b === C.club) { ga = a === C.club ? x.us : x.them; gb = a === C.club ? x.them : x.us; } else { ga = goals(r, str(C, a), str(C, b), 1); gb = goals(r, str(C, b), str(C, a), 0); } add(C.tab[a], ga, gb); add(C.tab[b], gb, ga); } for (const s of C.sc) { const q = pois(r, s.q); if (!s.r || s.c !== m.opp) s.g += q; } }
   else if (m.t === 'N') natPlayed(C, m, x, win, r); else if (m.t === 'E') koPlay(C, C.eu.ko, C.club, win, r);
   else { if (win) { if (C.cup.r === 3) { C.cup.won = true; C.cup.out = true; } else { C.cup.r++; drawCup(C); } } else C.cup.out = true; }
-  let cf = 0; if (x.co !== undefined) { C.kc = x.ck; if (x.co) { C.cf = (C.cf || 0) + 1; if (C.cf > 3) { C.cf = 0; cf = 1; C.pts++; C.rep = clamp(C.rep + 2, 0, 100); } } } // consigne du coach : quatre réussies = 1 point et 2 de réputation
-  const J = jalons(C, m, x), vi = T.Vie ? T.Vie.apres(C, m, x, win) : null; if (vi) { C.rep = clamp(C.rep + vi.rep, 0, 100); J.push(...vi.l); }
-  C.day++; return { note, p, dr: Math.round((dr + (vi ? vi.rep : 0)) * 10) / 10, win, cf, jal: J, vi };
+  let cf = 0; if (x.co !== undefined) { C.kc = x.ck; if (x.co) { C.cf = (C.cf || 0) + 1; if (C.cf > 3) { C.cf = 0; cf = 1; gagne(C, 1); renom(C, 2); } } } // consigne du coach : quatre réussies = 1 point et 2 de réputation
+  const J = jalons(C, m, x), vi = T.Vie ? T.Vie.apres(C, m, x, win) : null; if (vi) { renom(C, vi.rep); J.push(...vi.l); }
+  C.day++; return { note, p, dr: Math.round((C.rep - rp) * 10) / 10, win, cf, jal: J, vi };
 }
 /* ---------- Vie de la carrière : consigne du coach, objectif du club, faits marquants, journal ---------- */
 // Consigne : [texte, réussie ?, possible ?]. « Un but … » compte pour toute l'équipe : c'est le joueur qui trace, quel que soit le buteur. x = bilan du match (us, them, pen, g, a, miss, n, gl = nos buts), P = plan du match, d = écart de niveau.
@@ -327,11 +341,12 @@ function une(C, nom) {
   if (W) s += ` · ${W}`; else { const p = table(C).findIndex(z => z.id === C.club) + 1; s += ` · ${p}${p > 1 ? 'e' : 'er'} du championnat`; } if (C.sg > 2) s += ` · ${C.sg} matchs de suite avec un but`; return { t, s, v: w || q.pen > 0 ? 1 : d ? 0 : -1 };
 }
 const table = (C) => Object.keys(C.tab).map(i => Object.assign({ id: +i }, C.tab[i])).sort((a, b) => b.pts - a.pts || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf || str(C, b.id) - str(C, a.id));
-const scorers = (C, name) => C.sc.map(s => ({ n: s.n, c: s.c, g: s.g })).concat({ n: name, c: C.club, g: C.st.g, me: 1 }).sort((a, b) => b.g - a.g || (a.me ? -1 : 1)).slice(0, 5);
+const butsL = C => C.res.reduce((n, q) => n + (q.t === 'L' ? q.g || 0 : 0), 0); // buts en championnat : seuls comptés chez les buteurs et face au rival
+const scorers = (C, name) => C.sc.map(s => ({ n: s.n, c: s.c, g: s.g })).concat({ n: name, c: C.club, g: butsL(C), me: 1 }).sort((a, b) => b.g - a.g || (a.me ? -1 : 1)).slice(0, 5);
 function finish(C, name) {
   const ob = objectif(C);
   const t = table(C), pos = t.findIndex(q => q.id === C.club) + 1, L = LG[C.lk], T_ = C.lgs[C.lk], D = C.div, H = T_.length - 1, up = D < H && pos <= 2, dn = D > 0 && pos >= 9, tr = [], dv = divn(C, C.club);
-  if (pos === 1) tr.push(`Champion · ${dv.replace('Championnat · ', '')}`); if (C.cup.won) tr.push(`Coupe nationale · ${L.n}`); if (C.eu && C.eu.ko.won) tr.push(euN(C.eu)); if (C.nt && C.nt.won) tr.push(`${ntN(C, C.nt.k)} · ${natOf(C.nat).n}`); if (scorers(C, name)[0].me && C.st.g) tr.push('Meilleur buteur'); if (C.st.m && C.st.n / C.st.m >= 8) tr.push('Joueur de la saison'); tr.forEach(q => C.pal.push({ s: C.season, t: q, c: C.club })); C.rep = clamp(C.rep + (pos === 1 ? 6 : pos <= 2 ? 4 : 0) + (C.cup.won ? 3 : 0) + (C.eu && C.eu.ko.won ? 6 : 0) + (C.nt && C.nt.won ? 5 : 0), 0, 100);
+  if (pos === 1) tr.push(`Champion · ${dv.replace('Championnat · ', '')}`); if (C.cup.won) tr.push(`Coupe nationale · ${L.n}`); if (C.eu && C.eu.ko.won) tr.push(euN(C.eu)); if (C.nt && C.nt.won) tr.push(`${ntN(C, C.nt.k)} · ${natOf(C.nat).n}`); if (scorers(C, name)[0].me && butsL(C)) tr.push('Meilleur buteur'); if (C.st.m && C.st.n / C.st.m >= 8) tr.push('Joueur de la saison'); tr.forEach(q => C.pal.push({ s: C.season, t: q, c: C.club })); renom(C, (pos === 1 ? 6 : pos <= 2 ? 4 : 0) + (C.cup.won ? 3 : 0) + (C.eu && C.eu.ko.won ? 6 : 0) + (C.nt && C.nt.won ? 5 : 0), 14);
   const r = rng(C.seed + C.season * 4099); C.pos = {}; t.forEach((q, i) => { C.pos[q.id] = i + 1; }); C.cq = C.cup.won ? C.club : 0;
   for (const k in C.lgs) { const Q = C.lgs[k], rk = Q.map((d, i) => k === C.lk && i === D ? t.map(q => q.id) : d.slice().sort((a, b) => str(C, b) + r() * 9 - str(C, a) - r() * 9)); for (let i = 0; i < Q.length - 1; i++) { const lo = rk[i].slice(0, 2), hi = rk[i + 1].slice(8); Q[i] = Q[i].filter(q => !lo.includes(q)).concat(hi); Q[i + 1] = Q[i + 1].filter(q => !hi.includes(q)).concat(lo); hi.forEach(q => { delete C.pos[q]; }); lo.forEach(q => { C.pos[q] = 20; }); } }
   for (const k in C.lgs) C.lgs[k].forEach((d, i) => { const { lo, hi } = LG[k].D[i]; for (const id of d) { if (id === 99) continue; const s = BY[id].str; C.form[id] = Math.round(((C.form[id] || 0) * .5 + (clamp(s, lo, hi) - s) * .5 + (r() - .5) * 4) * 10) / 10; } });
@@ -340,10 +355,10 @@ function finish(C, name) {
   const a = age(C) + 1, co = L.co, ret = k => k === 'us' || k === 'mx' || k === 'sa', must = a >= FIN ? ret(C.lk) ? null : 'ret' : a >= EUR && co !== 'eu' ? 'eu' : null, ok = k => a >= FIN ? ret(k) : co === 'eu' || a >= EUR ? LG[k].co === 'eu' : LG[k].co === 'eu' || LG[k].co === co;
   const want = 41 + C.rep * .56, cur = str(C, C.club), O = []; for (const k in C.lgs) if (ok(k)) C.lgs[k].forEach(d => d.forEach(id => { if (id !== C.club && id !== 99) O.push({ id, k, s: str(C, id), d: Math.abs(str(C, id) - want) + r() * 6 - (T.STARTS[C.nat] || '').includes(k) * 2 }); }));
   O.sort((x, y) => x.d - y.d); const L1 = must ? O : O.filter(o => o.s <= want + 7 && o.s >= Math.min(cur - 4, want - 10)), off = [], seen = {}; for (const o of L1) { if (off.length >= (must ? 5 : 4) + (C.vi && C.vi.en.ag ? 1 : 0)) break; if ((seen[o.k] = (seen[o.k] || 0) + 1) > 2) continue; off.push(o.id); }
-  const obk = pos <= ob.n; if (obk) { C.pts += 2; C.rep = clamp(C.rep + 2, 0, 100); }
+  const obk = pos <= ob.n; if (obk) { C.pts += 2; renom(C, 2); }
   const f = { ob: ob.t, obk, pos, up, dn, tr, off, must, stop: a >= STOP, avg: C.st.m ? Math.round(C.st.n / C.st.m * 10) / 10 : 0, dv, age: a }; if (T.Vie) T.Vie.bilan(C, name || 'Toi', f); return f;
 }
 function sign(C, id, sal) { C.club = id; C.season++; C.age = age(C) + 1; start(C); if (sal && C.vi) C.vi.sal = sal; }
 
-Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, clash, squadOf, duo, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { meteo, consigne, consOk, objectif, suite, une, create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
+Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, clash, squadOf, duo, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { PMAX, cout, peut, pmax, renom, butsL, leurGardien, meteo, consigne, consOk, objectif, suite, une, create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
 })(typeof window !== 'undefined' ? window : globalThis);

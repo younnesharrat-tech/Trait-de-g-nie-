@@ -1217,11 +1217,6 @@ Git, onlarla konuş
 Yağmurda yirmi dakika. Bunu unutmayacaklar.
 Otobüse bin
 Takım kenetlenmiş dönüyor, tribün homurdanıyor.
-Kaleci antrenmandan sonra kalıp şut çalışması öneriyor.
-Bir saat kal
-Şutların iyileşiyor.
-Git, uyu
-Gelecek maça taze bacaklar.
 Maç arifesi. Arkadaşların dışarı çıkıyor.
 Kısa süre uğra
 Güzel gece, zor sabah.
@@ -1238,13 +1233,7 @@ Serbest vuruşçu sana bırakıyor: gelecek maçta kim atsın?
 Bütün hafta hareketini çalışıyorsun.
 O atsın, hak ediyor
 Sana bir kahve borcu var. Ya da on.
-Saatin çalmadı. Antrenmana geç kaldın.
-Herkesten özür dile
 @moments2
-Sahanın etrafında on tur, konu kapandı.
-Suçu trafiğe at
-Hoca sana inanıyor.
-Hoca aynı yoldan gelmişti. Bomboştu.
 Altyapıdan bir genç ilk maçından önce titriyor.
 Onu kenara çek
 Giriyor ve her şeyi doğru yapıyor.
@@ -1257,12 +1246,6 @@ Hepsini bağışla
 Çek büyük, gülümseme de.
 Reddet
 Hoca seni sahada görmeyi tercih ediyor.
-Seninle dalga geçen bir video internette dolaşıyor.
-Esprili cevap ver
-Cevabın videodan daha çok güldürüyor.
-Şakan tutmadı.
-Telefonu bırak
-Bebek gibi uyuyorsun.
 {0} diyor ki: “İkimizden hangisi iyi, göreceğiz.”
 Sahada cevap ver
 Yazıyı kesip dolabına asıyorsun.
@@ -1270,22 +1253,12 @@ Gol sözü ver
 Şimdi bütün şehir seni bekliyor.
 Ona şans dile
 Büyük zarafet. Onun taraftarı bile söylüyor.
-{0} hafta sonu yine attı. Herkes sana ondan bahsediyor.
-Gollerini izle
-İki üç numara kapıyorsun.
-Televizyonu kapat
-Koşuya çıkıyorsun.
 Derbi haftası. Kafede para almıyorlar: “Sana güveniyoruz.”
 Galibiyet sözü ver
 Bütün salon ayağa kalkıyor. Şimdi kazanmak gerek.
 “Sonuna kadar savaşacağız”
 Omzuna bir vuruş ve haydi işe.
-Analistte kalecilerinin bir videosu var.
 @moments3
-İki kez izle
-İlk adımını ezbere biliyorsun.
-Kâğıt oynamaya kal
-Kaybediyorsun ama soyunma odası çok güldü.
 Bu sabah bacağın biraz çekiyor.
 Doktora söyle
 Dinlenme, buz ve hoca teşekkür ediyor.
@@ -1336,11 +1309,6 @@ Restoran hep dolu. Hepsini fazlasıyla geri veriyor.
 Restoran iki ay sonra kapandı.
 Kibarca reddet
 Anlıyor. Başka yerde yemek yiyorsunuz.
-Bir satıcı sana kıpkırmızı bir spor araba gösteriyor.
-Satın al
-Bütün arkadaşların bir tur istiyor.
-Bisikletinde kal
-Taraftarlar seninle kırmızı ışıkta karşılaşıyor.
 Milli takım hocası son maçta tribündeydi.
 Parlamak için her şeyi yap
 Bütün topları istiyorsun.
@@ -1361,11 +1329,7 @@ Uzun
 Diğerleri kayarken sen ayakta kalıyorsun.
 Kısa
 Topu daha iyi hissediyorsun.
-Gece maçı. Bütün ailen tribünde olacak.
-Küçük kız kardeşin bütün mahalleye anlatıyor.
 @moments5
-Hiçbir şeyi değiştirme
-Aynı şekerleme, önce aynı sol çorap.
 Final arifesi. Soyunma odası sessiz.
 Bir fıkra anlat
 Kahkaha patlıyor. Korku gitti.
@@ -1393,15 +1357,57 @@ Kariyerin hakkında bir kitap yazman isteniyor.
 Birinci bölüm: evinizin arkasındaki saha.
 “Daha bitmedi”
 Hoca bu sözü çerçeveletiyor.
-Şut yarışması. Kaybeden topları toplar.
-Kaleciyle iddiaya gir
-Üçü de doksana. O topluyor.
-Gülüşmeler arasında kırk top topluyorsun.
-Yine de topla
-Hoca yardım ediyor. Uzun uzun konuşuyorsunuz.
-Kulübün aşçısı en sevdiğin yemeği yaptı.
-Bir tabak daha al
-Pişman değilsin. Tamam, birazcık.
-Payını kaleciye ver
-Senin için mucizeler yaratacak.
+@suite1
+Onların kalecisi, {0}
+Komple: zayıf noktası yok.
+Uzun boylu: çatalları alır, aşağıya vur.
+Yerde çok hızlı: yükseğe vur.
+Çok çıkıyor: aşırtmayı düşün.
+Erken atlıyor: falsolu şut ya da çalım onu kandırır.
+Topu elinden kaçırıyor: arkadaşın tamamlayabilir.
+Direkten içeri
+Üst direkten içeri
+Bu sezon: {0} puan kazandın, en fazla {1}.
+Sezonun en yükseğine ulaşıldı.
+Seviye ne kadar yüksekse o kadar pahalı.
+Ülkeni seç
+Dilini seç
+Ülke ara
+Tüm diller
+Amerika
+Okyanusya
+Yeni sezon. Bir gazeteci hedefini soruyor.
+Şampiyon olmak
+Bu söz manşet oldu. Sezon sonunda sana hatırlatacaklar.
+Gol kralı olmak
+{0} haberi okudu. Gülümsüyor.
+Takıma yardım etmek
+Soyunma odası bunu sevdi.
+Şampiyonluk son maçlarda belli olacak. Takım senden bir söz bekliyor.
+“Maç maç bakacağız”
+Hoca daha iyisini söyleyemezdi.
+Kulüp ligin en dibinde. Taraftar açıklama istiyor.
+Karşılarına çıkmak
+Sakinleşip gittiler. Sana güveniyorlar.
+Sözü hocaya bırakmak
+Her şeyi üstlendi. Bunu unutmayacak.
+Kulüp seni tutmak istiyor: daha iyi maaş, ama bu yaz ayrılmak yok.
+İmzalamak
+Maaşın üçte bir arttı. Tribün adını söylüyor.
+Yazı beklemek
+Hoca anlıyor. Tribün pek değil.
+Eski kulübün {0} ile karşılaşıyorsun. Ya gol atarsan?
+Golünü kutlamak
+Bir yanda ıslık, öbür yanda alkış.
+Kutlamamak
+İki tribün de seni alkışlıyor.
+Kulüp bir forvet daha aldı. Basın düello yazıyor.
+Alışmasına yardım etmek
+Şimdiden gözü kapalı oynuyorsunuz.
+“İyi olan oynasın”
+Hoca bekleyip görecek. Gol atmak sana düşüyor.
+Maaş: {0}
+Söz: şampiyon olmak
+Söz: gol kralı olmak
+Sözleşmeni uzattın: kulüpte bir sezon daha kalıyorsun.
 ` });

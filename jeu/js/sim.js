@@ -204,11 +204,12 @@ function centre(s, P) {
   if (!s.L.tac || P.len < 11 || P.ez > 19 || Math.abs(P.ex) > 15) return 0; const b = s.b, k = (1 - doux(P.ez, 16, 19)) * (1 - doux(Math.abs(P.ex), 12.5, 15)); if (s.mort()) return k * (s.L.kind !== 'cf' ? doux(P.len, 11, 13.5) : doux(P.len, 14.5, 17));
   if (Math.abs(b.x) < 12 || b.z > 21) return 0; let m = 9; for (const p of s.P) if (p.team === 1 && p.role === 'f') for (let i = 2; i < N - 2; i++) m = Math.min(m, hyp(P.X[i] - p.x, P.Z[i] - p.z)); return k * doux(P.len, 11, 14) * doux(Math.abs(b.x), 12, 14) * (1 - doux(b.z, 19, 21)) * (1 - doux(m, 1.5, 2.3));
 }
-// Aide à la visée : un trait qui finit juste à côté du poteau ou de la barre est ramené dans la cage. Au-delà, c'est raté.
-// Tracé au cordeau, au ras du poteau (jusqu'à l), il est joué au centimètre : la finesse paie un peu plus que l'aide. Jamais de saut quand le doigt glisse d'une zone à l'autre.
-function viser(g) {
+// Aide à la visée (a : 1 = pleine, 0 = aucune) : un trait qui finit juste à côté du poteau ou de la barre est ramené dans la cage, un peu en dedans. Au-delà, il file dehors ou sur le montant.
+// Pleine dans les niveaux et le tutoriel ; en match elle fond avec le niveau de l'adversaire (L.va) : avant, viser la lucarne ne coûtait jamais rien, même un mètre cinquante à côté.
+// Tracé au cordeau, au ras du poteau (jusqu'à l), il est joué au centimètre : la finesse paie toujours plus que l'aide. Jamais de saut quand le doigt glisse d'une zone à l'autre.
+function viser(g, k = 1) {
   const pull = (v, l, m, b, w) => v <= l ? v : v < b ? lerp(l, m, (v - l) / (b - l)) : v < m + w ? m : Math.min(v - w * .5, m + (v - m - w) * 1.6), a = Math.abs(g.x);
-  return { x: Math.sign(g.x) * pull(a, GW - .3, GW - .45, GW + .1, 1.5), y: pull(g.y, GH - .28, GH - .4, GH - .05, 1.1) };
+  return { x: Math.sign(g.x) * pull(a, GW - lerp(.2, .3, k), GW - lerp(.75, .45, k), GW + .1, lerp(.95, 1.5, k)), y: pull(g.y, GH - lerp(.2, .28, k), GH - lerp(.65, .4, k), GH - .05, lerp(.75, 1.1, k)) };
 }
 /* Le doigt n'est pas le trait. On enlève ce que la main ajoute sans le vouloir, sans jamais toucher à ce qu'elle dessine. */
 // Doigt posé à côté du ballon : l'écart (o) fond le long du trait. Un trait droit reste droit, le ballon ne prend plus une courbe que personne n'a dessinée.
@@ -291,7 +292,7 @@ function placeAtt(l, u, bx, bz, on) {
 /* ------------------------------------------------------------------ */
 class Sim {
   constructor(L) {
-    this.L = { react: L.react ?? .34, dsp: L.dsp ?? 5.2, k: L.k || {}, free: !!L.free, run: L.run ?? 3.4, tight: L.tight ?? 1.9, cover: !!L.cover, off: !!L.off, kind: L.kind || '', kp: L.kp || null, ko: L.ko || 1, so: !!L.so, tac: !!L.tac, hot: L.hot || .6, carry: L.carry || 0, hl: L.hl || 0, faute: L.faute || 0, kx: L.kx || 0, sortie: L.sortie || 0, piege: L.piege || 0, fixe: L.fixe || 0, loin: L.loin || 0 };
+    this.L = { react: L.react ?? .34, dsp: L.dsp ?? 5.2, k: L.k || {}, free: !!L.free, run: L.run ?? 3.4, tight: L.tight ?? 1.9, cover: !!L.cover, off: !!L.off, kind: L.kind || '', kp: L.kp || null, ko: L.ko || 1, so: !!L.so, va: L.va ?? 1, tac: !!L.tac, hot: L.hot || .6, carry: L.carry || 0, hl: L.hl || 0, faute: L.faute || 0, kx: L.kx || 0, sortie: L.sortie || 0, piege: L.piege || 0, fixe: L.fixe || 0, loin: L.loin || 0 };
     const k0 = L.pk || {}; this.pk = { tir: k0.tir || 1, eff: k0.eff || 1, effv: k0.effv || 3, vit: k0.vit || 1, enc: k0.enc || 1 }; this.hero = L.hero ?? -1;
     this.t = 0; this.phase = 'aim'; this.pt = 0; this.why = null;
     this.P = []; this.events = [];
@@ -305,7 +306,7 @@ class Sim {
       if (q[2]) { p.auto = { x: q[2][0], z: q[2][1] }; if (L.go) { p.run = [p.auto]; p.auto = null; } } if (q[3]) p.sl = q[3]; if (q[4]) p.g = true;
     });
     const k = this.add(1, 'k', 0, 1.4);
-    k.reach = (this.L.k.reach ?? 3.2) * .9; k.dive = (this.L.k.dive ?? 5.6) * .9; k.read = this.L.k.read ?? .46; k.far = 1; k.fast = this.L.k.fast ?? 2.5; k.trick = this.L.k.trick ?? .8; k.wait = this.L.k.wait ?? .1; k.hand = this.L.k.hand ?? 1; k.slip = this.L.k.slip ?? .3; k.err = 0; k.fix = this.L.k.fix ?? .2;
+    k.reach = (this.L.k.reach ?? 3.2) * .9; k.dive = (this.L.k.dive ?? 5.6) * .9; k.read = this.L.k.read ?? .46; k.far = 1; k.fast = this.L.k.fast ?? 2.5; k.trick = this.L.k.trick ?? .8; k.wait = this.L.k.wait ?? .1; k.hand = this.L.k.hand ?? 1; k.slip = this.L.k.slip ?? .3; k.err = 0; k.fix = this.L.k.fix ?? .2; k.haut = this.L.k.haut || 0; k.lache = this.L.k.lache || 0; k.ar2 = this.L.k.dos ?? 1; k.refl = this.L.k.refl || 0; /* réflexe : sa détente sur une frappe de près */
     this.k = k.i;
     (L.d || []).forEach(q => {
       const p = this.add(1, 'f', q[0], q[1]);
@@ -1183,7 +1184,7 @@ class Sim {
       k.y = this.ft < .18 ? .08 * Math.sin(Math.PI * this.ft / .18) : 0; // petit saut d'appui au moment de la frappe
       if (this.ft < k.wait + this.sur + (k.late || 0)) { this.move(k, k.x, k.z, 0, dt); return; } // temps de réaction
       // il se trompe un peu au départ de la frappe (courbe, flottement), puis corrige en voyant le ballon venir
-      const seen = clamp((this.ft - k.wait) / .45, 0, 1), sg = cx > k.x ? 1 : -1, tk = this.L.tac ? sg * Math.min(Math.abs(a.curve) * .24, k.trick) * (a.curve * sg < 0 ? 1 : .3) : clamp(a.curve * .22, -k.trick, k.trick), gx = cx + (1 - .55 * seen) * (k.err - tk); // une balle enroulée part d'abord ailleurs : il suit ce début, reste trop court, puis corrige
+      const seen = clamp((this.ft - k.wait) / .45, 0, 1), sg = cx > k.x ? 1 : -1, tk = this.L.tac ? sg * Math.min(Math.abs(a.curve) * .24, k.trick) * (a.curve * sg < 0 ? 1 : .3) : clamp(a.curve * .22, -k.trick, k.trick), gx = cx + (1 - (this.L.tac ? .72 : .55) * seen) * (k.err - tk); // une balle enroulée part d'abord ailleurs : il suit ce début, reste trop court, puis corrige
       if (k.pari !== null) { // pari sur un penalty : il plonge de son côté, juste ou pas
         const bon = k.pari === 0 ? Math.abs(cx) < 1.25 : k.pari * cx > .9; if (rem > .33) { this.move(k, k.x + k.pari * .5, k.z, 1.1, dt); return; }
         const X = bon ? cx + k.err * .5 : k.pari * 2.7; k.commit = true; k.ghost = false; k.y = 0; k.guess = { x: X, y: bon ? Math.min(cy, GH + .3) : .8 }; const D = X - k.x; k.d = k.pari || bon ? clamp(D, -this.L.k.dive * .3 + 1.4, this.L.k.dive * .3 - 1.4) : 0; k.x0 = k.bx = k.x; k.T = Math.max(.2, rem); k.kt = 0;
@@ -1191,11 +1192,11 @@ class Sim {
       }
       this.move(k, clamp(gx, -GW + .4, GW - .4), a.high ? .5 : k.z, k.lob || k.fast, dt); // pas chassés vers le ballon ; lobé de près, il se retourne et court vers sa ligne
       if (k.lob && k.z > .8 && a.Y[j] + o.y > 3.05 && a.Z[N - 1] < 1) return; // le ballon passe au-dessus de lui : il continue de courir vers sa ligne
-      const wide = Math.abs(cx) > GW + .55 || cy > GH + .45; if (Math.abs(cx) > GW + 1.6 || cy > GH + 1.2) return; // loin du cadre : il laisse filer ; juste à côté, il plonge quand même
+      const xl = this.L.tac ? Math.min(Math.abs(cx), Math.abs(a.ex + o.x)) : Math.abs(cx), wide = xl > GW + .55 || cy > GH + .45; if (xl > GW + 1.6 || cy > GH + 1.2) return; // loin du cadre : il laisse filer ; juste à côté, il plonge quand même
       const D = gx - k.x, m = Math.abs(D), lead = clamp(.14 + Math.max(0, m - .3) / k.dive, .17, Math.max(.2, k.read * k.far));
       if (rem > lead) return; // il part juste à temps, ni trop tôt ni trop tard
       k.commit = true; k.ghost = wide; k.y = 0; k.guess = { x: gx, y: Math.min(cy, GH + .3) };
-      const r = Math.max(.02, rem), loin = Math.min(k.reach + (k.far - 1), .35 + k.dive * r), reach = this.L.tac && k.z > 2.6 && a.Z[0] - k.z < 11 ? Math.max(loin, .98 + .45 * this.L.hot - .5 * hz(this.hist.length + Math.floor(Math.abs(a.X[0]) * 7), 21)) : loin; // sorti à la rencontre du tireur, il se couche en étoile : le temps lui manque, mais son corps couvre l'angle
+      const r = Math.max(.02, rem), ht = this.L.tac ? 1 + k.haut * clamp((cy - 1.25) / .8, -1, 1) + .13 * Math.max(0, 1 - Math.abs(cy - 1.2) / .8) : 1, dos = this.L.tac ? clamp(Math.abs(cx) - Math.abs(a.ex), 0, 1.4) * clamp(Math.abs(a.curve) * .9, 0, 1) * k.ar2 : 0 /* balle qui revient de l'extérieur : il plonge un peu vers sa ligne, là où elle sera moins loin */, loin = Math.min(k.reach + (k.far - 1), .35 + k.dive * r * (1 + k.refl * (1 - doux(this.ft + r, .34, .6)))) * ht + dos, reach = this.L.tac && k.z > 2.6 && a.Z[0] - k.z < 11 ? Math.max(loin, .98 + .45 * this.L.hot - .5 * hz(this.hist.length + Math.floor(Math.abs(a.X[0]) * 7), 21)) : loin; // sorti à la rencontre du tireur, il se couche en étoile : le temps lui manque, mais son corps couvre l'angle
       k.d = clamp(D, -reach, reach); k.x0 = k.bx = k.x; k.T = Math.max(.11, r); k.kt = 0;
       const an = Math.abs(k.d) > .75 ? 'dive' : cy > 1.75 ? 'jump' : 'catch';
       this.play(k, an, k.d, cy); k.ar = clamp((an === 'dive' ? .29 : an === 'jump' ? .30 : .14) / k.T, .45, 2.6);
@@ -1203,7 +1204,7 @@ class Sim {
       return;
     }
     if (!k.done) { // en plein vol, il corrige encore un peu
-      const c = (k.pari != null ? 0 : k.fix) * dt, w = cx - k.x0, r = k.reach + .4;
+      const c = (k.pari != null ? 0 : k.fix) * dt, w = cx - k.x0, r = k.reach * (1 + k.haut * clamp((cy - 1.25) / .8, -1, 1)) + .4;
       if (Math.abs(k.d) > .3 && Math.sign(w) === Math.sign(k.d)) k.d += clamp(clamp(w, -r, r) - k.d, -c, c);
       k.guess.y += clamp(cy - k.guess.y, -c * 2, c * 2); k.ax = k.d; k.ay = k.guess.y;
     }
@@ -1215,7 +1216,7 @@ class Sim {
       const vx = x2 - x1, vy = y2 - y1, m = vx * vx + vy * vy || 1, s = clamp(((b.x - x1) * vx + (b.y - y1) * vy) / m, 0, 1);
       const d = hyp(b.x - (x1 + vx * s), b.y - (y1 + vy * s)), hard = 1 - .25 * a.pw; // une frappe puissante se capte moins bien
       k.miss = d;
-      if (d < .36 * k.hand * hard) { this.held = true; return this.fail('arret', k.i); }
+      if (d < (k.lache ? .2 : .36) * k.hand * hard) { this.held = true; return this.fail('arret', k.i); }
       if (d < .62 * k.hand) {
         const side = Math.sign(b.x - k.x0) || 1;
         if (b.y > 1.8 && a.pw > .25) { // claquée au-dessus de la barre
@@ -1231,9 +1232,10 @@ class Sim {
     const b = this.b, r = BR + .06, S = this.S;
     b.z = 0; S.ex = b.x; S.ey = b.y;
     const inX = Math.abs(b.x), post = Math.abs(inX - GW) < r && b.y < GH + r, bar = Math.abs(b.y - GH) < r && inX < GW + r;
-    if (post || bar) {
-      this.ev('post', { bar }); S_reb(this);
-      this.loose((post ? Math.sign(b.x) * (inX > GW ? 1 : -1) * 4 : this.bv.x * .3), bar ? (b.y > GH ? 5 : -1) : 2, 8.5); if (this.L.so) this.fail('acote', -1);
+    if (post || bar) { // le ballon rebondit selon l'endroit où il touche le montant : dedans il peut rentrer, de face il revient, dehors il sort
+      const v = this.bv, o = post ? Math.sign(b.x) : 1, e = clamp((post ? inX - GW : b.y - GH) / r, -1, 1), c = Math.sqrt(1 - e * e), u = post ? v.x * o : v.y, f = 1.55 * (u * e + v.z * c), t = u - f * e, z = v.z - f * c, dedans = e < 0 && z < -1;
+      this.ev('post', { bar, dedans }); if (dedans) { if (post) v.x = t * o; else v.y = t; v.z = z; return this.score(); }
+      S_reb(this); const a = Math.max(3.5, z); if (post) this.loose(clamp(t, -9, 9) * o, 2, a); else this.loose(v.x * .5, clamp(t, -7, 7), a); if (this.L.so) this.fail('acote', -1);
       return;
     }
     if (inX < GW && b.y < GH) return this.score();
@@ -1244,7 +1246,7 @@ class Sim {
 
   score() {
     this.phase = 'goal'; this.pt = 0;
-    this.bv.y = this.path ? -.5 : 0;
+    if (this.path) this.bv.y = Math.min(this.bv.y, -.5); else this.bv.y = 0;
     this.ev('goal', { x: this.b.x, y: this.b.y, scorer: this.last });
     const c = this.P[this.last]; this.cel = c.cel || ['plane', 'knees', 'cheer', 'point', 'poing', 'plane', 'coeur', 'cross'][(this.last * 7 + this.S.passes + this.P.length) % 8];
   }

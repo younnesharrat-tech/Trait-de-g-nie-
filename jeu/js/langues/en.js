@@ -1217,11 +1217,6 @@ Go and talk to them
 Twenty minutes in the rain. They won’t forget it.
 Get on the bus
 The group goes home united, the stands grumble.
-Your goalkeeper stays after training and offers you a shooting session.
-Stay an hour
-Your shots feel better.
-Go home and sleep
-Fresh legs for the next match.
 Night before the match. Some teammates are going out.
 Go for a while
 Great evening, hard morning.
@@ -1238,13 +1233,7 @@ The free-kick taker lets you choose: who shoots in the next match?
 You practice your technique all week.
 Him, he deserves it
 He owes you a coffee. Or ten.
-Your alarm didn’t go off. You arrive late for training.
-Apologize to everyone
 @moments2
-Ten laps of the pitch, and it’s forgotten.
-Blame the traffic
-The coach believes you.
-The coach took the same road. It was empty.
 An academy kid is shaking before his debut.
 Take him aside
 He comes on and does everything right.
@@ -1257,12 +1246,6 @@ Give it all to charity
 The check is big, so is the smile.
 Refuse
 The coach prefers to see you on the pitch.
-A video mocking you is all over social media.
-Answer with humor
-Your answer is funnier than the video.
-Your joke falls flat.
-Put the phone down
-You sleep like a baby.
 {0} says: “We’ll see which of us two is the best.”
 Answer on the pitch
 You cut out the article and hang it in your locker.
@@ -1270,22 +1253,12 @@ Promise a goal
 The whole town is waiting for you now.
 Wish him good luck
 Class. Even his own fans say so.
-{0} scored again this weekend. Everyone is talking about him.
-Watch his goals
-You picked up two or three ideas.
-Turn off the TV
-You go for a run.
 Derby week. At the café, they won’t let you pay: “We’re counting on you.”
 Promise a win
 The whole room stands up. Now you have to win.
 “We’ll fight for it”
 A pat on the back, and off to work.
-The analyst has a video of their goalkeeper.
 @moments3
-Watch it twice
-You know his first step by heart.
-Stay and play cards
-You lose, but the locker room had a good laugh.
 Your thigh feels a little tight this morning.
 Tell the doctor
 Rest, ice, and the coach thanks you.
@@ -1336,11 +1309,6 @@ The restaurant is always full. He pays you back, and more.
 The restaurant closes after two months.
 Say no, kindly
 He understands. You have dinner somewhere else.
-A dealer shows you a bright red sports car.
-Buy it
-All your teammates want a ride.
-Keep your bike
-Fans see you at the traffic lights.
 The national coach was in the stands at the last match.
 Show off at all costs
 You want every ball.
@@ -1361,11 +1329,7 @@ Long
 You stay on your feet while others slip.
 Short
 You feel the ball better.
-Match under the lights. Your whole family will be in the stands.
-Your little sister tells the whole neighborhood.
 @moments5
-Change nothing
-Same nap, same left sock first.
 Night before the final. The locker room is silent.
 Tell a joke
 Everyone bursts out laughing. The fear is gone.
@@ -1393,15 +1357,57 @@ You are asked to write a book about your career.
 Chapter one: the pitch behind your house.
 “It isn’t over yet”
 The coach has the sentence framed.
-Shooting contest. The loser picks up all the balls.
-Bet against the keeper
-Three top corners. He picks them up.
-You pick up forty balls while they laugh.
-Pick them up anyway
-The coach helps you. You talk for a long time.
-The club chef made your favorite dish.
-Have seconds
-No regrets. Well, a few.
-Give your share to the keeper
-He will work miracles for you.
+@suite1
+Their keeper, {0}
+Complete: no weak spot.
+Tall: he owns the top corners, aim low.
+Very quick down low: aim high.
+He comes out a lot: think of the chip.
+He goes early: a curled shot or a dummy fools him.
+He spills the ball: a teammate can follow up.
+In off the post
+In off the bar
+This season: {0} points earned, {1} at most.
+Season maximum reached.
+The higher the level, the more it costs.
+Choose your country
+Choose your language
+Search for a country
+All languages
+Americas
+Oceania
+New season. A reporter asks for your goal this year.
+Win the league
+The quote makes the front page. You’ll hear about it at the end of the season.
+Finish top scorer
+{0} read the article. He’s smiling.
+Help the team
+The locker room likes that.
+The title comes down to the last matches. The group is waiting for a word from you.
+“One match at a time”
+The coach couldn’t have said it better.
+The club is at the very bottom of the table. The fans want answers.
+Face them yourself
+They leave calmer. They’re counting on you.
+Let the coach talk
+He takes it all on himself. He’ll remember it.
+The club wants to keep you: a better-paid contract, but no move this summer.
+Sign
+Your wages go up by a third. The stand sings your name.
+Wait for summer
+The coach understands. The stand, less so.
+You face {0}, your old club. And if you score?
+Celebrate your goal
+Whistles on one side, an ovation on the other.
+Don’t celebrate
+Both ends of the ground applaud you.
+The club has signed another striker. The press announces a duel.
+Help him settle in
+You already play with your eyes closed.
+“May the best man play”
+The coach will wait and see. It’s up to you to score.
+Wages: {0}
+Promise: win the league
+Promise: finish top scorer
+You extended your contract: you stay one more season.
 ` });

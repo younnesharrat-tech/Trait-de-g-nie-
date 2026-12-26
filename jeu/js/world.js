@@ -163,6 +163,8 @@ class World {
     { const a = [], q = (x0, y0, x1, y1) => a.push(x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y0, 0, x1, y1, 0, x0, y1, 0), e = .1, X = GW + .3, Y = GH + .3; for (const k of [-1, 1]) { const x = k * X; q(Math.min(x, x - k * 1.3), Y, Math.max(x, x - k * 1.3), Y + e); q(x - e / 2, Y - .85, x + e / 2, Y + e); q(x - e / 2, .02, x + e / 2, .85); } // la cage qui invite : ses coins, dans la couleur du trait
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); this.cadre = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#fffaf0', transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false })); this.cadre.position.z = .1; this.cadre.visible = false; this.cadre.renderOrder = 6; this.scene.add(this.cadre); }
     this.mMate = im(ring(1), '#ffffff', .82); this.mDef = im(ring(0), '#ff4a2e', .55); this.mGhost = im(ring(1), '#ffffff', .95); this.mOff = im(ring(1), '#ffe04a', .85); this.mBut = im(ring(1), '#ffd23f', 1); this.mx = new THREE.Matrix4();
+    { const [c, g] = canvas(128, 128), q = g.createRadialGradient(64, 64, 4, 64, 64, 58); q.addColorStop(0, 'rgba(255,196,48,.62)'); q.addColorStop(.7, 'rgba(255,190,40,.40)'); q.addColorStop(1, 'rgba(255,186,34,.30)'); g.fillStyle = q; g.beginPath(); g.arc(64, 64, 58, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,214,96,.95)'; g.lineWidth = 6; g.beginPath(); g.arc(64, 64, 58, 0, 7); g.stroke();
+      this.orM = new THREE.Mesh(pg, new THREE.MeshBasicMaterial({ map: tex(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, toneMapped: false })); this.orM.renderOrder = 1; this.orM.visible = false; this.scene.add(this.orM); }
   }
   // Sens de la prise de balle : un chevron au sol, à la sortie du contrôle.
   sens(x, z, y, r, col) { const f = this.chev; f.visible = true; f.material.color.set(col); f.scale.setScalar(r); f.position.set(x, .05, z); f.rotation.set(-Math.PI / 2, 0, y); }
@@ -175,6 +177,7 @@ class World {
     v(0, -w, y - e); v(1, w, y - e); v(2, -w, y + e); v(3, w, y + e); v(4, x - e, 0); v(5, x + e, 0); v(6, x - e, h); v(7, x + e, h); p.needsUpdate = true; f.visible = true;
   }
   viseur(x, y, z, r, col, cam) { const c = this.cible; c.visible = true; c.material.color.set(col); c.scale.setScalar(r); c.position.set(x, y, z); if (y > .1 || z < .1) c.quaternion.copy(cam.quaternion); else c.rotation.set(-Math.PI / 2, 0, 0); }
+  dore(x, z, r, o) { const m = this.orM; m.visible = o > .02; m.position.set(x, .03, z); m.scale.set(r, 1, r); m.material.opacity = o; } // rond doré sous celui qui a le ballon
   putMarks(m, list) { m.count = Math.min(24, list.length); for (let i = 0; i < m.count; i++) { const p = list[i]; this.mx.makeScale(p.r, 1, p.r).setPosition(p.x, .035, p.z); m.setMatrixAt(i, this.mx); } m.instanceMatrix.needsUpdate = true; }
 
   /* ---------- Confettis, poussière ---------- */

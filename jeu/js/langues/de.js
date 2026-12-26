@@ -1217,11 +1217,6 @@ Mit ihnen reden
 Zwanzig Minuten im Regen. Sie werden es nicht vergessen.
 In den Bus steigen
 Das Team fährt geschlossen heim, die Kurve murrt.
-Dein Torwart bleibt nach dem Training und schlägt ein Schusstraining vor.
-Eine Stunde bleiben
-Deine Schüsse kommen besser.
-Schlafen gehen
-Frische Beine für das nächste Spiel.
 Vorabend des Spiels. Ein paar Mitspieler gehen aus.
 Kurz mitgehen
 Toller Abend, harter Morgen.
@@ -1238,13 +1233,7 @@ Der Freistoßschütze lässt dir die Wahl: Wer schießt im nächsten Spiel?
 Du übst deine Technik die ganze Woche.
 Er, er hat es verdient
 Er schuldet dir einen Kaffee. Oder zehn.
-Der Wecker hat nicht geklingelt. Du kommst zu spät zum Training.
-Dich bei allen entschuldigen
 @moments2
-Zehn Runden um den Platz, und es ist vergessen.
-Auf den Verkehr schieben
-Der Trainer glaubt dir.
-Der Trainer kam über dieselbe Straße. Sie war leer.
 Ein Jugendspieler zittert vor seinem ersten Spiel.
 Ihn beiseitenehmen
 Er kommt rein und macht alles richtig.
@@ -1257,12 +1246,6 @@ Alles spenden
 Der Scheck ist groß, das Lächeln auch.
 Ablehnen
 Der Trainer sieht dich lieber auf dem Platz.
-Ein Video, das sich über dich lustig macht, geht durchs Netz.
-Mit Humor antworten
-Deine Antwort ist lustiger als das Video.
-Dein Witz zündet nicht.
-Das Handy weglegen
-Du schläfst wie ein Baby.
 {0} sagt: „Wir werden sehen, wer von uns beiden besser ist.“
 Auf dem Platz antworten
 Du schneidest den Artikel aus und hängst ihn in deinen Spind.
@@ -1270,22 +1253,12 @@ Ein Tor versprechen
 Jetzt wartet die ganze Stadt auf dich.
 Ihm viel Glück wünschen
 Stil. Sogar seine Fans sagen das.
-{0} hat am Wochenende wieder getroffen. Alle reden mit dir über ihn.
-Seine Tore ansehen
-Du hast dir zwei, drei Ideen gemerkt.
-Den Fernseher ausmachen
-Du gehst laufen.
 Derbywoche. Im Café musst du nicht zahlen: „Wir zählen auf dich.“
 Den Sieg versprechen
 Das ganze Lokal steht auf. Jetzt musst du gewinnen.
 „Wir werden kämpfen“
 Ein Schulterklopfen, und an die Arbeit.
-Der Analyst hat ein Video von ihrem Torwart.
 @moments3
-Zweimal ansehen
-Du kennst seinen ersten Schritt auswendig.
-Lieber Karten spielen
-Du verlierst, aber die Kabine hat viel gelacht.
 Heute Morgen zieht es ein wenig im Oberschenkel.
 Es dem Arzt sagen
 Ruhe, Eis, und der Trainer dankt dir.
@@ -1336,11 +1309,6 @@ Das Restaurant ist immer voll. Er zahlt es zurück, und mehr.
 Das Restaurant schließt nach zwei Monaten.
 Freundlich ablehnen
 Er versteht es. Ihr esst woanders.
-Ein Händler zeigt dir einen knallroten Sportwagen.
-Ihn kaufen
-Alle Mitspieler wollen eine Runde drehen.
-Beim Fahrrad bleiben
-Fans treffen dich an der Ampel.
 Der Nationaltrainer saß beim letzten Spiel auf der Tribüne.
 Alles tun, um zu glänzen
 Du willst jeden Ball.
@@ -1361,11 +1329,7 @@ Lange
 Du bleibst stehen, wenn die anderen rutschen.
 Kurze
 Du spürst den Ball besser.
-Spiel unter Flutlicht. Deine ganze Familie sitzt auf der Tribüne.
-Deine kleine Schwester sagt dem ganzen Viertel Bescheid.
 @moments5
-Nichts ändern
-Dasselbe Nickerchen, zuerst die linke Socke.
 Vorabend des Finales. In der Kabine ist es still.
 Einen Witz erzählen
 Alle lachen los. Die Angst ist weg.
@@ -1393,15 +1357,57 @@ Du sollst ein Buch über deine Karriere schreiben.
 Kapitel eins: der Platz hinter deinem Haus.
 „Es ist noch nicht vorbei“
 Der Trainer lässt den Satz einrahmen.
-Schusswettbewerb. Der Verlierer sammelt die Bälle ein.
-Gegen den Torwart wetten
-Dreimal in den Winkel. Er sammelt ein.
-Du sammelst vierzig Bälle ein, alle lachen.
-Trotzdem einsammeln
-Der Trainer hilft dir. Ihr redet lange.
-Der Vereinskoch hat dein Lieblingsessen gemacht.
-Nachschlag nehmen
-Keine Reue. Na ja, ein bisschen.
-Dem Torwart deine Portion geben
-Er wird Wunder für dich vollbringen.
+@suite1
+Ihr Torwart, {0}
+Komplett: keine Schwäche.
+Groß: Er holt die Winkel, ziele flach.
+Unten sehr schnell: ziele hoch.
+Er kommt oft raus: Denk an den Heber.
+Er springt früh: Ein Schlenzer oder eine Finte täuscht ihn.
+Er lässt prallen: Ein Mitspieler kann nachsetzen.
+Innenpfosten und drin
+Unterkante Latte und drin
+Diese Saison: {0} Punkte verdient, höchstens {1}.
+Maximum der Saison erreicht.
+Je höher die Stufe, desto teurer ist sie.
+Wähle dein Land
+Wähle deine Sprache
+Land suchen
+Alle Sprachen
+Amerika
+Ozeanien
+Neue Saison. Ein Reporter fragt nach deinem Ziel.
+Meister werden
+Der Satz steht auf der Titelseite. Am Saisonende erinnert man dich daran.
+Torschützenkönig werden
+{0} hat den Artikel gelesen. Er lächelt.
+Dem Team helfen
+Der Kabine gefällt das.
+Der Titel entscheidet sich in den letzten Spielen. Die Gruppe wartet auf ein Wort von dir.
+„Ein Spiel nach dem anderen“
+Der Trainer hätte es nicht besser gesagt.
+Der Klub steht ganz unten in der Tabelle. Die Fans wollen Erklärungen.
+Dich ihnen stellen
+Sie gehen beruhigt. Sie zählen auf dich.
+Den Trainer reden lassen
+Er nimmt alles auf sich. Er wird es nicht vergessen.
+Der Klub will dich halten: ein besser bezahlter Vertrag, aber kein Wechsel im Sommer.
+Unterschreiben
+Dein Gehalt steigt um ein Drittel. Die Kurve singt deinen Namen.
+Auf den Sommer warten
+Der Trainer versteht es. Die Kurve weniger.
+Du triffst auf {0}, deinen alten Klub. Und wenn du triffst?
+Dein Tor feiern
+Pfiffe auf der einen Seite, Jubel auf der anderen.
+Nicht feiern
+Beide Kurven applaudieren dir.
+Der Klub hat noch einen Stürmer geholt. Die Presse kündigt ein Duell an.
+Ihm beim Einleben helfen
+Ihr spielt schon blind zusammen.
+„Der Bessere soll spielen“
+Der Trainer wartet ab. Jetzt musst du treffen.
+Gehalt: {0}
+Versprechen: Meister werden
+Versprechen: Torschützenkönig werden
+Du hast verlängert: Du bleibst noch eine Saison im Klub.
 ` });

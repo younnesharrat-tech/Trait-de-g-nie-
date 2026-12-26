@@ -1217,11 +1217,6 @@ Mine räägi nendega
 Kakskümmend minutit vihmas. Nad ei unusta seda.
 Mine bussi
 Meeskond sõidab koos koju, tribüün nuriseb.
-Teie väravavaht jääb pärast trenni ja pakub löögiharjutust.
-Jää tunniks
-Su löögid lähevad paremini.
-Mine magama
-Värsked jalad järgmiseks mänguks.
 Mängueelne õhtu. Mõned kaaslased lähevad linna.
 Käi korraks ära
 Tore õhtu, raske hommik.
@@ -1238,13 +1233,7 @@ Karistuslöökide lööja laseb sul valida: kes lööb järgmises mängus?
 Harjutad liigutust terve nädala.
 Tema, ta on selle ära teeninud
 Ta võlgneb sulle kohvi. Või kümme.
-Äratuskell ei helisenud. Jääd trenni hiljaks.
-Palu kõigilt vabandust
 @moments2
-Kümme ringi ümber väljaku ja asi on unustatud.
-Süüdista ummikuid
-Treener usub sind.
-Treener sõitis sama teed. See oli tühi.
 Akadeemia noor väriseb enne esimest mängu.
 Võta ta kõrvale
 Ta tuleb väljakule ja kõik õnnestub.
@@ -1257,12 +1246,6 @@ Anneta kõik
 Tšekk on suur, naeratus ka.
 Keeldu
 Treener näeb sind parema meelega väljakul.
-Võrgus levib video, mis sind pilkab.
-Vasta huumoriga
-Sinu vastus on naljakam kui video.
-Su nali ei lähe läbi.
-Pane telefon ära
-Magad nagu beebi.
 {0} ütleb: „Eks näeme, kumb meist parem on.“
 Vasta väljakul
 Lõikad artikli välja ja riputad kappi.
@@ -1270,22 +1253,12 @@ Luba värav
 Nüüd ootab sind terve linn.
 Soovi talle edu
 Stiilne. Isegi tema fännid ütlevad seda.
-{0} lõi nädalavahetusel jälle. Kõik räägivad ainult temast.
-Vaata tema väravaid
-Said paar head mõtet.
-Lülita teler välja
-Lähed jooksma.
 Derbinädal. Kohvikus ei lasta sul maksta: „Me loodame sinu peale.“
 Luba võitu
 Terve saal tõuseb püsti. Nüüd tuleb võita.
 „Me võitleme“
 Patsutus õlale ja tööle.
-Analüütikul on video nende väravavahist.
 @moments3
-Vaata seda kaks korda
-Tead tema esimest sammu peast.
-Jää kaarte mängima
-Kaotad, aga riietusruum sai naerda.
 Su reis on täna hommikul veidi pinges.
 Ütle arstile
 Puhkus, jää, ja treener tänab sind.
@@ -1336,11 +1309,6 @@ Restoran on alati täis. Ta maksab tagasi, ja rohkemgi.
 Restoran suletakse kahe kuu pärast.
 Keeldu viisakalt
 Ta mõistab. Sööte mujal.
-Müüja näitab sulle erkpunast sportautot.
-Osta see
-Kõik kaaslased tahavad tiiru teha.
-Jää jalgratta juurde
-Fännid kohtavad sind punase tule taga.
 Koondise treener oli viimases mängus tribüünil.
 Näita end iga hinna eest
 Tahad igat palli.
@@ -1361,11 +1329,7 @@ Pikad
 Püsid püsti, kui teised libisevad.
 Lühikesed
 Tunned palli paremini.
-Mäng prožektorite all. Kogu su pere on tribüünil.
-Väike õde räägib sellest tervele kodukandile.
 @moments5
-Ära muuda midagi
-Sama lõunauinak, sama vasak sokk esimesena.
 Finaali eelõhtu. Riietusruum on vait.
 Räägi anekdoot
 Kõik naeravad. Hirm on kadunud.
@@ -1393,15 +1357,57 @@ Sul palutakse kirjutada raamat oma karjäärist.
 Esimene peatükk: väljak su maja taga.
 „See pole veel läbi“
 Treener paneb selle lause raami.
-Löögivõistlus. Kaotaja korjab kõik pallid kokku.
-Vea väravavahiga kihla
-Kolm tükki ülanurka. Tema korjab.
-Korjad nelikümmend palli, kõik naeravad.
-Korja need ikkagi kokku
-Treener aitab sind. Räägite kaua.
-Klubi kokk tegi su lemmikrooga.
-Võta kaks korda juurde
-Kahetseda pole midagi. Noh, natuke.
-Anna oma portsjon väravavahile
-Ta teeb sinu eest imesid.
+@suite1
+Nende väravavaht, {0}
+Kõikekülgne: nõrka kohta pole.
+Pikk: võtab ülanurgad, sihi alla.
+All väga kiire: sihi kõrgele.
+Tuleb tihti välja: mõtle tõstepallile.
+Viskub vara: keerdlöök või pete petab ta ära.
+Ei hoia palli kinni: kaaslane võib järele lüüa.
+Postist sisse
+Latist sisse
+Sel hooajal: {0} punkti teenitud, kõige rohkem {1}.
+Hooaja ülempiir on käes.
+Mida kõrgem tase, seda kallim.
+Vali oma riik
+Vali oma keel
+Otsi riiki
+Kõik keeled
+Ameerika
+Okeaania
+Uus hooaeg. Ajakirjanik küsib su eesmärki.
+Tulla meistriks
+Lause jõuab esiküljele. Hooaja lõpus tuletatakse seda meelde.
+Tulla parimaks väravakütiks
+{0} luges artiklit. Ta naeratab.
+Aidata meeskonda
+Riietusruumile meeldib.
+Tiitel selgub viimastes mängudes. Meeskond ootab sinult sõna.
+„Mäng korraga”
+Treener poleks paremini öelnud.
+Klubi on tabeli lõpus. Fännid nõuavad selgitust.
+Minna ise nende ette
+Nad lahkuvad rahulikumalt. Nad loodavad sinule.
+Lasta treeneril rääkida
+Ta võtab kõik enda peale. Ta jätab selle meelde.
+Klubi tahab sind hoida: parem palk, aga suvel lahkuda ei saa.
+Alla kirjutada
+Su palk tõuseb kolmandiku võrra. Tribüün laulab su nime.
+Oodata suve
+Treener mõistab. Tribüün vähem.
+Vastas on {0}, su endine klubi. Ja kui lööd värava?
+Väravat tähistada
+Ühelt poolt vile, teiselt poolt ovatsioon.
+Mitte tähistada
+Mõlemad tribüünid plaksutavad sulle.
+Klubi tõi veel ühe ründaja. Ajakirjandus lubab duelli.
+Aidata tal kohaneda
+Mängite juba kinnisilmi kokku.
+„Mängigu parem”
+Treener ootab ja vaatab. Nüüd pead väravaid lööma.
+Palk: {0}
+Lubadus: meistritiitel
+Lubadus: parim väravakütt
+Pikendasid lepingut: jääd klubisse veel üheks hooajaks.
 ` });

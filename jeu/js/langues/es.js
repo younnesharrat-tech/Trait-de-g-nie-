@@ -1217,11 +1217,6 @@ Ir a hablar con ellos
 Veinte minutos bajo la lluvia. No lo olvidarán.
 Subir al autobús
 El grupo vuelve unido, la grada refunfuña.
-Tu portero se queda después de entrenar y te propone una sesión de tiros.
-Quedarse una hora
-Tus tiros salen mejor.
-Irse a dormir
-Piernas frescas para el próximo partido.
 Víspera de partido. Algunos compañeros salen.
 Ir un rato
 Gran noche, mañana difícil.
@@ -1238,13 +1233,7 @@ El lanzador de faltas te deja elegir: ¿quién tira en el próximo partido?
 Trabajas tu gesto toda la semana.
 Él, se lo merece
 Te debe un café. O diez.
-El despertador no sonó. Llegas tarde al entrenamiento.
-Disculparse ante todos
 @moments2
-Diez vueltas al campo y queda olvidado.
-Echar la culpa al tráfico
-El entrenador te cree.
-El entrenador vino por la misma carretera. Estaba vacía.
 Un chico de la cantera tiembla antes de su primer partido.
 Hablar con él aparte
 Sale y lo hace todo bien.
@@ -1257,12 +1246,6 @@ Donarlo todo
 El cheque es grande, la sonrisa también.
 Rechazar
 El entrenador prefiere verte en el campo.
-Un vídeo que se burla de ti circula por las redes.
-Responder con humor
-Tu respuesta hace reír más que el vídeo.
-Tu broma no hace gracia.
-Guardar el teléfono
-Duermes como un bebé.
 {0} dice: «Veremos quién de los dos es el mejor».
 Responder en el campo
 Recortas el artículo y lo cuelgas en tu taquilla.
@@ -1270,22 +1253,12 @@ Prometer un gol
 Ahora toda la ciudad te espera.
 Desearle suerte
 Con clase. Hasta su afición lo dice.
-{0} volvió a marcar este fin de semana. Todos te hablan de él.
-Ver sus goles
-Has sacado dos o tres ideas.
-Apagar la tele
-Sales a correr.
 Semana de derbi. En el café no quieren que pagues: «Contamos contigo».
 Prometer la victoria
 Todo el local se pone en pie. Ahora hay que ganar.
 «Vamos a pelear»
 Una palmada en la espalda y a trabajar.
-El analista tiene un vídeo de su portero.
 @moments3
-Verlo dos veces
-Te sabes su primer paso de memoria.
-Quedarse a jugar a las cartas
-Pierdes, pero el vestuario se rio mucho.
 Te tira un poco el muslo esta mañana.
 Decírselo al médico
 Descanso, hielo, y el entrenador te da las gracias.
@@ -1336,11 +1309,6 @@ El restaurante se llena. Te lo devuelve, y más.
 El restaurante cierra a los dos meses.
 Negarse, con amabilidad
 Lo entiende. Cenáis en otro sitio.
-Un vendedor te presenta un deportivo rojo vivo.
-Comprarlo
-Todos tus compañeros quieren dar una vuelta.
-Seguir con la bici
-Los aficionados te ven en los semáforos.
 El seleccionador estaba en la grada en el último partido.
 Hacer de todo para lucirte
 Quieres todos los balones.
@@ -1361,11 +1329,7 @@ Largos
 Te mantienes en pie cuando los demás resbalan.
 Cortos
 Sientes mejor el balón.
-Partido de noche. Toda tu familia estará en la grada.
-Tu hermana pequeña avisa a todo el barrio.
 @moments5
-No cambiar nada
-La misma siesta, el mismo calcetín izquierdo primero.
 Víspera de la final. El vestuario está en silencio.
 Contar un chiste
 Todos estallan de risa. Se va el miedo.
@@ -1393,15 +1357,57 @@ Te piden escribir un libro sobre tu carrera.
 Capítulo uno: el campo detrás de tu casa.
 «Aún no ha terminado»
 El entrenador manda enmarcar la frase.
-Concurso de tiros. El que pierda recoge los balones.
-Apostar contra el portero
-Tres escuadras. Recoge él.
-Recoges cuarenta balones entre risas.
-Recogerlos igualmente
-El entrenador te ayuda. Habláis un buen rato.
-El cocinero del club ha hecho tu plato favorito.
-Repetir
-Sin remordimientos. Bueno, alguno.
-Darle tu parte al portero
-Hará milagros por ti.
+@suite1
+Su portero, {0}
+Completo: sin puntos débiles.
+Alto: domina las escuadras, tira abajo.
+Muy rápido abajo: tira arriba.
+Sale mucho: piensa en picarla.
+Se lanza pronto: un tiro con rosca o un amago lo engaña.
+Suelta el balón: un compañero puede llegar.
+Dentro tras dar en el palo
+Dentro tras dar en el larguero
+Esta temporada: {0} puntos ganados, {1} como máximo.
+Máximo de la temporada alcanzado.
+Cuanto más alto es el nivel, más caro cuesta.
+Elige tu país
+Elige tu idioma
+Buscar un país
+Todos los idiomas
+América
+Oceanía
+Nueva temporada. Un periodista te pregunta tu objetivo.
+Ser campeón
+La frase sale en portada. Te la recordarán al final de la temporada.
+Terminar máximo goleador
+{0} ha leído el artículo. Sonríe.
+Ayudar al equipo
+Al vestuario le gusta.
+El título se juega en los últimos partidos. El grupo espera unas palabras tuyas.
+«Partido a partido»
+El entrenador no lo habría dicho mejor.
+El club está al fondo de la tabla. La afición pide explicaciones.
+Dar la cara ante ellos
+Se van más tranquilos. Cuentan contigo.
+Dejar hablar al entrenador
+Carga con todo. No lo olvidará.
+El club quiere retenerte: un contrato mejor pagado, pero sin salir este verano.
+Firmar
+Tu sueldo sube un tercio. La grada canta tu nombre.
+Esperar al verano
+El entrenador lo entiende. La grada, menos.
+Te reencuentras con {0}, tu antiguo club. ¿Y si marcas?
+Celebrar tu gol
+Pitos de un lado, ovación del otro.
+No celebrar nada
+Las dos gradas te aplauden.
+El club ha fichado a otro delantero. La prensa anuncia un duelo.
+Ayudarle a adaptarse
+Ya jugáis con los ojos cerrados.
+«Que juegue el mejor»
+El entrenador espera a ver. Te toca marcar.
+Sueldo: {0}
+Promesa: ser campeón
+Promesa: terminar máximo goleador
+Has renovado: te quedas una temporada más en el club.
 ` });

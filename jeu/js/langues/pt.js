@@ -1217,11 +1217,6 @@ Ir falar com eles
 Vinte minutos na chuva. Eles não vão esquecer.
 Entrar no ônibus
 O grupo volta unido, a arquibancada resmunga.
-Seu goleiro fica depois do treino e propõe uma sessão de chutes.
-Ficar uma hora
-Seus chutes saem melhores.
-Ir dormir
-Pernas descansadas para o próximo jogo.
 Véspera de jogo. Alguns colegas vão sair.
 Ir por um tempinho
 Ótima noite, manhã difícil.
@@ -1238,13 +1233,7 @@ O cobrador de faltas deixa você escolher: quem cobra no próximo jogo?
 Você treina o gesto a semana toda.
 Ele, ele merece
 Ele lhe deve um café. Ou dez.
-O despertador não tocou. Você chega atrasado ao treino.
-Pedir desculpas a todos
 @moments2
-Dez voltas no campo e está esquecido.
-Culpar o trânsito
-O técnico acredita.
-O técnico fez o mesmo caminho. Estava vazio.
 Um garoto da base treme antes da estreia.
 Chamá-lo de lado
 Ele entra e faz tudo certo.
@@ -1257,12 +1246,6 @@ Doar tudo
 O cheque é grande, o sorriso também.
 Recusar
 O técnico prefere ver você no campo.
-Um vídeo que zomba de você circula nas redes.
-Responder com humor
-Sua resposta faz rir mais que o vídeo.
-Sua piada não pega.
-Guardar o celular
-Você dorme como um bebê.
 {0} diz: “Vamos ver qual de nós dois é o melhor.”
 Responder em campo
 Você recorta a matéria e pendura no armário.
@@ -1270,22 +1253,12 @@ Prometer um gol
 Agora a cidade inteira espera por você.
 Desejar boa sorte a ele
 Classe. Até a torcida dele diz isso.
-{0} marcou de novo neste fim de semana. Todos falam dele para você.
-Ver os gols dele
-Você tirou duas ou três ideias.
-Desligar a TV
-Você sai para correr.
 Semana de clássico. No café, não querem que você pague: “Contamos com você.”
 Prometer a vitória
 A sala inteira se levanta. Agora é preciso vencer.
 “Vamos lutar”
 Um tapinha no ombro e mãos à obra.
-O analista tem um vídeo do goleiro deles.
 @moments3
-Ver duas vezes
-Você sabe de cor o primeiro passo dele.
-Ficar jogando cartas
-Você perde, mas o vestiário riu bastante.
 Sua coxa está puxando um pouco esta manhã.
 Avisar o médico
 Descanso, gelo, e o técnico agradece.
@@ -1336,11 +1309,6 @@ O restaurante vive cheio. Ele devolve tudo, e mais.
 O restaurante fecha depois de dois meses.
 Recusar, com carinho
 Ele entende. Vocês jantam em outro lugar.
-Um vendedor mostra a você um carro esportivo vermelho vivo.
-Comprar
-Todos os colegas querem dar uma volta.
-Ficar com a bicicleta
-Torcedores cruzam com você no semáforo.
 O técnico da seleção estava na arquibancada no último jogo.
 Fazer de tudo para brilhar
 Você quer todas as bolas.
@@ -1361,11 +1329,7 @@ Altas
 Você fica de pé quando os outros escorregam.
 Baixas
 Você sente melhor a bola.
-Jogo à noite. Toda a sua família estará na arquibancada.
-Sua irmãzinha avisa o bairro inteiro.
 @moments5
-Não mudar nada
-A mesma soneca, a mesma meia esquerda primeiro.
 Véspera da final. O vestiário está em silêncio.
 Contar uma piada
 Todos caem na risada. O medo foi embora.
@@ -1393,15 +1357,57 @@ Pedem que você escreva um livro sobre sua carreira.
 Capítulo um: o campo atrás da sua casa.
 “Ainda não acabou”
 O técnico manda enquadrar a frase.
-Concurso de chutes. Quem perder recolhe as bolas.
-Apostar contra o goleiro
-Três no ângulo. É ele quem recolhe.
-Você recolhe quarenta bolas em meio às risadas.
-Recolher mesmo assim
-O técnico ajuda você. Vocês conversam por um bom tempo.
-O cozinheiro do clube fez seu prato favorito.
-Repetir
-Nenhum arrependimento. Bom, um pouco.
-Dar sua parte ao goleiro
-Ele fará milagres por você.
+@suite1
+O goleiro deles, {0}
+Completo: sem ponto fraco.
+Alto: domina os ângulos, mire embaixo.
+Muito rápido embaixo: mire no alto.
+Ele sai muito: pense na cavadinha.
+Ele pula cedo: um chute com curva ou uma finta o engana.
+Ele solta a bola: um companheiro pode aproveitar.
+Na trave e dentro
+No travessão e dentro
+Nesta temporada: {0} pontos ganhos, {1} no máximo.
+Máximo da temporada atingido.
+Quanto mais alto o nível, mais caro ele custa.
+Escolha seu país
+Escolha seu idioma
+Procurar um país
+Todos os idiomas
+América
+Oceania
+Nova temporada. Um jornalista pergunta qual é o seu objetivo.
+Ser campeão
+A frase vira manchete. Vão te cobrar no fim da temporada.
+Terminar como artilheiro
+{0} leu a matéria. Ele sorri.
+Ajudar o time
+O vestiário gosta.
+O título se decide nos últimos jogos. O grupo espera uma palavra sua.
+“Um jogo de cada vez”
+O técnico não diria melhor.
+O clube está no fundo da tabela. A torcida pede explicações.
+Encarar a torcida
+Eles saem mais calmos. Contam com você.
+Deixar o técnico falar
+Ele assume tudo sozinho. E vai se lembrar disso.
+O clube quer te segurar: um contrato melhor, mas sem saída neste verão.
+Assinar
+Seu salário sobe um terço. A arquibancada canta seu nome.
+Esperar o verão
+O técnico entende. A arquibancada, nem tanto.
+Você reencontra {0}, seu antigo clube. E se você marcar?
+Comemorar seu gol
+Vaias de um lado, ovação do outro.
+Não comemorar
+As duas torcidas te aplaudem.
+O clube contratou outro atacante. A imprensa anuncia um duelo.
+Ajudar na adaptação dele
+Vocês já jogam de olhos fechados.
+“Que jogue o melhor”
+O técnico espera para ver. Cabe a você marcar.
+Salário: {0}
+Promessa: ser campeão
+Promessa: terminar como artilheiro
+Você renovou: fica mais uma temporada no clube.
 ` });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>KickLine Soccer</title>
-<meta name="claude:search" content="Jeu de football en 3D où l’on dessine au doigt la trajectoire du ballon, des passes et des appels, puis on donne de l’effet en plein vol. On crée son avatar, on rejoint un club, on joue des saisons avec classement, coupes, sélection et transferts dans 32 championnats. En 12 langues. Aussi un parcours de 25 niveaux, un mode sans fin et un défi du jour. Jeu de foot à tracer avec carrière de joueur, dans l’esprit de Score! Hero.">
+<meta name="claude:search" content="Jeu de football en 3D où l’on dessine au doigt la trajectoire du ballon, des passes et des appels, puis on donne de l’effet en plein vol. On crée son avatar, on rejoint un club, on joue des saisons avec classement, coupes, sélection et transferts dans 32 championnats. En 29 langues, choisies par pays. Aussi un parcours de 25 niveaux, un mode sans fin et un défi du jour. Jeu de foot à tracer avec carrière de joueur, dans l’esprit de Score! Hero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600;700&family=Kanit:ital,wght@1,800&display=swap">
 <style>
@@ -42,7 +42,9 @@ html.droit *{font-style:normal!important}
 [dir=rtl] :is(#edb,#bBack,#cBk) svg{transform:scaleX(-1)}
 #bLg{position:absolute;top:max(10px,1.4vh);left:12px;pointer-events:auto;width:44px;height:44px;justify-content:center;border-radius:22px;background:#10252ac0;box-shadow:inset 0 0 0 2px #fff6e333;color:var(--cream);font:700 16px/1 var(--cond);display:flex;align-items:center;gap:6px}
 #bLg svg{width:24px;height:24px}
-.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.lg button,.lgb{border-radius:12px;border:2px solid var(--line);background:#fffdf6;color:var(--ink);font:600 16px/1.1 Barlow,Roboto,system-ui,sans-serif}.lg button{min-height:66px;padding:7px 3px;display:grid;justify-items:center;align-content:center;gap:6px}.lg button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}.lg button span{font-size:14px}.lg .fl,.lgb .fl{width:36px;height:24px;border-radius:4px;box-shadow:0 0 0 1px #0003}.lgb{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 14px;text-align:start}.lgb b{margin-inline-start:auto;color:var(--red);font-weight:700}.lt{display:grid;place-items:center;background:var(--ink);color:var(--cream);font:700 16px/1 system-ui,sans-serif!important}.acts.fix{position:sticky;bottom:0;padding-top:8px;background:linear-gradient(#fff6e300,var(--cream) 30%)}
+.lg{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}.lg button,.lgb{border-radius:12px;border:2px solid var(--line);background:#fffdf6;color:var(--ink);font:600 16px/1.1 Barlow,Roboto,system-ui,sans-serif}.lg button{min-height:66px;padding:7px 3px;display:grid;justify-items:center;align-content:center;gap:6px}.lg button[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}.lg button span{font-size:14px;overflow-wrap:anywhere}.lg button small{font:500 13px/1.1 Barlow,system-ui,sans-serif;opacity:.72}.dp{position:relative;display:block;width:48px;height:36px;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #0003;flex:none}.dp>i{position:absolute;inset:0;background-image:url(img/drapeaux.webp)}.dp>i+i{clip-path:polygon(calc(100% + 1px) 0,100% 100%,0 calc(100% + 1px))}.dp:has(>i+i)::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom right,#0000 calc(50% - 1px),#fff calc(50% - .9px),#fff calc(50% + .9px),#0000 calc(50% + 1px))}.pch{width:100%;height:48px;border-radius:14px;border:2px solid var(--line);background:#fffdf6;color:var(--ink);font:600 17px/1 var(--ui);padding:0 16px}.pch::placeholder{color:var(--soft)}.pre{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:8px}.un button{display:flex;align-items:center;gap:14px;min-height:60px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:#fffdf6;color:var(--ink);font:600 19px/1.1 var(--ui)}.un button small{margin-inline-start:auto;font:500 15px/1 var(--ui);color:var(--soft)}.un button[aria-pressed=true]{border-color:var(--red)}.lg button .lo{font-size:12.4px}.con{flex-wrap:nowrap!important;gap:5px!important}.con button{flex:1 1 auto;padding:0 5px!important;font-size:16px!important;min-width:0}
+.lgr{display:grid;gap:9px}.lgr .lgb{min-height:64px;font-size:20px}.lgr .lgb[aria-pressed=true]{border-color:var(--red);background:var(--red);color:#fff}.pti{display:flex;align-items:center;gap:14px}.pti .dp{width:64px;height:48px}
+.lg .fl,.lgb .fl{width:36px;height:24px;border-radius:4px;box-shadow:0 0 0 1px #0003}.lgb{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 14px;text-align:start}.lgb b{margin-inline-start:auto;color:var(--red);font-weight:700}.lt{display:grid;place-items:center;background:var(--ink);color:var(--cream);font:700 16px/1 system-ui,sans-serif!important}.acts.fix{position:sticky;bottom:-20px;padding:8px 0 20px;margin-bottom:-20px;background:linear-gradient(#fff6e300,var(--cream) 30%)}
 </style>
 </head>
 <body>
@@ -206,6 +208,7 @@ table.t{width:100%;border-collapse:collapse;font:600 17px/1.15 var(--cond);font-
 .pi{min-width:34px;padding:4px 6px;border-radius:7px;text-align:center;color:#fff;background:#6d7a7a}.pi.v{background:#2f8a55}.pi.d{background:#a92410}
 .at{display:grid;gap:12px}.at>div{display:grid;grid-template-columns:40px 1fr auto;gap:4px 12px;align-items:center}
 .at p{font:700 18px/1.1 var(--cond)}.at small{display:block;font:600 15px/1.15 var(--cond);color:var(--soft)}
+.sai{display:grid;gap:7px;margin:0 0 16px}.sai p{margin:0;font-weight:600}.sai i{display:block;height:12px;border-radius:6px;background:#e7d8b8;overflow:hidden}.sai u{display:block;height:100%;border-radius:6px;background:var(--gold,#e0a52c)}.sai small{color:var(--soft)}.at .btn{flex-direction:column;gap:0;line-height:1}.at .btn small{color:inherit;font:600 13px/1 var(--ui);white-space:nowrap}.lg1{margin:0;line-height:1.35}.lg1 b{display:block}
 .at .ba{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:5px}.at .ba i{height:9px;border-radius:3px;background:#e7d8b8}.at .ba i.o{background:var(--red)}
 .at .btn{min-width:48px;min-height:46px;padding:0;font-size:24px}.at .btn:disabled{opacity:.35}
 .cl{display:grid;gap:10px}
@@ -298,6 +301,7 @@ table.t{width:100%;border-collapse:collapse;font:600 17px/1.15 var(--cond);font-
 <div id="ral" aria-hidden="true"><b>Ralenti</b></div><button class="btn" id="skip">Passer</button>
 
 <script src="js/langue.js"></script>
+<script src="js/pays.js"></script>
 <script>
 {
   // Bibliothèque 3D, avec une seconde adresse si la première ne répond pas.

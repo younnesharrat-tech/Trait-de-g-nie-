@@ -1217,11 +1217,6 @@ Mene juttelemaan
 Kaksikymmentä minuuttia sateessa. He eivät unohda.
 Nouse bussiin
 Joukkue palaa yhtenäisenä, katsomo murisee.
-Maalivahtinne jää harjoitusten jälkeen ja ehdottaa laukauksia.
-Jää tunniksi
-Laukauksesi lähtevät paremmin.
-Mene nukkumaan
-Tuoreet jalat ensi otteluun.
 Ottelua edeltävä ilta. Kaverit lähtevät kaupungille.
 Käy hetki
 Hieno ilta, vaikea aamu.
@@ -1238,13 +1233,7 @@ Vapaapotkujen laukoja antaa sinun valita: kuka laukoo ensi ottelussa?
 Harjoittelet liikettä koko viikon.
 Hän, hän ansaitsee sen
 Hän on sinulle kahvin velkaa. Tai kymmenen.
-Herätyskello ei soinut. Myöhästyt harjoituksista.
-Pyydä anteeksi kaikilta
 @moments2
-Kymmenen kierrosta kenttää, ja asia on loppu.
-Syytä ruuhkaa
-Valmentaja uskoo sinua.
-Valmentaja ajoi samaa tietä. Se oli tyhjä.
 Akatemian nuori vapisee ennen ensiotteluaan.
 Vie hänet sivuun
 Hän tulee kentälle ja onnistuu kaikessa.
@@ -1257,12 +1246,6 @@ Anna kaikki hyväntekeväisyyteen
 Shekki on suuri, samoin hymy.
 Kieltäydy
 Valmentaja näkee sinut mieluummin kentällä.
-Sinua pilkkaava video leviää verkossa.
-Vastaa huumorilla
-Vastauksesi on videota hauskempi.
-Vitsisi ei naurata.
-Laske puhelin
-Nukut kuin vauva.
 {0} sanoo: ”Katsotaan, kumpi meistä on parempi.”
 Vastaa kentällä
 Leikkaat jutun ja kiinnität sen kaappiisi.
@@ -1270,22 +1253,12 @@ Lupaa maali
 Nyt koko kaupunki odottaa sinua.
 Toivota onnea
 Tyylikästä. Hänen kannattajansakin sanovat niin.
-{0} teki taas maalin viikonloppuna. Kaikki puhuvat vain hänestä.
-Katso hänen maalinsa
-Sait pari hyvää ideaa.
-Sulje televisio
-Lähdet juoksemaan.
 Paikallispelin viikko. Kahvilassa et saa maksaa: ”Luotamme sinuun.”
 Lupaa voitto
 Koko sali nousee. Nyt on pakko voittaa.
 ”Me taistelemme”
 Taputus olalle, ja töihin.
-Analyytikolla on video heidän maalivahdistaan.
 @moments3
-Katso se kahdesti
-Osaat hänen ensiaskeleensa ulkoa.
-Jää pelaamaan korttia
-Häviät, mutta pukuhuone nauroi.
 Reitesi kiristää hieman tänä aamuna.
 Kerro lääkärille
 Lepoa, jäätä, ja valmentaja kiittää.
@@ -1336,11 +1309,6 @@ Ravintola on aina täynnä. Hän maksaa takaisin, ja enemmänkin.
 Ravintola suljetaan kahden kuukauden päästä.
 Kieltäydy ystävällisesti
 Hän ymmärtää. Syötte muualla.
-Myyjä esittelee kirkkaanpunaista urheiluautoa.
-Osta se
-Kaikki kaverit haluavat kyytiin.
-Pidä polkupyöräsi
-Kannattajat näkevät sinut punaisissa valoissa.
 Maajoukkueen valmentaja oli katsomossa viime ottelussa.
 Näytä itsesi hinnalla millä hyvänsä
 Haluat jokaisen pallon.
@@ -1361,11 +1329,7 @@ Pitkät
 Pysyt pystyssä, kun muut liukastuvat.
 Lyhyet
 Tunnet pallon paremmin.
-Ottelu valonheittimissä. Koko perheesi on katsomossa.
-Pikkusiskosi kertoo siitä koko korttelille.
 @moments5
-Älä muuta mitään
-Samat päiväunet, sama vasen sukka ensin.
 Finaalin aatto. Pukuhuone on hiljaa.
 Kerro vitsi
 Kaikki nauravat. Pelko on poissa.
@@ -1393,15 +1357,57 @@ Sinua pyydetään kirjoittamaan kirja urastasi.
 Ensimmäinen luku: kenttä kotisi takana.
 ”Se ei ole vielä ohi”
 Valmentaja kehystää lauseen.
-Laukauskisa. Häviäjä kerää kaikki pallot.
-Lyö vetoa maalivahdin kanssa
-Kolme yläkulmaa. Hän kerää.
-Keräät neljäkymmentä palloa naurun säestyksellä.
-Kerää ne muutenkin
-Valmentaja auttaa. Juttelette pitkään.
-Seuran kokki teki lempiruokaasi.
-Ota kaksi kertaa lisää
-Ei kaduta. No, vähän.
-Anna osuutesi maalivahdille
-Hän tekee ihmeitä puolestasi.
+@suite1
+Heidän maalivahtinsa, {0}
+Täydellinen: ei heikkouksia.
+Pitkä: ottaa yläkulmat, tähtää alas.
+Todella nopea alhaalla: tähtää ylös.
+Tulee usein ulos: mieti nostoa.
+Lähtee aikaisin: kierteinen laukaus tai harhautus pettää hänet.
+Pallo irtoaa käsistä: pelikaveri voi iskeä.
+Tolpan kautta sisään
+Yläriman kautta sisään
+Tällä kaudella: {0} pistettä ansaittu, enintään {1}.
+Kauden enimmäismäärä saavutettu.
+Mitä korkeampi taso, sitä kalliimpi.
+Valitse maasi
+Valitse kielesi
+Etsi maa
+Kaikki kielet
+Amerikka
+Oseania
+Uusi kausi. Toimittaja kysyy tavoitettasi.
+Voittaa mestaruus
+Lause on etusivulla. Siitä muistutetaan kauden lopussa.
+Olla paras maalintekijä
+{0} luki jutun. Hän hymyilee.
+Auttaa joukkuetta
+Pukuhuone tykkää.
+Mestaruus ratkeaa viimeisissä otteluissa. Joukkue odottaa sanojasi.
+”Ottelu kerrallaan”
+Valmentaja ei olisi sanonut paremmin.
+Seura on sarjataulukon pohjalla. Kannattajat vaativat selitystä.
+Kohdata heidät itse
+He lähtevät rauhallisempina. He luottavat sinuun.
+Antaa valmentajan puhua
+Hän ottaa kaiken niskoilleen. Hän muistaa sen.
+Seura haluaa pitää sinut: parempi palkka, mutta ei lähtöä kesällä.
+Allekirjoittaa
+Palkkasi nousee kolmanneksella. Katsomo laulaa nimeäsi.
+Odottaa kesää
+Valmentaja ymmärtää. Katsomo vähemmän.
+Vastassa on {0}, vanha seurasi. Entä jos teet maalin?
+Juhlia maalia
+Vihellyksiä toiselta puolelta, suosionosoituksia toiselta.
+Olla juhlimatta
+Molemmat katsomot taputtavat sinulle.
+Seura hankki toisenkin hyökkääjän. Lehdet lupaavat kaksintaistelun.
+Auttaa häntä kotiutumaan
+Pelaatte jo yhteen silmät kiinni.
+”Parempi pelatkoon”
+Valmentaja katsoo rauhassa. Sinun on tehtävä maaleja.
+Palkka: {0}
+Lupaus: mestaruus
+Lupaus: paras maalintekijä
+Jatkoit sopimusta: pysyt seurassa vielä kauden.
 ` });

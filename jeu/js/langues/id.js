@@ -1217,11 +1217,6 @@ Temui mereka
 Dua puluh menit di bawah hujan. Mereka tak akan lupa.
 Naik bus
 Tim pulang bersama, tribun menggerutu.
-Kiper kalian tinggal setelah latihan dan mengajak latihan menembak.
-Tinggal satu jam
-Tembakanmu makin bagus.
-Pulang tidur
-Kaki segar untuk laga berikutnya.
 Malam sebelum laga. Beberapa rekan pergi keluar.
 Ikut sebentar
 Malam seru, pagi berat.
@@ -1238,13 +1233,7 @@ Penendang bebas memintamu memilih: siapa yang menendang di laga berikutnya?
 Kamu berlatih sepanjang minggu.
 Dia, dia pantas
 Ia berutang kopi padamu. Atau sepuluh.
-Alarm tidak berbunyi. Kamu terlambat latihan.
-Minta maaf kepada semua
 @moments2
-Sepuluh putaran lapangan, lalu dilupakan.
-Salahkan macet
-Pelatih percaya padamu.
-Pelatih lewat jalan yang sama. Jalannya kosong.
 Pemain akademi gemetar sebelum laga pertamanya.
 Ajak ia bicara berdua
 Ia masuk dan semuanya berhasil.
@@ -1257,12 +1246,6 @@ Sumbangkan semuanya
 Ceknya besar, senyumnya juga.
 Tolak
 Pelatih lebih suka melihatmu di lapangan.
-Video yang mengejekmu beredar di internet.
-Balas dengan humor
-Jawabanmu lebih lucu dari videonya.
-Leluconmu tidak lucu.
-Simpan ponsel
-Kamu tidur nyenyak seperti bayi.
 {0} berkata: “Kita lihat siapa yang lebih baik di antara kita.”
 Jawab di lapangan
 Kamu menggunting artikelnya dan menempelnya di loker.
@@ -1270,22 +1253,12 @@ Janjikan gol
 Kini seluruh kota menunggumu.
 Doakan ia sukses
 Berkelas. Suporternya pun bilang begitu.
-{0} mencetak gol lagi akhir pekan ini. Semua orang membicarakannya.
-Tonton gol-golnya
-Kamu dapat dua atau tiga ide.
-Matikan televisi
-Kamu pergi berlari.
 Pekan derbi. Di kafe, kamu tidak boleh membayar: “Kami mengandalkanmu.”
 Janjikan kemenangan
 Seisi ruangan berdiri. Sekarang harus menang.
 “Kami akan berjuang”
 Tepukan di bahu, lalu bekerja.
-Analis punya video kiper mereka.
 @moments3
-Tonton dua kali
-Kamu hafal langkah pertamanya.
-Tetap main kartu
-Kamu kalah, tapi ruang ganti tertawa lepas.
 Pagi ini pahamu terasa agak kencang.
 Beri tahu dokter
 Istirahat, es, dan pelatih berterima kasih.
@@ -1336,11 +1309,6 @@ Restorannya selalu penuh. Uangmu kembali, bahkan lebih.
 Restorannya tutup setelah dua bulan.
 Tolak dengan halus
 Ia mengerti. Kalian makan di tempat lain.
-Penjual menawarkan mobil sport merah menyala.
-Beli
-Semua rekan ingin mencobanya.
-Tetap naik sepeda
-Suporter berpapasan denganmu di lampu merah.
 Pelatih timnas ada di tribun pada laga terakhir.
 Tunjukkan dirimu apa pun caranya
 Kamu ingin semua bola.
@@ -1361,11 +1329,7 @@ Yang panjang
 Kamu tetap tegak saat yang lain tergelincir.
 Yang pendek
 Kamu lebih merasakan bola.
-Laga di bawah lampu sorot. Seluruh keluargamu di tribun.
-Adik perempuanmu bercerita ke seisi kampung.
 @moments5
-Jangan ubah apa pun
-Tidur siang yang sama, kaus kaki kiri lebih dulu.
 Malam sebelum final. Ruang ganti sunyi.
 Ceritakan lelucon
 Semua tertawa. Rasa takut hilang.
@@ -1393,15 +1357,57 @@ Kamu diminta menulis buku tentang kariermu.
 Bab pertama: lapangan di belakang rumahmu.
 “Kariernya belum selesai”
 Pelatih membingkai kalimat itu.
-Lomba menembak. Yang kalah memungut semua bola.
-Bertaruh dengan kiper
-Tiga di pojok atas. Dia yang memungut.
-Kamu memungut empat puluh bola sambil ditertawakan.
-Tetap pungut bolanya
-Pelatih membantumu. Kalian mengobrol lama.
-Koki klub memasak makanan kesukaanmu.
-Tambah dua kali
-Tanpa penyesalan. Ya, sedikit.
-Berikan bagianmu pada kiper
-Ia akan membuat keajaiban untukmu.
+@suite1
+Kiper mereka, {0}
+Lengkap: tanpa titik lemah.
+Tinggi: jago di sudut atas, bidik rendah.
+Sangat cepat di bawah: bidik tinggi.
+Sering maju: coba cungkil bola.
+Bergerak lebih dulu: tendangan melengkung atau tipuan mengecohnya.
+Sering melepas bola: rekanmu bisa menyambar.
+Kena tiang, masuk
+Kena mistar, masuk
+Musim ini: {0} poin didapat, paling banyak {1}.
+Batas musim ini tercapai.
+Makin tinggi levelnya, makin mahal.
+Pilih negaramu
+Pilih bahasamu
+Cari negara
+Semua bahasa
+Amerika
+Oseania
+Musim baru. Wartawan menanyakan targetmu.
+Jadi juara
+Ucapan itu jadi berita utama. Kamu akan diingatkan di akhir musim.
+Jadi pencetak gol terbanyak
+{0} membaca beritanya. Dia tersenyum.
+Membantu tim
+Ruang ganti menyukainya.
+Gelar ditentukan di laga-laga terakhir. Tim menunggu kata-katamu.
+“Satu laga demi satu laga”
+Pelatih pun tak bisa berkata lebih baik.
+Klub ada di dasar klasemen. Suporter meminta penjelasan.
+Menghadapi mereka sendiri
+Mereka pulang lebih tenang. Mereka mengandalkanmu.
+Biarkan pelatih bicara
+Dia menanggung semuanya. Dia akan mengingatnya.
+Klub ingin menahanmu: gaji lebih besar, tapi tak boleh pergi musim panas ini.
+Tanda tangan
+Gajimu naik sepertiga. Tribun menyanyikan namamu.
+Menunggu musim panas
+Pelatih mengerti. Tribun kurang.
+Kamu bertemu {0}, klub lamamu. Kalau kamu mencetak gol?
+Merayakan golmu
+Siulan di satu sisi, sorakan di sisi lain.
+Tidak merayakan
+Kedua tribun bertepuk tangan untukmu.
+Klub merekrut penyerang lain. Media meramalkan persaingan.
+Membantunya beradaptasi
+Kalian sudah bisa main sambil menutup mata.
+“Yang terbaik yang main”
+Pelatih menunggu dulu. Kamu yang harus mencetak gol.
+Gaji: {0}
+Janji: jadi juara
+Janji: jadi pencetak gol terbanyak
+Kontrakmu diperpanjang: kamu bertahan satu musim lagi.
 ` });

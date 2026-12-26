@@ -1217,11 +1217,6 @@ Ra nói chuyện với họ
 Hai mươi phút dưới mưa. Họ sẽ không quên.
 Lên xe buýt
 Cả đội về cùng nhau, khán đài hậm hực.
-Thủ môn ở lại sau buổi tập và rủ bạn sút vài loạt.
-Ở lại một giờ
-Cú sút của bạn tốt hơn.
-Về ngủ
-Đôi chân sung sức cho trận tới.
 Đêm trước trận. Đồng đội rủ nhau ra phố.
 Đi một lát
 Buổi tối vui, buổi sáng khổ.
@@ -1238,13 +1233,7 @@ Người đá phạt cho bạn chọn: trận tới ai đá?
 Bạn tập động tác cả tuần.
 Để anh ấy đá, xứng đáng mà
 Anh ấy nợ bạn một ly cà phê. Hoặc mười.
-Đồng hồ không reo. Bạn đến tập muộn.
-Xin lỗi trước cả đội
 @moments2
-Mười vòng sân, rồi không nhắc lại nữa.
-Đổ lỗi cho kẹt xe
-HLV tin bạn.
-HLV đi cùng đường đó. Vắng tanh.
 Một cầu thủ trẻ run rẩy trước trận ra mắt.
 Nói chuyện riêng
 Cậu ấy vào sân và làm gì cũng đúng.
@@ -1257,12 +1246,6 @@ Tặng hết cho từ thiện
 Tấm séc lớn, nụ cười cũng lớn.
 Từ chối
 HLV thích thấy bạn trên sân hơn.
-Một video chế giễu bạn lan khắp mạng.
-Đáp lại hài hước
-Câu trả lời của bạn còn vui hơn video.
-Câu đùa của bạn nhạt thếch.
-Cất điện thoại
-Bạn ngủ ngon như em bé.
 {0} tuyên bố: “Để xem ai giỏi hơn.”
 Trả lời trên sân
 Bạn cắt bài báo dán vào tủ đồ.
@@ -1270,22 +1253,12 @@ Hứa ghi bàn
 Giờ cả thành phố chờ bạn.
 Chúc anh ấy may mắn
 Đẳng cấp. Cổ động viên của họ cũng phải nói vậy.
-{0} lại ghi bàn cuối tuần này. Ai cũng chỉ nói về anh ấy.
-Xem các bàn thắng của anh ấy
-Bạn học được vài ý hay.
-Tắt ti vi
-Bạn đi chạy bộ.
 Tuần derby. Quán cà phê không lấy tiền: “Trông cậy cả vào bạn.”
 Hứa sẽ thắng
 Cả quán đứng dậy. Giờ thì phải thắng.
 “Chúng tôi sẽ chiến đấu”
 Một cái vỗ vai, rồi vào việc.
-Chuyên viên phân tích có video về thủ môn của họ.
 @moments3
-Xem hai lần
-Bạn thuộc lòng bước đầu tiên của anh ta.
-Ở lại chơi bài
-Bạn thua, nhưng cả phòng cười vui.
 Sáng nay đùi bạn hơi căng.
 Báo bác sĩ
 Nghỉ ngơi, chườm đá, và HLV cảm ơn bạn.
@@ -1336,11 +1309,6 @@ Nhà hàng lúc nào cũng kín. Bạn được trả lại, còn dư.
 Nhà hàng đóng cửa sau hai tháng.
 Từ chối nhẹ nhàng
 Bạn ấy hiểu. Hai người đi ăn chỗ khác.
-Người bán giới thiệu một chiếc xe thể thao đỏ chói.
-Mua luôn
-Đồng đội ai cũng muốn đi thử một vòng.
-Giữ chiếc xe đạp
-Cổ động viên gặp bạn ở đèn đỏ.
 HLV đội tuyển có mặt trên khán đài trận trước.
 Thể hiện bằng mọi giá
 Bạn muốn mọi quả bóng.
@@ -1361,11 +1329,7 @@ Trận tới trời mưa. Đinh giày loại nào?
 Bạn đứng vững khi người khác trượt.
 Đinh ngắn
 Bạn cảm nhận bóng tốt hơn.
-Trận đấu dưới ánh đèn. Cả nhà sẽ lên khán đài.
-Em gái bạn kể cho cả khu phố.
 @moments5
-Không thay đổi gì
-Vẫn giấc trưa ấy, vẫn xỏ tất trái trước.
 Đêm trước chung kết. Phòng thay đồ im lặng.
 Kể chuyện cười
 Cả phòng cười phá lên. Nỗi sợ tan biến.
@@ -1393,15 +1357,57 @@ Có người mời bạn viết sách về sự nghiệp.
 Chương một: sân bóng sau nhà.
 “Nó chưa kết thúc đâu”
 HLV cho đóng khung câu nói.
-Thi sút. Ai thua dọn hết bóng.
-Cược với thủ môn
-Ba quả góc chữ A. Anh ấy dọn.
-Bạn dọn bốn mươi quả bóng giữa tiếng cười.
-Tự dọn luôn
-HLV giúp bạn. Hai người nói chuyện rất lâu.
-Đầu bếp câu lạc bộ nấu món bạn thích nhất.
-Ăn thêm hai lần
-Không hối hận. À, một chút.
-Nhường phần cho thủ môn
-Anh ấy sẽ làm nên phép màu cho bạn.
+@suite1
+Thủ môn của họ, {0}
+Toàn diện: không có điểm yếu.
+Cao lớn: bắt góc cao giỏi, hãy sút thấp.
+Đổ người rất nhanh: hãy sút cao.
+Hay lao ra: nghĩ đến cú lốp bóng.
+Bay người sớm: cú sút xoáy hoặc động tác giả sẽ lừa được.
+Hay để bóng bật ra: đồng đội có thể đá bồi.
+Chạm cột rồi vào
+Chạm xà rồi vào
+Mùa này: đã được {0} điểm, tối đa {1}.
+Đã đạt mức tối đa của mùa.
+Cấp càng cao thì càng đắt.
+Chọn đất nước của bạn
+Chọn ngôn ngữ của bạn
+Tìm một nước
+Tất cả ngôn ngữ
+Châu Mỹ
+Châu Đại Dương
+Mùa giải mới. Một nhà báo hỏi mục tiêu của bạn.
+Vô địch
+Câu nói lên trang nhất. Cuối mùa họ sẽ nhắc lại.
+Làm vua phá lưới
+{0} đã đọc bài báo. Anh ta mỉm cười.
+Giúp đội bóng
+Phòng thay đồ rất thích.
+Chức vô địch được quyết định ở những trận cuối. Cả đội chờ một lời từ bạn.
+“Từng trận một”
+HLV cũng không thể nói hay hơn.
+CLB đang đứng cuối bảng. Cổ động viên đòi lời giải thích.
+Tự mình đối mặt
+Họ ra về bình tĩnh hơn. Họ trông cậy vào bạn.
+Để HLV nói
+Ông ấy nhận hết về mình. Ông sẽ nhớ điều đó.
+CLB muốn giữ bạn: lương cao hơn, nhưng hè này không được đi.
+Ký
+Lương của bạn tăng một phần ba. Khán đài hát tên bạn.
+Đợi đến hè
+HLV hiểu. Khán đài thì không hẳn.
+Bạn gặp lại {0}, CLB cũ. Nếu bạn ghi bàn thì sao?
+Ăn mừng bàn thắng
+Một bên huýt sáo, một bên reo hò.
+Không ăn mừng
+Cả hai khán đài vỗ tay cho bạn.
+CLB vừa mua thêm một tiền đạo. Báo chí nói về cuộc cạnh tranh.
+Giúp anh ấy hòa nhập
+Hai bạn đã phối hợp nhắm mắt cũng được.
+“Ai giỏi hơn thì đá”
+HLV chờ xem. Bạn phải ghi bàn thôi.
+Lương: {0}
+Lời hứa: vô địch
+Lời hứa: làm vua phá lưới
+Bạn đã gia hạn: ở lại CLB thêm một mùa.
 ` });

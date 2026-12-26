@@ -1217,11 +1217,6 @@ Izađi da razgovaraš
 Dvadeset minuta po kiši. Neće to zaboraviti.
 Uđi u autobus
 Ekipa se vraća složna, tribina gunđa.
-Golman ostaje poslije treninga i predlaže ti vježbu šuta.
-Ostani sat vremena
-Šutevi ti idu bolje.
-Idi na spavanje
-Svježe noge za sljedeću utakmicu.
 Veče pred utakmicu. Neki saigrači izlaze.
 Idi nakratko
 Sjajno veče, teško jutro.
@@ -1238,13 +1233,7 @@ Izvođač slobodnjaka ti prepušta izbor: ko šutira na sljedećoj utakmici?
 Cijele nedjelje vježbaš potez.
 On, zaslužio je
 Duguje ti kafu. Ili deset.
-Budilnik nije zvonio. Kasniš na trening.
-Izvini se svima
 @moments2
-Deset krugova oko terena i zaboravljeno je.
-Okrivi gužvu
-Trener ti vjeruje.
-Trener je išao istim putem. Bio je prazan.
 Klinac iz akademije drhti pred debi.
 Pozovi ga u stranu
 Ulazi i sve radi kako treba.
@@ -1257,12 +1246,6 @@ Pokloni sve
 Ček je velik, osmijeh takođe.
 Odbij
 Trener više voli da te vidi na terenu.
-Mrežama kruži snimak koji ti se ruga.
-Odgovori sa humorom
-Tvoj odgovor je smješniji od snimka.
-Šala ne prolazi.
-Skloni telefon
-Spavaš kao beba.
 {0} kaže: „Vidjećemo ko je od nas dvojice bolji.“
 Odgovori na terenu
 Isjecaš članak i kačiš ga u ormarić.
@@ -1270,22 +1253,12 @@ Obećaj gol
 Sad te čeka cijeli grad.
 Poželi mu sreću
 Klasa. To kažu čak i njegovi navijači.
-{0} opet daje gol ovog vikenda. Svi ti pričaju o tome.
-Pogledaj njegove golove
-Pokupio si dvije-tri ideje.
-Ugasi televizor
-Ideš na trčanje.
 Nedjelja derbija. U kafiću neće da platiš: „Računamo na tebe.“
 Obećaj pobjedu
 Cijela sala ustaje. Sad treba pobijediti.
 „Borićemo se“
 Tapšanje po ramenu i na posao.
-Analitičar ima snimak njihovog golmana.
 @moments3
-Pogledaj ga dvaput
-Znaš napamet njegov prvi korak.
-Ostani da igraš karte
-Gubiš, ali svlačionica se slatko nasmijala.
 Jutros te malo zateže butina.
 Reci ljekaru
 Odmor, led i trener ti zahvaljuje.
@@ -1336,11 +1309,6 @@ Restoran je uvijek pun. Vraća ti sve, i više od toga.
 Restoran se zatvara poslije dva mjeseca.
 Ljubazno odbij
 Razumije. Večerate na drugom mjestu.
-Prodavac ti pokazuje jarkocrveni sportski auto.
-Kupi ga
-Svi saigrači žele krug.
-Zadrži bicikl
-Navijači te sretnu na semaforu.
 Selektor je bio na tribini na posljednjoj utakmici.
 Uradi sve da zablistaš
 Želiš svaku loptu.
@@ -1361,11 +1329,7 @@ Dugi
 Stojiš na nogama dok se drugi klizaju.
 Kratki
 Bolje osjećaš loptu.
-Utakmica pod reflektorima. Cijela porodica biće na tribini.
-Tvoja mlađa sestra javlja cijelom kraju.
 @moments5
-Ništa ne mijenjaj
-Isti popodnevni san, ista lijeva čarapa prva.
 Veče pred finale. Svlačionica ćuti.
 Ispričaj vic
 Svi prasnu u smijeh. Strah je nestao.
@@ -1393,15 +1357,57 @@ Traže da napišeš knjigu o svojoj karijeri.
 Prvo poglavlje: teren iza tvoje kuće.
 „Još nije gotovo“
 Trener uramljuje tu rečenicu.
-Takmičenje u šutu. Ko izgubi, skuplja lopte.
-Kladi se protiv golmana
-Tri puta u rašlje. On skuplja.
-Skupljaš četrdeset lopti uz opšti smijeh.
-Ipak ih pokupi
-Trener ti pomaže. Dugo pričate.
-Kuvar kluba spremio je tvoje omiljeno jelo.
-Uzmi još jednom
-Bez kajanja. Dobro, malo.
-Daj svoj dio golmanu
-Činiće čuda za tebe.
+@suite1
+Njihov golman, {0}
+Kompletan: bez slabe tačke.
+Visok: skida rašlje, gađaj nisko.
+Vrlo brz pri zemlji: gađaj visoko.
+Često istrčava: probaj lob.
+Kreće rano: vara ga felširan šut ili finta.
+Ispušta loptu: saigrač može da završi.
+Od stative u gol
+Od prečke u gol
+Ove sezone: {0} osvojenih poena, najviše {1}.
+Dostignut je maksimum sezone.
+Što je nivo viši, to je skuplji.
+Izaberi državu
+Izaberi jezik
+Potraži državu
+Svi jezici
+Amerika
+Okeanija
+Nova sezona. Novinar te pita za cilj.
+Biti šampion
+Rečenica je na naslovnoj strani. Podsjetiće te na kraju sezone.
+Biti najbolji strijelac
+{0} je pročitao članak. Smješka se.
+Pomoći ekipi
+Svlačionici se to sviđa.
+Titula se rješava u posljednjim utakmicama. Ekipa čeka tvoju riječ.
+„Utakmica po utakmica“
+Trener ne bi rekao bolje.
+Klub je na samom dnu tabele. Navijači traže objašnjenje.
+Izaći pred njih
+Odlaze mirniji. Računaju na tebe.
+Pustiti trenera da govori
+Sve preuzima na sebe. Zapamtiće to.
+Klub želi da te zadrži: bolje plaćen ugovor, ali bez odlaska ovog ljeta.
+Potpisati
+Plata ti raste za trećinu. Tribina pjeva tvoje ime.
+Sačekati ljeto
+Trener razumije. Tribina malo manje.
+Igraš protiv bivšeg kluba: {0}. A ako daš gol?
+Proslaviti gol
+Zvižduci s jedne strane, ovacije s druge.
+Ne slaviti
+Obje tribine ti aplaudiraju.
+Klub je doveo još jednog napadača. Štampa najavljuje duel.
+Pomoći mu da se snađe
+Već igrate zatvorenih očiju.
+„Neka igra bolji“
+Trener čeka da vidi. Na tebi je da daš gol.
+Plata: {0}
+Obećanje: biti šampion
+Obećanje: biti najbolji strijelac
+Produžio si ugovor: ostaješ u klubu još jednu sezonu.
 ` });

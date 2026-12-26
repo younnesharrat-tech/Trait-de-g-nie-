@@ -1217,11 +1217,6 @@ Aller leur parler
 Vingt minutes sous la pluie. Ils n’oublieront pas.
 Monter dans le bus
 Le groupe rentre soudé, la tribune gronde.
-Votre gardien reste après l’entraînement et te propose une série de tirs.
-Rester une heure
-Tes frappes partent mieux.
-Rentrer dormir
-Jambes fraîches pour le prochain match.
 Veille de match. Des coéquipiers sortent en ville.
 Y aller un moment
 Belle soirée, réveil difficile.
@@ -1238,13 +1233,7 @@ Le tireur de coups francs te laisse choisir : qui frappe au prochain match ?
 Tu répètes ton geste toute la semaine.
 Lui, il le mérite
 Il te doit un café. Ou dix.
-Ton réveil n’a pas sonné. Tu arrives en retard à l’entraînement.
-T’excuser devant tous
 @moments2
-Dix tours de terrain, et on n’en parle plus.
-Accuser les bouchons
-Le coach te croit.
-Le coach a pris la même route. À vide.
 Un jeune du centre tremble avant ses débuts.
 Le prendre à part
 Il entre, il réussit tout.
@@ -1257,12 +1246,6 @@ Tout donner à une association
 Le chèque est grand, le sourire aussi.
 Refuser
 Le coach préfère te voir sur le terrain.
-Une vidéo moqueuse sur toi fait le tour des réseaux.
-Répondre avec humour
-Ta réponse est plus drôle que la vidéo.
-Ta blague tombe à plat.
-Poser le téléphone
-Tu dors comme un bébé.
 {x} déclare : « On va voir qui est le meilleur de nous deux. »
 Répondre sur le terrain
 Tu découpes l’article et tu l’accroches dans ton casier.
@@ -1270,22 +1253,12 @@ Promettre un but
 Toute la ville t’attend maintenant.
 Lui souhaiter bonne chance
 La classe. Même ses supporters le disent.
-{x} a encore marqué ce week-end. On ne parle que de lui.
-Regarder ses buts
-Tu as repéré deux ou trois idées.
-Éteindre la télé
-Tu vas courir.
 Semaine de derby. Au café, on ne te laisse pas payer : « On compte sur toi. »
 Promettre la victoire
 La salle se lève. Il faut gagner maintenant.
 « On va se battre »
 Une tape sur l’épaule, et au travail.
-L’analyste a une vidéo de leur gardien.
 @moments3
-La regarder deux fois
-Tu connais son premier pas par cœur.
-Rester jouer aux cartes
-Tu perds, mais le vestiaire a bien ri.
 Ta cuisse tire un peu ce matin.
 Le dire au médecin
 Repos, glace, et le coach te remercie.
@@ -1336,11 +1309,6 @@ Le restaurant ne désemplit pas. Il te rembourse, et plus.
 Le restaurant ferme au bout de deux mois.
 Refuser gentiment
 Il comprend. Vous dînez ailleurs.
-Un vendeur te montre une voiture de sport rouge vif.
-L’acheter
-Les coéquipiers veulent tous un tour.
-Garder ton vélo
-Les supporters te croisent au feu rouge.
 Le sélectionneur était en tribune au dernier match.
 Te montrer à tout prix
 Tu veux chaque ballon.
@@ -1361,11 +1329,7 @@ Longs
 Tu tiens debout quand les autres glissent.
 Courts
 Tu sens mieux le ballon.
-Match sous les projecteurs. Toute ta famille sera en tribune.
-Ta petite sœur le raconte à tout le quartier.
 @moments5
-Ne rien changer
-Même sieste, même chaussette gauche en premier.
 Veille de finale. Le vestiaire est silencieux.
 Raconter une blague
 Fou rire général. La peur est partie.
@@ -1393,15 +1357,57 @@ On te propose d’écrire un livre sur ta carrière.
 Premier chapitre : le terrain derrière chez toi.
 « Elle n’est pas finie »
 Le coach fait encadrer la phrase.
-Concours de tirs. Le perdant range tous les ballons.
-Parier contre le gardien
-Trois lucarnes. Il range.
-Tu ranges quarante ballons sous les rires.
-Ranger d’office
-Le coach t’aide. Vous parlez longtemps.
-Le cuisinier du club a préparé ton plat préféré.
-En reprendre deux fois
-Aucun regret. Enfin, un peu.
-Donner ta part au gardien
-Il fera des miracles pour toi.
+@suite1
+Leur gardien, {x}
+Complet : aucun point faible.
+Grand : il prend les lucarnes, vise en bas.
+Très vif au sol : vise en hauteur.
+Il sort beaucoup : pense au ballon piqué.
+Il part tôt : un tir enroulé ou une feinte le trompe.
+Il relâche le ballon : un coéquipier peut suivre.
+Poteau rentrant
+Barre rentrante
+Cette saison : {n} points gagnés, {n} au maximum.
+Maximum de la saison atteint.
+Plus un niveau est haut, plus il coûte cher.
+Choisis ton pays
+Choisis ta langue
+Chercher un pays
+Toutes les langues
+Amérique
+Océanie
+Nouvelle saison. Un journaliste te demande ton objectif.
+Être champion
+La phrase fait la une. On te la rappellera en fin de saison.
+Finir meilleur buteur
+{x} a lu l’article. Il sourit.
+Aider l’équipe
+Le vestiaire apprécie.
+Le titre se joue dans les derniers matchs. Le groupe attend un mot de toi.
+« Un match après l’autre »
+Le coach n’aurait pas dit mieux.
+Le club est tout en bas du classement. Les supporters demandent des explications.
+Assumer devant eux
+Ils repartent calmés. Ils comptent sur toi.
+Laisser parler le coach
+Il prend tout sur lui. Il s’en souviendra.
+Le club veut te garder : un contrat mieux payé, mais pas de départ cet été.
+Signer
+Ton salaire monte d’un tiers. La tribune chante ton nom.
+Attendre l’été
+Le coach comprend. La tribune, moins.
+Tu retrouves {x}, ton ancien club. Et si tu marques ?
+Fêter ton but
+Sifflets d’un côté, ovation de l’autre.
+Ne rien fêter
+Les deux tribunes t’applaudissent.
+Le club a recruté un autre attaquant. La presse annonce un duel.
+L’aider à s’installer
+Vous jouez déjà les yeux fermés.
+« Que le meilleur joue »
+Le coach attend de voir. À toi de marquer.
+Salaire : {x}
+Promesse : être champion
+Promesse : finir meilleur buteur
+Tu as prolongé : tu restes au club une saison de plus.
 ` });

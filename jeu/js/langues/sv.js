@@ -1217,11 +1217,6 @@ Gå och prata med dem
 Tjugo minuter i regnet. De glömmer det inte.
 Kliv på bussen
 Laget åker hem samlat, läktaren muttrar.
-Er målvakt stannar efter träningen och föreslår skottövning.
-Stanna en timme
-Dina skott blir bättre.
-Åk hem och sov
-Pigga ben till nästa match.
 Kvällen före match. Några lagkamrater går ut på stan.
 Häng med en stund
 Fin kväll, tung morgon.
@@ -1238,13 +1233,7 @@ Frisparksskytten låter dig välja: vem skjuter i nästa match?
 Du övar rörelsen hela veckan.
 Han, han förtjänar det
 Han är skyldig dig en kaffe. Eller tio.
-Väckarklockan ringde inte. Du kommer sent till träningen.
-Be alla om ursäkt
 @moments2
-Tio varv runt planen, sedan är det glömt.
-Skyll på trafiken
-Tränaren tror dig.
-Tränaren körde samma väg. Den var tom.
 En ung spelare darrar före sin debut.
 Ta honom åt sidan
 Han byts in och lyckas med allt.
@@ -1257,12 +1246,6 @@ Ge allt till välgörenhet
 Checken är stor, leendet också.
 Tacka nej
 Tränaren ser dig hellre på planen.
-En elak video om dig sprids på nätet.
-Svara med humor
-Ditt svar är roligare än videon.
-Ditt skämt faller platt.
-Lägg undan mobilen
-Du sover som ett barn.
 {0} säger: ”Vi får se vem av oss som är bäst.”
 Svara på planen
 Du klipper ut artikeln och sätter upp den i skåpet.
@@ -1270,22 +1253,12 @@ Lova ett mål
 Nu väntar hela stan på dig.
 Önska honom lycka till
 Stilfullt. Till och med hans fans säger det.
-{0} gjorde mål igen i helgen. Alla pratar bara om honom.
-Titta på hans mål
-Du snappade upp ett par idéer.
-Stäng av tv:n
-Du går ut och springer.
 Derbyvecka. På kaféet får du inte betala: ”Vi räknar med dig.”
 Lova seger
 Hela lokalen reser sig. Nu måste det bli seger.
 ”Vi ska kämpa”
 En klapp på axeln, sedan till jobbet.
-Analytikern har en video på deras målvakt.
 @moments3
-Se den två gånger
-Du kan hans första steg utantill.
-Stanna och spela kort
-Du förlorar, men omklädningsrummet skrattade gott.
 Låret stramar lite i dag på morgonen.
 Säg det till läkaren
 Vila, is, och tränaren tackar dig.
@@ -1336,11 +1309,6 @@ Restaurangen är jämt full. Du får tillbaka allt, och mer.
 Restaurangen stänger efter två månader.
 Tacka vänligt nej
 Din vän förstår. Ni äter någon annanstans.
-En säljare visar dig en knallröd sportbil.
-Köp den
-Alla lagkamrater vill åka en sväng.
-Behåll cykeln
-Fansen möter dig vid rödljuset.
 Förbundskaptenen satt på läktaren i senaste matchen.
 Visa upp dig till varje pris
 Du vill ha varenda boll.
@@ -1361,11 +1329,7 @@ Långa
 Du står upp när de andra halkar.
 Korta
 Du känner bollen bättre.
-Match i strålkastarljus. Hela familjen sitter på läktaren.
-Din lillasyster berättar det för hela kvarteret.
 @moments5
-Ändra ingenting
-Samma tupplur, samma vänstra strumpa först.
 Kvällen före finalen. Omklädningsrummet är tyst.
 Berätta en rolig historia
 Alla skrattar. Rädslan är borta.
@@ -1393,15 +1357,57 @@ Du får frågan att skriva en bok om din karriär.
 Första kapitlet: planen bakom ditt hus.
 ”Den är inte slut än”
 Tränaren ramar in meningen.
-Skottävling. Förloraren plockar ihop alla bollar.
-Slå vad med målvakten
-Tre i krysset. Han plockar ihop.
-Du plockar ihop fyrtio bollar till allas skratt.
-Plocka ihop ändå
-Tränaren hjälper dig. Ni pratar länge.
-Klubbens kock har lagat din favoriträtt.
-Ta om två gånger
-Ingen ånger. Nåja, lite.
-Ge din portion till målvakten
-Han kommer att göra underverk för dig.
+@suite1
+Deras målvakt, {0}
+Komplett: ingen svag punkt.
+Lång: tar krysset, sikta lågt.
+Mycket snabb längs marken: sikta högt.
+Går ofta ut: tänk på lobben.
+Slänger sig tidigt: ett skruvat skott eller en fint lurar honom.
+Släpper returer: en medspelare kan följa upp.
+Stolpe in
+Ribba in
+Den här säsongen: {0} poäng tjänade, högst {1}.
+Säsongens max är nått.
+Ju högre nivå, desto dyrare.
+Välj ditt land
+Välj ditt språk
+Sök efter ett land
+Alla språk
+Amerika
+Oceanien
+Ny säsong. En journalist frågar om ditt mål.
+Bli mästare
+Citatet hamnar på förstasidan. Du blir påmind i slutet av säsongen.
+Bli skyttekung
+{0} har läst artikeln. Han ler.
+Hjälpa laget
+Omklädningsrummet gillar det.
+Titeln avgörs i de sista matcherna. Gruppen väntar på ett ord från dig.
+”En match i taget”
+Tränaren kunde inte ha sagt det bättre.
+Klubben ligger allra sist i tabellen. Fansen kräver svar.
+Möta dem själv
+De går hem lugnare. De räknar med dig.
+Låta tränaren prata
+Han tar allt på sig. Han kommer att minnas det.
+Klubben vill behålla dig: bättre lön, men ingen flytt i sommar.
+Skriva på
+Din lön stiger med en tredjedel. Läktaren sjunger ditt namn.
+Vänta till sommaren
+Tränaren förstår. Läktaren inte lika mycket.
+Du möter {0}, din gamla klubb. Och om du gör mål?
+Fira målet
+Visslingar från ena sidan, jubel från den andra.
+Inte fira
+Båda läktarna applåderar dig.
+Klubben har värvat en anfallare till. Tidningarna talar om en duell.
+Hjälpa honom till rätta
+Ni spelar redan ihop i blindo.
+”Må den bäste spela”
+Tränaren väntar och ser. Nu måste du göra mål.
+Lön: {0}
+Löfte: bli mästare
+Löfte: bli skyttekung
+Du har förlängt: du stannar en säsong till i klubben.
 ` });

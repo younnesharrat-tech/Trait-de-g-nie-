@@ -37,9 +37,9 @@ async def main():
         w,h=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (360,740)
         b,pg,logs=await boot(p,w,h,storage={'seen':{'av':1,'tuto':0}}); ev=pg.evaluate; tag='u_' if w<h else 'up_'
         async def shot(n): await pg.wait_for_timeout(450); await pg.screenshot(path=tag+n+'.png')
-        await ev("()=>{const c=TG.Car.create(5);c.seed=31;TG.Car.start(c);c.pts=3;TG.api.save.car=c;TG.api.home()}"); await ev(STEP,20)
+        await ev("()=>{const c=TG.Car.create(5);c.seed=31;TG.Car.start(c);c.pts=4;TG.api.save.car=c;TG.api.home()}"); await ev(STEP,20)
         await shot('accueil'); await ev("()=>document.getElementById('bAv').click()"); await ev(STEP,20); await shot('qualites')
-        r=await ev("()=>{const c=TG.api.save.car,a=c.at.tir;document.querySelector('[data-q=tir]').click();return [a,c.at.tir,c.pts,document.querySelector('#edn u').textContent]}"); print('point placé',r); assert r[1]==r[0]+1 and r[2]==2 and r[3]=='2'
+        r=await ev("()=>{const c=TG.api.save.car,a=c.at.tir;document.querySelector('[data-q=tir]').click();return [a,c.at.tir,c.pts,document.querySelector('#edn [data-t] u').textContent]}"); print('point placé',r); assert r[1]==r[0]+1 and r[2]==2 and r[3]=='2'
         await ev("()=>document.getElementById('edb').click()"); await ev("()=>document.getElementById('bTr').click()"); await shot('entrainement')
         await ev("()=>{TG.UI.hub('Match');document.getElementById('cPl').click()}"); await shot('proposition'); await ev("()=>document.getElementById('aT').click()"); await pg.wait_for_timeout(700)
         await essentiel(pg,w,h,tag); r=await ev("()=>TG.api.save.seen.tl"); E=sum(1<<b for b in (17,0,5,20,4,1,12,16,3,8)); assert r==E,('actions pas validées',r)
