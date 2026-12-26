@@ -28,7 +28,7 @@ const badge = () => C() && C().pts && ATTR.some(k => C().at[k[0]] < 10) ? `<u>${
 function home() {
   const c = C(); $('iCar').innerHTML = c ? cr(me()) : ''; $('tCar').textContent = c ? me().n : 'Carrière de club';
   if (c) { const n = c.fin ? null : K.next(c); $('sCar').textContent = n ? `Saison ${c.season} · contre ${K.club(c, n.opp).n}` : `Saison ${c.season} · bilan et transferts`; } else $('sCar').textContent = '32 championnats, coupes et sélections';
-  $('sAv').textContent = `${save.av.name || 'Toi'} · n° ${save.av.num}`; $('nAv').innerHTML = badge(); $('bHelp').innerHTML = ic(9) + 'Tutoriel' + (save.seen.tl === undefined ? '<u>!</u>' : ''); $('bSet').innerHTML = ic(11) + 'Réglages';
+  $('sAv').textContent = `${save.av.name || 'Toi'} · n° ${save.av.num}`; $('nAv').innerHTML = badge(); $('bHelp').innerHTML = ic(9) + 'Tutoriel' + ((save.seen.tv | 0) < 4 ? '<u>!</u>' : ''); $('bSet').innerHTML = ic(11) + 'Réglages';
 }
 function settings() {
   const q = [['auto', 'Automatique'], ['0', 'Fluide'], ['1', 'Équilibré'], ['2', 'Détaillé']], dr = () => {
@@ -182,7 +182,7 @@ const ven = (c, n) => n.t === 'N' ? (n.fin ? 4 : 3) : n.fin ? 4 : n.home ? K.clu
 
 /* ================= Match ================= */
 function kickoff() {
-  if (!save.seen.tuto) { save.seen.tuto = 1; A.keep(); A.card(`<h2>Premier match</h2><p>Sept étapes rapides, chacune avec un exemple. Tu peux t’arrêter quand tu veux.</p><div class="acts"><button class="btn red w" id="aT">Apprendre à jouer</button><button class="btn w" id="aJ">Jouer tout de suite</button></div>`); A.on('aT', () => A.wipe(() => A.startTuto(0, kickoff))); return A.on('aJ', kickoff); }
+  if (!save.seen.tuto) { save.seen.tuto = 1; A.keep(); A.card(`<h2>Premier match</h2><p>Dix actions rapides, chacune avec un exemple. Tu peux t’arrêter quand tu veux.</p><div class="acts"><button class="btn red w" id="aT">Apprendre à jouer</button><button class="btn w" id="aJ">Jouer tout de suite</button></div>`); A.on('aT', () => A.wipe(() => A.startTuto(0, kickoff))); return A.on('aJ', kickoff); }
   const c = C(), n = K.next(c), P = K.plan(c, n), us = K.club(c, K.side(c, n)), op = K.club(c, n.opp), v = ven(c, n), pk = V.perks(c);
   G.match = { n, P, i: 0, us: 0, them: 0, g: 0, a: 0, miss: 0, style: 0, vars: T.VAR ? 1 : 0, usC: us, oppC: op, v, mt: K.meteo(c, v), kits: T.kits(us, op), seed: 900 + n.opp * 7, min: 0, log: [], oc: [], gl: [], tb: [], cs: K.consigne(c, n, P), pk, acts: P.h.map((h, i) => A.make({ h, seed: P.seed + i * 1013, o: { v, kinds: 1, kind: P.k && P.k[i], hero: 1, pk } })) };
   A.wipe(() => { G.mode = 'match'; G.bg = false; G.sim = null; A.stage(v); A.vie(v); const h = n.home || n.fin ? us : op, o = h === us ? op : us; A.world.tintFans(h.a, h.b, o.a); A.world.hype = 1; G.fly = 1; board(); $('fd').innerHTML = ''; A.show('mt'); A.snd.play('whistle'); say(0, `${n.label}, ${n.sub[0].toLowerCase() + n.sub.slice(1)} : c’est parti.`); setTimeout(() => G.match && say(0, `Consigne du coach : ${G.match.cs.t.toLowerCase()}.`), 700); setTimeout(flow, 2100); const dx = V.derby(c, n) ? 'C’est jour de derby.' : V.duel(c, n) ? `${V.vie(c).ri.n} est en face.` : V.vie(c).cap && n.t !== 'N' ? 'Tu portes le brassard.' : ''; if (dx) setTimeout(() => G.match && say(0, dx), 1300); });
@@ -196,6 +196,11 @@ function recit(L, M, e) {
   const t = L.txt || 'Attaque placée, leur bloc est en place.';
   return e.m > 74 && M.us < M.them ? t + ' Il faut marquer !' : t;
 }
+const dom = () => !!(G.match.n.home || G.match.n.fin);
+// Ce qu'il reste pour répondre quand on ne mène pas
+function reste(M) { const l = M.P.ev.slice(M.i).filter(x => x.k === 'act').length, d = M.us - M.them; return d > 0 || !l ? '' : `${d ? l > 1 ? `Il te reste ${l} occasions` : 'Il te reste une occasion' : l > 1 ? `Égalité, encore ${l} occasions` : 'Égalité, encore une occasion'} pour ${d ? 'revenir' : 'repasser devant'}.`; }
+// Notre gardien a perdu le ballon : le but compte tout de suite, même si on passe la scène
+function encaisse(n) { const M = G.match; M.them++; M.tb.push({ m: M.min, n }); }
 async function flow() {
   const M = G.match; if (!M || G.flow) return; G.flow = 1; let mt = M.hf;
   while (M.i < M.P.ev.length) {
@@ -203,7 +208,7 @@ async function flow() {
     const e = M.P.ev[M.i++]; M.min = e.m;
     if (e.k === 'act') { const L = await M.acts[e.i]; if (G.match !== M) return; board(); say(e.m, recit(L, M, e), 1); A.snd.play('ooh'); await wait(1100); if (G.match !== M) return; return A.wipe(() => { G.flow = 0; A.show('hud'); A.begin(L); }); }
     if (e.k === 'them') { // but adverse, raconté : puis on rappelle ce qu'il reste pour répondre
-      M.them++; M.tb.push({ m: e.m, n: e.n }); board(1); say(e.m, `But de ${e.n} (${M.oppC.s}) ${e.c}.`, 1); A.snd.play('contre', !!(M.n.home || M.n.fin)); A.world.hype = M.n.home || M.n.fin ? .1 : 1.3; await wait(1150); if (G.match !== M) return; const l = M.P.ev.slice(M.i).filter(x => x.k === 'act').length, d = M.us - M.them; if (d <= 0) { say(0, `${d ? l > 1 ? `Il te reste ${l} occasions` : 'Il te reste une occasion' : l > 1 ? `Égalité, encore ${l} occasions` : 'Égalité, encore une occasion'} pour ${d ? 'revenir' : 'repasser devant'}.`, 1); await wait(1100); }
+      M.them++; M.tb.push({ m: e.m, n: e.n }); board(1); say(e.m, `But de ${e.n} (${M.oppC.s}) ${e.c}.`, 1); A.snd.play('contre', dom()); A.world.hype = dom() ? .1 : 1.3; await wait(1150); if (G.match !== M) return; if (reste(M)) { say(0, reste(M), 1); await wait(1100); }
     } else { board(); say(e.m, e.n + '.'); await wait(620); } if (G.match !== M) return;
   }
   M.min = 90; board(); if (M.n.ko && M.n.t !== 'L' && M.us === M.them && !M.so) { say(90, `${compet(M.n)}, égalité : il faut un vainqueur. Tirs au but !`, 1); await wait(1300); M.so = { k: 0, us: 0, them: 0 }; board(); G.flow = 0; return shoot(); }
@@ -223,7 +228,7 @@ function manque(s, M) {
 function after(ok) {
   const M = G.match, s = G.sim; if (M.so) return pens(ok); M.oc[M.P.ev[M.i - 1].i] = ok ? 1 : 0;
   if (ok) { const t = M.last; if (!M.co && M.cs && M.cs.k !== 'win' && M.cs.k !== 'eca' && K.consOk(M.cs.k, bil(M))) { M.co = 1; M.cr = 1; } return resume(t, 1); } const w = T.WHY[s.why] || T.WHY.perdu;
-  const go = () => { M.miss++; resume(manque(s, M) + '.'); };
+  const go = () => { M.miss++; if (!s.contre) return resume(manque(s, M) + '.'); const r = reste(M); resume(`But de ${s.P[s.contre.i].nm} (${M.oppC.s}) : il prend le ballon à ${s.P.find(p => p.g).nm}, notre gardien, et marque dans la cage vide.`, 1); if (r) setTimeout(() => G.match === M && say(0, r, 1), 700); };
   if (!M.vars) return go(); A.card(`<h2>${w[0]}</h2><p>${w[1]}</p><div class="acts"><button class="btn red w" id="aV">VAR : revenir avant ce geste</button><button class="btn w" id="aG">Continuer le match</button></div><p style="color:var(--soft)">Une seule VAR par match.</p>`); A.on('aV', () => { M.vars--; A.rewind(); }); A.on('aG', go);
 }
 function pens(ok) { // un tir chacun : tu tires, le leur est raconté
@@ -271,6 +276,6 @@ function gala(c, f) {
   });
 }
 
-T.UI = { gala, home, score, faute, after, goal, pause, hub, choose, career, editor, season, kickoff, flow, jersey };
+T.UI = { gala, dom, encaisse, home, score, faute, after, goal, pause, hub, choose, career, editor, season, kickoff, flow, jersey };
 T.initUI = () => { A = T.api; G = A.G; save = A.save; $('edb').innerHTML = A.I.back; A.on('bCar', career); A.on('bAv', () => { const d = () => A.home(); editor(d, d); }); A.on('bSet', settings); };
 })(window);

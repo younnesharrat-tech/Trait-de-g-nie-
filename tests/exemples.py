@@ -8,7 +8,7 @@ async def main():
     a=sys.argv[1:]; H=int(([x[2:] for x in a if x.startswith('h=')] or ['740'])[0]); n=[int(x) for x in a if x.isdigit()] or [1,99]; film='film' in a; ips=int(([x[4:] for x in a if x.startswith('ips=')] or ['0'])[0]); mal=[]
     async with async_playwright() as p:
         b,pg,logs=await boot(p,360,H); ev=pg.evaluate; await ev("d=>{TG.api.save.seen.tuto=1;window.__dt=d}",1/ips if ips else 0)
-        L=await ev("()=>TG.TUTO.map(l=>[l.n,l.reps?l.reps.length:1])")
+        L=await ev("()=>TG.TUTO.map(l=>[l.n,1])")
         for i,(nom,reps) in enumerate(L):
             if not n[0]<=i+1<=n[-1]: continue
             for r in range(reps):

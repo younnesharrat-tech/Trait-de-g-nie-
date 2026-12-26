@@ -112,7 +112,7 @@ class World {
   }
   hitNet(x, y, p) { this.filet.secoue(x, y, p || 1); }
   calme() { this.filet.raz(); this.nt = 1; }
-  netStep(dt) { const b = this.ballM; this.bp.x = b.position.x; this.bp.y = this.by; this.bp.z = b.position.z; this.filet.step(dt * this.nt, this.bp, this.t); } // nt : vitesse du temps (ralenti)
+  netStep(dt) { const b = this.ballM; const n = b.position.z > MZ; this.bp.x = n ? -b.position.x : b.position.x; this.bp.y = this.by; this.bp.z = n ? LZ - b.position.z : b.position.z; /* les deux cages partagent la même toile : la nôtre est tournée d'un demi-tour */ this.filet.step(dt * this.nt, this.bp, this.t); } // nt : vitesse du temps (ralenti)
 
   /* ---------- Ballon ---------- */
   ball() {

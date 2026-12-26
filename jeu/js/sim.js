@@ -362,7 +362,7 @@ class Sim {
   clone() {
     const c = Object.assign(Object.create(Sim.prototype), this); c.events = []; // trajets et courses ne sont jamais modifiés sur place : on les partage
     c.P = this.P.map(p => { const q = Object.assign({}, p); if (p.guess) q.guess = Object.assign({}, p.guess); return q; });
-    for (const k of ['off', 'bv', 'aim', 'S', 'b', 'touch', 'prep', 'tm', 'pr', 'porte', 'cash', 'suite', 'leurre']) if (this[k]) c[k] = Object.assign({}, this[k]);
+    for (const k of ['off', 'bv', 'aim', 'S', 'b', 'touch', 'prep', 'tm', 'pr', 'porte', 'cash', 'suite', 'leurre', 'contre']) if (this[k]) c[k] = Object.assign({}, this[k]);
     c.hist = this.hist.slice(); return c;
   }
 
@@ -747,7 +747,37 @@ class Sim {
     return best;
   }
 
-  fail(why, i) { if (this.phase === 'fail' || this.phase === 'goal') return; this.prep = this.tm = this.porte = this.cash = this.suite = this.leurre = null; this.phase = 'fail'; this.pt = 0; this.why = why; this.win = why === 'interception' || why === 'tacle' || why === 'perdu' ? i : -1; this.ev('fail', { why, i }); if (this.win >= 0 && this.rec > 0) this.presse(); }
+  fail(why, i) { if (this.phase === 'fail' || this.phase === 'goal') return; this.prep = this.tm = this.porte = this.cash = this.suite = this.leurre = null; this.phase = 'fail'; this.pt = 0; this.why = why; this.win = why === 'interception' || why === 'tacle' || why === 'perdu' ? i : -1; { const g = this.L.tac && this.win >= 0 && this.P.find(p => p.g); if (g && (why === 'tacle' ? this.c === g.i : this.last === g.i && this.b.z > LZ - 26)) this.contre = { i, e: 0, t: 0 }; } this.ev('fail', { why, i }); if (this.win >= 0 && this.rec > 0 && !this.contre) this.presse(); }
+  // Notre gardien a perdu le ballon (on le lui prend, ou sa relance est coupée devant sa cage) : celui qui l'a file au but et marque dans la cage vide. Règle de l'utilisateur, rien ne s'y joue. e : 0 il court, 1 il arme, 2 le ballon roule, 3 but.
+  butContre(dt) {
+    const C = this.contre, w = this.P[C.i], b = this.b, v = this.bv, g = this.P.find(p => p.g); C.t += dt;
+    if (C.e < 1) {
+      if (this.pt < .32) { this.freine(w, dt); this.ballFree(dt); } else {
+        if (w.anim !== 'move') this.play(w, 'move'); const tx = clamp(w.x * .3, -2, 2); this.court(w, tx, LZ - 1.2, 7.2, dt); const q = Math.min(1, dt * 9), a = .7 + w.v * .05; b.x = lerp(b.x, w.x + Math.sin(w.yaw) * a, q); b.z = lerp(b.z, w.z + Math.cos(w.yaw) * a, q); b.y = lerp(b.y, BR, q); v.x = v.y = v.z = 0;
+        const d = LZ - b.z, libre = s => { let m = 9; const X = s * 2.3; for (const p of this.P) if (p.team === 0 && p.z > b.z + .3) { const u = (p.z - b.z) / Math.max(.5, d); m = Math.min(m, Math.abs(p.x - lerp(b.x, X, clamp(u, 0, 1)))); } return m; };
+        if (this.pt > .75 && Math.abs(wrap(Math.atan2(tx - w.x, LZ - w.z) - w.yaw)) < .5 && (d < 8.5 || this.pt > 2.1)) { // il choisit le côté dégagé et arme : le pied rencontrera le ballon à l'endroit prévu
+          const s = libre(1) > libre(-1) ? 1 : -1, k = TK[2], f = w.lf ? 1 : 0, r = f ? -1 : 1, vx = clamp(w.v, 2.4, 5.5); C.ex = s * 2.3; const bx = b.x + Math.sin(w.yaw) * vx * .2, bz = Math.min(LZ - 1, b.z + Math.cos(w.yaw) * vx * .2), ky = Math.atan2(C.ex - bx, LZ - bz), ys = ky - r * k.o, sy = Math.sin(ys), cy = Math.cos(ys);
+          C.e = 1; C.t = 0; C.b0 = b.x; C.b1 = b.z; C.bx = bx; C.bz = bz; C.x0 = w.x; C.z0 = w.z; C.x1 = bx - sy * k.z + cy * k.x * r; C.z1 = bz - cy * k.z - sy * k.x * r; C.y0 = w.yaw; C.d = wrap(ys - w.yaw); C.T = clamp(hyp(C.x1 - w.x, C.z1 - w.z) / 5, .2, .42); C.v = w.v; this.play(w, 'kick', 2, f); w.at = -C.T; w.wind = 0; w.hb = BR; w.kx = bx; w.kz = bz; w.kd = ky; }
+      }
+    } else if (C.e < 2) {
+      const u = Math.min(1, C.t / C.T), x = lerp(C.x0, C.x1, u), z = lerp(C.z0, C.z1, u); if (dt > 0) { w.vx = (x - w.x) / dt; w.vz = (z - w.z) / dt; w.v = hyp(w.vx, w.vz); } w.x = x; w.z = z; w.yaw = C.y0 + C.d * doux(u, 0, .94); w.vy = 0; const e = 1 - (1 - u) * (1 - u); b.x = lerp(C.b0, C.bx, e); b.z = lerp(C.b1, C.bz, e);
+      if (u >= 1) { const l = hyp(C.ex - b.x, LZ - b.z), T = clamp(l / 21, .2, 1.3); C.e = 2; C.t = 0; v.x = (C.ex - b.x) / T; v.z = (LZ + .2 - b.z) / T; v.y = (.55 - b.y) / T + GRAV * T / 2; this.ev('throw', {}); }
+    } else { // le ballon vole, puis notre filet le retient : la cage est la même, tournée d'un demi-tour
+      if (C.e < 3) { v.y -= GRAV * dt; b.x += v.x * dt; b.z += v.z * dt; b.y = Math.max(BR, b.y + v.y * dt); if (b.z > LZ + BR) { C.e = 3; C.t = 0; this.net = false; this.ev('contre', { i: C.i }); } }
+      else { b.x = -b.x; b.z = LZ - b.z; v.x = -v.x; v.z = -v.z; this.ballFree(dt); this.filet(dt); b.x = -b.x; b.z = LZ - b.z; v.x = -v.x; v.z = -v.z; }
+      if (w.anim === 'kick' && w.at < .34) this.freine(w, dt); else { const s = Math.sign(w.x) || 1; if (w.anim === 'move') { if (this.court(w, w.fx, w.fz, 6.4, dt) || hyp(w.fx - w.x, w.fz - w.z) < .7) this.play(w, 'cheer'); } else if (w.anim === 'kick') { this.play(w, 'move'); w.fx = clamp(w.x + s * 5, -12, 12); w.fz = Math.min(LZ - 3, w.z + 1.5); } else { this.freine(w, dt); this.face(w, -s * .4, dt, 5); } }
+    }
+    const but = C.e > 2; let n = 0; for (const p of this.P) { // les autres : les nôtres reviennent trop tard, les leurs suivent puis fêtent
+      if (p.role === 'k' || p === w) continue; p.y = Math.max(0, p.y - dt * 2); if (p.anim === 'fall' || (p.anim === 'slide' || p.anim === 'dive') && p.at < .8) { this.freine(p, dt); continue; }
+      if (this.pt < .25 + (p.i % 5) * .07) { this.freine(p, dt); continue; }
+      if (but && p.team === 0) { this.freine(p, dt); if (C.t > .15 + (p.i % 4) * .12 && p.anim !== 'sad') this.play(p, 'sad', p.i % 2); continue; }
+      if (but && p.z > 52 && n < 3) { const a = 2.2 + n++ * 1.1; if (p.anim !== 'cheer' && !this.court(p, w.x + Math.sin(a) * 1.3, w.z + Math.cos(a) * 1.3 - 1, 6.2, dt)) { if (p.anim !== 'move') this.play(p, 'move'); if (hyp(p.x - w.x, p.z - w.z) < 2) this.play(p, 'cheer'); } else { this.freine(p, dt); this.face(p, Math.atan2(w.x - p.x, w.z - p.z), dt, 5); } continue; }
+      if (p.anim !== 'move') this.play(p, 'move'); if (p === g) { this.court(p, clamp(b.x * .4, -2, 2), LZ - .8, 6, dt); continue; }
+      let ex = 0; for (const q of this.P) if (q !== p && q.role === 'f') { const x = p.x - q.x, d = hyp(x, p.z - q.z); if (d < 3.4) ex += (Math.abs(x) > .3 ? Math.sign(x) : p.i & 1 ? 1 : -1) * (3.4 - d) * 3; }
+      const s = Math.sign(p.x - w.x) || 1, pr = hyp(p.x - w.x, p.z - w.z) < 26; // les nôtres courent après lui, ou se jettent vers les poteaux s'ils sont devant ; les leurs l'accompagnent, chacun à sa hauteur
+      if (p.team === 0 && pr) this.court(p, p.z > w.z + 1 ? s * (4.2 + p.i % 3 * 1.4) + ex : w.x + s * (1.6 + p.i % 4 * 1.2) + ex, p.z > w.z + 1 ? LZ - 3 - p.i % 4 * 2.2 : w.z - 1.5 - p.i % 3, 6.3, dt); else this.court(p, clamp(p.x * .9 + ex, -26, 26), Math.min(LZ - 9 - p.i % 5 * 3.2, Math.max(p.z, p.z + 9)), p.team ? 5.4 : 5.8, dt);
+    }
+  }
   // Un défenseur pressé dégage dehors : derrière sa ligne (corner) ou sur le côté (touche). Toujours loin de sa cage.
   dehorsDe(b, a, p) {
     if (!this.L.tac || this.ouv) return false; const u = Math.abs(Math.sin(a.len * 63.7 + p.i * 29.3 + b.x * 7.7) * 977.3) % 1, s = Math.sign(b.x) || 1, X = Math.abs(b.x);
@@ -1356,7 +1386,7 @@ class Sim {
   }
 
   failStep(dt) {
-    const b = this.b;
+    const b = this.b; if (this.contre) return this.butContre(dt);
     if (this.L.tac && (this.held || this.why === 'gardien')) this.relance(this.P[this.k], dt);
     else if (this.held) { // le ballon reste dans les gants
       const k = this.P[this.k], dv = k.anim === 'dive', q = Math.min(1, dt * 22); this.keeperBody(k, dt);

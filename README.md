@@ -57,7 +57,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Finesse du tir** : le gardien lit le début du trait ; une courbe qui change de côté, un tir masqué par un défenseur ou frappé à contre-pied le fait partir trop tard.
 - **Clarté** : une consigne courte à chaque occasion, une croix rouge là où ton ballon serait coupé, une flèche sur le coéquipier le mieux placé si tu hésites, « Tu peux tirer ! » quand c'est ouvert. Réglable (« Avec les conseils »). Plus aucun joueur n'apparaît d'un coup à l'image.
 - **Championnat** : jamais de penalty ni de tirs au but ; la compétition est écrite au-dessus du score.
-- **Buts adverses** : racontés dans le fil du match, avec les occasions qu'il te reste pour revenir. Tu ne joues jamais le gardien.
+- **Buts adverses** : racontés dans le fil du match, avec les occasions qu'il te reste pour revenir. Tu ne joues jamais le gardien. Si ton gardien perd le ballon, c'est but contre toi : l'adversaire part marquer dans ta cage vide.
 - **Mouvements** : foulée calculée pied par pied (marche, trot, sprint, reculons, pas de côté), vrais appels des attaquants, défenseurs qui suivent leur homme sans lui marcher dessus, accélérations et freinages d'un vrai corps, chacun réagit à son rythme, faux appels, une-deux, coéquipiers libres qui lèvent le bras, gardiens vivants, gestes différents pour la passe, la frappe placée et la frappe puissante.
 - **Animations** : raccord entre tous les gestes (plus de membre qui saute), 10 célébrations, coéquipiers qui viennent embrasser le buteur, réactions différentes après une occasion manquée.
 - **Caméra** : vues télé, épaule et tactique, zoom à deux doigts ; elle voyage avec le ballon sur les passes et les tirs, sans à-coup ni zoom brusque ; face au but, elle se rapproche toute seule dès 28 m. Le jeu se joue debout, la vue paysage a été retirée.
@@ -67,7 +67,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Caméra près du but** : aux abords de la surface, dans tous les modes, elle prend toute seule la meilleure vue selon la situation (juste derrière le joueur, plus haut s'il y a du monde, tournée vers la surface sur l'aile). Le bouton en haut à droite en change : vue auto, vue large, vue de dos. Leçon « La caméra » dans le tutoriel.
 - **Lobs** : le ballon monte, plane et retombe comme un vrai, le receveur a le temps d'arriver dessous ; un gardien sorti se fait lober, ou revient claquer le ballon.
 - **Changer d'avis** : une passe ou une relance se remplace en traçant vers un autre joueur, tant que le pied n'a pas touché le ballon.
-- **Prise en main** : tutoriel en sept étapes (déplacement, passe, relance, tir, coup franc, penalty, effet), chacune précédée d'un exemple joué à l'écran, puis 21 gestes en plus au choix, menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
+- **Prise en main** : un seul tutoriel de dix actions (dribble, passe, relance, change d'avis, par-dessus, tir, coup franc, penalty, effet, caméra), chacune précédée d'un exemple joué à l'écran, menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
 - **Coiffures** : 12 coupes refaites en vraies mèches (dreads, tresses, crête, mi-long, chignon…), afro et barbe en poils ; les vignettes de l'éditeur montrent la vraie coupe.
 - **Têtes** : nouveau visage, d'après deux modèles CC-BY de Peter Charles (crédits dans `sources/tete/LISEZ-MOI.txt`).
 
