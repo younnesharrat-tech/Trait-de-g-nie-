@@ -635,9 +635,9 @@ class Sim {
 
   setAim(x, z) { const d = hyp(x, z); if (d > .01) { this.aim.x = x / d; this.aim.z = z / d; } }
 
-  // Fait courir un coéquipier le long d'un trait.
+  // Relance : fait courir un coéquipier le long d'un trait. Un seul à la fois à onze : en lancer un autre arrête le premier, qui reprend sa place.
   sendRun(i, pts) {
-    const p = this.P[i];
+    const p = this.P[i]; if (this.L.tac) { for (const q of this.P) if (q.ord && q !== p) { q.ord = 0; q.run = null; q.hold = false; } p.ord = 1; p.hold = false; }
     let q = [{ x: p.x, z: p.z }].concat(pts);
     q = smooth(resample(q, 10), 2);
     p.run = q.slice(1).map(o => ({ x: clamp(o.x, -FX + 1, FX - 1), z: clamp(o.z, 1.2, LZ - 2) }));

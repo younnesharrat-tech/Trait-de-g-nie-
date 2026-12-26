@@ -14,8 +14,8 @@ async def main():
             await ev("i=>{TG.G.over=false;TG.api.startTuto(i,null,2);TG.G.paused=true}",i); await pg.wait_for_timeout(30)
             r=await ev(JS,'tip'); print(str(i+1).rjust(2),r[2],'px',r[3]); r[2]<100 or long.append((i+1,r[2],r[3]))
             # la même consigne quand on a raté, et les phrases de l'exemple : quatre lignes au plus
-            for x in await ev("i=>{const Q=TG.TUTO[i];return [Q.no||'',...(Q.et||[]),...(Q.ex||[]).flatMap(e=>e.t||[])].filter(x=>x)}",i):
-                h=await ev("([a,x])=>{const e=document.getElementById('tip'),s=e.innerHTML;e.innerHTML='<b>'+(a||x)+'</b>'+(a?'<small>'+x+'</small>':'');const h=e.getBoundingClientRect().height;e.innerHTML=s;return h}",[r[3].split(' | ')[0] if x==await ev("i=>TG.TUTO[i].no||''",i) else '',x]); h<100 or long.append((i+1,h,x))
+            for x in await ev("i=>{const Q=TG.TUTO[i];return [Q.no||'',...(Q.et||[]).map(x=>x&&Q.ep?x+' | '+Q.ep:x),...(Q.ex||[]).flatMap(e=>e.t||[])].filter(x=>x)}",i):
+                h=await ev("([a,x])=>{const e=document.getElementById('tip'),s=e.innerHTML;e.innerHTML='<b>'+(a||x)+'</b>'+(a?'<small>'+x+'</small>':'');const h=e.getBoundingClientRect().height;e.innerHTML=s;return h}",[r[3].split(' | ')[0] if x==await ev("i=>TG.TUTO[i].no||''",i) else x.split(' | ')[0] if ' | ' in x else '',x.split(' | ')[-1]]); h<100 or long.append((i+1,h,x))
             await ev("()=>{TG.G.paused=false;for(let i=0;i<40;i++)TG.api.tick(1/60);TG.G.paused=true}"); await ph(K)
         assert not long,('consignes de plus de quatre lignes',long)
         # étape Tir : le doigt reste posé trop longtemps, l'anneau se remplit, on dit pourquoi
