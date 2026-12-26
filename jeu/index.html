@@ -113,6 +113,9 @@ claude-share{pointer-events:auto;grid-column:1/-1;justify-self:center;--claude-b
 #tip{max-width:420px;background:var(--cream);border-radius:14px;padding:11px 16px;font-weight:600;text-align:center;box-shadow:0 4px 0 #0003;display:none}
 #tip.on{display:block}#tip{text-wrap:balance}#tip b{display:block;font:700 19px/1.2 var(--cond)}#tip small{display:block;margin-top:4px;font:600 16px/1.22 var(--cond);color:var(--soft)}
 #ici{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:4px solid #fff6e3;opacity:0;pointer-events:none}#ici.on{animation:ici .7s ease-out 3}@keyframes ici{0%{opacity:0;transform:scale(1.7)}35%{opacity:1}100%{opacity:0;transform:scale(.6)}}
+#ici.tenu{opacity:.95;background:#fff6e34d;animation:none}
+#hud::before,#hud::after{content:"";position:absolute;left:0;right:0;background:#0b1c20;z-index:-1;transition:transform .3s;pointer-events:none}#hud::before{top:0;height:calc(76px + env(safe-area-inset-top));transform:translateY(-101%)}#hud::after{bottom:0;height:calc(118px + env(safe-area-inset-bottom));transform:translateY(101%)}
+#hud.cine::before,#hud.cine::after{transform:none}#hud.cine .btn{visibility:hidden}#hud.cine #obj span{color:#ffcf5a}#hud.cine #ctl::after{content:"Touche l’écran pour passer";margin:auto;font:700 16px/1 var(--cond);color:#fff6e3b0}#hud.cine #geste{position:absolute;left:50%;bottom:calc(128px + env(safe-area-inset-bottom));margin-left:-60px}
 #ctl{display:flex;align-items:center;gap:12px;width:min(100%,460px)}
 #geste{flex:none;margin:auto;font-size:19px;min-width:104px;text-align:center;padding:9px 12px;border-radius:14px;background:var(--red);color:#fff;font:italic 700 19px/1 var(--disp);opacity:0;transform:translateY(8px) rotate(-2deg);transition:opacity .16s,transform .16s;pointer-events:none}
 #geste.on{opacity:1;transform:rotate(-2deg)}#geste.non{background:#10252a;color:#ffd9cf}
@@ -122,7 +125,7 @@ claude-share{pointer-events:auto;grid-column:1/-1;justify-self:center;--claude-b
 .ep{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;background:var(--ma,#10252a);border:2px solid #10252a;box-shadow:0 0 0 2px #fff6e3;color:var(--mn,#fff6e3);display:flex;align-items:center;justify-content:center;font:700 18px/1 var(--cond);opacity:0;pointer-events:none;transition:opacity .2s}.ep.on{opacity:1}.ep.c{box-shadow:0 0 0 4px #fff6e3,0 0 0 6px #10252a}.ep.v{background:var(--k);color:#10252a;border-color:#fff}.ep i{position:absolute;left:-13px;top:14px;border:7px solid transparent;border-right-color:#ffd24a;border-left:0}.ep.d i{left:auto;right:-13px;border:7px solid transparent;border-left-color:#ffd24a;border-right:0}
 #gb.haut{bottom:calc(150px + env(safe-area-inset-bottom))}
 #gb i{width:0;height:0;border:7px solid transparent;border-top-color:#ffd24a;border-bottom:0}
-#hand,#hand2{position:fixed;left:0;top:0;width:54px;height:54px;margin:-6px 0 0 -14px;pointer-events:none;display:none;filter:drop-shadow(0 3px 4px #0007)}
+#hand{transform-origin:14px 6px}#hand,#hand2{position:fixed;left:0;top:0;width:54px;height:54px;margin:-6px 0 0 -14px;pointer-events:none;display:none;filter:drop-shadow(0 3px 4px #0007)}
 #fx{position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 120px #0006;opacity:0;transition:opacity .25s}
 #fx.slow{opacity:1}
 #var{position:fixed;inset:0;pointer-events:none;display:none;background:repeating-linear-gradient(#0000 0 3px,#0003 3px 5px);color:#fff;font:italic 800 74px/1 var(--disp);text-shadow:0 4px 0 var(--red2),0 6px 20px #000}
@@ -132,7 +135,7 @@ claude-share{pointer-events:auto;grid-column:1/-1;justify-self:center;--claude-b
 </style>
 <div id="fx"></div>
 <section id="hud" class="scr">
-  <div><div id="top"><button class="btn ico" id="bPause" aria-label="Pause"></button><div id="obj"><b></b><span></span></div><div id="pts"></div><button class="btn ico" id="bCam" aria-label="Changer de vue"></button></div></div>
+  <div><div id="top"><button class="btn ico" id="bPause" aria-label="Pause"></button><div id="obj"><b></b><span></span></div><div id="pts"></div><button class="btn ico" id="bEx" aria-label="Revoir l’exemple" style="display:none"></button><button class="btn ico" id="bCam" aria-label="Changer de vue"></button></div></div>
   <div id="cons" role="status"></div>
   <div id="mid"></div>
   <div id="gb" aria-hidden="true"><i></i>Gardien</div>

@@ -698,9 +698,15 @@ class Sim {
     let bx = b.x, bz = b.z; if (tac && !mort && t.pu) { let n = 3; for (const p of this.P) if (p.team === 1) { const w = (p.x - bx) * ux + (p.z - bz) * uz; if (w > 0) n = Math.min(n, hyp(p.x - bx, p.z - bz)); } const g = t.pu * clamp((n - 1.3) / 1.4, 0, 1) * Math.min(1, path.len / 9), r = clamp(K.tt / .22, 0, 1); bx = lerp(bx + ux * g, c.x + ux * .8, r); bz = Math.max(.6, lerp(bz + uz * g, c.z + uz * .8, r)); }
     const x1 = bx - sy * t.z + cy * t.x * s, z1 = bz - cy * t.z - sy * t.x * s, l = hyp(x1 - c.x, z1 - c.z), T = Math.max(K.tt + (mort ? this.L.kind === 'pen' ? .72 : tac ? path.shot ? .5 : .36 : .62 : t.e), l / 5.2) /* coup de pied arrêté : court, l'attente se voyait. Plus court encore, le pied d'appui patine (frappes.py) */, gx = mort ? (x1 - c.x) / (l || 1) : lerp(sy, ux, .5), gz = mort ? (z1 - c.z) / (l || 1) : lerp(cy, uz, .5), v = mort ? Math.max(3.4, t.v) : t.v;
     this.prep = { path: decale(path, bx - b.x, bz - b.z, tac ? t.k * (K.kf === (c.lf ? 1 : 0) || K.st > 5 ? 1 : .95) : 1), K, t: 0, T, tt: K.tt, x0: c.x, z0: c.z, y0: c.yaw, vx: c.vx, vz: c.vz, x1, z1, gx: gx * v, gz: gz * v, b0: b.x, b1: b.z, bx, bz };
-    if (Math.abs(wrap(K.ky - c.yaw)) > 1.9) this.S.dos = 1;
+    if (Math.abs(wrap(K.ky - c.yaw)) > 1.9) { this.prep.dos = !this.S.dos; this.S.dos = 1; }
     this.prep.r = tac && !mort && !path.shot ? this.findReceiver(path) : -1; // celui qui va la recevoir part dès que le passeur arme
     this.play(c, K.st === 0 || K.st === 8 ? 'pass' : 'kick', K.st, K.kf); c.at = -T; c.wind = 0; c.hb = b.y; c.kx = bx; c.kz = bz; c.kd = K.st === 8 ? K.ys : K.ky; this.touch = null; this.vise = false; // kx, kz, kd : où et dans quel sens le pied rencontre le ballon
+  }
+  // Changer d'avis tant que le pied n'a pas touché le ballon : la passe armée, ou commandée pendant le vol et pas encore jouée, est oubliée. Il garde le ballon et son élan. Un tir déjà armé part.
+  renoncable() { return this.phase === 'aim' && !!(this.suite || this.prep && !this.prep.path.shot); }
+  renonce() {
+    if (!this.renoncable()) return false; if (this.suite) { this.suite = null; return true; } const c = this.P[this.c], m = this.main(), dos = this.prep.dos; this.prep = null; if (dos) this.S.dos = 0;
+    if (!m) { this.play(c, 'move'); const f = this.mort() || !this.L.carry; c.dr = f ? 0 : Math.min(c.v, 3); this.cap = c.yaw; this.ct = 0; if (f) c.vx = c.vz = c.v = 0; } return true;
   }
   // Lancer à la main : il recule le ballon derrière la tête, puis le jette dans l'axe du trait.
   lancer(dt) {
@@ -743,7 +749,7 @@ class Sim {
     { const q = this.P[this.last]; if (this.L.tac && !path.shot && !path.main && this.recv >= 0 && this.recv !== this.last && q && q.sl && q.sl.l > 1 && path.ez < path.Z[0] + 3 && path.Z[0] < 48) { // une-deux : il part dans le dos de celui qui le marquait, du côté opposé à sa passe
       const s = path.ex > path.X[0] ? -1 : 1; let m = 9, o = null; for (const e of this.P) if (e.team && e.role === 'f' && e.z < q.z + 1) { const d = hyp(e.x - q.x, e.z - q.z); if (d < m) { m = d; o = e; } } const w = o && Math.abs(o.x - q.x) > .5 ? (o.x > q.x ? -1 : 1) : s;
       q.ak = 5; q.a0 = this.t; q.ae = this.t + 1.9; q.an = this.hist.length; q.ux = clamp(q.x + w * 2.6, -20, 20); q.uz = q.z - 9; } }
-    this.ev('kick', { shot: path.shot, high: path.high, volley: path.volley, len: path.len, st: K.st });
+    this.ev('kick', { shot: path.shot, high: path.high, volley: path.volley, len: path.len, st: K.st, P: path });
   }
 
   // Ligne de hors-jeu : avant-dernier adversaire (gardien compris) ou ballon, le plus proche du but.

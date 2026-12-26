@@ -1,0 +1,34 @@
+# Un vrai pouce réussit-il chaque étape du tutoriel ? Doigt imité lent et imprécis : il réagit en « reac » s, trace en « duree » s, tremble de « px » pixels.
+# python3 essais.py [1 7] [n=8] [px=9] [reac=.7] [duree=.6]   il vise la cible lui-même (coéquipier, cage, cercle), sans suivre le trait montré
+import asyncio
+from shot import *
+JOUE="""([i,r,px,reac,duree,seed])=>{const A=TG.api,cv=document.getElementById('cv');let g=seed*7919+13;const rnd=()=>{g=(g*16807)%2147483647;return g/2147483647},nor=()=>(rnd()+rnd()+rnd()-1.5)*1.4;
+TG.G.over=false;A.startTuto(i,null,1,r);TG.G.tf=0;const G=TG.G,L=G.L,e=(t,q)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:6,clientX:q.x,clientY:q.y,bubbles:true}));let T=0,etat=0,X=null,n=0,q0=0,fait=0,h=[];const ph=rnd()*6;
+const ecran=(x,y,z)=>A.toScreen(x,y,z),lisse=(P)=>{const o=[nor()*px,nor()*px],f=[nor()*px*1.3,nor()*px*1.3];X=P.map((p,k)=>{const u=k/(P.length-1),w=Math.sin(u*9+ph)*px*.3;return {x:p.x+o[0]*(1-u)+f[0]*u+w,y:p.y+o[1]*(1-u)+f[1]*u}});};
+const ligne=(a,b,c)=>{const P=[];for(let k=0;k<=30;k++){const u=k/30,v=1-u;P.push(c?{x:v*v*a.x+2*u*v*c.x+u*u*b.x,y:v*v*a.y+2*u*v*c.y+u*u*b.y}:{x:a.x+(b.x-a.x)*u,y:a.y+(b.y-a.y)*u});}lisse(P)};
+const cible=(k,vol)=>{const s=G.sim,t=s.P[k]||s.P.find(p=>!p.team&&!p.g&&p.i!==s.c);const F=vol&&A.futur?A.futur(s):s;const p=F&&F.P&&F.P[k]||t;return ecran(p.x,.1,p.z)};let ordre=0;
+for(let f=0;f<60*14&&!G.tw;f++){A.tick(1/60);T+=1/60;const s=G.sim,b=s.b;
+ if(etat===0){ // il attend, puis pose son doigt
+  let ok=0;const q=L.dq;
+  if(s.phase==='aim'&&!G.pend&&!s.prep&&T-q0>reac+(fait?0:.6)){ok=1;const a=ecran(b.x,b.y,b.z);
+   if(q==='avance'){const d={x:innerWidth*((fait?.7:.45)+rnd()*.25),y:innerHeight*((fait?.72:.6)+rnd()*.12)};e('pointerdown',d);h.push(G.gd?'dirige':'trop près');if(!G.gd){e('pointerup',d);fait++;q0=T;continue}etat=3;n=0;X=[d];continue}
+   if(q==='passe'||q==='cash'||q==='change')ligne(a,cible(q==='passe'?s.P.findIndex((p,k)=>!p.team&&k!==s.c&&!p.g&&p.x>s.P[s.c].x):1));
+   else {const gd=q==='courbe',k=s.K||s.P.find(p=>p.role==='k'||p.role==='gk');const cote=gd&&L.kind!=='cf'?(b.x<-1?1:b.x>1?-1:(rnd()<.5?1:-1)):L.kind==='cf'?-1:(rnd()<.5?1:-1);const c=ecran(cote*(TG.GW||3.9)*(gd?.72:.8),.7+rnd()*.8,0);let m=null;if(gd){if(L.kind==='cf'){const W=L.d.filter(p=>p[2]==='w'),v=ecran(Math.min(...W.map(p=>p[0]))-1.4,.1,W[0][1]);m={x:2*v.x-(a.x+c.x)/2,y:2*v.y-(a.y+c.y)/2}}else{const dx=c.x-a.x,dy=c.y-a.y,D=s.P.find(p=>p.team&&p.role==='f'),d=ecran(D.x,.1,D.z),cr=dx*(d.y-a.y)-dy*(d.x-a.x),w=(cr>0?1:-1)*(.3+rnd()*.3);m={x:(a.x+c.x)/2+dy*w,y:(a.y+c.y)/2-dx*w}}}ligne(a,c,m)}}
+  else if(s.phase==='fly'&&(q==='cash'||q==='change')&&!s.path.shot&&s.recv>=0&&T-q0>reac&&ordre<(q==='cash'?1:2)){const r2=s.P[s.recv];ok=1;const a=ecran(r2.x,.4,r2.z);ligne(a,cible(ordre?3:2,1));ordre++}
+  if(ok){e('pointerdown',X[0]);n=0;etat=1;h.push(s.phase)}
+ } else if(etat===1){n+=1/60/duree;const k=Math.min(30,Math.round(30*(n<1?n*n*(3-2*n):1)));e('pointermove',X[k]);if(n>=1.12){e('pointerup',X[30]);etat=0;q0=T;fait++}}
+ else if(etat===3){const Z=L.but,a=ecran(b.x,0,b.z),c=ecran(Z[0],0,Z[1]),l=Math.hypot(c.x-a.x,c.y-a.y)||1,d=X[0];n=(n||0)+.05;const m=Math.min(1,n);e('pointermove',{x:d.x+((c.x-a.x)/l*70+Math.sin(T*5+ph)*px)*m,y:d.y+((c.y-a.y)/l*70+Math.cos(T*4+ph)*px)*m});}
+}
+if(etat===3)e('pointerup',X[0]);const ok=G.tw&&!document.getElementById('tip').classList.contains('on');return [ok?1:0,G.sim.why||G.sim.phase,h.join('>'),+T.toFixed(1),G.sim.S.change|0,document.getElementById('tip').classList.contains('on')?document.getElementById('tip').textContent.slice(0,40):'']}"""
+async def main():
+    a=sys.argv[1:]; o={k:float(([x[len(k)+1:] for x in a if x.startswith(k+'=')] or [d])[0]) for k,d in (('n',8),('px',9),('reac',.7),('duree',.6))}; N=[int(x) for x in a if x.isdigit()] or [1,7]
+    async with async_playwright() as p:
+        b,pg,logs=await boot(p,360,740); ev=pg.evaluate; await ev("()=>{TG.api.save.seen.tuto=1}")
+        L=await ev("()=>TG.TUTO.slice(0,TG.ESS).map(l=>[l.n,l.reps?l.reps.length:1])")
+        for i,(nom,reps) in enumerate(L):
+            if not N[0]<=i+1<=N[-1]: continue
+            for r in range(reps):
+                R=[await ev(JOUE,[i,r,o['px'],o['reac'],o['duree'],k+1]) for k in range(int(o['n']))]
+                print(i+1,nom,r+1,f"{sum(x[0] for x in R)}/{len(R)}",'ratés :',[x[1:] for x in R if not x[0]][:4],flush=True)
+        print([x[:300] for x in logs if x.startswith('ERR')]); await b.close()
+if __name__=="__main__": asyncio.run(main())

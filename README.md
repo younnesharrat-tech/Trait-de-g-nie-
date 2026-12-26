@@ -66,7 +66,8 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Précision du doigt** : un trait droit reste droit même si on part à côté du ballon, une passe tracée devant un joueur part vraiment devant lui (dosée pour qu'il arrive avec elle), lever le doigt ne décale plus le tir, deux fils dans la cage montrent l'endroit visé sous le pouce.
 - **Caméra près du but** : aux abords de la surface, dans tous les modes, elle prend toute seule la meilleure vue selon la situation (juste derrière le joueur, plus haut s'il y a du monde, tournée vers la surface sur l'aile). Le bouton en haut à droite en change : vue auto, vue large, vue de dos. Leçon « La caméra » dans le tutoriel.
 - **Lobs** : le ballon monte, plane et retombe comme un vrai, le receveur a le temps d'arriver dessous ; un gardien sorti se fait lober, ou revient claquer le ballon.
-- **Prise en main** : tutoriel court en six étapes qui s'enchaînent (dribbler, passer, tirer, par-dessus, contourner, vraie action), puis 22 gestes en plus au choix, menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
+- **Changer d'avis** : une passe ou une relance se remplace en traçant vers un autre joueur, tant que le pied n'a pas touché le ballon.
+- **Prise en main** : tutoriel en sept étapes (déplacement, passe, relance, tir, coup franc, penalty, effet), chacune précédée d'un exemple joué à l'écran, puis 21 gestes en plus au choix, menus regroupés, points à répartir dans « Mon joueur » avec pastille rouge.
 - **Coiffures** : 12 coupes refaites en vraies mèches (dreads, tresses, crête, mi-long, chignon…), afro et barbe en poils ; les vignettes de l'éditeur montrent la vraie coupe.
 - **Têtes** : nouveau visage, d'après deux modèles CC-BY de Peter Charles (crédits dans `sources/tete/LISEZ-MOI.txt`).
 
