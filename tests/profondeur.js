@@ -1,6 +1,6 @@
 // Passe tracée devant un coéquipier : arrive-t-elle, et que rapporte-t-elle ? Compare « dans les pieds », « 3 m devant lui » et l'ancien aimant.
 // node profondeur.js [actions=30] [force=.4]
-require('../jeu/js/sim.js'); require('../jeu/js/levels.js'); const T = globalThis.TG, n = +process.argv[2] || 30, h = +process.argv[3] || .4, R = {}, K = ['place', 'bas', 'loin', 'contre', 'vol', 'dosdef', 'second'];
+const J = process.env.JEU || '../jeu'; require(J + '/js/sim.js'); require(J + '/js/levels.js'); const T = globalThis.TG, n = +process.argv[2] || 30, h = +process.argv[3] || .4, R = {}, K = ['place', 'bas', 'loin', 'contre', 'vol', 'dosdef', 'second'];
 const vers = (s, x, z) => { const o = []; for (let j = 1; j < 9; j++) o.push({ x: s.b.x + (x - s.b.x) * j / 8, z: s.b.z + (z - s.b.z) * j / 8 }); return o; };
 for (let i = 0; i < n; i++) for (const kind of K) {
   const s0 = new T.Sim(T.action(h, i * 53 + 11, { v: 3, kind, hero: 1 })); for (let k = 0; k < 60 && (s0.phase === 'aim' || s0.phase === 'fly' || s0.phase === 'loose'); k++) s0.step(1 / 60); if (s0.phase !== 'aim' && T.runOut(s0) !== 'aim') continue; if (s0.main()) continue;

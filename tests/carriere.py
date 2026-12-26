@@ -1,4 +1,4 @@
-# Vie de la carrière à l'écran : moment à choix, club, argent, ma carrière, fin de match, bilan de saison, Trait d'or, retraite. carriere_<l>.png. `carriere.py 800 390` = paysage.
+# Vie de la carrière à l'écran : moment à choix, club, argent, ma carrière, fin de match, bilan de saison, Trait d'or, retraite. carriere_<l>.png.
 import asyncio,io,sys
 from shot import *
 from PIL import Image

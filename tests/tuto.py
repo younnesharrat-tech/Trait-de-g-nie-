@@ -17,6 +17,13 @@ CASH="""()=>{const A=TG.api,G=TG.G;let n=0;for(;n<60;n++)A.tick(1/60);const P=G.
  const Q=G.dem&&G.dem.P,F=G.sim.futur();if(!Q||!F)return 'pas de démonstration en vol '+G.sim.phase;A.render();const cv=document.getElementById('cv'),e=(t,q)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:6,clientX:q.x,clientY:q.y,bubbles:true}));const X=[];for(let i=3;i<Q.X.length;i+=3)X.push(A.toScreen(Q.X[i],Q.Y[i],Q.Z[i]));const h=document.getElementById('hand').style.display;e('pointerdown',A.toScreen(F.b.x,F.b.y,F.b.z));for(const q of X){e('pointermove',q);A.tick(1/60)}window.__fin=X[X.length-1];A.render();return [h,G.sim.phase,document.getElementById('geste').textContent]}"""
 # il trace vers un coéquipier, revient sur le ballon et lâche
 ANNULE="""()=>{const A=TG.api,G=TG.G,cv=document.getElementById('cv'),P=G.dem&&G.dem.P,Y=i=>P.shot?P.Y[i]:0;if(!P)return 'pas de démonstration';A.render();const e=(t,q)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:6,clientX:q.x,clientY:q.y,bubbles:true})),b=G.sim.b,X=[A.toScreen(b.x,b.y,b.z)];for(let i=4;i<49;i+=4)X.push(A.toScreen(P.X[i],Y(i),P.Z[i]));e('pointerdown',X[0]);for(const q of [...X.slice(1),...X.slice(1,-1).reverse(),{x:X[0].x+25,y:X[0].y+20}]){e('pointermove',q);A.tick(1/60)}const g=document.getElementById('geste').textContent;A.render();e('pointerup',{x:X[0].x+25,y:X[0].y+20});return [g,G.sim.phase,!!G.sim.prep]}"""
+# dribble en direct : le doigt posé à côté du ballon, qui réagit à ce qu'il voit (avance, cond = contourne, crochet, pont)
+MANCHE="""q=>{const A=TG.api,G=TG.G,s=G.sim,cv=document.getElementById('cv');let n=0,x=innerWidth*(innerWidth<innerHeight?.66:.76),y=innerHeight*.86,f=-1,sd=1;const e=t=>cv.dispatchEvent(new PointerEvent(t,{pointerId:6,clientX:x,clientY:y,bubbles:true})),v=(dx,dy)=>{x+=dx;y+=dy;e('pointermove')},h=document.getElementById('hand').style.display;while(s.phase!=='aim'&&n++<300)A.tick(1/60);const pris=()=>G.gd?1:0;e('pointerdown');A.tick(1/60);const O=[h,pris()];
+ for(n=0;n<150&&s.phase==='aim';n++){const p=s.P[s.press],d=p?Math.hypot(p.x-s.b.x,p.z-s.b.z):9;if(n<6)v(q==='cond'?-8:0,q==='pont'?-5:q==='cond'?-8:-10);
+  if(q==='avance'&&n>60)break;if(q==='cond'){if(n>50&&n<58)v(6,-8);if(n>110)break}
+  if(q==='crochet'){if(f<0&&d<2.6){f=n;sd=p.vx>0?-1:1}if(f>=0&&n-f<5)v(sd*15,0);if(f>=0&&n-f>25&&n-f<32)v(-sd*8,-12);if(f>=0&&n-f>62)break}
+  if(q==='pont'){if(f<0&&d<1.9)f=n;if(f>=0&&n-f<4)v(0,-32);if(f>=0&&n-f>45)break}A.tick(1/60)}A.render();window.__m=[x,y];O.push(s.phase,+(s.S.mene||0).toFixed(1),s.S.feinte|0,s.S.pont|0);return O}"""
+MLEVE="()=>document.getElementById('cv').dispatchEvent(new PointerEvent('pointerup',{pointerId:6,clientX:__m[0],clientY:__m[1],bubbles:true}))"
 LACHE="""()=>document.getElementById('cv').dispatchEvent(new PointerEvent('pointerup',{pointerId:6,clientX:__fin.x,clientY:__fin.y,bubbles:true}))"""
 # l'essentiel : à chaque étape le doigt suit le geste montré, dès qu'il a été montré une fois
 ETAT="()=>{const G=TG.G;return [G.scr,G.lv,G.sim&&G.sim.phase,!!(G.dem&&G.dem.P),G.acted,G.playT,G.tw|0,document.getElementById('tip').textContent,document.getElementById('obj').lastChild.textContent,G.tf,G.vt]}"
@@ -30,7 +37,8 @@ async def essentiel(pg,w,h,tag):
         if s[1]!=lv: print('étape',lv+1,round(t-deb,1),flush=True); R.append((lv+1,round(t-deb,1))); lv=s[1]; deb=t
         if s[0]=='sheet': R.append((lv+1,round(t-deb,1))); break
         if trait: trait=not await ev(TRAIT); t+=.08
-        elif s[2]=='aim' and not s[6] and not s[4] and s[1]<5 and s[3] and s[5]>2.2:
+        elif s[1]==0 and s[2]=='aim' and not s[6] and not s[4] and s[5]>2.2: print('avance',await ev(MANCHE,'avance')); await photo(); await ev(MLEVE); t+=1.1; await ev(T_,5)
+        elif s[2]=='aim' and not s[6] and not s[4] and 0<s[1]<5 and s[3] and s[5]>2.2:
             f=rate and s[1]==2; rate=rate and not f; await ev(SUIS,[f]); trait=True
         elif s[1]==5 and s[2]=='aim' and not s[6] and s[5]>1.2 and joue<4: joue+=1; print('vraie action',await ev(JOUE))
         else: await ev(T_,5); await pg.wait_for_timeout(60); t+=.083
@@ -57,7 +65,7 @@ async def main():
             await shot('fin'); await ev("()=>document.getElementById('aA').click()"); await shot('liste'); print('liste',await ev("()=>[document.querySelectorAll('.lec button').length,document.querySelectorAll('.lec .ok').length,Math.min(...[...document.querySelectorAll('.lec button')].map(b=>b.offsetHeight)),document.getElementById('card').scrollHeight-document.getElementById('card').clientHeight,document.getElementById('aO').textContent]"))
             await ev("()=>document.getElementById('aO').click()"); await pg.wait_for_timeout(900); r=await ev("()=>[TG.G.scr,TG.G.mode,!!TG.G.match]"); print('après',r); assert r[2],'le match ne démarre pas'
         else:
-            L=['cond','cond','pont','leurre','courbe','cote','cote','cash','montre','appel','gb','montre','annule',('ball',[[-1,10]],[-3.1,.8],.95),'effet','montre','montre','montre','zoom','vue']
+            L=['m:cond','m:crochet','m:pont','leurre','courbe','cote','cote','cash','montre','appel','gb','montre','annule',('ball',[[-1,10]],[-3.1,.8],.95),'effet','montre','montre','montre','zoom','vue']
             for i in range(a[0]-1,a[1]):
                 g=L[i-6]; await ev("i=>TG.api.startTuto(i)",i); await pg.wait_for_timeout(300); bit=await ev("i=>TG.TUTO[i].b",i); await ev(T_,40 if bit==13 else 150); await shot(f'lecon{i+1}'); k=0; z0=await ev("()=>[TG.G.z0,TG.api.save.vue|0,TG.G.L.n]")
                 while k<5:
@@ -70,6 +78,7 @@ async def main():
                         for _ in range(3): await pg.click('#bCam',force=True); await ev(T_,40); await shot('vue%d'%_)
                     elif g=='montre': print('geste montré',await ev(MONTRE)); await shot(f'geste{i+1}')
                     elif g in('cond','cote','pont','courbe'): print(g,await ev(DOIGT,.9 if g=='pont' else .4)); await shot(f'geste{i+1}'); await ev(T_,60)
+                    elif g[0:2]=='m:': print(g,await ev(MANCHE,g[2:])); await shot(f'geste{i+1}'); await ev(MLEVE); await ev(T_,30)
                     elif g=='gb': print('pastille',await ev(GB))
                     elif g=='cash': print('une touche',await ev(CASH)); await shot('cash1'); await ev(LACHE); await ev(T_,30); await shot('cash2')
                     elif g in('annule','leurre'): print('annulé',await ev(ANNULE)); await shot(g); await ev(T_,9); await shot(g+'2')

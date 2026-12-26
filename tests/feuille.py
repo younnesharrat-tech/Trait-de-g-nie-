@@ -1,4 +1,4 @@
-# Début et fin de match (consigne du coach, buteurs, faits marquants) en 390, 360 et paysage. feuille.png. Affiche hauteur du contenu, hauteur visible : les deux doivent être égales.
+# Début et fin de match (consigne du coach, buteurs, faits marquants) en 390 et 360 de large. feuille.png. Affiche hauteur du contenu, hauteur visible : les deux doivent être égales.
 import asyncio,io
 from shot import *
 from PIL import Image
@@ -11,7 +11,7 @@ async def un(p,W,H,us,th,g):
     await pg.evaluate(FIN,[us,th,0]); await pg.wait_for_timeout(3400); await s(); print(await pg.evaluate("()=>{const e=document.getElementById('card');return [e.scrollHeight,e.clientHeight,TG.api.save.car.cf,TG.api.save.car.pts]}"),[l for l in logs if l.startswith('ERR')]); await b.close(); return ims
 async def main():
     async with async_playwright() as p:
-        R=await asyncio.gather(un(p,390,800,4,2,8),un(p,360,640,0,3,0),un(p,800,390,2,1,0))
+        R=await asyncio.gather(un(p,390,800,4,2,8),un(p,360,640,0,3,0))
         L=sum(R,[]); im=Image.new('RGB',(sum(i.width+8 for i in L),800)); x=0
         for i in L: im.paste(i,(x,0)); x+=i.width+8
         im.save('feuille.png'); print(im.size)

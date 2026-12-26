@@ -1,5 +1,5 @@
 # Ralentis des buts : en match (les quatre angles, un tir de côté) et le bouton « Revoir » des niveaux. ralenti.png
-# python3 ralenti.py [800 390] [situations…]
+# python3 ralenti.py [largeur hauteur] [situations…]
 import asyncio,io
 from shot import *
 from suivi import GO

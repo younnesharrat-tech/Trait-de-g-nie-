@@ -1,5 +1,5 @@
 """Pluie et nocturne dans les cinq stades : une occasion en cours, puis la fête d'un but. Vérifie aussi que rien ne reste au retour au menu.
-`meteo.py` = portrait ; `meteo.py 800 390` = paysage ; `meteo.py 390 800 0` = qualité « Fluide »."""
+`meteo.py` = portrait ; `meteo.py 390 800 0` = qualité « Fluide »."""
 import asyncio, io, sys
 from PIL import Image
 from shot import *
