@@ -1,5 +1,5 @@
 # Tutoriel. Sans numéro : proposition au premier match, l'essentiel joué d'une traite au doigt (avec un geste raté à l'étape 3), filmé dans tuto.png avec sa durée, carte de fin, liste, départ au match.
-# python3 tuto.py [largeur hauteur] [premier dernier] : les gestes en plus, un par un (7 à 27), chacun ramène à la liste. À lancer en morceaux : 7 12, 13 17, 18 22, 23 27. Captures u_*.png
+# python3 tuto.py [largeur hauteur] [premier dernier] : les gestes en plus, un par un (7 à 28), chacun ramène à la liste. À lancer en morceaux : 7 12, 13 17, 18 22, 23 28. Captures u_*.png
 import asyncio,io
 from PIL import Image
 from shot import *
@@ -17,11 +17,12 @@ CASH="""()=>{const A=TG.api,G=TG.G;let n=0;for(;n<60;n++)A.tick(1/60);const P=G.
  const Q=G.dem&&G.dem.P,F=G.sim.futur();if(!Q||!F)return 'pas de démonstration en vol '+G.sim.phase;A.render();const cv=document.getElementById('cv'),e=(t,q)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:6,clientX:q.x,clientY:q.y,bubbles:true}));const X=[];for(let i=3;i<Q.X.length;i+=3)X.push(A.toScreen(Q.X[i],Q.Y[i],Q.Z[i]));const h=document.getElementById('hand').style.display;e('pointerdown',A.toScreen(F.b.x,F.b.y,F.b.z));for(const q of X){e('pointermove',q);A.tick(1/60)}window.__fin=X[X.length-1];A.render();return [h,G.sim.phase,document.getElementById('geste').textContent]}"""
 # il trace vers un coéquipier, revient sur le ballon et lâche
 ANNULE="""()=>{const A=TG.api,G=TG.G,cv=document.getElementById('cv'),P=G.dem&&G.dem.P,Y=i=>P.shot?P.Y[i]:0;if(!P)return 'pas de démonstration';A.render();const e=(t,q)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:6,clientX:q.x,clientY:q.y,bubbles:true})),b=G.sim.b,X=[A.toScreen(b.x,b.y,b.z)];for(let i=4;i<49;i+=4)X.push(A.toScreen(P.X[i],Y(i),P.Z[i]));e('pointerdown',X[0]);for(const q of [...X.slice(1),...X.slice(1,-1).reverse(),{x:X[0].x+25,y:X[0].y+20}]){e('pointermove',q);A.tick(1/60)}const g=document.getElementById('geste').textContent;A.render();e('pointerup',{x:X[0].x+25,y:X[0].y+20});return [g,G.sim.phase,!!G.sim.prep]}"""
-# dribble en direct : le doigt posé à côté du ballon, qui réagit à ce qu'il voit (avance, cond = contourne, crochet, pont)
+# dribble en direct : le doigt posé à côté du ballon, qui réagit à ce qu'il voit (avance, cond = contourne, crochet quand il se jette, garde = protège, pont)
 MANCHE="""q=>{const A=TG.api,G=TG.G,s=G.sim,cv=document.getElementById('cv');let n=0,x=innerWidth*(innerWidth<innerHeight?.66:.76),y=innerHeight*.86,f=-1,sd=1;const e=t=>cv.dispatchEvent(new PointerEvent(t,{pointerId:6,clientX:x,clientY:y,bubbles:true})),v=(dx,dy)=>{x+=dx;y+=dy;e('pointermove')},h=document.getElementById('hand').style.display;while(s.phase!=='aim'&&n++<300)A.tick(1/60);const pris=()=>G.gd?1:0;e('pointerdown');A.tick(1/60);const O=[h,pris()];
  for(n=0;n<150&&s.phase==='aim';n++){const p=s.P[s.press],d=p?Math.hypot(p.x-s.b.x,p.z-s.b.z):9;if(n<6)v(q==='cond'?-8:0,q==='pont'?-5:q==='cond'?-8:-10);
   if(q==='avance'&&n>60)break;if(q==='cond'){if(n>50&&n<58)v(6,-8);if(n>110)break}
-  if(q==='crochet'){if(f<0&&d<2.6){f=n;sd=p.vx>0?-1:1}if(f>=0&&n-f<5)v(sd*15,0);if(f>=0&&n-f>25&&n-f<32)v(-sd*8,-12);if(f>=0&&n-f>62)break}
+  if(q==='crochet'){if(f<0&&p&&p.jt>0&&p.jt<p.j0-.2){f=n;sd=p.x>s.b.x?-1:1}if(f>=0&&n-f<5)v(sd*15,0);if(f>=0&&n-f>25&&n-f<32)v(-sd*8,-12);if(f>=0&&n-f>62)break}
+  if(q==='garde'){if(f<0&&d<2.4)f=n;if(f>=0&&n-f<7)v(0,18);if(f>=0&&n-f>75)break}
   if(q==='gardien'){const g=s.P[s.k],e=Math.hypot(g.x-s.b.x,g.z-s.b.z);if(f<0&&e<3){f=n;sd=g.vx>0?-1:1}if(f>=0&&n-f<5)v(sd*15,0);if(f>=0&&n-f>30)break}
   if(q==='pont'){if(f<0&&d<1.9)f=n;if(f>=0&&n-f<4)v(0,-32);if(f>=0&&n-f>45)break}A.tick(1/60)}A.render();window.__m=[x,y];O.push(s.phase,+(s.S.mene||0).toFixed(1),s.S.feinte|0,s.S.pont|0);return O}"""
 MLEVE="()=>document.getElementById('cv').dispatchEvent(new PointerEvent('pointerup',{pointerId:6,clientX:__m[0],clientY:__m[1],bubbles:true}))"
@@ -66,7 +67,7 @@ async def main():
             await shot('fin'); await ev("()=>document.getElementById('aA').click()"); await shot('liste'); print('liste',await ev("()=>[document.querySelectorAll('.lec button').length,document.querySelectorAll('.lec .ok').length,Math.min(...[...document.querySelectorAll('.lec button')].map(b=>b.offsetHeight)),document.getElementById('card').scrollHeight-document.getElementById('card').clientHeight,document.getElementById('aO').textContent]"))
             await ev("()=>document.getElementById('aO').click()"); await pg.wait_for_timeout(900); r=await ev("()=>[TG.G.scr,TG.G.mode,!!TG.G.match]"); print('après',r); assert r[2],'le match ne démarre pas'
         else:
-            L=['m:cond','m:crochet','m:pont','m:gardien','leurre','courbe','cote','cote','cash','montre','appel','gb','montre','annule',('ball',[[-1,10]],[-3.1,.8],.95),'effet','montre','montre','montre','zoom','vue']
+            L=['vue','zoom','m:cond','m:crochet','m:garde','m:pont','m:gardien','leurre','courbe','cote','cote','cash','montre','appel','gb','montre','annule',('ball',[[-1,10]],[-3.1,.8],.95),'effet','montre','montre','montre']
             for i in range(a[0]-1,a[1]):
                 g=L[i-6]; await ev("i=>TG.api.startTuto(i)",i); await pg.wait_for_timeout(300); bit=await ev("i=>TG.TUTO[i].b",i); await ev(T_,40 if bit==13 else 150); await shot(f'lecon{i+1}'); k=0; z0=await ev("()=>[TG.G.z0,TG.api.save.vue|0,TG.G.L.n]")
                 while k<5:
