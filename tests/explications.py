@@ -1,4 +1,4 @@
-# Toutes les explications à l'écran, 360 px de large : consignes du tutoriel, « Comment jouer », fin du tutoriel, pause, leçon ratée, doigt parti d'ailleurs que du ballon, raison d'une occasion perdue.
+# Toutes les explications à l'écran, 360 px de large : consignes du tutoriel, « Comment jouer », fin du tutoriel, pause, leçon ratée, appui trop long, raison d'une occasion perdue.
 # python3 explications.py  ->  explications.png (cartes) et explications_lecons.png (consignes)
 import asyncio, io, sys
 from PIL import Image
@@ -8,7 +8,7 @@ async def main():
     async with async_playwright() as p:
         W,H=360,640; b,pg,l=await boot(p,W,H); ev=pg.evaluate; C,K,long=[],[],[]
         async def ph(L): await ev("()=>TG.api.render&&TG.G.sim&&TG.api.render()"); await pg.wait_for_timeout(60); L.append(Image.open(io.BytesIO(await pg.screenshot())).convert('RGB'))
-        await ev("()=>{TG.api.save.seen.tuto=1;TG.api.save.seen.gui=9}")
+        await ev("()=>{TG.api.save.seen.tuto=1;TG.api.save.seen.dri=9}")
         # les consignes
         n=await ev("()=>TG.TUTO.map(l=>[l.reps?l.reps.length:1,l.reps?0:1])")
         for i,k in ((i,k) for i,(m,_) in enumerate(n) for k in range(m)):
@@ -19,10 +19,8 @@ async def main():
                 h=await ev("([a,x])=>{const e=document.getElementById('tip'),s=e.innerHTML;e.innerHTML='<b>'+(a||x)+'</b>'+(a?'<small>'+x+'</small>':'');const h=e.getBoundingClientRect().height;e.innerHTML=s;return h}",[r[3].split(' | ')[0] if x==await ev("([i,k])=>{const Q=TG.TUTO[i];return (Q.reps?Q.reps[k]:Q).no||''}",[i,k]) else '',x]); h<100 or long.append((i+1,h,x))
             await ev("()=>{TG.G.paused=false;for(let i=0;i<40;i++)TG.api.tick(1/60);TG.G.paused=true}"); await ph(K)
         assert not long,('consignes de plus de quatre lignes',long)
-        # le doigt part d'ailleurs que du ballon
-        await ev("()=>{TG.api.startTuto(3,null,2);TG.G.paused=false;for(let i=0;i<60;i++)TG.api.tick(1/60);const s=TG.G.sim,b=TG.api.toScreen(s.b.x,s.b.y,s.b.z);document.getElementById('cv').dispatchEvent(new PointerEvent('pointerdown',{pointerId:5,clientX:b.x-120,clientY:b.y-110,bubbles:true}))}"); await pg.wait_for_timeout(250); print('ailleurs :',(await ev(JS,'tip'))[3]); assert 'sur le ballon' in (await ev(JS,'tip'))[3]; await ph(C)
-        # l'inverse, étape Déplacement : le doigt est trop près du ballon
-        await ev("()=>{TG.api.startTuto(0,null,2);TG.G.paused=false;for(let i=0;i<60;i++)TG.api.tick(1/60);const s=TG.G.sim,b=TG.api.toScreen(s.b.x,s.b.y,s.b.z);document.getElementById('cv').dispatchEvent(new PointerEvent('pointerdown',{pointerId:5,clientX:b.x+40,clientY:b.y+20,bubbles:true}))}"); await pg.wait_for_timeout(250); print('trop près :',(await ev(JS,'tip'))[3]); assert 'plus loin' in (await ev(JS,'tip'))[3]; await ph(C)
+        # étape Tir : le doigt reste posé trop longtemps, l'anneau se remplit, on dit pourquoi
+        await ev("()=>{TG.api.startTuto(3,null,2);TG.G.paused=false;for(let i=0;i<60;i++)TG.api.tick(1/60);const s=TG.G.sim,b=TG.api.toScreen(s.b.x,s.b.y,s.b.z);document.getElementById('cv').dispatchEvent(new PointerEvent('pointerdown',{pointerId:5,clientX:b.x,clientY:b.y,bubbles:true}));for(let i=0;i<26;i++)TG.api.tick(1/60)}"); await pg.wait_for_timeout(250); print('appui trop long :',(await ev(JS,'tip'))[3]); assert 'sans attendre' in (await ev(JS,'tip'))[3]; await ph(C)
         # leçon ratée : la raison, puis quoi faire
         await ev("()=>{TG.api.startTuto(3,null,2);const G=TG.G;for(let i=0;i<30;i++)TG.api.tick(1/60);G.acted=true;G.sim.fail('interception',5);for(let i=0;i<200&&!G.tw;i++)TG.api.tick(1/60)}"); await pg.wait_for_timeout(60); assert 'trait' in (await ev(JS,'tip'))[3]; print('ratée :',(await ev(JS,'tip'))[3]); await ph(C)
         for nom,js in (('fin du tutoriel','()=>TG.api.tutoCard()'),('comment jouer','()=>TG.api.aide(()=>0)'),('liste','()=>TG.api.tutoList()')):

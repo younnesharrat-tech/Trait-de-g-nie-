@@ -11,7 +11,7 @@ async def main():
     async with async_playwright() as p:
         KK=[]; R={}
         async def lot(j):
-            b,pg,l=await boot(p,w,h,storage={'seen':{'av':1,'tuto':1,'gui':9}}); await pg.evaluate(GO); K=await pg.evaluate("()=>[...Object.keys(TG.SIT),...TG.LEVELS.map((x,i)=>i)]"); KK[:]=K
+            b,pg,l=await boot(p,w,h,storage={'seen':{'av':1,'tuto':1,'dri':9}}); await pg.evaluate(GO); K=await pg.evaluate("()=>[...Object.keys(TG.SIT),...TG.LEVELS.map((x,i)=>i)]"); KK[:]=K
             for i in range(j,len(K),4): R[i]=await pg.evaluate(JS,[K[i],sd+i*7,vue])
             e=[x[:300] for x in l if x.startswith('ERR')]; await b.close(); return e
         E=await asyncio.gather(*[lot(j) for j in range(4)]); print([e for e in E if e])

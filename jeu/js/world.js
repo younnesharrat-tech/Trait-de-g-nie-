@@ -36,8 +36,8 @@ class Ribbon {
       fragmentShader: `uniform vec3 col;uniform float t,dash,op,solid,fin,cut;varying vec3 v;
         float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
         void main(){float e=abs(v.y);
-        if(fin>.5){float b=smoothstep(1.0,.62,e),c=smoothstep(.70,.40,e),f=cut>0.0?smoothstep(cut,cut+1.4,v.x):1.0;if(dash>.5){float q=fract((v.x-t*1.6)/.62);f*=smoothstep(.0,.12,q)*smoothstep(.60,.48,q);}
-         float g=smoothstep(.0,1.0,sin(v.x*1.1-t*7.0))*(1.0-dash);gl_FragColor=vec4(mix(vec3(.02,.05,.04),mix(col,vec3(1.0),.05+g*.26),c),mix(b*.22,.82+.18*g,c)*op*v.z*f);
+        if(fin>.5){float b=smoothstep(1.0,.62,e),c=smoothstep(.70,.40,e),f=cut>0.0?smoothstep(cut,cut+1.4,v.x):1.0;if(dash>.5){float d=step(1.5,dash),q=fract((v.x-t*1.6)/(.62+.3*d));f*=smoothstep(.0,.12,q)*smoothstep(.60+.16*d,.48+.2*d,q);}
+         float g=smoothstep(.0,1.0,sin(v.x*1.1-t*7.0))*max(0.0,1.0-dash);gl_FragColor=vec4(mix(vec3(.02,.05,.04),mix(col,vec3(1.0),.05+g*.26),c),mix(b*.22,.82+.18*g,c)*op*v.z*f);
          #include <colorspace_fragment>
          return;}
         float al=smoothstep(1.0,.62,e);
@@ -162,7 +162,7 @@ class World {
     { const [c, g] = canvas(128, 128); g.lineJoin = 'round'; for (const [s, w] of [['#10252a', 26], ['#fff6e3', 12]]) { g.strokeStyle = s; g.lineWidth = w; g.beginPath(); g.moveTo(26, 34); g.lineTo(102, 34); g.lineTo(64, 96); g.closePath(); g.stroke(); } g.fillStyle = '#fff6e3'; g.fill(); this.fleche = this.pancarte(tex(c), 7); }
     { const a = [], q = (x0, y0, x1, y1) => a.push(x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y0, 0, x1, y1, 0, x0, y1, 0), e = .1, X = GW + .3, Y = GH + .3; for (const k of [-1, 1]) { const x = k * X; q(Math.min(x, x - k * 1.3), Y, Math.max(x, x - k * 1.3), Y + e); q(x - e / 2, Y - .85, x + e / 2, Y + e); q(x - e / 2, .02, x + e / 2, .85); } // la cage qui invite : ses coins, dans la couleur du trait
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); this.cadre = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#fffaf0', transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false, fog: false })); this.cadre.position.z = .1; this.cadre.visible = false; this.cadre.renderOrder = 6; this.scene.add(this.cadre); }
-    this.mMate = im(ring(1), '#ffffff', .82); this.mDef = im(ring(0), '#ff4a2e', .55); this.mJet = im(ring(0), '#ff2412', 1); this.mGhost = im(ring(1), '#ffffff', .95); this.mOff = im(ring(1), '#ffe04a', .85); this.mBut = im(ring(1), '#ffd23f', 1); this.mx = new THREE.Matrix4();
+    this.mMate = im(ring(1), '#ffffff', .82); this.mDef = im(ring(0), '#ff4a2e', .55); this.mGhost = im(ring(1), '#ffffff', .95); this.mOff = im(ring(1), '#ffe04a', .85); this.mBut = im(ring(1), '#ffd23f', 1); this.mx = new THREE.Matrix4();
   }
   // Sens de la prise de balle : un chevron au sol, à la sortie du contrôle.
   sens(x, z, y, r, col) { const f = this.chev; f.visible = true; f.material.color.set(col); f.scale.setScalar(r); f.position.set(x, .05, z); f.rotation.set(-Math.PI / 2, 0, y); }

@@ -11,8 +11,8 @@ JS="""([want,off,N,pas])=>{const A=TG.api,G=TG.G,cv=document.getElementById('cv'
   const tr=T=>{const o=[];let x=b.x,z=b.z;for(const[r,l]of T){const m=Math.ceil(l/.3);for(let j=0;j<m;j++){x+=Math.sin(r)*l/m;z+=Math.cos(r)*l/m;o.push({x,z})}}return o};
   const w=want===1?-1:1,pts=want<2?tr([[a,(d-1.7)*.62],[a+w*1.35,2.2],[g,2.2]]):want===2?tr([[a,(d-1.8)*.6],[a+1.1,1.4],[a-1.2,2.4],[g,1.5]]):tr([[a,d+2]]),pw=want===3?.8:.4;
   if(want===4){const c=s0.clone();if(d>3.6||!c.feinter())continue;for(let k=0;k<30;k++)c.step(1/60);if(!c.S.feinte)continue;if(skip-->0)continue}
-  else{const c=s0.clone(),P=TG.geste(c,{pts,pw});if(!P||!c.conduit(P)||want<3&&P.cr.length<(want===2?2:1))continue;c.strike(P);let q=0;while(c.porte&&c.phase==='aim'&&q++<400)c.step(1/60);if(c.phase!=='aim'||(want===3?!c.S.pont:!c.S.feinte))continue;if(skip-->0)continue}
-  go(L);G.sim=s0.clone();G.sim.drain();G.intro=null;G.playT=3;G.acted=true;const s=G.sim;if(want===4)s.feinter();else s.strike(TG.geste(s,{pts,pw}));if(pas<3&&want<3){let q=0;while(s.porte&&!(s.porte.cr[s.porte.n]&&s.porte.cr[s.porte.n].s>.3&&s.porte.cr[s.porte.n].s-s.porte.s<.75)&&q++<200)f()}const R=[];for(let k=0;k<N;k++){R.push(film(s));for(let j=0;j<pas;j++)f()}return[R,kind+' '+s.phase+' feinte '+(s.S.feinte|0)+' pont '+(s.S.pont|0)]}
+  else{const c=s0.clone(),P=TG.geste(c,{pts,pw,dri:1});if(!P||!c.conduit(P)||want<3&&P.cr.length<(want===2?2:1))continue;c.strike(P);let q=0;while(c.porte&&c.phase==='aim'&&q++<400)c.step(1/60);if(c.phase!=='aim'||(want===3?!c.S.pont:!c.S.feinte))continue;if(skip-->0)continue}
+  go(L);G.sim=s0.clone();G.sim.drain();G.intro=null;G.playT=3;G.acted=true;const s=G.sim;if(want===4)s.feinter();else s.strike(TG.geste(s,{pts,pw,dri:1}));if(pas<3&&want<3){let q=0;while(s.porte&&!(s.porte.cr[s.porte.n]&&s.porte.cr[s.porte.n].s>.3&&s.porte.cr[s.porte.n].s-s.porte.s<.75)&&q++<200)f()}const R=[];for(let k=0;k<N;k++){R.push(film(s));for(let j=0;j<pas;j++)f()}return[R,kind+' '+s.phase+' feinte '+(s.S.feinte|0)+' pont '+(s.S.pont|0)]}
  return null}"""
 ps=next((int(a[4:]) for a in sys.argv if a.startswith('pas=')),0)
 async def un(p,L,n):

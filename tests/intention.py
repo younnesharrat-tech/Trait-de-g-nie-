@@ -6,9 +6,9 @@ from suivi import GO
 from annuler import AIM
 JS="""([f,d0])=>{const A=TG.api,G=TG.G,s=G.sim,cv=document.getElementById('cv'),R=[],b=A.toScreen(s.b.x,s.b.y,s.b.z),W=innerWidth,H=innerHeight,cage=s.b.z<25&&Math.atan2(Math.abs(s.b.x),s.b.z)<.95;
 const C=[];if(cage)for(const x of [-2.6,2.6])C.push(['cage',A.toScreen(x,.8,0),-1]);for(const p of s.P)if(!p.team&&!p.g&&p.i!==s.c){const q=A.toScreen(p.x,.1,p.z);if(q.v&&q.x>8&&q.x<W-8&&q.y>70&&q.y<H-20&&Math.hypot(q.x-b.x,q.y-b.y)>70)C.push(['coequipier',q,p.i])}
-for(const [k,q,i] of C){const e=(t,x,y)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:7,clientX:x,clientY:y,bubbles:true}));let x=b.x+d0,y=b.y+18;const x0=x,y0=y;e('pointerdown',x,y);const g=!!G.gd;for(let j=1;j<=14;j++){const u=j/14*f;e('pointermove',x0+(q.x-x0)*u+Math.sin(j*2.1)*1.5,y0+(q.y-y0)*u)}
- const k0=s.strike;let P=null;s.strike=o=>{P=o};const mot=document.getElementById('geste').textContent;if(g)e('pointercancel',x,y);else e('pointerup',x0+(q.x-x0)*f,y0+(q.y-y0)*f);s.strike=k0;G.pend=null;G.draw=null;G.gd=null;G.acted=false;
- let r='rien';if(g)r='doigt ailleurs';else if(P)r=P.shot?'tir':s.conduit(P)?'DRIBBLE':(()=>{const n=s.findReceiver(P);return n===i?'passe a lui':n>=0&&n!==s.c?'passe a un autre':'passe dans le vide'})();R.push([k,r,mot])}
+for(const [k,q,i] of C){const e=(t,x,y)=>cv.dispatchEvent(new PointerEvent(t,{pointerId:7,clientX:x,clientY:y,bubbles:true}));let x=b.x+d0,y=b.y+18;const x0=x,y0=y;e('pointerdown',x,y);for(let j=1;j<=14;j++){const u=j/14*f;e('pointermove',x0+(q.x-x0)*u+Math.sin(j*2.1)*1.5,y0+(q.y-y0)*u)}
+ const k0=s.strike;let P=null;s.strike=o=>{P=o};const mot=document.getElementById('geste').textContent;e('pointerup',x0+(q.x-x0)*f,y0+(q.y-y0)*f);s.strike=k0;G.pend=null;G.draw=null;G.acted=false;
+ let r='rien';if(P)r=P.shot?'tir':s.conduit(P)?'DRIBBLE':(()=>{const n=s.findReceiver(P);return n===i?'passe a lui':n>=0&&n!==s.c?'passe a un autre':'passe dans le vide'})();R.push([k,r,mot])}
 return R}"""
 async def main():
     a=[x for x in sys.argv[1:] if '=' not in x]; o=dict(x.split('=') for x in sys.argv[1:] if '=' in x); ko=0

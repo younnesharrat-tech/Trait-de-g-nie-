@@ -11,15 +11,15 @@ for(let f=0;f<60*14&&!G.tw;f++){A.tick(1/60);T+=1/60;const s=G.sim,b=s.b;
  if(etat===0){ // il attend, puis pose son doigt
   let ok=0;const q=L.dq;
   if(s.phase==='aim'&&!G.pend&&!s.prep&&T-q0>reac+(fait?0:.6)){ok=1;const a=ecran(b.x,b.y,b.z);
-   if(q==='avance'){const d={x:innerWidth*((fait?.7:.45)+rnd()*.25),y:innerHeight*((fait?.72:.6)+rnd()*.12)};e('pointerdown',d);h.push(G.gd?'dirige':'trop près');if(!G.gd){e('pointerup',d);fait++;q0=T;continue}etat=3;n=0;X=[d];continue}
+   if(L.dri){const Z=L.but||[b.x+(rnd()<.5?1:-1)*3.4,b.z-6.5],c=ecran(Z[0],0,Z[1]);ligne(a,c);if(fait%2)X=X.map(p=>({x:p.x+90*(a.x<180?1:-1),y:p.y+70}));/* une fois sur deux, il pose le doigt loin du ballon */e('pointerdown',X[0]);etat=3;n=0;h.push('appui');continue}
    if(q==='passe'||q==='cash'||q==='change')ligne(a,cible(q==='passe'?s.P.findIndex((p,k)=>!p.team&&k!==s.c&&!p.g&&p.x>s.P[s.c].x):1));
    else {const gd=q==='courbe',k=s.K||s.P.find(p=>p.role==='k'||p.role==='gk');const cote=gd&&L.kind!=='cf'?(b.x<-1?1:b.x>1?-1:(rnd()<.5?1:-1)):L.kind==='cf'?-1:(rnd()<.5?1:-1);const c=ecran(cote*(TG.GW||3.9)*(gd?.72:.8),.7+rnd()*.8,0);let m=null;if(gd){if(L.kind==='cf'){const W=L.d.filter(p=>p[2]==='w'),v=ecran(Math.min(...W.map(p=>p[0]))-1.4,.1,W[0][1]);m={x:2*v.x-(a.x+c.x)/2,y:2*v.y-(a.y+c.y)/2}}else{const dx=c.x-a.x,dy=c.y-a.y,D=s.P.find(p=>p.team&&p.role==='f'),d=ecran(D.x,.1,D.z),cr=dx*(d.y-a.y)-dy*(d.x-a.x),w=(cr>0?1:-1)*(.3+rnd()*.3);m={x:(a.x+c.x)/2+dy*w,y:(a.y+c.y)/2-dx*w}}}ligne(a,c,m)}}
   else if(s.phase==='fly'&&(q==='cash'||q==='change')&&!s.path.shot&&s.recv>=0&&T-q0>reac&&ordre<(q==='cash'?1:2)){const r2=s.P[s.recv];ok=1;const a=ecran(r2.x,.4,r2.z);ligne(a,cible(ordre?3:2,1));ordre++}
   if(ok){e('pointerdown',X[0]);n=0;etat=1;h.push(s.phase)}
  } else if(etat===1){n+=1/60/duree;const k=Math.min(30,Math.round(30*(n<1?n*n*(3-2*n):1)));e('pointermove',X[k]);if(n>=1.12){e('pointerup',X[30]);etat=0;q0=T;fait++}}
- else if(etat===3){const Z=L.but,a=ecran(b.x,0,b.z),c=ecran(Z[0],0,Z[1]),l=Math.hypot(c.x-a.x,c.y-a.y)||1,d=X[0];n=(n||0)+.05;const m=Math.min(1,n);e('pointermove',{x:d.x+((c.x-a.x)/l*70+Math.sin(T*5+ph)*px)*m,y:d.y+((c.y-a.y)/l*70+Math.cos(T*4+ph)*px)*m});}
+ else if(etat===3){n+=1/60;e('pointermove',{x:X[0].x+Math.sin(T*5+ph)*px*.25,y:X[0].y+Math.cos(T*4+ph)*px*.25});if(G.draw&&G.draw.dri&&n>.5){h.push('anneau');etat=1;n=0}else if(n>1.5){h.push('rien');e('pointerup',X[0]);etat=0;q0=T;fait++}} // appui long : il attend l'anneau, avec son tremblement
 }
-if(etat===3)e('pointerup',X[0]);const ok=G.tw&&!document.getElementById('tip').classList.contains('on');return [ok?1:0,G.sim.why||G.sim.phase,h.join('>'),+T.toFixed(1),G.sim.S.change|0,document.getElementById('tip').classList.contains('on')?document.getElementById('tip').textContent.slice(0,40):'']}"""
+const ok=G.tw&&!document.getElementById('tip').classList.contains('on');return [ok?1:0,G.sim.why||G.sim.phase,h.join('>'),+T.toFixed(1),G.sim.S.change|0,document.getElementById('tip').classList.contains('on')?document.getElementById('tip').textContent.slice(0,40):'']}"""
 async def main():
     a=sys.argv[1:]; o={k:float(([x[len(k)+1:] for x in a if x.startswith(k+'=')] or [d])[0]) for k,d in (('n',8),('px',9),('reac',.7),('duree',.6))}; N=[int(x) for x in a if x.isdigit()] or [1,7]
     async with async_playwright() as p:
