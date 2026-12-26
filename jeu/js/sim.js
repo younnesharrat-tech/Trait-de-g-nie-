@@ -152,7 +152,7 @@ function filer(s, pts, pw, arc) {
   return { main: false, ub: 0, X, Y, Z, T, len, shot: false, high: false, volley: false, flot: false, pw, curve, dur: T[N - 1], ex: X[N - 1], ey: BR, ez: Z[N - 1], cr, arc };
 }
 const PA = { x: 0, z: 0 }, PB = { x: 0, z: 0 }, suit = (P, s, A) => { const u = clamp(s / P.len, 0, 1) * (N - 1), j = Math.min(N - 2, u | 0); A.x = lerp(P.X[j], P.X[j + 1], u - j); A.z = lerp(P.Z[j], P.Z[j + 1], u - j); return A; }; // l'endroit du trait à s mètres du départ
-const auPied = P => P.pont ? 'Petit pont' : P.cr && P.cr.length > 1 ? 'Double crochet' : P.cr && P.cr.length ? 'Crochet' : P.pw > .6 ? 'Accélération' : 'Conduite';
+const auPied = P => P.pont ? 'Petit pont' : P.cr && P.cr.length > 1 ? 'Double crochet' : P.cr && P.cr.length ? 'Crochet' : 'Dribble';
 
 // Un trait qui passe à côté d'un défenseur passe vraiment à côté : le ballon prend juste assez d'effet pour ne pas le frôler. Droit sur lui, l'effet s'efface et le ballon se lève (survol) : on glisse de l'un à l'autre, sans jamais basculer.
 function contourne(s, q, P) {
@@ -179,7 +179,7 @@ function geste(s, o) {
   }
   const b = s.b, pw = o.pw ?? .5, q = { x: b.x, y: b.y, z: b.z, pts: o.pts, goal: o.goal, volley: o.volley, k: o.goal ? s.pk.tir : s.pk.enc, pw, tac: s.L.tac, mort: s.L.kind === 'cf' && s.L.tac && s.mort() };
   if (o.goal && !o.volley) q.flot = tremble([{ x: b.x, z: b.z }].concat(o.pts || [], [{ x: o.goal.x, z: 0 }]));
-  let P = makePath(q); if (P && !o.goal && s.conduit(P)) { const D = filer(s, o.pts, pw, P); if (D.cr) D.pont = s.pontable(D); return D; } if (P && o.goal && !o.volley && s.L.tac && !q.mort) P = contourne(s, q, P); const shut = !!P && !!o.goal && s.L.tac && s.crosses(P, .55).some(u => u * P.len <= (s.P[s.k].z > 3.2 ? 3 : 5)); if (P) P.shut = shut;
+  let P = makePath(q); if (P && !o.goal && !o.env && s.conduit(P)) { const D = filer(s, o.pts, pw, P); if (D.cr) D.pont = s.pontable(D); return D; } if (P && o.goal && !o.volley && s.L.tac && !q.mort) P = contourne(s, q, P); const shut = !!P && !!o.goal && s.L.tac && s.crosses(P, .55).some(u => u * P.len <= (s.P[s.k].z > 3.2 ? 3 : 5)); if (P) P.shut = shut;
   if (P && s.L.tac && !P.volley) { // le ballon se lève peu à peu : selon ce que le trait survole, et moins quand le doigt est vif
     const k = s.P[s.k], vf = 1 - doux(pw, .47, .61); let h = 0; if (o.goal) {
       h = vf * survol(s, P, q, .35, 1.05, q.mort ? 3 : 2.75, k.z > 3.2 ? 3 : 5); if (k.z > 3 && !q.mort) { let m = 9, j = 0; for (let i = 2; i < N - 2; i++) { const d = hyp(P.X[i] - k.x, P.Z[i] - k.z); if (d < m) { m = d; j = i; } } const w = vf * (1 - doux(m, .5, 1.05)) * doux(k.z, 3, 3.8); if (w > .02) { h = Math.max(h, w); q.over.push(j / (N - 1)); q.nd.push(3.45 * w); q.goal = { x: q.goal.x, y: Math.max(q.goal.y, lerp(q.goal.y, 2.1, .85 * w)) }; } } // gardien sorti : un trait qui passe sur lui le lobe
@@ -223,6 +223,21 @@ function aimant(s, e, r) {
 function versCage(pts) {
   const n = pts.length, e = pts[n - 1]; if (n < 2 || e.z >= 5) return null; let i = n - 2, l = hyp(e.x - pts[i].x, e.z - pts[i].z); while (i > 0 && l < 2.6) { i--; l += hyp(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z); }
   const a = pts[i], dz = e.z - a.z; if (dz > -.2) return null; const x = e.x + clamp((e.x - a.x) / dz, -2.2, 2.2) * -e.z; return Math.abs(x) < GW + .8 ? { x, y: .2 + .08 * e.z } : null;
+}
+/* Un trait parti du ballon envoie toujours le ballon. Levé avant d'arriver, il est prolongé tout droit : jusqu'à la cage, ou jusqu'au coéquipier qu'il montre.
+   loin : on ne vise pas la cage d'ici ; av : coéquipier montré juste avant, pour ne pas hésiter entre deux. Rend { goal }, { i, x, z }, { env } (passe jouée là où elle est tracée) ou null (personne de ce côté : il part balle au pied). */
+function vise(s, pts, loin, av) {
+  const b = s.b, P = pts, n = P.length, e = P[n - 1], L = plen(P); if (n < 2 || L < 1.1) return { deb: 1 }; // les points du doigt, tels quels : c'est son sens à lui qui compte
+  let i = n - 2, l = hyp(e.x - P[i].x, e.z - P[i].z); const c = Math.max(2.6, L * .35); while (i > 0 && l < c) { i--; l += hyp(P[i + 1].x - P[i].x, P[i + 1].z - P[i].z); }
+  const d = hyp(e.x - P[i].x, e.z - P[i].z) || 1, ux = (e.x - P[i].x) / d, uz = (e.z - P[i].z) / d; let pres = 99, m = null, mk = .36, mp = 0, ma = 0, mx = 0, mz = 0;
+  for (const p of s.P) if (p.team === 0 && p.i !== s.c) {
+    pres = Math.min(pres, hyp(p.x + p.vx * .3 - e.x, p.z + p.vz * .3 - e.z) - (p.run ? 2 : 0)); const w = Math.min(.7, hyp(p.x - b.x, p.z - b.z) / 22), x = p.x + p.vx * w - e.x, z = p.z + p.vz * w - e.z, a = x * ux + z * uz, t = Math.abs(x * uz - z * ux); if (a <= 0 || a > 32) continue;
+    const k = Math.atan2(t, a + L * .3) + a * .004 + (p.g ? .1 : 0) - (av === p.i ? .06 : 0); if (k < mk) { mk = k; m = p; mp = t; ma = a; mx = x + e.x; mz = z + e.z; } }
+  const r = uz < -.2 ? e.z / -uz : 99, xg = e.x + ux * r, D = hyp(b.x, b.z);
+  if (pres > 4.6 && !loin && r < 26 && (D < 20 || r < D * .55 || !m) && Math.abs(xg) < GW + .5 + r * .05 && !(m && mp < 1 && ma < r - 3)) return { goal: { x: clamp(xg, -GW - .3, GW + .3), y: .3 + Math.min(.5, .05 * r) } };
+  if (m) { // plus le doigt s'approche de lui, ou plus le trait est long, plus c'est l'endroit exact du doigt qui compte : on passe de l'un à l'autre peu à peu, jamais d'un coup
+    const w = (1 - doux(L, 10, 13.5)) * doux(pres, 2.4, 3.6) * lerp(doux(hyp(mx - e.x, mz - e.z), 3, 6) * (1 - doux(mp, 1.2, 2.6)), 1, doux(pres, 6, 7.5)); if (w > .03) return { i: m.i, x: lerp(e.x, mx, w), z: lerp(e.z, mz, w) }; }
+  return pres <= 3.1 ? null : pres <= 6 ? { env: 1 } : null;
 }
 // Au moins trois changements de côté bien marqués autour de la ligne droite.
 function tremble(P) {
@@ -492,7 +507,7 @@ class Sim {
 
   /* ---------- Conduite ----------
      Un trait court, au sol, dans l'espace, sans coéquipier au bout : il garde le ballon et court le long du trait. */
-  conduit(path) { return this.L.tac && !path.main && !path.shot && !path.high && path.len < (path.arc ? 17 : 13) && !this.mort() && this.volT <= 0 && this.seul(path); }
+  conduit(path) { return this.L.tac && !path.env && !path.main && !path.shot && !path.high && path.len < (path.arc ? 17 : 13) && !this.mort() && this.volT <= 0 && this.seul(path); }
   // Portée d'un tacle sur un joueur qui conduit : ballon collé au pied, il faut venir plus près ; dans son dos, son corps fait écran.
   portee(p) {
     const c = this.P[this.c], o = this.porte, r = (p.x - c.x) * Math.sin(c.yaw) + (p.z - c.z) * Math.cos(c.yaw); if (o.lib) return o.t < .2 ? 0 : (p.jt > 0 && p.jt <= .34 ? lerp(.86, 1.02, doux(o.path.pw, .15, .9)) + .16 * this.L.hot  : .5) - (r < -.2 ? .25 : 0) - (o.k && p.jt > 0 ? .3 : 0) /* le crochet est parti : le ballon s'en va déjà */ + .07 * clamp(this.pt - 4, 0, 4);
@@ -1474,5 +1489,5 @@ class Prevu {
   }
 }
 Prevu.W = [.8, 1.4, 5];
-root.TG = Object.assign(root.TG || {}, { auPied, Prevu, TK, wrap, hauteur: v => { LH = v || 0; }, geste, viser, redresse, aimant, versCage, lineOf, placeDef, placeAtt, nomGeste, options, runOut, Sim, stride, makePath, pathAt, solve, rng, clamp, lerp, hyp, resample, smooth, plen, GW, GH, BR, FX, LZ, N });
+root.TG = Object.assign(root.TG || {}, { auPied, Prevu, TK, wrap, hauteur: v => { LH = v || 0; }, geste, viser, redresse, aimant, versCage, vise, lineOf, placeDef, placeAtt, nomGeste, options, runOut, Sim, stride, makePath, pathAt, solve, rng, clamp, lerp, hyp, resample, smooth, plen, GW, GH, BR, FX, LZ, N });
 })(typeof window !== 'undefined' ? window : globalThis);

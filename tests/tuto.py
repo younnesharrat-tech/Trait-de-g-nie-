@@ -77,7 +77,8 @@ async def main():
                     elif g=='zoom':
                         print('zoom écarté',await ev(PINCE,[60,110])); await shot('zoom1'); print('zoom resserré',await ev(PINCE,[150,70])); await shot('zoom2')
                     elif g=='vue':
-                        for _ in range(3): await pg.click('#bCam',force=True); await ev(T_,40); await shot('vue%d'%_)
+                        for _ in range(2): await pg.click('#bCam',force=True); await ev(T_,60); await shot('vue%d'%_)
+                        print('geste montré',await ev(MONTRE)); await shot('vue2')
                     elif g=='montre': print('geste montré',await ev(MONTRE)); await shot(f'geste{i+1}')
                     elif g in('cond','cote','pont','courbe'): print(g,await ev(DOIGT,.9 if g=='pont' else .4)); await shot(f'geste{i+1}'); await ev(T_,60)
                     elif g[0:2]=='m:': print(g,await ev(MANCHE,g[2:])); await shot(f'geste{i+1}'); await ev(MLEVE); await ev(T_,30)
