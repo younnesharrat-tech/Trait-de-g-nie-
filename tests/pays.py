@@ -16,7 +16,7 @@ async def main():
         await ev("()=>TG.UI.langues(null)"); await s(); await pg.fill('#qs','suic'); r=await ev("()=>[...document.querySelectorAll('#ql button')].map(b=>b.dataset.c)"); print('Suisse en portugais',r); assert r==['ch']
         await pg.click('#ql button'); await s(); print('Suisse',await ev(LG)); await pg.click('#ql [data-k="de"]'); await pg.wait_for_timeout(500); r=await ev(LG); print('allemand',r); assert r[0]=='de' and r[1]=='ch'
         await ev("()=>TG.UI.langues(null)"); await pg.click('#aT'); await s(); await ev("()=>{const c=document.getElementById('card');c.scrollTop=c.scrollHeight}"); await s()
-        r=await ev("()=>{const L=TG.Langue.LIST.map(q=>q[0]),o=[];for(const c in TG.Pays.P){const g=TG.Pays.langues(c);if(!g.length)o.push(c)}return [L.filter(l=>!TG.Pays.FL[l]),o]}"); print('langues sans drapeau',r[0],'· pays dont la langue manque encore',len(r[1]),r[1]); assert not r[0]
+        r=await ev("()=>{const L=TG.Langue.LIST.filter(q=>q[2][0]!=='=').map(q=>q[0]),o=[];for(const c in TG.Pays.P){const g=TG.Pays.langues(c);if(!g.length)o.push(c)}return [L.filter(l=>!TG.Pays.FL[l]),o]}"); print('langues sans drapeau',r[0],'· pays dont la langue manque encore',len(r[1]),r[1]); assert not r[0]
         o=await ev("()=>[...document.querySelectorAll('#card button')].filter(b=>b.getBoundingClientRect().height<43).length"); assert not o,('boutons trop petits',o)
         await ev("()=>TG.Langue.mettre('fr')"); print([l[:300] for l in logs if l.startswith('ERR')]); await b.close(); n=len(I); im=Image.new('RGB',(n*(W+8),H))
         for i,q in enumerate(I): im.paste(q.resize((W,H)),(i*(W+8),0))

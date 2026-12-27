@@ -45,11 +45,11 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
    - coupes : tirs au but juste après 90 minutes (23 % des matchs à élimination), un penalty prévu dans 55 % des matchs de coupe, d'Europe et de sélection, même en groupe ;
    - le journal ne parle jamais d'un titre gagné ;
    - l'argent s'accumule sans rien à acheter après les projets ; retraite jamais obligatoire.
-4. **Langues** : 64 faites. À faire ensuite : irlandais, gallois, maltais, luxembourgeois, puis la suite de l’Afrique (igbo, somali, zoulou, xhosa, malgache…) et le sud de l’Asie (tamoul, télougou…). Pas de kurde ni d'hébreu. Méthode : `outils/langues/LISEZ-MOI.md`.
+4. **Langues** : 75 faites. À faire ensuite : le sud et le sud-est de l’Asie (marathi, népalais, gujarati, pendjabi, tamoul, télougou, kannada, malayalam, cingalais, khmer, lao, birman), puis kinyarwanda, shona, lingala, wolof. Traductions jamais relues par des personnes dont c’est la langue. Pas de kurde ni d'hébreu. Méthode : `outils/langues/LISEZ-MOI.md`.
 
 ## Fait
 
-- **Langues** : tout le jeu (menus, tutoriel, commentaires, carrière) en 64 langues ; on choisit son pays, puis sa langue ; arabe de droite à gauche. Drapeaux : `flag-icons` de Panayiotis Lipiridis, licence MIT.
+- **Langues** : tout le jeu (menus, tutoriel, commentaires, carrière) en 75 langues ; on choisit son pays, puis sa langue ; arabe de droite à gauche. Drapeaux : `flag-icons` de Panayiotis Lipiridis, licence MIT.
 - **Gardiens et équipes** : six styles de gardien annoncés avant le match, écarts nets entre divisions, poteaux et barre qui rebondissent selon l'endroit touché, aide à la visée qui baisse contre les gros.
 - **Progression** : un nombre maximum de points par saison, des niveaux de plus en plus chers, une réputation limitée par le niveau du club.
 
