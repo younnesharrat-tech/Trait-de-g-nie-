@@ -8,7 +8,7 @@ Lojtarët po ngrohen…
 Ngarkimi dështoi. Kontrollo lidhjen dhe hape sërish faqen.
 Ky shfletues nuk shfaq 3D. Provo me Chrome ose Safari të përditësuar.
 Karrierë në klub
-32 kampionate, kupa dhe kombëtare
+116 kampionate, kupa dhe kombëtare
 kundër: {0}
 bilanci dhe transferimet
 Lojtari im
@@ -1425,4 +1425,159 @@ Koha shtesë
 Nga mosha 34, aftësitë e tua bien pak çdo sezon.
 Në moshën 40, karriera mbaron.
 {0} ngre trofeun
+@monde
+Shqipëri
+Andorrë
+Austri
+Bjellorusi
+Bosnjë-Hercegovinë
+Bullgari
+Qipro
+Danimarkë
+Estoni
+Finlandë
+Greqi
+Hungari
+Islandë
+Irlandë
+Letoni
+Lihtenshtajn
+Lituani
+Luksemburg
+Maqedonia e Veriut
+Maltë
+Moldavi
+Monako
+Mal i Zi
+Norvegji
+Rusi
+San-Marino
+Serbi
+Sllovaki
+Slloveni
+Suedi
+Çeki
+Ukrainë
+Skocia
+Uellsi
+Irlanda e Veriut
+Armeni
+Azerbajxhan
+Gjeorgji
+Kazakistan
+Afrika e Jugut
+Angolë
+Benin
+Botsvanë
+Burkina-Faso
+Burundi
+Kepi i Gjelbër
+Republika e Afrikës Qendrore
+Komore
+Kongo-Brazavilë
+Xhibuti
+Eritre
+Esvatini
+Etiopi
+Gabon
+Gambi
+Guine-Bisau
+Guineja Ekuatoriale
+Kenia
+Lesoto
+Liberi
+Libi
+Madagaskar
+Malavi
+Mauritius
+Mauritani
+Mozambik
+Namibi
+Niger
+Ugandë
+Ruandë
+Sao-Tome e Principe
+Sejshelle
+Sierra-Leone
+Somali
+Sudan
+Sudani i Jugut
+Tanzani
+Çad
+Togo
+Zambi
+Zimbabve
+Antigua e Barbuda
+Bahama
+Barbados
+Belizë
+Kubë
+Dominikë
+Granadë
+Guajanë
+Xhamajkë
+Nikaragua
+Panama
+Republika Dominikane
+Shën-Kits dhe Nevis
+Shën-Luçia
+Shën-Vincent dhe Grenadine
+Surinami
+Trinidad e Tobago
+Bolivi
+Venezuelë
+Afganistan
+Bahrejn
+Bangladesh
+Butan
+Brunei
+Kamboxhia
+Kinë
+Indi
+Indonezi
+Jordani
+Kirgizi
+Kuvajt
+Laos
+Liban
+Malajzi
+Maldive
+Mongoli
+Mianmar
+Nepal
+Oman
+Pakistan
+Filipine
+Singapor
+Sri-Lankë
+Siri
+Taxhikistan
+Tajlandë
+Timor-Leste
+Turkmenistan
+Vietnam
+Jemen
+Australi
+Fixhi
+Kiribati
+Ishujt Marshall
+Mikronezi
+Nauru
+Zelandë e Re
+Palau
+Guineja e Re-Papua
+Samoa
+Ishujt Solomon
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Kupa e Oqeanisë
+Kupa e Oqeanisë Shpresat
+Kërko një vend
+Krosim perfekt!
+Krosim i mirë!
+Është nën presion!
+Me kokë: vizato drejt portës
+Gol me kokë
 ` });

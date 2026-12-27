@@ -8,7 +8,7 @@ Igrači se zagrijavaju…
 Učitavanje nije uspjelo. Provjeri vezu i ponovo otvori stranicu.
 Ovaj preglednik ne prikazuje 3D. Probaj sa novijim Chrome ili Safari.
 Klupska karijera
-32 lige, kupovi i reprezentacije
+116 lige, kupovi i reprezentacije
 protiv: {0}
 bilans i transferi
 Moj igrač
@@ -1425,4 +1425,159 @@ Produžeci
 Od 34. godine kvaliteti ti svake sezone malo padaju.
 Sa 40 godina karijera se završava.
 {0} podiže trofej
+@monde
+Albanija
+Andora
+Austrija
+Bjelorusija
+Bosna i Hercegovina
+Bugarska
+Kipar
+Danska
+Estonija
+Finska
+Grčka
+Mađarska
+Island
+Irska
+Latvija
+Lihtenštajn
+Litvanija
+Luksemburg
+Sjeverna Makedonija
+Malta
+Moldavija
+Monako
+Crna Gora
+Norveška
+Rusija
+San Marino
+Srbija
+Slovačka
+Slovenija
+Švedska
+Češka
+Ukrajina
+Škotska
+Vels
+Sjeverna Irska
+Armenija
+Azerbejdžan
+Gruzija
+Kazahstan
+Južnoafrička Republika
+Angola
+Benin
+Bocvana
+Burkina Faso
+Burundi
+Zelenortska Ostrva
+Centralnoafrička Republika
+Komori
+Kongo
+Džibuti
+Eritreja
+Esvatini
+Etiopija
+Gabon
+Gambija
+Gvineja-Bisao
+Ekvatorijalna Gvineja
+Kenija
+Lesoto
+Liberija
+Libija
+Madagaskar
+Malavi
+Mauricijus
+Mauritanija
+Mozambik
+Namibija
+Niger
+Uganda
+Ruanda
+Sao Tome i Principe
+Sejšeli
+Sijera Leone
+Somalija
+Sudan
+Južni Sudan
+Tanzanija
+Čad
+Togo
+Zambija
+Zimbabve
+Antigva i Barbuda
+Bahami
+Barbados
+Belize
+Kuba
+Dominika
+Grenada
+Gvajana
+Jamajka
+Nikaragva
+Panama
+Dominikanska Republika
+Sveti Kits i Nevis
+Sveta Lucija
+Sveti Vinsent i Grenadin
+Surinam
+Trinidad i Tobago
+Bolivija
+Venecuela
+Afganistan
+Bahrein
+Bangladeš
+Butan
+Brunej
+Kambodža
+Kina
+Indija
+Indonezija
+Jordan
+Kirgistan
+Kuvajt
+Laos
+Liban
+Malezija
+Maldivi
+Mongolija
+Mijanmar
+Nepal
+Oman
+Pakistan
+Filipini
+Singapur
+Šri Lanka
+Sirija
+Tadžikistan
+Tajland
+Istočni Timor
+Turkmenistan
+Vijetnam
+Jemen
+Australija
+Fidži
+Kiribati
+Maršalova ostrva
+Mikronezija
+Nauru
+Novi Zeland
+Palau
+Papua Nova Gvineja
+Samoa
+Solomonska Ostrva
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Kup Okeanije
+Mladi Kup Okeanije
+Potraži zemlju
+Savršen centaršut!
+Dobar centaršut!
+Pod pritiskom je!
+Glavom: crtaj prema golu
+Gol glavom
 ` });

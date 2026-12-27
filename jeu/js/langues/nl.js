@@ -8,7 +8,7 @@ De spelers warmen op…
 Laden mislukt. Controleer je verbinding en open de pagina opnieuw.
 Deze browser toont geen 3D. Probeer het met een recente Chrome of Safari.
 Clubcarrière
-32 competities, bekers en nationale teams
+116 competities, bekers en nationale teams
 tegen {0}
 overzicht en transfers
 Mijn speler
@@ -1425,4 +1425,159 @@ Verlenging
 Vanaf je 34e gaan je kwaliteiten elk seizoen iets achteruit.
 Op je 40e stopt je carrière.
 {0} tilt de beker omhoog
+@monde
+Albanië
+Andorra
+Oostenrijk
+Belarus
+Bosnië en Herzegovina
+Bulgarije
+Cyprus
+Denemarken
+Estland
+Finland
+Griekenland
+Hongarije
+IJsland
+Ierland
+Letland
+Liechtenstein
+Litouwen
+Luxemburg
+Noord-Macedonië
+Malta
+Moldavië
+Monaco
+Montenegro
+Noorwegen
+Rusland
+San Marino
+Servië
+Slowakije
+Slovenië
+Zweden
+Tsjechië
+Oekraïne
+Schotland
+Wales
+Noord-Ierland
+Armenië
+Azerbeidzjan
+Georgië
+Kazachstan
+Zuid-Afrika
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Kaapverdië
+Centraal-Afrikaanse Republiek
+Comoren
+Congo-Brazzaville
+Djibouti
+Eritrea
+Eswatini
+Ethiopië
+Gabon
+Gambia
+Guinee-Bissau
+Equatoriaal-Guinea
+Kenia
+Lesotho
+Liberia
+Libië
+Madagaskar
+Malawi
+Mauritius
+Mauritanië
+Mozambique
+Namibië
+Niger
+Oeganda
+Rwanda
+Sao Tomé en Principe
+Seychellen
+Sierra Leone
+Somalië
+Soedan
+Zuid-Soedan
+Tanzania
+Tsjaad
+Togo
+Zambia
+Zimbabwe
+Antigua en Barbuda
+Bahama’s
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Dominicaanse Republiek
+Saint Kitts en Nevis
+Saint Lucia
+Saint Vincent en de Grenadines
+Suriname
+Trinidad en Tobago
+Bolivia
+Venezuela
+Afghanistan
+Bahrein
+Bangladesh
+Bhutan
+Brunei
+Cambodja
+China
+India
+Indonesië
+Jordanië
+Kirgizië
+Koeweit
+Laos
+Libanon
+Maleisië
+Maldiven
+Mongolië
+Myanmar
+Nepal
+Oman
+Pakistan
+Filipijnen
+Singapore
+Sri Lanka
+Syrië
+Tadzjikistan
+Thailand
+Oost-Timor
+Turkmenistan
+Vietnam
+Jemen
+Australië
+Fiji
+Kiribati
+Marshalleilanden
+Micronesia
+Nauru
+Nieuw-Zeeland
+Palau
+Papoea-Nieuw-Guinea
+Samoa
+Salomonseilanden
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Oceanië Beker
+Oceanië Beker Beloften
+Zoek een land
+Perfecte voorzet!
+Goede voorzet!
+Hij staat onder druk!
+Kopbal: teken naar het doel
+Kopdoelpunt
 ` });

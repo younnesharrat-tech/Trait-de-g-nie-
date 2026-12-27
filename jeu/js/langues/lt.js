@@ -8,7 +8,7 @@ Brėžiame aikštės linijas…
 Įkelti nepavyko. Patikrink ryšį ir atverk puslapį iš naujo.
 Ši naršyklė nerodo 3D. Bandyk su atnaujinta Chrome ar Safari.
 Klubo karjera
-32 lygos, taurės ir rinktinės
+116 lygos, taurės ir rinktinės
 prieš: {0}
 suvestinė ir perėjimai
 Mano žaidėjas
@@ -1425,4 +1425,159 @@ Pratęsimas
 Nuo 34 metų tavo gebėjimai kas sezoną truputį krenta.
 Sulaukus 40 metų karjera baigiasi.
 {0} kelia taurę
+@monde
+Albanija
+Andora
+Austrija
+Baltarusija
+Bosnija ir Hercegovina
+Bulgarija
+Kipras
+Danija
+Estija
+Suomija
+Graikija
+Vengrija
+Islandija
+Airija
+Latvija
+Lichtenšteinas
+Lietuva
+Liuksemburgas
+Šiaurės Makedonija
+Malta
+Moldova
+Monakas
+Juodkalnija
+Norvegija
+Rusija
+San Marinas
+Serbija
+Slovakija
+Slovėnija
+Švedija
+Čekija
+Ukraina
+Škotija
+Velsas
+Šiaurės Airija
+Armėnija
+Azerbaidžanas
+Gruzija
+Kazachstanas
+Pietų Afrika
+Angola
+Beninas
+Botsvana
+Burkina Fasas
+Burundis
+Žaliasis Kyšulys
+Centrinės Afrikos Respublika
+Komorai
+Kongas-Brazavilis
+Džibutis
+Eritrėja
+Svazilandas
+Etiopija
+Gabonas
+Gambija
+Bisau Gvinėja
+Pusiaujo Gvinėja
+Kenija
+Lesotas
+Liberija
+Libija
+Madagaskaras
+Malavis
+Mauricijus
+Mauritanija
+Mozambikas
+Namibija
+Nigeris
+Uganda
+Ruanda
+San Tomė ir Prinsipė
+Seišeliai
+Siera Leonė
+Somalis
+Sudanas
+Pietų Sudanas
+Tanzanija
+Čadas
+Togas
+Zambija
+Zimbabvė
+Antigva ir Barbuda
+Bahamos
+Barbadosas
+Belizas
+Kuba
+Dominika
+Grenada
+Gajana
+Jamaika
+Nikaragva
+Panama
+Dominikos Respublika
+Sent Kitsas ir Nevis
+Sent Lusija
+Sent Vinsentas
+Surinamas
+Trinidadas ir Tobagas
+Bolivija
+Venesuela
+Afganistanas
+Bahreinas
+Bangladešas
+Butanas
+Brunėjus
+Kambodža
+Kinija
+Indija
+Indonezija
+Jordanija
+Kirgizija
+Kuveitas
+Laosas
+Libanas
+Malaizija
+Maldyvai
+Mongolija
+Mianmaras
+Nepalas
+Omanas
+Pakistanas
+Filipinai
+Singapūras
+Šri Lanka
+Sirija
+Tadžikija
+Tailandas
+Rytų Timoras
+Turkmėnistanas
+Vietnamas
+Jemenas
+Australija
+Fidžis
+Kiribatis
+Maršalo Salos
+Mikronezija
+Nauru
+Naujoji Zelandija
+Palau
+Papua Naujoji Gvinėja
+Samoa
+Saliamono Salos
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Okeanijos taurė
+Okeanijos jaunimo taurė
+Ieškoti šalies
+Puikus kėlimas!
+Geras kėlimas!
+Jam trukdo!
+Galva: brėžk į vartus
+Įvartis galva
 ` });

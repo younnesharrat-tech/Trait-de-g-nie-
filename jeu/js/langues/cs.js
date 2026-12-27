@@ -8,7 +8,7 @@ Hráči se rozcvičují…
 Načtení se nepovedlo. Zkontroluj připojení a otevři stránku znovu.
 Tento prohlížeč neumí 3D. Zkus novější Chrome nebo Safari.
 Klubová kariéra
-32 lig, poháry a reprezentace
+116 lig, poháry a reprezentace
 soupeř: {0}
 souhrn a přestupy
 Můj hráč
@@ -1425,4 +1425,159 @@ Prodloužení
 Od 34 let tvé schopnosti každou sezonu trochu klesají.
 Ve 40 letech kariéra končí.
 {0} zvedá trofej
+@monde
+Albánie
+Andorra
+Rakousko
+Bělorusko
+Bosna a Hercegovina
+Bulharsko
+Kypr
+Dánsko
+Estonsko
+Finsko
+Řecko
+Maďarsko
+Island
+Irsko
+Lotyšsko
+Lichtenštejnsko
+Litva
+Lucembursko
+Severní Makedonie
+Malta
+Moldavsko
+Monako
+Černá Hora
+Norsko
+Rusko
+San Marino
+Srbsko
+Slovensko
+Slovinsko
+Švédsko
+Česko
+Ukrajina
+Skotsko
+Wales
+Severní Irsko
+Arménie
+Ázerbájdžán
+Gruzie
+Kazachstán
+Jihoafrická republika
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Kapverdy
+Středoafrická republika
+Komory
+Kongo-Brazzaville
+Džibutsko
+Eritrea
+Eswatini
+Etiopie
+Gabon
+Gambie
+Guinea-Bissau
+Rovníková Guinea
+Keňa
+Lesotho
+Libérie
+Libye
+Madagaskar
+Malawi
+Mauricius
+Mauritánie
+Mosambik
+Namibie
+Niger
+Uganda
+Rwanda
+Svatý Tomáš a Princův ostrov
+Seychely
+Sierra Leone
+Somálsko
+Súdán
+Jižní Súdán
+Tanzanie
+Čad
+Togo
+Zambie
+Zimbabwe
+Antigua a Barbuda
+Bahamy
+Barbados
+Belize
+Kuba
+Dominika
+Grenada
+Guyana
+Jamajka
+Nikaragua
+Panama
+Dominikánská republika
+Svatý Kryštof a Nevis
+Svatá Lucie
+Svatý Vincenc a Grenadiny
+Surinam
+Trinidad a Tobago
+Bolívie
+Venezuela
+Afghánistán
+Bahrajn
+Bangladéš
+Bhútán
+Brunej
+Kambodža
+Čína
+Indie
+Indonésie
+Jordánsko
+Kyrgyzstán
+Kuvajt
+Laos
+Libanon
+Malajsie
+Maledivy
+Mongolsko
+Myanmar
+Nepál
+Omán
+Pákistán
+Filipíny
+Singapur
+Srí Lanka
+Sýrie
+Tádžikistán
+Thajsko
+Východní Timor
+Turkmenistán
+Vietnam
+Jemen
+Austrálie
+Fidži
+Kiribati
+Marshallovy ostrovy
+Mikronésie
+Nauru
+Nový Zéland
+Palau
+Papua-Nová Guinea
+Samoa
+Šalamounovy ostrovy
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Pohár Oceánie
+Pohár Oceánie do 21 let
+Hledat zemi
+Dokonalý centr!
+Dobrý centr!
+Je pod tlakem!
+Hlavou: kresli k brance
+Gól hlavou
 ` });

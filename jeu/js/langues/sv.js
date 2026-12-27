@@ -8,7 +8,7 @@ Spelarna värmer upp…
 Det gick inte att ladda. Kolla anslutningen och öppna sidan igen.
 Den här webbläsaren visar inte 3D. Prova en uppdaterad Chrome eller Safari.
 Klubbkarriär
-32 ligor, cuper och landslag
+116 ligor, cuper och landslag
 mot {0}
 bokslut och övergångar
 Min spelare
@@ -1425,4 +1425,159 @@ Förlängning
 Från 34 års ålder sjunker dina färdigheter lite varje säsong.
 Vid 40 är karriären slut.
 {0} lyfter pokalen
+@monde
+Albanien
+Andorra
+Österrike
+Belarus
+Bosnien och Hercegovina
+Bulgarien
+Cypern
+Danmark
+Estland
+Finland
+Grekland
+Ungern
+Island
+Irland
+Lettland
+Liechtenstein
+Litauen
+Luxemburg
+Nordmakedonien
+Malta
+Moldavien
+Monaco
+Montenegro
+Norge
+Ryssland
+San Marino
+Serbien
+Slovakien
+Slovenien
+Sverige
+Tjeckien
+Ukraina
+Skottland
+Wales
+Nordirland
+Armenien
+Azerbajdzjan
+Georgien
+Kazakstan
+Sydafrika
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Kap Verde
+Centralafrikanska republiken
+Komorerna
+Kongo-Brazzaville
+Djibouti
+Eritrea
+Eswatini
+Etiopien
+Gabon
+Gambia
+Guinea-Bissau
+Ekvatorialguinea
+Kenya
+Lesotho
+Liberia
+Libyen
+Madagaskar
+Malawi
+Mauritius
+Mauretanien
+Moçambique
+Namibia
+Niger
+Uganda
+Rwanda
+São Tomé och Príncipe
+Seychellerna
+Sierra Leone
+Somalia
+Sudan
+Sydsudan
+Tanzania
+Tchad
+Togo
+Zambia
+Zimbabwe
+Antigua och Barbuda
+Bahamas
+Barbados
+Belize
+Kuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Dominikanska republiken
+S:t Kitts och Nevis
+S:t Lucia
+S:t Vincent och Grenadinerna
+Surinam
+Trinidad och Tobago
+Bolivia
+Venezuela
+Afghanistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Kambodja
+Kina
+Indien
+Indonesien
+Jordanien
+Kirgizistan
+Kuwait
+Laos
+Libanon
+Malaysia
+Maldiverna
+Mongoliet
+Myanmar
+Nepal
+Oman
+Pakistan
+Filippinerna
+Singapore
+Sri Lanka
+Syrien
+Tadzjikistan
+Thailand
+Östtimor
+Turkmenistan
+Vietnam
+Jemen
+Australien
+Fiji
+Kiribati
+Marshallöarna
+Mikronesien
+Nauru
+Nya Zeeland
+Palau
+Papua Nya Guinea
+Samoa
+Salomonöarna
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Oceaniska cupen
+Oceaniska U21-cupen
+Sök efter ett land
+Perfekt inlägg!
+Bra inlägg!
+Han är pressad!
+Med huvudet: rita mot målet
+Nickmål
 ` });

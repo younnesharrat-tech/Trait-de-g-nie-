@@ -8,7 +8,7 @@ Nag-iinit na ang mga player…
 Hindi na-load. Tingnan ang koneksyon at buksan ulit ang page.
 Hindi nagpapakita ng 3D ang browser na ito. Subukan ang bagong Chrome o Safari.
 Karera sa club
-32 liga, mga cup at pambansang koponan
+116 liga, mga cup at pambansang koponan
 laban sa {0}
 buod at paglipat
 Player ko
@@ -1425,4 +1425,159 @@ Extra time
 Mula edad 34, bumababa nang kaunti ang galing mo kada season.
 Sa edad na 40, tapos na ang karera.
 Itinaas ng {0} ang tropeo
+@monde
+Albania
+Andorra
+Austria
+Belarus
+Bosnia and Herzegovina
+Bulgaria
+Cyprus
+Denmark
+Estonia
+Finland
+Greece
+Hungary
+Iceland
+Ireland
+Latvia
+Liechtenstein
+Lithuania
+Luxembourg
+North Macedonia
+Malta
+Moldova
+Monaco
+Montenegro
+Norway
+Russia
+San Marino
+Serbia
+Slovakia
+Slovenia
+Sweden
+Czechia
+Ukraine
+Scotland
+Wales
+Hilagang Ireland
+Armenia
+Azerbaijan
+Georgia
+Kazakhstan
+South Africa
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Cape Verde
+Central African Republic
+Comoros
+Congo-Brazzaville
+Djibouti
+Eritrea
+Swaziland
+Ethiopia
+Gabon
+Gambia
+Guinea-Bissau
+Equatorial Guinea
+Kenya
+Lesotho
+Liberia
+Libya
+Madagascar
+Malawi
+Mauritius
+Mauritania
+Mozambique
+Namibia
+Niger
+Uganda
+Rwanda
+São Tomé & Príncipe
+Seychelles
+Sierra Leone
+Somalia
+Sudan
+Timog Sudan
+Tanzania
+Chad
+Togo
+Zambia
+Zimbabwe
+Antigua & Barbuda
+Bahamas
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Dominican Republic
+St. Kitts & Nevis
+Saint Lucia
+St. Vincent & Grenadines
+Suriname
+Trinidad & Tobago
+Bolivia
+Venezuela
+Afghanistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Cambodia
+China
+India
+Indonesia
+Jordan
+Kyrgyzstan
+Kuwait
+Laos
+Lebanon
+Malaysia
+Maldives
+Mongolia
+Myanmar
+Nepal
+Oman
+Pakistan
+Pilipinas
+Singapore
+Sri Lanka
+Syria
+Tajikistan
+Thailand
+Timor-Leste
+Turkmenistan
+Vietnam
+Yemen
+Australia
+Fiji
+Kiribati
+Marshall Islands
+Micronesia
+Nauru
+New Zealand
+Palau
+Papua New Guinea
+Samoa
+Solomon Islands
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Oceania Cup
+Oceania Cup ng kabataan
+Maghanap ng bansa
+Perpektong cross!
+Magandang cross!
+Ginigipit siya!
+Ulo: gumuhit papunta sa goal
+Goal sa ulo
 ` });

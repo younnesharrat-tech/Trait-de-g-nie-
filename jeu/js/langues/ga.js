@@ -8,7 +8,7 @@ Na himreoirí ag téamh suas…
 Níor lódáil sé. Seiceáil an ceangal agus oscail an leathanach arís.
 Ní féidir leis an mbrabhsálaí seo 3D a thaispeáint. Triail Chrome nó Safari nua.
 Gairm chlub
-32 sraith, coirn agus foirne náisiúnta
+116 sraith, coirn agus foirne náisiúnta
 in aghaidh {0}
 torthaí agus aistrithe
 M’imreoir
@@ -1425,4 +1425,159 @@ Am breise
 Ó 34 bliain d’aois, titeann do scileanna beagán gach séasúr.
 Ag 40, críochnaíonn an ghairm.
 {0}: ardaíonn siad an corn
+@monde
+An Albáin
+Andóra
+An Ostair
+An Bhealarúis
+An Bhoisnia-Heirseagaivéin
+An Bhulgáir
+An Chipir
+An Danmhairg
+An Eastóin
+An Fhionlainn
+An Ghréig
+An Ungáir
+An Íoslainn
+Éire
+An Laitvia
+Lichtinstéin
+An Liotuáin
+Lucsamburg
+An Mhacadóin Thuaidh
+Málta
+An Mholdóiv
+Monacó
+Montainéagró
+An Iorua
+An Rúis
+San Mairíne
+An tSeirbia
+An tSlóvaic
+An tSlóivéin
+An tSualainn
+An tSeicia
+An Úcráin
+Albain
+An Bhreatain Bheag
+Tuaisceart Éireann
+An Airméin
+An Asarbaiseáin
+An tSeoirsia
+An Chasacstáin
+An Afraic Theas
+Angóla
+Beinin
+An Bhotsuáin
+Buircíne Fasó
+An Bhurúin
+Poblacht Cabo Verde
+Poblacht na hAfraice Láir
+Oileáin Chomóra
+Congó-Brazzaville
+Djibouti
+An Eiritré
+Esuaitíní
+An Aetóip
+An Ghabúin
+An Ghaimbia
+Guine Bissau
+An Ghuine Mheánchiorclach
+An Chéinia
+Leosóta
+An Libéir
+An Libia
+Madagascar
+An Mhaláiv
+Oileán Mhuirís
+An Mháratáin
+Mósaimbíc
+An Namaib
+An Nígir
+Uganda
+Ruanda
+São Tomé agus Príncipe
+Na Séiséil
+Siarra Leon
+An tSomáil
+An tSúdáin
+An tSúdáin Theas
+An Tansáin
+Sead
+Tóga
+An tSaimbia
+An tSiombáib
+Antigua agus Barbúda
+Na Bahámaí
+Barbadós
+An Bheilís
+Cúba
+Doiminice
+Greanáda
+An Ghuáin
+Iamáice
+Nicearagua
+Panama
+An Phoblacht Dhoiminiceach
+San Críostóir-Nimheas
+Saint Lucia
+San Uinseann
+Suranam
+Oileán na Tríonóide
+An Bholaiv
+Veiniséala
+An Afganastáin
+Bairéin
+An Bhanglaidéis
+An Bhútáin
+Brúiné
+An Chambóid
+An tSín
+An India
+An Indinéis
+An Iordáin
+An Chirgeastáin
+Cuáit
+Laos
+An Liobáin
+An Mhalaeisia
+Oileáin Mhaildíve
+An Mhongóil
+Maenmar
+Neipeal
+Óman
+An Phacastáin
+Na hOileáin Fhilipíneacha
+Singeapór
+Srí Lanca
+An tSiria
+An Táidsíceastáin
+An Téalainn
+Tíomór Thoir
+An Tuircméanastáin
+Vítneam
+Éimin
+An Astráil
+Fidsí
+Ciribeas
+Oileáin Marshall
+An Mhicrinéis
+Nárú
+An Nua-Shéalainn
+Oileáin Palau
+Nua-Ghuine Phapua
+Samó
+Oileáin Sholaimh
+Tonga
+Túvalú
+Vanuatú
+@centre
+Corn na hAigéine
+Corn Óige na hAigéine
+Cuardaigh tír
+Trasphas foirfe!
+Trasphas maith!
+Tá brú air!
+Leis an gceann: tarraing chuig an gcúl
+Cúl leis an gceann
 ` });

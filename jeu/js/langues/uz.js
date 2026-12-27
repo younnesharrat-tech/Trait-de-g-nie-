@@ -8,7 +8,7 @@ O‘yinchilar qizishmoqda…
 Yuklab bo‘lmadi. Aloqani tekshirib, sahifani qayta och.
 Bu brauzer 3D ko‘rsatmaydi. Yangilangan Chrome yoki Safari bilan sinab ko‘r.
 Klubdagi faoliyat
-32 chempionat, kuboklar va terma jamoalar
+116 chempionat, kuboklar va terma jamoalar
 raqib: {0}
 yakun va transferlar
 Mening o‘yinchim
@@ -1425,4 +1425,159 @@ Qo‘shimcha vaqt
 34 yoshdan qobiliyatlaring har mavsum biroz pasayadi.
 40 yoshda karyera tugaydi.
 {0} kubokni ko‘tardi
+@monde
+Albaniya
+Andorra
+Avstriya
+Belarus
+Bosniya va Gertsegovina
+Bolgariya
+Kipr
+Daniya
+Estoniya
+Finlandiya
+Gretsiya
+Vengriya
+Islandiya
+Irlandiya
+Latviya
+Lixtenshteyn
+Litva
+Lyuksemburg
+Shimoliy Makedoniya
+Malta
+Moldova
+Monako
+Chernogoriya
+Norvegiya
+Rossiya
+San-Marino
+Serbiya
+Slovakiya
+Sloveniya
+Shvetsiya
+Chexiya
+Ukraina
+Shotlandiya
+Uels
+Shimoliy Irlandiya
+Armaniston
+Ozarbayjon
+Gruziya
+Qozogʻiston
+Janubiy Afrika Respublikasi
+Angola
+Benin
+Botsvana
+Burkina-Faso
+Burundi
+Kabo-Verde
+Markaziy Afrika Respublikasi
+Komor orollari
+Kongo-Brazzavil
+Jibuti
+Eritreya
+Svazilend
+Efiopiya
+Gabon
+Gambiya
+Gvineya-Bisau
+Ekvatorial Gvineya
+Keniya
+Lesoto
+Liberiya
+Liviya
+Madagaskar
+Malavi
+Mavrikiy
+Mavritaniya
+Mozambik
+Namibiya
+Niger
+Uganda
+Ruanda
+San-Tome va Prinsipi
+Seyshel orollari
+Syerra-Leone
+Somali
+Sudan
+Janubiy Sudan
+Tanzaniya
+Chad
+Togo
+Zambiya
+Zimbabve
+Antigua va Barbuda
+Bagama orollari
+Barbados
+Beliz
+Kuba
+Dominika
+Grenada
+Gayana
+Yamayka
+Nikaragua
+Panama
+Dominikan Respublikasi
+Sent-Kits va Nevis
+Sent-Lyusiya
+Sent-Vinsent va Grenadin
+Surinam
+Trinidad va Tobago
+Boliviya
+Venesuela
+Afgʻoniston
+Bahrayn
+Bangladesh
+Butan
+Bruney
+Kambodja
+Xitoy
+Hindiston
+Indoneziya
+Iordaniya
+Qirgʻiziston
+Quvayt
+Laos
+Livan
+Malayziya
+Maldiv orollari
+Mongoliya
+Myanma
+Nepal
+Ummon
+Pokiston
+Filippin
+Singapur
+Shri-Lanka
+Suriya
+Tojikiston
+Tailand
+Timor-Leste
+Turkmaniston
+Vyetnam
+Yaman
+Avstraliya
+Fiji
+Kiribati
+Marshall orollari
+Mikroneziya
+Nauru
+Yangi Zelandiya
+Palau
+Papua-Yangi Gvineya
+Samoa
+Solomon orollari
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Okeaniya kubogi
+Okeaniya yoshlar kubogi
+Mamlakat izlash
+Ajoyib oshirma pas!
+Yaxshi oshirma pas!
+Unga xalaqit berishyapti!
+Bosh bilan: darvoza tomon chiz
+Bosh bilan gol
 ` });

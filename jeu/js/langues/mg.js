@@ -8,7 +8,7 @@ Manafana vatana ny mpilalao…
 Tsy nety nisokatra. Jereo ny aterineto dia sokafy indray ny pejy.
 Tsy mahay mampiseho 3D ity navigateur ity. Andramo Chrome na Safari vaovao.
 Asa ao amin’ny klioba
-Ligy 32, amboara ary ekipam-pirenena
+Ligy 116, amboara ary ekipam-pirenena
 hifanandrina amin’i {0}
 vokatra sy fifindrana
 Ny mpilalaoko
@@ -1425,4 +1425,159 @@ Fanalavam-potoana
 Manomboka amin’ny 34 taona, mihena kely isan-taom-pilalaovana ny fahaizanao.
 Amin’ny 40 taona, tapitra ny asa.
 {0} manainga ny amboara
+@monde
+Albania
+Andorra
+Aotrisy
+Belarosy
+Bosnia sy Herzegovina
+Biolgaria
+Sypra
+Danmarka
+Estonia
+Finlandy
+Gresy
+Hongria
+Islandy
+Irlandy
+Letonia
+Listenstein
+Litoania
+Lioksamboro
+Makedonia Avaratra
+Malta
+Môldavia
+Mônakô
+Montenegro
+Nôrvezy
+Rosia
+Saint-Marin
+Serbia
+Slovakia
+Slovenia
+Soedy
+Repoblikan’i Tseky
+Okraina
+Ekosy
+Pays de Galles
+Irlandy Avaratra
+Armenia
+Azerbaidjan
+Zeorzia
+Kazakhstan
+Afrika Atsimo
+Angola
+Benin
+Botsoana
+Borkina Faso
+Borondi
+Nosy Cap-Vert
+Repoblika Ivon’Afrika
+Kômaoro
+Kôngô
+Djiboti
+Eritrea
+Soazilandy
+Ethiopia
+Gabon
+Gambia
+Giné-Bisao
+Guinea Ekoatera
+Kenya
+Lesotho
+Liberia
+Libya
+Madagasikara
+Malaoì
+Maorisy
+Maoritania
+Mozambika
+Namibia
+Niger
+Oganda
+Roanda
+São Tomé-et-Príncipe
+Seyshela
+Sierra Leone
+Somalia
+Sodan
+Sodana Atsimo
+Tanzania
+Tsady
+Togo
+Zambia
+Zimbaboe
+Antiga sy Barboda
+Bahamas
+Barbady
+Belize
+Kiobà
+Dominika
+Grenady
+Guyana
+Jamaïka
+Nikaragoà
+Panama
+Repoblika Dominikanina
+Saint-Christophe-et-Niévès
+Sainte-Lucie
+Saint-Vincent
+Sorinam
+Trinidad sy Tobagô
+Bolivia
+Venezoelà
+Afghanistan
+Bahrain
+Bangladesy
+Bhotana
+Brunei
+Kambôdja
+Sina
+Indy
+Indonezia
+Jordania
+Kiordistan
+Kôeity
+Laôs
+Libana
+Malaizia
+Maldiva
+Môngôlia
+Myanmar
+Nepala
+Oman
+Pakistan
+Filipina
+Singaporo
+Sri Lanka
+Syria
+Tajikistan
+Thailandy
+Timor Atsinanana
+Torkmenistan
+Vietnam
+Yemen
+Aostralia
+Fidji
+Kiribati
+Nosy Marshall
+Mikrônezia
+Naorò
+Nouvelle-Zélande
+Palao
+Papouasie-Nouvelle-Guinée
+Samoa
+Nosy Salomona
+Tongà
+Tovalò
+Vanoatò
+@centre
+Amboaran’i Oseania
+Amboaran’i Oseania Tanora
+Hitady firenena
+Centre tonga lafatra!
+Centre tsara!
+Voasakana izy!
+Amin’ny loha: soriteo mankany amin’ny tsatokazo
+Baolina amin’ny loha
 ` });

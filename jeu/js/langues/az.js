@@ -8,7 +8,7 @@ Oyunçular isinir…
 Yüklənmədi. Əlaqəni yoxla və səhifəni yenidən aç.
 Bu brauzer 3D göstərmir. Yeni Chrome və ya Safari sına.
 Klub karyerası
-32 liqa, kuboklar və milli komandalar
+116 liqa, kuboklar və milli komandalar
 rəqib: {0}
 yekun və transferlər
 Oyunçum
@@ -1425,4 +1425,159 @@ Ora necə çatmalı
 34 yaşdan bacarıqların hər mövsüm bir az azalır.
 40 yaşda karyera bitir.
 {0} kuboku qaldırır
+@monde
+Albaniya
+Andorra
+Avstriya
+Belarus
+Bosniya və Herseqovina
+Bolqarıstan
+Kipr
+Danimarka
+Estoniya
+Finlandiya
+Yunanıstan
+Macarıstan
+İslandiya
+İrlandiya
+Latviya
+Lixtenşteyn
+Litva
+Lüksemburq
+Şimali Makedoniya
+Malta
+Moldova
+Monako
+Monteneqro
+Norveç
+Rusiya
+San-Marino
+Serbiya
+Slovakiya
+Sloveniya
+İsveç
+Çexiya
+Ukrayna
+Şotlandiya
+Uels
+Şimali İrlandiya
+Ermənistan
+Azərbaycan
+Gürcüstan
+Qazaxıstan
+Cənub Afrika
+Anqola
+Benin
+Botsvana
+Burkina Faso
+Burundi
+Kabo-Verde
+Mərkəzi Afrika Respublikası
+Komor adaları
+Konqo-Brazzavil
+Cibuti
+Eritreya
+Esvatini
+Efiopiya
+Qabon
+Qambiya
+Qvineya-Bisau
+Ekvatorial Qvineya
+Keniya
+Lesoto
+Liberiya
+Liviya
+Madaqaskar
+Malavi
+Mavriki
+Mavritaniya
+Mozambik
+Namibiya
+Niger
+Uqanda
+Ruanda
+San-Tome və Prinsipi
+Seyşel adaları
+Syerra-Leone
+Somali
+Sudan
+Cənubi Sudan
+Tanzaniya
+Çad
+Toqo
+Zambiya
+Zimbabve
+Antiqua və Barbuda
+Baham adaları
+Barbados
+Beliz
+Kuba
+Dominika
+Qrenada
+Qayana
+Yamayka
+Nikaraqua
+Panama
+Dominikan Respublikası
+Sent-Kits və Nevis
+Sent-Lusiya
+Sent-Vinsent və Qrenadinlər
+Surinam
+Trinidad və Tobaqo
+Boliviya
+Venesuela
+Əfqanıstan
+Bəhreyn
+Banqladeş
+Butan
+Bruney
+Kamboca
+Çin
+Hindistan
+İndoneziya
+İordaniya
+Qırğızıstan
+Küveyt
+Laos
+Livan
+Malayziya
+Maldiv adaları
+Monqolustan
+Myanma
+Nepal
+Oman
+Pakistan
+Filippin
+Sinqapur
+Şri-Lanka
+Suriya
+Tacikistan
+Tailand
+Şərqi Timor
+Türkmənistan
+Vyetnam
+Yəmən
+Avstraliya
+Fici
+Kiribati
+Marşal adaları
+Mikroneziya
+Nauru
+Yeni Zelandiya
+Palau
+Papua-Yeni Qvineya
+Samoa
+Solomon adaları
+Tonqa
+Tuvalu
+Vanuatu
+@centre
+Okeaniya Kuboku
+Gənclər Okeaniya Kuboku
+Ölkə axtar
+Əla asma ötürmə!
+Yaxşı asma ötürmə!
+Ona mane olurlar!
+Başla: qapıya doğru çək
+Başla qol
 ` });

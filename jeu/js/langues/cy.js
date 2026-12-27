@@ -8,7 +8,7 @@ Mae’r chwaraewyr yn cynhesu…
 Methu llwytho. Gwiria’r cysylltiad ac agor y dudalen eto.
 Ni all y porwr hwn ddangos 3D. Rho gynnig ar Chrome neu Safari diweddar.
 Gyrfa clwb
-32 cynghrair, cwpanau a thimau cenedlaethol
+116 cynghrair, cwpanau a thimau cenedlaethol
 yn erbyn {0}
 canlyniadau a throsglwyddiadau
 Fy chwaraewr
@@ -1425,4 +1425,159 @@ Amser ychwanegol
 O 34 oed, mae dy sgiliau’n gostwng ychydig bob tymor.
 Yn 40 oed, mae’r yrfa ar ben.
 {0} yn codi’r tlws
+@monde
+Albania
+Andorra
+Awstria
+Belarws
+Bosnia a Herzegovina
+Bwlgaria
+Cyprus
+Denmarc
+Estonia
+Y Ffindir
+Gwlad Groeg
+Hwngari
+Gwlad yr Iâ
+Iwerddon
+Latfia
+Liechtenstein
+Lithwania
+Lwcsembwrg
+Gogledd Macedonia
+Malta
+Moldofa
+Monaco
+Montenegro
+Norwy
+Rwsia
+San Marino
+Serbia
+Slofacia
+Slofenia
+Sweden
+Tsiecia
+Wcráin
+Yr Alban
+Cymru
+Gogledd Iwerddon
+Armenia
+Aserbaijan
+Georgia
+Kazakhstan
+De Affrica
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Cabo Verde
+Gweriniaeth Canolbarth Affrica
+Comoros
+Y Congo-Brazzaville
+Djibouti
+Eritrea
+Eswatini
+Ethiopia
+Gabon
+Gambia
+Guiné-Bissau
+Gini Gyhydeddol
+Kenya
+Lesotho
+Liberia
+Libya
+Madagascar
+Malawi
+Mauritius
+Mauritania
+Mozambique
+Namibia
+Niger
+Uganda
+Rwanda
+São Tomé a Príncipe
+Seychelles
+Sierra Leone
+Somalia
+Swdan
+De Swdan
+Tanzania
+Tsiad
+Togo
+Zambia
+Zimbabwe
+Antigua a Barbuda
+Y Bahamas
+Barbados
+Belize
+Ciwba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Gweriniaeth Dominica
+Saint Kitts a Nevis
+Saint Lucia
+Saint Vincent a’r Grenadines
+Suriname
+Trinidad a Tobago
+Bolifia
+Venezuela
+Afghanistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Cambodia
+Tsieina
+India
+Indonesia
+Gwlad Iorddonen
+Kyrgyzstan
+Kuwait
+Laos
+Libanus
+Malaysia
+Y Maldives
+Mongolia
+Myanmar
+Nepal
+Oman
+Pacistan
+Y Philipinau
+Singapore
+Sri Lanka
+Syria
+Tajicistan
+Gwlad Thai
+Timor-Leste
+Tyrcmenistan
+Fietnam
+Yemen
+Awstralia
+Fiji
+Kiribati
+Ynysoedd Marshall
+Micronesia
+Nauru
+Seland Newydd
+Palau
+Papua Guinea Newydd
+Samoa
+Ynysoedd Solomon
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Cwpan Oceania
+Cwpan Ieuenctid Oceania
+Chwilio am wlad
+Croesiad perffaith!
+Croesiad da!
+Mae dan bwysau!
+Â’r pen: tynna at y gôl
+Gôl â’r pen
 ` });

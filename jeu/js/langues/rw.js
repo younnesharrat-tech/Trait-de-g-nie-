@@ -8,7 +8,7 @@ Abakinnyi bari kwishyushya…
 Ntibyafunguye. Reba interineti, wongere ufungure urupapuro.
 Iyi mushakisha ntishobora 3D. Koresha Chrome cyangwa Safari nshya.
 Umwuga mu ikipe
-Shampiyona 32, ibikombe, ikipe y’igihugu
+Shampiyona 116, ibikombe, ikipe y’igihugu
 Umukino na {0}
 Ibyavuyemo n’igura
 Umukinnyi wanjye
@@ -1425,4 +1425,159 @@ Iminota y’inyongera
 Guhera ku myaka 34, ubushobozi bwawe bugabanuka gato buri shampiyona.
 Ku myaka 40, umwuga urarangira.
 {0} iteruye igikombe
+@monde
+Alubaniya
+Andora
+Otirishiya
+Belarusi
+Bosiniya
+Bulugariya
+Shipure
+Danemarike
+Esitoniya
+Finilande
+Ubugereki
+Hongiriya
+Isilande
+Irilande
+Letoniya
+Lishitenshiteni
+Lituwaniya
+Lugizamburu
+Masedoniya y’Amajyaruguru
+Malita
+Moludaviya
+Monako
+Montenegoro
+Noruveje
+Uburusiya
+San Marino
+Seribiya
+Silovakiya
+Siloveniya
+Suwede
+Ceki
+Ukereni
+Ekose
+Wales
+Irilande y’Amajyaruguru
+Arumeniya
+Azeribayijani
+Jeworujiya
+Kazakisitani
+Afurika y’Epfo
+Angola
+Bene
+Botswana
+Burukina Faso
+Burundi
+Kapu Veri
+Santarafurika
+Komore
+Kongo-Brazavile
+Jibuti
+Eritereya
+Eswatini
+Etiyopiya
+Gabo
+Gambiya
+Gineya Bisawu
+Gineya Ekwatoriyali
+Kenya
+Lesoto
+Liberiya
+Libiya
+Madagasikari
+Malawi
+Morise
+Moritaniya
+Mozambike
+Namibiya
+Nijeri
+Uganda
+U Rwanda
+Sawo Tome na Prinsipe
+Seyisheli
+Siyera Lewone
+Somaliya
+Sudani
+Sudani y’Epfo
+Tanzaniya
+Cadi
+Togo
+Zambiya
+Zimbabwe
+Antigwa na Barubuda
+Bahamasi
+Barubadosi
+Belize
+Kuba
+Dominika
+Gerenada
+Giyana
+Jamayika
+Nikaragwa
+Panama
+Repubulika ya Dominikani
+Senti Kitsi na Nevisi
+Senti Lusiya
+Senti Vensenti na Gerenadine
+Suriname
+Tirinidadi na Tobago
+Boliviya
+Venezuwela
+Afuganisitani
+Bahirayini
+Bangaladeshi
+Butani
+Buruneyi
+Kamboje
+Ubushinwa
+Ubuhinde
+Indoneziya
+Yorudaniya
+Kirigizisitani
+Koweti
+Lawosi
+Libani
+Maleziya
+Malidive
+Mongoliya
+Miyanimari
+Nepali
+Omani
+Pakisitani
+Filipine
+Singapuru
+Siri Lanka
+Siriya
+Tajikisitani
+Tayilande
+Timoru y’Iburasirazuba
+Turukimenisitani
+Viyetinamu
+Yemeni
+Ositaraliya
+Fiji
+Kiribati
+Ibirwa bya Marishali
+Mikoroneziya
+Nawuru
+Nuveli Zelande
+Palawu
+Papuwa Gineya Nshya
+Samowa
+Ibirwa bya Salomo
+Tonga
+Tuvalu
+Vanuwatu
+@centre
+Igikombe cya Oseyaniya
+Igikombe cya Oseyaniya cy’abato
+Shaka igihugu
+Santere nziza cyane!
+Santere nziza!
+Baramubangamiye!
+Umutwe: shushanya ugana ku izamu
+Igitego cy’umutwe
 ` });

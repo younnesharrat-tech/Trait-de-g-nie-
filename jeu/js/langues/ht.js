@@ -8,7 +8,7 @@ Jwè yo ap chofe…
 Li pa chaje. Gade koneksyon ou epi louvri paj la ankò.
 Navigatè sa a pa ka montre 3D. Eseye Chrome oswa Safari ki ajou.
 Karyè nan klib
-32 chanpyona, koup ak seleksyon
+116 chanpyona, koup ak seleksyon
 kont {0}
 rezilta ak transfè
 Jwè mwen
@@ -1425,4 +1425,159 @@ Pwolongasyon
 Depi 34 an, kalite ou yo bese yon ti kras chak sezon.
 A 40 an, karyè a fini.
 {0} leve twofe a
+@monde
+Albani
+Andò
+Otrich
+Byelorisi
+Bosni
+Bilgari
+Chip
+Danmak
+Estoni
+Fenlann
+Lagrès
+Ongri
+Islann
+Ilann
+Letoni
+Lichtenstayn
+Lityani
+Liksanbou
+Masedwàn dinò
+Malt
+Moldavi
+Monako
+Montenegwo
+Nòvèj
+Larisi
+San Maren
+Sèbi
+Slovaki
+Sloveni
+Syèd
+Tcheki
+Ikrèn
+Ekòs
+Peyi Gal
+Ilann dinò
+Ameni
+Azèbaydjan
+Jeyòji
+Kazakstan
+Afrik disid
+Angola
+Benen
+Botswana
+Boukina Faso
+Bouroundi
+Kap Vè
+Repiblik Santrafrikèn
+Komò
+Kongo-Brazavil
+Djibouti
+Eritre
+Eswatini
+Etyopi
+Gabon
+Ganbi
+Gine Bisawo
+Gine Ekwatoryal
+Kenya
+Lezoto
+Liberya
+Libi
+Madagaska
+Malawi
+Moris
+Moritani
+Mozanbik
+Namibi
+Nijè
+Ouganda
+Rwanda
+Sao Tome ak Prensip
+Sesèl
+Syera Leyòn
+Somali
+Soudan
+Soudan disid
+Tanzani
+Tchad
+Togo
+Zanbi
+Zimbabwe
+Antigwa ak Babouda
+Bahamas
+Babad
+Beliz
+Kiba
+Dominik
+Grenad
+Giyana
+Jamayik
+Nikaragwa
+Panama
+Repiblik Dominikèn
+Sen Kits ak Nevis
+Sent Lisi
+Sen Vensan ak Grenadin yo
+Sirinam
+Trinidad ak Tobago
+Bolivi
+Venezyela
+Afganistan
+Barayn
+Bangladèch
+Boutan
+Brinay
+Kanbòdj
+Lachin
+End
+Endonezi
+Jòdani
+Kigizistan
+Kowet
+Lawòs
+Liban
+Malezi
+Maldiv
+Mongoli
+Myanma
+Nepal
+Oman
+Pakistan
+Filipin
+Sengapou
+Sri Lanka
+Siri
+Tadjikistan
+Tayland
+Timò Lès
+Tikmenistan
+Vyetnam
+Yemèn
+Ostrali
+Fidji
+Kiribati
+Zile Machal
+Mikwonezi
+Nawou
+Nouvèl Zelann
+Palaw
+Papwazi Nouvèl Gine
+Samoa
+Zile Salomon
+Tonga
+Touvalou
+Vanwatou
+@centre
+Koup Oseyani
+Koup Oseyani Espwa
+Chèche yon peyi
+Sant pafè!
+Bon sant!
+Yo jennen l!
+Tèt: trase nan direksyon kan an
+Gòl ak tèt
 ` });

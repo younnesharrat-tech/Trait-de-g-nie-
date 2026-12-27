@@ -8,7 +8,7 @@ Abadlali bayazifudumeza…
 Akuvulekanga. Jonga i-intanethi uze uvule iphepha kwakhona.
 Le brawuza ayikwazi ukubonisa i-3D. Zama iChrome okanye iSafari entsha.
 Umsebenzi weklabhu
-Iiligi ezingama-32, iindebe namaqela esizwe
+Iiligi ezingama-116, iindebe namaqela esizwe
 vs {0}
 iziphumo notshintsho lweeklabhu
 Umdlali wam
@@ -1425,4 +1425,159 @@ Ixesha elongezelelweyo
 Ukusuka kwi-34, izakhono zakho ziyehla kancinci rhoqo ngexesha.
 Xa une-40, umsebenzi uyaphela.
 {0} iphakamisa indebe
+@monde
+Albania
+Andorra
+Austria
+Belarus
+Bosnia & Herzegovina
+Bulgaria
+Cyprus
+Denmark
+Estonia
+Finland
+Greece
+Hungary
+Iceland
+Ireland
+Latvia
+Liechtenstein
+Lithuania
+Luxembourg
+UMntla Macedonia
+Malta
+Moldova
+Monaco
+Montenegro
+Norway
+Rashiya
+San Marino
+Serbia
+Slovakia
+Slovenia
+Sweden
+Czechia
+Ukraine
+Skotlani
+Wales
+UMntla Ireland
+Armenia
+Azerbaijan
+Georgia
+Kazakhstan
+UMzantsi Afrika
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Cape Verde
+Central African Republic
+Comoros
+Congo-Brazzaville
+Djibouti
+Eritrea
+Eswatini
+Ethiopia
+Gabon
+Gambia
+Guinea-Bissau
+Equatorial Guinea
+Kenya
+Lesotho
+Liberia
+Libya
+Madagascar
+Malawi
+Mauritius
+Mauritania
+Mozambique
+Namibia
+Niger
+Uganda
+Rwanda
+São Tomé & Príncipe
+Seychelles
+Sierra Leone
+Somalia
+Sudan
+South Sudan
+Tanzania
+Chad
+Togo
+Zambia
+Zimbabwe
+Antigua & Barbuda
+Bahamas
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Dominican Republic
+St. Kitts & Nevis
+St. Lucia
+St. Vincent & Grenadines
+Suriname
+Trinidad & Tobago
+Bolivia
+Venezuela
+Afghanistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Cambodia
+Tshayina
+Indiya
+Indonesia
+Jordan
+Kyrgyzstan
+Kuwait
+Laos
+Lebanon
+Malaysia
+Maldives
+Mongolia
+Myanmar
+Nepal
+Oman
+Pakistan
+Philippines
+Singapore
+Sri Lanka
+Siriya
+Tajikistan
+Thailand
+Timor-Leste
+Turkmenistan
+Vietnam
+Yemen
+Australia
+Fiji
+Kiribati
+Marshall Islands
+Micronesia
+Nauru
+New Zealand
+Palau
+Papua New Guinea
+Samoa
+Solomon Islands
+Tonga
+Tuvalu
+Vanuatu
+@centre
+INdebe yaseOshiyaniya
+INdebe yaseOshiyaniya yabancinci
+Khangela ilizwe
+Ikrosi egqibeleleyo!
+Ikrosi entle!
+Bayamcinezela!
+Ngentloko: zoba usiya egolini
+Igoli ngentloko
 ` });

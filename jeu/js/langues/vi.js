@@ -8,7 +8,7 @@ Các cầu thủ đang khởi động…
 Tải thất bại. Kiểm tra kết nối rồi mở lại trang.
 Trình duyệt này không hiển thị 3D. Hãy thử Chrome hoặc Safari bản mới.
 Sự nghiệp câu lạc bộ
-32 giải vô địch, cúp và đội tuyển
+116 giải vô địch, cúp và đội tuyển
 gặp {0}
 tổng kết và chuyển nhượng
 Cầu thủ của tôi
@@ -1425,4 +1425,159 @@ Hiệp phụ
 Từ 34 tuổi, kỹ năng của bạn giảm một chút mỗi mùa.
 40 tuổi, sự nghiệp kết thúc.
 {0} nâng cúp
+@monde
+Albania
+Andorra
+Áo
+Belarus
+Bosnia và Herzegovina
+Bulgaria
+Síp
+Đan Mạch
+Estonia
+Phần Lan
+Hy Lạp
+Hungary
+Iceland
+Ireland
+Latvia
+Liechtenstein
+Litva
+Luxembourg
+Bắc Macedonia
+Malta
+Moldova
+Monaco
+Montenegro
+Na Uy
+Nga
+San Marino
+Serbia
+Slovakia
+Slovenia
+Thụy Điển
+Séc
+Ukraina
+Scotland
+Wales
+Bắc Ireland
+Armenia
+Azerbaijan
+Georgia
+Kazakhstan
+Nam Phi
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Cape Verde
+Cộng hòa Trung Phi
+Comoros
+Congo-Brazzaville
+Djibouti
+Eritrea
+Eswatini
+Ethiopia
+Gabon
+Gambia
+Guinea-Bissau
+Guinea Xích Đạo
+Kenya
+Lesotho
+Liberia
+Libya
+Madagascar
+Malawi
+Mauritius
+Mauritania
+Mozambique
+Namibia
+Niger
+Uganda
+Rwanda
+São Tomé và Príncipe
+Seychelles
+Sierra Leone
+Somalia
+Sudan
+Nam Sudan
+Tanzania
+Chad
+Togo
+Zambia
+Zimbabwe
+Antigua và Barbuda
+Bahamas
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Cộng hòa Dominica
+St. Kitts và Nevis
+St. Lucia
+St. Vincent và Grenadines
+Suriname
+Trinidad và Tobago
+Bolivia
+Venezuela
+Afghanistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Campuchia
+Trung Quốc
+Ấn Độ
+Indonesia
+Jordan
+Kyrgyzstan
+Kuwait
+Lào
+Li-băng
+Malaysia
+Maldives
+Mông Cổ
+Myanmar
+Nepal
+Oman
+Pakistan
+Philippines
+Singapore
+Sri Lanka
+Syria
+Tajikistan
+Thái Lan
+Timor-Leste
+Turkmenistan
+Việt Nam
+Yemen
+Úc
+Fiji
+Kiribati
+Quần đảo Marshall
+Micronesia
+Nauru
+New Zealand
+Palau
+Papua New Guinea
+Samoa
+Quần đảo Solomon
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Cúp châu Đại Dương
+Cúp châu Đại Dương U21
+Tìm một quốc gia
+Tạt bóng hoàn hảo!
+Tạt bóng tốt!
+Anh ấy bị kèm sát!
+Đánh đầu: vẽ về phía khung thành
+Bàn thắng bằng đầu
 ` });

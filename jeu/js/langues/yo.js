@@ -8,7 +8,7 @@ A ń ya ìlà pápá…
 Kò lè ṣí. Yẹ íńtánẹ́ẹ̀tì wò kí o sì tún ojú ìwé ṣí.
 Aṣàwákiri yìí kò lè fi 3D hàn. Gbìyànjú Chrome tàbí Safari tuntun.
 Iṣẹ́ ẹgbẹ́
-Líìgì 32, ife àti ikọ̀ orílẹ̀-èdè
+Líìgì 116, ife àti ikọ̀ orílẹ̀-èdè
 pẹ̀lú {0}
 àbájáde àti ìgbowó
 Agbábọ́ọ̀lù mi
@@ -1425,4 +1425,159 @@ Lẹ́yìn sáà {0}
 Láti ọmọ ọdún 34, agbára rẹ ń dínkù díẹ̀ ní sáà kọ̀ọ̀kan.
 Ní ọmọ ọdún 40, iṣẹ́ náà parí.
 {0} gbé ife sókè
+@monde
+Àlùbàníánì
+Ààndórà
+Asítíríà
+Bélárúsì
+Bọ̀síníà àti Ẹtisẹgófínà
+Bùùgáríà
+Kúrúsì
+Dẹ́mákì
+Esitonia
+Filandi
+Gíríìsì
+Hungari
+Aṣilandi
+Ailandi
+Latifia
+Lẹṣitẹnisiteni
+Lituania
+Lusemogi
+Àríwá Macedonia
+Malata
+Modofia
+Monako
+Montenégrò
+Nọọwii
+Rọṣia
+Sani Marino
+Sẹ́bíà
+Silofakia
+Silofania
+Swidini
+Ṣẹ́ẹ́kì
+Ukarini
+Skọ́tlándì
+Wélsì
+Àríwá Írẹ́lándì
+Améníà
+Asẹ́bájánì
+Gọgia
+Kaṣaṣatani
+Gúúṣù Áfíríkà
+Ààngólà
+Bẹ̀nẹ̀
+Bọ̀tìsúwánà
+Bùùkíná Fasò
+Bùùrúndì
+Etíokun Kápé féndè
+Àrin gùngun Áfíríkà
+Kòmòrósì
+Kóńgò-Brazaville
+Díbọ́ótì
+Eritira
+Saṣiland
+Etopia
+Gabon
+Gambia
+Gene-Busau
+Ekutoria Gini
+Kenya
+Lesoto
+Laberia
+Libiya
+Madasika
+Malawi
+Maritiusi
+Maritania
+Moṣamibiku
+Namibia
+Nàìjá
+Uganda
+Ruwanda
+Sao tomi ati piriiṣipi
+Ṣeṣẹlẹsi
+Siria looni
+Sòmálíà
+Sudani
+Gúúsù Sudan
+Tàǹsáníà
+Ṣààdì
+Togo
+Ṣamibia
+Ṣimibabe
+Ààntígúà àti Báríbúdà
+Bàhámásì
+Bábádósì
+Bèlísẹ̀
+Kúbà
+Dòmíníkà
+Genada
+Guyana
+Jamaika
+Nikaragua
+Paramá
+Dòmíníkánì
+Kiiti ati Neefi
+Luṣia
+Fisẹnnti ati Genadina
+Surinami
+Tirinida ati Tobaga
+Bọ̀lífíyà
+Fẹnẹṣuẹla
+Àfùgànístánì
+Báránì
+Bángáládésì
+Bútánì
+Búrúnẹ́lì
+Kàmùbódíà
+Ṣáínà
+Íńdíà
+Indonéṣíà
+Jọdani
+Kuriṣisitani
+Kuweti
+Laosi
+Lebanoni
+Malasia
+Maladifi
+Mogolia
+Manamari
+Nepa
+Ọọma
+Pakisitan
+Filipini
+Singapo
+Siri Lanka
+Siria
+Takisitani
+Tailandi
+Tímọ̀ Lẹsiti
+Tọ́kìmẹ́nísítànì
+Fẹtinami
+Yemeni
+Austrálíà
+Fíjì
+Kiribati
+Etikun Máṣali
+Makoronesia
+Nauru
+Ṣilandi Titun
+Paalu
+Paapu ti Giini
+Samọ
+Etikun Solomoni
+Tonga
+Tufalu
+Faniatu
+@centre
+Ife Òṣéáníà
+Ife Òṣéáníà Ọ̀dọ́
+Wá orílẹ̀-èdè
+Kírọ́ọ̀sì pípé!
+Kírọ́ọ̀sì tó dára!
+Wọ́n ń dí i lọ́wọ́!
+Orí: yà á sí gòólù
+Gòólù orí
 ` });

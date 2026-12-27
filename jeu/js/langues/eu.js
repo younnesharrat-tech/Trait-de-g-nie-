@@ -8,7 +8,7 @@ Jokalariak berotzen…
 Ezin izan da kargatu. Begiratu konexioa eta ireki orria berriro.
 Nabigatzaile honek ez du 3D erakusten. Probatu Chrome edo Safari berri bat.
 Klub-karrera
-32 liga, kopak eta selekzioak
+116 liga, kopak eta selekzioak
 aurkaria: {0}
 balantzea eta fitxaketak
 Nire jokalaria
@@ -1425,4 +1425,159 @@ Luzapena
 34 urtetik aurrera, zure gaitasunak pixka bat jaisten dira denboraldiro.
 40 urterekin karrera amaitzen da.
 {0} taldeak garaikurra altxatu du
+@monde
+Albania
+Andorra
+Austria
+Bielorrusia
+Bosnia-Herzegovina
+Bulgaria
+Zipre
+Danimarka
+Estonia
+Finlandia
+Grezia
+Hungaria
+Islandia
+Irlanda
+Letonia
+Liechtenstein
+Lituania
+Luxenburgo
+Ipar Mazedonia
+Malta
+Moldavia
+Monako
+Montenegro
+Norvegia
+Errusia
+San Marino
+Serbia
+Eslovakia
+Eslovenia
+Suedia
+Txekia
+Ukraina
+Eskozia
+Gales
+Ipar Irlanda
+Armenia
+Azerbaijan
+Georgia
+Kazakhstan
+Hegoafrika
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Cabo Verde
+Afrika Erdiko Errepublika
+Komoreak
+Kongo
+Djibuti
+Eritrea
+Swazilandia
+Etiopia
+Gabon
+Gambia
+Ginea Bissau
+Ekuatore Ginea
+Kenya
+Lesotho
+Liberia
+Libia
+Madagaskar
+Malawi
+Maurizio
+Mauritania
+Mozambike
+Namibia
+Niger
+Uganda
+Ruanda
+Sao Tome eta Principe
+Seychelleak
+Sierra Leona
+Somalia
+Sudan
+Hego Sudan
+Tanzania
+Txad
+Togo
+Zambia
+Zimbabwe
+Antigua eta Barbuda
+Bahamak
+Barbados
+Belize
+Kuba
+Dominika
+Grenada
+Guyana
+Jamaika
+Nikaragua
+Panama
+Dominikar Errepublika
+Saint Kitts eta Nevis
+Santa Luzia
+Saint Vincent eta Grenadinak
+Surinam
+Trinidad eta Tobago
+Bolivia
+Venezuela
+Afganistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Kanbodia
+Txina
+India
+Indonesia
+Jordania
+Kirgizistan
+Kuwait
+Laos
+Libano
+Malaysia
+Maldivak
+Mongolia
+Myanmar
+Nepal
+Oman
+Pakistan
+Filipinak
+Singapur
+Sri Lanka
+Siria
+Tajikistan
+Thailandia
+Ekialdeko Timor
+Turkmenistan
+Vietnam
+Yemen
+Australia
+Fiji
+Kiribati
+Marshall Uharteak
+Mikronesia
+Nauru
+Zeelanda Berria
+Palau
+Papua Ginea Berria
+Samoa
+Salomon Uharteak
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Ozeaniako Kopa
+Gazteen Ozeaniako Kopa
+Bilatu herrialdea
+Erdiraketa bikaina!
+Erdiraketa ona!
+Presiopean dago!
+Buruz: marraztu aterantz
+Buruzko gola
 ` });

@@ -8,7 +8,7 @@ Spēlētāji iesildās…
 Ielāde neizdevās. Pārbaudi savienojumu un atver lapu vēlreiz.
 Šis pārlūks nerāda 3D. Pamēģini jaunāku Chrome vai Safari.
 Kluba karjera
-32 līgas, kausi un izlases
+116 līgas, kausi un izlases
 pret: {0}
 kopsavilkums un pārejas
 Mans spēlētājs
@@ -1425,4 +1425,159 @@ Papildlaiks
 No 34 gadu vecuma tavas prasmes katru sezonu nedaudz krītas.
 40 gados karjera beidzas.
 {0} paceļ kausu
+@monde
+Albānija
+Andora
+Austrija
+Baltkrievija
+Bosnija un Hercegovina
+Bulgārija
+Kipra
+Dānija
+Igaunija
+Somija
+Grieķija
+Ungārija
+Islande
+Īrija
+Latvija
+Lihtenšteina
+Lietuva
+Luksemburga
+Ziemeļmaķedonija
+Malta
+Moldova
+Monako
+Melnkalne
+Norvēģija
+Krievija
+Sanmarīno
+Serbija
+Slovākija
+Slovēnija
+Zviedrija
+Čehija
+Ukraina
+Skotija
+Velsa
+Ziemeļīrija
+Armēnija
+Azerbaidžāna
+Gruzija
+Kazahstāna
+Dienvidāfrikas Republika
+Angola
+Benina
+Botsvāna
+Burkinafaso
+Burundija
+Kaboverde
+Centrālāfrikas Republika
+Komoru salas
+Kongo
+Džibutija
+Eritreja
+Svatini
+Etiopija
+Gabona
+Gambija
+Gvineja-Bisava
+Ekvatoriālā Gvineja
+Kenija
+Lesoto
+Libērija
+Lībija
+Madagaskara
+Malāvija
+Maurīcija
+Mauritānija
+Mozambika
+Namībija
+Nigēra
+Uganda
+Ruanda
+Santome un Prinsipi
+Seišelu salas
+Sjerraleone
+Somālija
+Sudāna
+Dienvidsudāna
+Tanzānija
+Čada
+Togo
+Zambija
+Zimbabve
+Antigva un Barbuda
+Bahamu salas
+Barbadosa
+Beliza
+Kuba
+Dominika
+Grenāda
+Gajāna
+Jamaika
+Nikaragva
+Panama
+Dominikāna
+Sentkitsa un Nevisa
+Sentlūsija
+Sentvinsenta un Grenadīnas
+Surinama
+Trinidāda un Tobāgo
+Bolīvija
+Venecuēla
+Afganistāna
+Bahreina
+Bangladeša
+Butāna
+Bruneja
+Kambodža
+Ķīna
+Indija
+Indonēzija
+Jordānija
+Kirgizstāna
+Kuveita
+Laosa
+Libāna
+Malaizija
+Maldīvija
+Mongolija
+Mjanma
+Nepāla
+Omāna
+Pakistāna
+Filipīnas
+Singapūra
+Šrilanka
+Sīrija
+Tadžikistāna
+Taizeme
+Austrumtimora
+Turkmenistāna
+Vjetnama
+Jemena
+Austrālija
+Fidži
+Kiribati
+Māršala salas
+Mikronēzija
+Nauru
+Jaunzēlande
+Palau
+Papua-Jaungvineja
+Samoa
+Zālamana salas
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Okeānijas kauss
+Okeānijas U21 kauss
+Meklēt valsti
+Ideāls centrējums!
+Labs centrējums!
+Viņam traucē!
+Ar galvu: zīmē uz vārtiem
+Vārti ar galvu
 ` });

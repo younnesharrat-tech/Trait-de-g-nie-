@@ -8,7 +8,7 @@ Abadlali bayazifudumeza…
 Akuvulekanga. Hlola i-inthanethi bese uvula ikhasi futhi.
 Lesi siphequluli asikwazi ukubonisa i-3D. Zama i-Chrome noma i-Safari entsha.
 Umsebenzi weklabhu
-Amaligi angu-32, izindebe namaqembu ezwe
+Amaligi angu-116, izindebe namaqembu ezwe
 vs {0}
 imiphumela nokudluliselwa
 Umdlali wami
@@ -1425,4 +1425,159 @@ Isikhathi esengeziwe
 Kusukela ku-34, amakhono akho ehla kancane isizini ngayinye.
 Uma uno-40, umsebenzi uyaphela.
 {0} iphakamisa indebe
+@monde
+I-Albania
+I-Andorra
+I-Austria
+I-Belarus
+I-Bosnia ne-Herzegovina
+I-Bulgaria
+I-Cyprus
+I-Denmark
+I-Estonia
+I-Finland
+I-Greece
+I-Hungary
+I-Iceland
+I-Ireland
+I-Latvia
+I-Liechtenstein
+I-Lithuania
+I-Luxembourg
+I-North Macedonia
+I-Malta
+I-Moldova
+I-Monaco
+I-Montenegro
+I-Norway
+I-Russia
+I-San Marino
+I-Serbia
+I-Slovakia
+I-Slovenia
+I-Sweden
+I-Czechia
+I-Ukraine
+I-Scotland
+I-Wales
+I-Northern Ireland
+I-Armenia
+I-Azerbaijan
+I-Georgia
+I-Kazakhstan
+I-Ningizimu Afrika
+I-Angola
+I-Benin
+I-Botswana
+I-Burkina Faso
+I-Burundi
+I-Cape Verde
+I-Central African Republic
+I-Comoros
+I-Congo-Brazzaville
+I-Djibouti
+I-Eritrea
+I-Eswatini
+I-Ethiopia
+I-Gabon
+I-Gambia
+I-Guinea-Bissau
+I-Equatorial Guinea
+I-Kenya
+I-Lesotho
+I-Liberia
+I-Libya
+I-Madagascar
+I-Malawi
+I-Mauritius
+I-Mauritania
+I-Mozambique
+I-Namibia
+I-Niger
+I-Uganda
+I-Rwanda
+I-São Tomé
+I-Seychelles
+I-Sierra Leone
+I-Somalia
+I-Sudan
+I-South Sudan
+I-Tanzania
+I-Chad
+I-Togo
+I-Zambia
+I-Zimbabwe
+I-Antigua ne-Barbuda
+I-Bahamas
+I-Barbados
+I-Belize
+I-Cuba
+I-Dominica
+I-Grenada
+I-Guyana
+I-Jamaica
+I-Nicaragua
+I-Panama
+I-Dominican Republic
+I-Saint Kitts ne-Nevis
+I-Saint Lucia
+I-Saint Vincent ne-Grenadines
+I-Suriname
+I-Trinidad ne-Tobago
+I-Bolivia
+I-Venezuela
+I-Afghanistan
+I-Bahrain
+I-Bangladesh
+I-Bhutan
+I-Brunei
+I-Cambodia
+I-China
+I-India
+I-Indonesia
+I-Jordan
+I-Kyrgyzstan
+I-Kuwait
+I-Laos
+I-Lebanon
+I-Malaysia
+I-Maldives
+I-Mongolia
+I-Myanmar
+I-Nepal
+I-Oman
+I-Pakistan
+I-Philippines
+I-Singapore
+I-Sri Lanka
+I-Syria
+I-Tajikistan
+I-Thailand
+I-Timor-Leste
+I-Turkmenistan
+I-Vietnam
+I-Yemen
+I-Australia
+I-Fiji
+I-Kiribati
+I-Marshall Islands
+I-Micronesia
+I-Nauru
+I-New Zealand
+I-Palau
+I-Papua New Guinea
+I-Samoa
+I-Solomon Islands
+I-Tonga
+I-Tuvalu
+I-Vanuatu
+@centre
+INdebe yase-Oceania
+INdebe yase-Oceania Yabancane
+Funa izwe
+Ikhrosi ephelele!
+Ikhrosi enhle!
+Bayamcindezela!
+Ngekhanda: dweba uye egolini
+Igoli ngekhanda
 ` });

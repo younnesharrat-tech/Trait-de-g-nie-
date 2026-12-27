@@ -8,7 +8,7 @@ Leikmennirnir hita upp…
 Ekki tókst að hlaða. Athugaðu tenginguna og opnaðu síðuna aftur.
 Þessi vafri sýnir ekki 3D. Prófaðu nýjan Chrome eða Safari.
 Félagsferill
-32 deildir, bikarar og landslið
+116 deildir, bikarar og landslið
 gegn {0}
 uppgjör og félagaskipti
 Leikmaðurinn minn
@@ -1425,4 +1425,159 @@ Framlenging
 Frá 34 ára aldri dala hæfileikarnir aðeins á hverju tímabili.
 Við fertugt lýkur ferlinum.
 {0} lyftir bikarnum
+@monde
+Albanía
+Andorra
+Austurríki
+Hvíta-Rússland
+Bosnía og Hersegóvína
+Búlgaría
+Kýpur
+Danmörk
+Eistland
+Finnland
+Grikkland
+Ungverjaland
+Ísland
+Írland
+Lettland
+Liechtenstein
+Litháen
+Lúxemborg
+Norður-Makedónía
+Malta
+Moldóva
+Mónakó
+Svartfjallaland
+Noregur
+Rússland
+San Marínó
+Serbía
+Slóvakía
+Slóvenía
+Svíþjóð
+Tékkland
+Úkraína
+Skotland
+Wales
+Norður-Írland
+Armenía
+Aserbaídsjan
+Georgía
+Kasakstan
+Suður-Afríka
+Angóla
+Benín
+Botsvana
+Búrkína Fasó
+Búrúndí
+Grænhöfðaeyjar
+Mið-Afríkulýðveldið
+Kómoreyjar
+Kongó-Brazzaville
+Djíbútí
+Erítrea
+Esvatíní
+Eþíópía
+Gabon
+Gambía
+Gínea-Bissá
+Miðbaugs-Gínea
+Kenía
+Lesótó
+Líbería
+Líbía
+Madagaskar
+Malaví
+Máritíus
+Máritanía
+Mósambík
+Namibía
+Níger
+Úganda
+Rúanda
+Saó Tóme og Prinsípe
+Seychelles-eyjar
+Síerra Leóne
+Sómalía
+Súdan
+Suður-Súdan
+Tansanía
+Tsjad
+Tógó
+Sambía
+Simbabve
+Antígva og Barbúda
+Bahamaeyjar
+Barbados
+Belís
+Kúba
+Dóminíka
+Grenada
+Gvæjana
+Jamaíka
+Níkaragva
+Panama
+Dóminíska lýðveldið
+Sankti Kitts og Nevis
+Sankti Lúsía
+Sankti Vinsent
+Súrínam
+Trínidad og Tóbagó
+Bólivía
+Venesúela
+Afganistan
+Barein
+Bangladess
+Bútan
+Brúnei
+Kambódía
+Kína
+Indland
+Indónesía
+Jórdanía
+Kirgistan
+Kúveit
+Laos
+Líbanon
+Malasía
+Maldíveyjar
+Mongólía
+Mjanmar
+Nepal
+Óman
+Pakistan
+Filippseyjar
+Singapúr
+Srí Lanka
+Sýrland
+Tadsíkistan
+Taíland
+Tímor-Leste
+Túrkmenistan
+Víetnam
+Jemen
+Ástralía
+Fídjíeyjar
+Kíribatí
+Marshalleyjar
+Míkrónesía
+Nárú
+Nýja-Sjáland
+Palá
+Papúa Nýja-Gínea
+Samóa
+Salómonseyjar
+Tonga
+Túvalú
+Vanúatú
+@centre
+Eyjaálfubikar
+Eyjaálfubikar unglinga
+Leita að landi
+Fullkomin fyrirgjöf!
+Góð fyrirgjöf!
+Hann er undir pressu!
+Skalli: teiknaðu að markinu
+Skallamark
 ` });

@@ -27,7 +27,7 @@ const duel = (C, m) => m.t !== 'N' && vie(C).ri.c === m.opp;
 /* ---------- Derbys : même ville, ou voisins connus ---------- */
 const DER = '0-18 0-13 1-2 3-16 3-26 3-29 4-8 4-21 8-21 5-12 5-28 6-14 6-10 7-9 7-20 10-22 10-14 11-25 11-21 11-24 12-28 13-21 15-12 15-28 16-26 17-19 17-22 19-22 20-21 21-22 23-27 24-25 26-29 30-31 30-1042 1031-1032 1043-1047 1035-1036 1046-1048 1033-1038 32-1075 32-1073 33-34 33-1071 34-1079 1060-1061 1062-1076 1065-1066 36-37 38-1104 1104-1105 1093-1094 1090-1095 1106-1108 35-1131 1121-1131 1136-1138 1126-1138 1120-1137 1124-1128 1150-1151 1153-1154 39-1181 39-1182 1210-1211 1240-1242 1330-1331 1390-1392 1420-1423 1750-1755 1840-1841 1810-1812'.split(' ').reduce((o, p) => (o[p] = 1, o), {});
 function derby(C, m) {
-  if (m.t === 'N') return false; const a = C.club, b = m.opp, p = a < b ? `${a}-${b}` : `${b}-${a}`; if (DER[p]) return true; const x = K.club(C, a), y = K.club(C, b), w = q => /^(Los|New|Buenos|São|Le) /.test(q) ? q.split(' ').slice(0, 2).join(' ') : q.split(' ')[0], l = K.loc(C, a), k = K.loc(C, b);
+  if (m.t === 'N') return false; const a = C.club, b = m.opp, p = a < b ? `${a}-${b}` : `${b}-${a}`; if (DER[p]) return true; const x = K.club(C, a), y = K.club(C, b), w = q => /^(Los|New|Buenos|São|Le|La|San|Santa|Santo|Novi|Novo|Nova|Port|Puerto|Ciudad) /.test(q) ? q.split(' ').slice(0, 2).join(' ') : q.split(' ')[0], l = K.loc(C, a), k = K.loc(C, b);
   return !!l && !!k && l.k === k.k && w(x.n) === w(y.n) && !/^(Royal|Racing|San|Porto|Cape)$/.test(w(x.n));
 }
 

@@ -8,7 +8,7 @@ Los jugadores están calentando…
 La carga ha fallado. Revisa tu conexión y vuelve a abrir la página.
 Este navegador no muestra 3D. Prueba con Chrome o Safari actualizados.
 Carrera de club
-32 ligas, copas y selecciones
+116 ligas, copas y selecciones
 contra {0}
 balance y fichajes
 Mi jugador
@@ -1425,4 +1425,159 @@ Prórroga
 Desde los 34, tus cualidades bajan un poco cada temporada.
 A los 40 se acaba la carrera.
 {0} levanta el trofeo
+@monde
+Albania
+Andorra
+Austria
+Bielorrusia
+Bosnia y Herzegovina
+Bulgaria
+Chipre
+Dinamarca
+Estonia
+Finlandia
+Grecia
+Hungría
+Islandia
+Irlanda
+Letonia
+Liechtenstein
+Lituania
+Luxemburgo
+Macedonia del Norte
+Malta
+Moldavia
+Mónaco
+Montenegro
+Noruega
+Rusia
+San Marino
+Serbia
+Eslovaquia
+Eslovenia
+Suecia
+Chequia
+Ucrania
+Escocia
+Gales
+Irlanda del Norte
+Armenia
+Azerbaiyán
+Georgia
+Kazajistán
+Sudáfrica
+Angola
+Benín
+Botsuana
+Burkina Faso
+Burundi
+Cabo Verde
+República Centroafricana
+Comoras
+Congo
+Yibuti
+Eritrea
+Esuatini
+Etiopía
+Gabón
+Gambia
+Guinea-Bisáu
+Guinea Ecuatorial
+Kenia
+Lesoto
+Liberia
+Libia
+Madagascar
+Malaui
+Mauricio
+Mauritania
+Mozambique
+Namibia
+Níger
+Uganda
+Ruanda
+Santo Tomé y Príncipe
+Seychelles
+Sierra Leona
+Somalia
+Sudán
+Sudán del Sur
+Tanzania
+Chad
+Togo
+Zambia
+Zimbabue
+Antigua y Barbuda
+Bahamas
+Barbados
+Belice
+Cuba
+Dominica
+Granada
+Guyana
+Jamaica
+Nicaragua
+Panamá
+República Dominicana
+San Cristóbal y Nieves
+Santa Lucía
+San Vicente y las Granadinas
+Surinam
+Trinidad y Tobago
+Bolivia
+Venezuela
+Afganistán
+Baréin
+Bangladés
+Bután
+Brunéi
+Camboya
+China
+India
+Indonesia
+Jordania
+Kirguistán
+Kuwait
+Laos
+Líbano
+Malasia
+Maldivas
+Mongolia
+Myanmar
+Nepal
+Omán
+Pakistán
+Filipinas
+Singapur
+Sri Lanka
+Siria
+Tayikistán
+Tailandia
+Timor-Leste
+Turkmenistán
+Vietnam
+Yemen
+Australia
+Fiyi
+Kiribati
+Islas Marshall
+Micronesia
+Nauru
+Nueva Zelanda
+Palaos
+Papúa Nueva Guinea
+Samoa
+Islas Salomón
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Copa de Oceanía
+Copa de Oceanía sub-21
+Buscar un país
+¡Centro perfecto!
+¡Buen centro!
+¡Lo presionan!
+De cabeza: traza hacia la portería
+Gol de cabeza
 ` });

@@ -8,7 +8,7 @@ Players are warming up…
 Loading failed. Check your connection and reopen the page.
 This browser can’t show 3D. Try an up-to-date Chrome or Safari.
 Club career
-32 leagues, cups and national teams
+116 leagues, cups and national teams
 vs {0}
 review and transfers
 My player
@@ -1425,4 +1425,159 @@ Extra time
 From 34, your skills drop a little every season.
 At 40, the career ends.
 {0} lift the trophy
+@monde
+Albania
+Andorra
+Austria
+Belarus
+Bosnia
+Bulgaria
+Cyprus
+Denmark
+Estonia
+Finland
+Greece
+Hungary
+Iceland
+Ireland
+Latvia
+Liechtenstein
+Lithuania
+Luxembourg
+North Macedonia
+Malta
+Moldova
+Monaco
+Montenegro
+Norway
+Russia
+San Marino
+Serbia
+Slovakia
+Slovenia
+Sweden
+Czechia
+Ukraine
+Scotland
+Wales
+Northern Ireland
+Armenia
+Azerbaijan
+Georgia
+Kazakhstan
+South Africa
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Cape Verde
+Central African Republic
+Comoros
+Congo-Brazzaville
+Djibouti
+Eritrea
+Eswatini
+Ethiopia
+Gabon
+Gambia
+Guinea-Bissau
+Equatorial Guinea
+Kenya
+Lesotho
+Liberia
+Libya
+Madagascar
+Malawi
+Mauritius
+Mauritania
+Mozambique
+Namibia
+Niger
+Uganda
+Rwanda
+São Tomé and Príncipe
+Seychelles
+Sierra Leone
+Somalia
+Sudan
+South Sudan
+Tanzania
+Chad
+Togo
+Zambia
+Zimbabwe
+Antigua and Barbuda
+Bahamas
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Dominican Republic
+Saint Kitts and Nevis
+Saint Lucia
+Saint Vincent
+Suriname
+Trinidad and Tobago
+Bolivia
+Venezuela
+Afghanistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Cambodia
+China
+India
+Indonesia
+Jordan
+Kyrgyzstan
+Kuwait
+Laos
+Lebanon
+Malaysia
+Maldives
+Mongolia
+Myanmar
+Nepal
+Oman
+Pakistan
+Philippines
+Singapore
+Sri Lanka
+Syria
+Tajikistan
+Thailand
+Timor-Leste
+Turkmenistan
+Vietnam
+Yemen
+Australia
+Fiji
+Kiribati
+Marshall Islands
+Micronesia
+Nauru
+New Zealand
+Palau
+Papua New Guinea
+Samoa
+Solomon Islands
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Oceania Cup
+Oceania Cup U21
+Search for a country
+Perfect cross!
+Good cross!
+He’s under pressure!
+Header: draw towards the goal
+Headed goal
 ` });

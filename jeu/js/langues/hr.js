@@ -8,7 +8,7 @@ Igrači se zagrijavaju…
 Učitavanje nije uspjelo. Provjeri vezu i ponovno otvori stranicu.
 Ovaj preglednik ne prikazuje 3D. Probaj s novijim Chromeom ili Safarijem.
 Klupska karijera
-32 lige, kupovi i reprezentacije
+116 lige, kupovi i reprezentacije
 protiv: {0}
 pregled i transferi
 Moj igrač
@@ -1425,4 +1425,159 @@ Produžeci
 Od 34. godine kvalitete ti svake sezone malo padaju.
 S 40 godina karijera završava.
 {0} podiže trofej
+@monde
+Albanija
+Andora
+Austrija
+Bjelorusija
+Bosna i Hercegovina
+Bugarska
+Cipar
+Danska
+Estonija
+Finska
+Grčka
+Mađarska
+Island
+Irska
+Latvija
+Lihtenštajn
+Litva
+Luksemburg
+Sjeverna Makedonija
+Malta
+Moldavija
+Monako
+Crna Gora
+Norveška
+Rusija
+San Marino
+Srbija
+Slovačka
+Slovenija
+Švedska
+Češka
+Ukrajina
+Škotska
+Wales
+Sjeverna Irska
+Armenija
+Azerbajdžan
+Gruzija
+Kazahstan
+Južnoafrička Republika
+Angola
+Benin
+Bocvana
+Burkina Faso
+Burundi
+Zelenortska Republika
+Srednjoafrička Republika
+Komori
+Kongo-Brazzaville
+Džibuti
+Eritreja
+Esvatini
+Etiopija
+Gabon
+Gambija
+Gvineja Bisau
+Ekvatorska Gvineja
+Kenija
+Lesoto
+Liberija
+Libija
+Madagaskar
+Malavi
+Mauricijus
+Mauretanija
+Mozambik
+Namibija
+Niger
+Uganda
+Ruanda
+Sveti Toma i Princip
+Sejšeli
+Sijera Leone
+Somalija
+Sudan
+Južni Sudan
+Tanzanija
+Čad
+Togo
+Zambija
+Zimbabve
+Antigva i Barbuda
+Bahami
+Barbados
+Belize
+Kuba
+Dominika
+Grenada
+Gvajana
+Jamajka
+Nikaragva
+Panama
+Dominikanska Republika
+Sveti Kristofor i Nevis
+Sveta Lucija
+Sveti Vincent i Grenadini
+Surinam
+Trinidad i Tobago
+Bolivija
+Venezuela
+Afganistan
+Bahrein
+Bangladeš
+Butan
+Brunej
+Kambodža
+Kina
+Indija
+Indonezija
+Jordan
+Kirgistan
+Kuvajt
+Laos
+Libanon
+Malezija
+Maldivi
+Mongolija
+Mjanmar
+Nepal
+Oman
+Pakistan
+Filipini
+Singapur
+Šri Lanka
+Sirija
+Tadžikistan
+Tajland
+Timor-Leste
+Turkmenistan
+Vijetnam
+Jemen
+Australija
+Fidži
+Kiribati
+Maršalovi Otoci
+Mikronezija
+Nauru
+Novi Zeland
+Palau
+Papua Nova Gvineja
+Samoa
+Salomonovi Otoci
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Kup Oceanije
+Mladi Kup Oceanije
+Potraži zemlju
+Savršen ubačaj!
+Dobar ubačaj!
+Pod pritiskom je!
+Glavom: crtaj prema golu
+Gol glavom
 ` });

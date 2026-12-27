@@ -8,7 +8,7 @@ Els jugadors s’escalfen…
 No s’ha pogut carregar. Mira la connexió i torna a obrir la pàgina.
 Aquest navegador no mostra el 3D. Prova un Chrome o un Safari recent.
 Carrera de club
-32 lligues, copes i seleccions
+116 lligues, copes i seleccions
 contra {0}
 balanç i fitxatges
 El meu jugador
@@ -1425,4 +1425,159 @@ Pròrroga
 A partir dels 34 anys, les teves qualitats baixen una mica cada temporada.
 Als 40 anys s’acaba la carrera.
 {0} aixeca el trofeu
+@monde
+Albània
+Andorra
+Àustria
+Belarús
+Bòsnia i Hercegovina
+Bulgària
+Xipre
+Dinamarca
+Estònia
+Finlàndia
+Grècia
+Hongria
+Islàndia
+Irlanda
+Letònia
+Liechtenstein
+Lituània
+Luxemburg
+Macedònia del Nord
+Malta
+Moldàvia
+Mònaco
+Montenegro
+Noruega
+Rússia
+San Marino
+Sèrbia
+Eslovàquia
+Eslovènia
+Suècia
+Txèquia
+Ucraïna
+Escòcia
+Gal·les
+Irlanda del Nord
+Armènia
+Azerbaidjan
+Geòrgia
+Kazakhstan
+Sud-àfrica
+Angola
+Benín
+Botswana
+Burkina Faso
+Burundi
+Cap Verd
+República Centreafricana
+Comores
+Congo-Brazzaville
+Djibouti
+Eritrea
+Eswatini
+Etiòpia
+Gabon
+Gàmbia
+Guinea Bissau
+Guinea Equatorial
+Kenya
+Lesotho
+Libèria
+Líbia
+Madagascar
+Malawi
+Maurici
+Mauritània
+Moçambic
+Namíbia
+Níger
+Uganda
+Ruanda
+São Tomé i Príncipe
+Seychelles
+Sierra Leone
+Somàlia
+Sudan
+Sudan del Sud
+Tanzània
+Txad
+Togo
+Zàmbia
+Zimbàbue
+Antigua i Barbuda
+Bahames
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panamà
+República Dominicana
+Saint Kitts i Nevis
+Saint Lucia
+Saint Vincent i les Grenadines
+Surinam
+Trinidad i Tobago
+Bolívia
+Veneçuela
+Afganistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Cambodja
+Xina
+Índia
+Indonèsia
+Jordània
+Kirguizstan
+Kuwait
+Lao
+Líban
+Malàisia
+Maldives
+Mongòlia
+Myanmar
+Nepal
+Oman
+Pakistan
+Filipines
+Singapur
+Sri Lanka
+Síria
+Tadjikistan
+Tailàndia
+Timor-Leste
+Turkmenistan
+Vietnam
+Iemen
+Austràlia
+Fiji
+Kiribati
+Illes Marshall
+Micronèsia
+Nauru
+Nova Zelanda
+Palau
+Papua Nova Guinea
+Samoa
+Illes Salomó
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Copa d’Oceania
+Copa d’Oceania de promeses
+Busca un país
+Centrada perfecta!
+Bona centrada!
+Està pressionat!
+De cap: traça cap a la porteria
+Gol de cap
 ` });

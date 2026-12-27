@@ -8,7 +8,7 @@ Babɛti bazali komibongisa…
 Efungwami te. Talá ɛntɛrnɛti mpe fungola lokasa lisusu.
 Navigatɛrɛ oyo ekoki 3D te. Salelá Chrome to Safari ya sika.
 Mosálá na ekipe
-Bashampiona 32, bakopo, ekipe ya ekólo
+Bashampiona 116, bakopo, ekipe ya ekólo
 Match na {0}
 Mbano mpe botómbi
 Mobɛti na ngáí
@@ -1425,4 +1425,159 @@ Ntángo ya kobakisa
 Banda mbúla 34, mayéle na yɔ̌ ekokita moké eleko nyɔ́nsɔ.
 Na mbúla 40, mosálá esíli.
 {0} etómboli kopo
+@monde
+Alibani
+Andorɛ
+Otilisi
+Byelorisi
+Bosini mpé Hezegovine
+Biligari
+Sípɛlɛ
+Danɛmarike
+Esitoni
+Filandɛ
+Geleki
+Ongili
+Isilandɛ
+Irelandɛ
+Letoni
+Lishɛteni
+Litwani
+Likisambulu
+Masedwanɛ ya Nɔ́rdi
+Malitɛ
+Molidavi
+Monako
+Monténégro
+Norivezɛ
+Risí
+Sántu Marinɛ
+Serbie
+Silovaki
+Siloveni
+Swédɛ
+Shekia
+Ikrɛni
+Ekósi
+Galle
+Irlande ya Nɔ́rdi
+Amɛni
+Azɛlɛbaizá
+Zorzi
+Kazakisitá
+Afríka ya Súdi
+Angóla
+Benɛ
+Botswana
+Bukina Faso
+Burundi
+Bisanga bya Kapevɛrɛ
+Repibiki ya Afríka ya Káti
+Komorɛ
+Kongo
+Dzibuti
+Elitelɛ
+Swazilandi
+Etsíopi
+Gabɔ
+Gambi
+Ginɛbisau
+Ginɛ́kwatɛ́lɛ
+Kenya
+Lesoto
+Libériya
+Libí
+Madagasikari
+Malawi
+Morisɛ
+Moritani
+Mozambíki
+Namibi
+Nizɛrɛ
+Uganda
+Rwanda
+Sao Tomé mpé Presipɛ
+Sɛshɛlɛ
+Siera Leonɛ
+Somali
+Sudá
+Sudáni ya Sidi
+Tanzani
+Tsádi
+Togo
+Zambi
+Zimbabwe
+Antiga mpé Barbuda
+Bahamasɛ
+Barɛbadɛ
+Belizɛ
+Kiba
+Domínike
+Gelenadɛ
+Giyane
+Zamaiki
+Nikaragwa
+Panama
+Repibiki ya Domínikɛ
+Sántu krístofe mpé Nevɛ̀s
+Sántu lisi
+Sántu vesá mpé Gelenadinɛ
+Surinamɛ
+Tinidadɛ mpé Tobago
+Bolivi
+Venézuela
+Afiganisitá
+Bahrɛnɛ
+Bengalidɛsi
+Butáni
+Brineyi
+Kambodza
+Sinɛ
+Índɛ
+Indonezi
+Zɔdani
+Kigizisitá
+Koweti
+Lawosi
+Libá
+Malezi
+Madívɛ
+Mongolí
+Birmanie
+Nepálɛ
+Ománɛ
+Pakisitá
+Filipinɛ
+Singapurɛ
+Sirilanka
+Sirí
+Tazikisitá
+Tailandɛ
+Timorɛ ya Moniɛlɛ
+Tikɛménisitá
+Viyetinamɛ
+Yemɛnɛ
+Ositáli
+Fidzi
+Kiribati
+Bisanga bya Marishalɛ
+Mikronezi
+Nauru
+Zelandɛ ya sika
+Palau
+Papwazi Ginɛ ya sika
+Samoa
+Bisanga Solomɔ
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Kopo ya Osiania
+Kopo ya Osiania ya bilenge
+Luká ekólo
+Centre ya kitoko mpenza!
+Centre ya malámu!
+Bazali kotungisa ye!
+Motó: yemá na goli
+Goli ya motó
 ` });

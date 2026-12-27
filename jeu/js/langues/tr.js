@@ -8,7 +8,7 @@ Oyuncular ısınıyor…
 Yükleme başarısız. Bağlantını kontrol et ve sayfayı yeniden aç.
 Bu tarayıcı 3D göstermiyor. Güncel bir Chrome veya Safari dene.
 Kulüp kariyeri
-32 lig, kupalar ve milli takımlar
+116 lig, kupalar ve milli takımlar
 {0} karşısında
 Özet ve transferler
 Oyuncum
@@ -1425,4 +1425,159 @@ Uzatmalar
 34 yaşından itibaren özelliklerin her sezon biraz düşer.
 40 yaşında kariyer biter.
 {0} kupayı kaldırıyor
+@monde
+Arnavutluk
+Andorra
+Avusturya
+Belarus
+Bosna-Hersek
+Bulgaristan
+Kıbrıs
+Danimarka
+Estonya
+Finlandiya
+Yunanistan
+Macaristan
+İzlanda
+İrlanda
+Letonya
+Liechtenstein
+Litvanya
+Lüksemburg
+Kuzey Makedonya
+Malta
+Moldova
+Monako
+Karadağ
+Norveç
+Rusya
+San Marino
+Sırbistan
+Slovakya
+Slovenya
+İsveç
+Çekya
+Ukrayna
+İskoçya
+Galler
+Kuzey İrlanda
+Ermenistan
+Azerbaycan
+Gürcistan
+Kazakistan
+Güney Afrika
+Angola
+Benin
+Botsvana
+Burkina Faso
+Burundi
+Cabo Verde
+Orta Afrika Cumhuriyeti
+Komorlar
+Kongo-Brazavil
+Cibuti
+Eritre
+Esvatini
+Etiyopya
+Gabon
+Gambiya
+Gine-Bissau
+Ekvator Ginesi
+Kenya
+Lesotho
+Liberya
+Libya
+Madagaskar
+Malavi
+Mauritius
+Moritanya
+Mozambik
+Namibya
+Nijer
+Uganda
+Ruanda
+Sao Tome ve Principe
+Seyşeller
+Sierra Leone
+Somali
+Sudan
+Güney Sudan
+Tanzanya
+Çad
+Togo
+Zambiya
+Zimbabve
+Antigua ve Barbuda
+Bahamalar
+Barbados
+Belize
+Küba
+Dominika
+Grenada
+Guyana
+Jamaika
+Nikaragua
+Panama
+Dominik Cumhuriyeti
+Saint Kitts ve Nevis
+Saint Lucia
+Saint Vincent ve Grenadinler
+Surinam
+Trinidad ve Tobago
+Bolivya
+Venezuela
+Afganistan
+Bahreyn
+Bangladeş
+Butan
+Brunei
+Kamboçya
+Çin
+Hindistan
+Endonezya
+Ürdün
+Kırgızistan
+Kuveyt
+Laos
+Lübnan
+Malezya
+Maldivler
+Moğolistan
+Myanmar
+Nepal
+Umman
+Pakistan
+Filipinler
+Singapur
+Sri Lanka
+Suriye
+Tacikistan
+Tayland
+Timor-Leste
+Türkmenistan
+Vietnam
+Yemen
+Avustralya
+Fiji
+Kiribati
+Marshall Adaları
+Mikronezya
+Nauru
+Yeni Zelanda
+Palau
+Papua Yeni Gine
+Samoa
+Solomon Adaları
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Okyanusya Kupası
+Ümitler Okyanusya Kupası
+Ülke ara
+Mükemmel orta!
+Güzel orta!
+Baskı altında!
+Kafa: kaleye doğru çiz
+Kafa golü
 ` });

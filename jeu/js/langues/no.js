@@ -8,7 +8,7 @@ Spillerne varmer opp…
 Lasting mislyktes. Sjekk tilkoblingen og åpne siden på nytt.
 Denne nettleseren viser ikke 3D. Prøv en oppdatert Chrome eller Safari.
 Klubbkarriere
-32 ligaer, cuper og landslag
+116 ligaer, cuper og landslag
 mot {0}
 oppsummering og overganger
 Min spiller
@@ -1425,4 +1425,159 @@ Ekstraomganger
 Fra du er 34, faller ferdighetene litt hver sesong.
 Som 40-åring er karrieren over.
 {0} løfter trofeet
+@monde
+Albania
+Andorra
+Østerrike
+Belarus
+Bosnia-Hercegovina
+Bulgaria
+Kypros
+Danmark
+Estland
+Finland
+Hellas
+Ungarn
+Island
+Irland
+Latvia
+Liechtenstein
+Litauen
+Luxemburg
+Nord-Makedonia
+Malta
+Moldova
+Monaco
+Montenegro
+Norge
+Russland
+San Marino
+Serbia
+Slovakia
+Slovenia
+Sverige
+Tsjekkia
+Ukraina
+Skottland
+Wales
+Nord-Irland
+Armenia
+Aserbajdsjan
+Georgia
+Kasakhstan
+Sør-Afrika
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Kapp Verde
+Sentralafrika
+Komorene
+Kongo-Brazzaville
+Djibouti
+Eritrea
+Eswatini
+Etiopia
+Gabon
+Gambia
+Guinea-Bissau
+Ekvatorial-Guinea
+Kenya
+Lesotho
+Liberia
+Libya
+Madagaskar
+Malawi
+Mauritius
+Mauritania
+Mosambik
+Namibia
+Niger
+Uganda
+Rwanda
+São Tomé og Príncipe
+Seychellene
+Sierra Leone
+Somalia
+Sudan
+Sør-Sudan
+Tanzania
+Tsjad
+Togo
+Zambia
+Zimbabwe
+Antigua og Barbuda
+Bahamas
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Den dominikanske republikk
+Saint Kitts og Nevis
+St. Lucia
+St. Vincent og Grenadinene
+Surinam
+Trinidad og Tobago
+Bolivia
+Venezuela
+Afghanistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Kambodsja
+Kina
+India
+Indonesia
+Jordan
+Kirgisistan
+Kuwait
+Laos
+Libanon
+Malaysia
+Maldivene
+Mongolia
+Myanmar
+Nepal
+Oman
+Pakistan
+Filippinene
+Singapore
+Sri Lanka
+Syria
+Tadsjikistan
+Thailand
+Øst-Timor
+Turkmenistan
+Vietnam
+Jemen
+Australia
+Fiji
+Kiribati
+Marshalløyene
+Mikronesiaføderasjonen
+Nauru
+New Zealand
+Palau
+Papua Ny-Guinea
+Samoa
+Salomonøyene
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Oseaniacupen
+U21-Oseaniacupen
+Søk etter et land
+Perfekt innlegg!
+Godt innlegg!
+Han er under press!
+Med hodet: tegn mot målet
+Hodemål
 ` });

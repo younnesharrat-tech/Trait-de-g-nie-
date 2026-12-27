@@ -8,7 +8,7 @@ I giocatori si scaldano…
 Caricamento non riuscito. Controlla la connessione e riapri la pagina.
 Questo browser non mostra il 3D. Prova con Chrome o Safari aggiornati.
 Carriera nel club
-32 campionati, coppe e nazionali
+116 campionati, coppe e nazionali
 contro {0}
 bilancio e trasferimenti
 Il mio giocatore
@@ -1425,4 +1425,159 @@ Supplementari
 Dai 34 anni le tue qualità calano un po’ ogni stagione.
 A 40 anni la carriera finisce.
 {0} alza il trofeo
+@monde
+Albania
+Andorra
+Austria
+Bielorussia
+Bosnia ed Erzegovina
+Bulgaria
+Cipro
+Danimarca
+Estonia
+Finlandia
+Grecia
+Ungheria
+Islanda
+Irlanda
+Lettonia
+Liechtenstein
+Lituania
+Lussemburgo
+Macedonia del Nord
+Malta
+Moldavia
+Monaco
+Montenegro
+Norvegia
+Russia
+San Marino
+Serbia
+Slovacchia
+Slovenia
+Svezia
+Cechia
+Ucraina
+Scozia
+Galles
+Irlanda del Nord
+Armenia
+Azerbaigian
+Georgia
+Kazakistan
+Sudafrica
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Capo Verde
+Repubblica Centrafricana
+Comore
+Congo-Brazzaville
+Gibuti
+Eritrea
+Eswatini
+Etiopia
+Gabon
+Gambia
+Guinea-Bissau
+Guinea Equatoriale
+Kenya
+Lesotho
+Liberia
+Libia
+Madagascar
+Malawi
+Mauritius
+Mauritania
+Mozambico
+Namibia
+Niger
+Uganda
+Ruanda
+São Tomé e Príncipe
+Seychelles
+Sierra Leone
+Somalia
+Sudan
+Sud Sudan
+Tanzania
+Ciad
+Togo
+Zambia
+Zimbabwe
+Antigua e Barbuda
+Bahamas
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Giamaica
+Nicaragua
+Panama
+Repubblica Dominicana
+Saint Kitts e Nevis
+Saint Lucia
+Saint Vincent e Grenadine
+Suriname
+Trinidad e Tobago
+Bolivia
+Venezuela
+Afghanistan
+Bahrein
+Bangladesh
+Bhutan
+Brunei
+Cambogia
+Cina
+India
+Indonesia
+Giordania
+Kirghizistan
+Kuwait
+Laos
+Libano
+Malaysia
+Maldive
+Mongolia
+Myanmar
+Nepal
+Oman
+Pakistan
+Filippine
+Singapore
+Sri Lanka
+Siria
+Tagikistan
+Thailandia
+Timor Est
+Turkmenistan
+Vietnam
+Yemen
+Australia
+Figi
+Kiribati
+Isole Marshall
+Micronesia
+Nauru
+Nuova Zelanda
+Palau
+Papua Nuova Guinea
+Samoa
+Isole Salomone
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Coppa d’Oceania
+Coppa d’Oceania under 21
+Cerca un paese
+Cross perfetto!
+Bel cross!
+È pressato!
+Di testa: traccia verso la porta
+Gol di testa
 ` });

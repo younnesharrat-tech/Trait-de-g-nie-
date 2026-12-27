@@ -8,7 +8,7 @@ Pemain sedang memanaskan badan…
 Gagal dimuatkan. Semak sambungan dan buka semula halaman.
 Pelayar ini tidak memaparkan 3D. Cuba Chrome atau Safari yang terkini.
 Kerjaya kelab
-32 liga, piala dan pasukan kebangsaan
+116 liga, piala dan pasukan kebangsaan
 lawan {0}
 rumusan dan perpindahan
 Pemain saya
@@ -1425,4 +1425,159 @@ Masa tambahan
 Mulai umur 34, kemahiran anda turun sedikit setiap musim.
 Pada umur 40, kerjaya tamat.
 {0} menjulang trofi
+@monde
+Albania
+Andorra
+Austria
+Belarus
+Bosnia dan Herzegovina
+Bulgaria
+Cyprus
+Denmark
+Estonia
+Finland
+Greece
+Hungary
+Iceland
+Ireland
+Latvia
+Liechtenstein
+Lithuania
+Luxembourg
+Macedonia Utara
+Malta
+Moldova
+Monaco
+Montenegro
+Norway
+Rusia
+San Marino
+Serbia
+Slovakia
+Slovenia
+Sweden
+Czechia
+Ukraine
+Scotland
+Wales
+Ireland Utara
+Armenia
+Azerbaijan
+Georgia
+Kazakhstan
+Afrika Selatan
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Cape Verde
+Republik Afrika Tengah
+Comoros
+Congo-Brazzaville
+Djibouti
+Eritrea
+Eswatini
+Ethiopia
+Gabon
+Gambia
+Guinea Bissau
+Guinea Khatulistiwa
+Kenya
+Lesotho
+Liberia
+Libya
+Madagaskar
+Malawi
+Mauritius
+Mauritania
+Mozambique
+Namibia
+Niger
+Uganda
+Rwanda
+Sao Tome dan Principe
+Seychelles
+Sierra Leone
+Somalia
+Sudan
+Sudan Selatan
+Tanzania
+Chad
+Togo
+Zambia
+Zimbabwe
+Antigua dan Barbuda
+Bahamas
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Republik Dominica
+Saint Kitts dan Nevis
+Saint Lucia
+Saint Vincent dan Grenadines
+Surinam
+Trinidad dan Tobago
+Bolivia
+Venezuela
+Afghanistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Kemboja
+China
+India
+Indonesia
+Jordan
+Kyrgyzstan
+Kuwait
+Laos
+Lubnan
+Malaysia
+Maldives
+Mongolia
+Myanmar
+Nepal
+Oman
+Pakistan
+Filipina
+Singapura
+Sri Lanka
+Syria
+Tajikistan
+Thailand
+Timor-Leste
+Turkmenistan
+Vietnam
+Yaman
+Australia
+Fiji
+Kiribati
+Kepulauan Marshall
+Micronesia
+Nauru
+New Zealand
+Palau
+Papua New Guinea
+Samoa
+Kepulauan Solomon
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Piala Oceania
+Piala Oceania B-21
+Cari negara
+Hantaran silang sempurna!
+Hantaran silang bagus!
+Dia ditekan!
+Tandukan: lukis ke arah gol
+Gol tandukan
 ` });

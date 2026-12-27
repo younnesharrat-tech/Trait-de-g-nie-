@@ -8,7 +8,7 @@ Pelaajat lämmittelevät…
 Lataus epäonnistui. Tarkista yhteys ja avaa sivu uudelleen.
 Tämä selain ei näytä 3D:tä. Kokeile ajan tasalla olevaa Chromea tai Safaria.
 Seuraura
-32 sarjaa, cupit ja maajoukkueet
+116 sarjaa, cupit ja maajoukkueet
 vastassa {0}
 yhteenveto ja siirrot
 Oma pelaaja
@@ -1425,4 +1425,159 @@ Jatkoaika
 34-vuotiaasta alkaen taitosi laskevat hieman joka kausi.
 40-vuotiaana ura päättyy.
 {0} nostaa pokaalin
+@monde
+Albania
+Andorra
+Itävalta
+Valko-Venäjä
+Bosnia ja Hertsegovina
+Bulgaria
+Kypros
+Tanska
+Viro
+Suomi
+Kreikka
+Unkari
+Islanti
+Irlanti
+Latvia
+Liechtenstein
+Liettua
+Luxemburg
+Pohjois-Makedonia
+Malta
+Moldova
+Monaco
+Montenegro
+Norja
+Venäjä
+San Marino
+Serbia
+Slovakia
+Slovenia
+Ruotsi
+Tšekki
+Ukraina
+Skotlanti
+Wales
+Pohjois-Irlanti
+Armenia
+Azerbaidžan
+Georgia
+Kazakstan
+Etelä-Afrikka
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Kap Verde
+Keski-Afrikan tasavalta
+Komorit
+Kongon tasavalta
+Djibouti
+Eritrea
+Eswatini
+Etiopia
+Gabon
+Gambia
+Guinea-Bissau
+Päiväntasaajan Guinea
+Kenia
+Lesotho
+Liberia
+Libya
+Madagaskar
+Malawi
+Mauritius
+Mauritania
+Mosambik
+Namibia
+Niger
+Uganda
+Ruanda
+São Tomé ja Príncipe
+Seychellit
+Sierra Leone
+Somalia
+Sudan
+Etelä-Sudan
+Tansania
+Tšad
+Togo
+Sambia
+Zimbabwe
+Antigua ja Barbuda
+Bahama
+Barbados
+Belize
+Kuuba
+Dominica
+Grenada
+Guyana
+Jamaika
+Nicaragua
+Panama
+Dominikaaninen tasavalta
+Saint Kitts ja Nevis
+Saint Lucia
+Saint Vincent ja Grenadiinit
+Suriname
+Trinidad ja Tobago
+Bolivia
+Venezuela
+Afganistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Kambodža
+Kiina
+Intia
+Indonesia
+Jordania
+Kirgisia
+Kuwait
+Laos
+Libanon
+Malesia
+Malediivit
+Mongolia
+Myanmar
+Nepal
+Oman
+Pakistan
+Filippiinit
+Singapore
+Sri Lanka
+Syyria
+Tadžikistan
+Thaimaa
+Itä-Timor
+Turkmenistan
+Vietnam
+Jemen
+Australia
+Fidži
+Kiribati
+Marshallinsaaret
+Mikronesia
+Nauru
+Uusi-Seelanti
+Palau
+Papua-Uusi-Guinea
+Samoa
+Salomonsaaret
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Oseanian cup
+Oseanian U21-cup
+Etsi maa
+Täydellinen keskitys!
+Hyvä keskitys!
+Häntä häiritään!
+Päällä: piirrä maalia kohti
+Pääpallomaali
 ` });

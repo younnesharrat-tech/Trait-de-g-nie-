@@ -8,7 +8,7 @@ Os jogadores estão se aquecendo…
 O carregamento falhou. Verifique sua conexão e reabra a página.
 Este navegador não mostra 3D. Tente com o Chrome ou o Safari atualizado.
 Carreira no clube
-32 ligas, copas e seleções
+116 ligas, copas e seleções
 contra {0}
 balanço e transferências
 Meu jogador
@@ -1425,4 +1425,159 @@ Prorrogação
 A partir dos 34, suas qualidades caem um pouco a cada temporada.
 Aos 40, a carreira acaba.
 {0} levanta o troféu
+@monde
+Albânia
+Andorra
+Áustria
+Bielorrússia
+Bósnia e Herzegovina
+Bulgária
+Chipre
+Dinamarca
+Estônia
+Finlândia
+Grécia
+Hungria
+Islândia
+Irlanda
+Letônia
+Liechtenstein
+Lituânia
+Luxemburgo
+Macedônia do Norte
+Malta
+Moldávia
+Mônaco
+Montenegro
+Noruega
+Rússia
+San Marino
+Sérvia
+Eslováquia
+Eslovênia
+Suécia
+Tchéquia
+Ucrânia
+Escócia
+País de Gales
+Irlanda do Norte
+Armênia
+Azerbaijão
+Geórgia
+Cazaquistão
+África do Sul
+Angola
+Benin
+Botsuana
+Burquina Faso
+Burundi
+Cabo Verde
+República Centro-Africana
+Comores
+República do Congo
+Djibuti
+Eritreia
+Essuatíni
+Etiópia
+Gabão
+Gâmbia
+Guiné-Bissau
+Guiné Equatorial
+Quênia
+Lesoto
+Libéria
+Líbia
+Madagascar
+Malaui
+Maurício
+Mauritânia
+Moçambique
+Namíbia
+Níger
+Uganda
+Ruanda
+São Tomé e Príncipe
+Seicheles
+Serra Leoa
+Somália
+Sudão
+Sudão do Sul
+Tanzânia
+Chade
+Togo
+Zâmbia
+Zimbábue
+Antígua e Barbuda
+Bahamas
+Barbados
+Belize
+Cuba
+Dominica
+Granada
+Guiana
+Jamaica
+Nicarágua
+Panamá
+República Dominicana
+São Cristóvão e Névis
+Santa Lúcia
+São Vicente e Granadinas
+Suriname
+Trinidad e Tobago
+Bolívia
+Venezuela
+Afeganistão
+Barein
+Bangladesh
+Butão
+Brunei
+Camboja
+China
+Índia
+Indonésia
+Jordânia
+Quirguistão
+Kuwait
+Laos
+Líbano
+Malásia
+Maldivas
+Mongólia
+Mianmar
+Nepal
+Omã
+Paquistão
+Filipinas
+Singapura
+Sri Lanka
+Síria
+Tadjiquistão
+Tailândia
+Timor-Leste
+Turcomenistão
+Vietnã
+Iêmen
+Austrália
+Fiji
+Quiribati
+Ilhas Marshall
+Micronésia
+Nauru
+Nova Zelândia
+Palau
+Papua-Nova Guiné
+Samoa
+Ilhas Salomão
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Copa da Oceania
+Copa da Oceania sub-21
+Procurar um país
+Cruzamento perfeito!
+Bom cruzamento!
+Ele está pressionado!
+De cabeça: trace em direção ao gol
+Gol de cabeça
 ` });

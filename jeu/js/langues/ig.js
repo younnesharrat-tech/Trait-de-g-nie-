@@ -8,7 +8,7 @@ Ndị egwuregwu na-akwado ahụ…
 O meghị. Lelee ịntanetị gị ma mepee ibe a ọzọ.
 Ihe nchọgharị a anaghị egosi 3D. Nwaa Chrome ma ọ bụ Safari ọhụrụ.
 Ọrụ otu
-Lig 32, iko na otu mba
+Lig 116, iko na otu mba
 megide {0}
 nsonaazụ na nnyefe
 Onye egwuregwu m
@@ -1425,4 +1425,159 @@ Oge mgbakwunye
 Site n’afọ 34, nka gị na-ebelata ntakịrị kwa oge egwuregwu.
 N’afọ 40, ọrụ egwuregwu agwụ.
 {0} buliri iko
+@monde
+Albania
+Andorra
+Austria
+Belarus
+Bosnia & Herzegovina
+Bulgaria
+Cyprus
+Denmark
+Estonia
+Finland
+Greece
+Hungary
+Iceland
+Ireland
+Latvia
+Liechtenstein
+Lithuania
+Luxembourg
+North Macedonia
+Malta
+Moldova
+Monaco
+Montenegro
+Norway
+Russia
+San Marino
+Serbia
+Slovakia
+Slovenia
+Sweden
+Czechia
+Ukraine
+Skọtland
+Wales
+Ireland Ugwu
+Armenia
+Azerbaijan
+Georgia
+Kazakhstan
+South Africa
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Cape Verde
+Central African Republik
+Comoros
+Congo
+Djibouti
+Eritrea
+Eswatini
+Ethiopia
+Gabon
+Gambia
+Guinea-Bissau
+Equatorial Guinea
+Kenya
+Lesotho
+Liberia
+Libia
+Madagascar
+Malawi
+Mauritius
+Mauritania
+Mozambique
+Namibia
+Niger
+Uganda
+Rwanda
+São Tomé & Príncipe
+Seychelles
+Sierra Leone
+Somalia
+Sudan
+South Sudan
+Tanzania
+Chad
+Togo
+Zambia
+Zimbabwe
+Antigua na Barbuda
+Bahamas
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Jamaika
+Nicaragua
+Panama
+Dominican Republik
+St. Kitts & Nevis
+St. Lucia
+St. Vincent & Grenadines
+Suriname
+Trinidad na Tobago
+Bolivia
+Venezuela
+Afghanistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Cambodia
+China
+India
+Indonesia
+Jordan
+Kyrgyzstan
+Kuwait
+Laos
+Lebanon
+Malaysia
+Maldivesa
+Mongolia
+Myanmar
+Nepal
+Oman
+Pakistan
+Philippines
+Singapore
+Sri Lanka
+Syria
+Tajikistan
+Thailand
+Timor-Leste
+Turkmenistan
+Vietnam
+Yemen
+Australia
+Fiji
+Kiribati
+Agwaetiti Marshall
+Micronesia
+Nauru
+New Zealand
+Palau
+Papua New Guinea
+Samoa
+Agwaetiti Solomon
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Iko Oshịanịa
+Iko Oshịanịa Ntorobịa
+Chọọ mba
+Krọọsụ zuru okè!
+Ezigbo krọọsụ!
+A na-akpagide ya!
+Isi: see gaa na goolu
+Goolu isi
 ` });

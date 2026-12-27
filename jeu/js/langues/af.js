@@ -8,7 +8,7 @@ Die spelers warm op…
 Kon nie laai nie. Kyk na jou verbinding en maak die bladsy weer oop.
 Hierdie blaaier wys nie 3D nie. Probeer ’n nuwe Chrome of Safari.
 Klubloopbaan
-32 ligas, bekers en nasionale spanne
+116 ligas, bekers en nasionale spanne
 teen {0}
 oorsig en oorplasings
 My speler
@@ -1425,4 +1425,159 @@ Verlenging
 Vanaf 34 daal jou vaardighede elke seisoen ’n bietjie.
 Op 40 eindig die loopbaan.
 {0} lig die trofee
+@monde
+Albanië
+Andorra
+Oostenryk
+Belarus
+Bosnië en Herzegowina
+Bulgarye
+Siprus
+Denemarke
+Estland
+Finland
+Griekeland
+Hongarye
+Ysland
+Ierland
+Letland
+Liechtenstein
+Litaue
+Luxemburg
+Noord-Macedonië
+Malta
+Moldowa
+Monaco
+Montenegro
+Noorweë
+Rusland
+San Marino
+Serwië
+Slowakye
+Slowenië
+Swede
+Tsjeggië
+Oekraïne
+Skotland
+Wallis
+Noord-Ierland
+Armenië
+Azerbeidjan
+Georgië
+Kazakstan
+Suid-Afrika
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Kaap Verde
+Sentraal-Afrikaanse Republiek
+Comore
+Kongo-Brazzaville
+Djiboeti
+Eritrea
+Eswatini
+Ethiopië
+Gaboen
+Gambië
+Guinee-Bissau
+Ekwatoriaal-Guinee
+Kenia
+Lesotho
+Liberië
+Libië
+Madagaskar
+Malawi
+Mauritius
+Mauritanië
+Mosambiek
+Namibië
+Niger
+Uganda
+Rwanda
+São Tomé en Príncipe
+Seychelle
+Sierra Leone
+Somalië
+Soedan
+Suid-Soedan
+Tanzanië
+Tsjad
+Togo
+Zambië
+Zimbabwe
+Antigua en Barbuda
+Bahamas
+Barbados
+Belize
+Kuba
+Dominica
+Grenada
+Guyana
+Jamaika
+Nicaragua
+Panama
+Dominikaanse Republiek
+Sint Kitts en Nevis
+Sint Lucia
+Sint Vincent en die Grenadine
+Suriname
+Trinidad en Tobago
+Bolivië
+Venezuela
+Afganistan
+Bahrein
+Bangladesj
+Bhoetan
+Broenei
+Kambodja
+China
+Indië
+Indonesië
+Jordanië
+Kirgistan
+Koeweit
+Laos
+Libanon
+Maleisië
+Maledive
+Mongolië
+Mianmar
+Nepal
+Oman
+Pakistan
+Filippyne
+Singapoer
+Sri Lanka
+Sirië
+Tadjikistan
+Thailand
+Oos-Timor
+Turkmenistan
+Viëtnam
+Jemen
+Australië
+Fidji
+Kiribati
+Marshalleilande
+Mikronesië
+Nauru
+Nieu-Seeland
+Palau
+Papoea-Nieu-Guinee
+Samoa
+Salomonseilande
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Oseanië-beker
+Oseanië-beker vir jeug
+Soek ’n land
+Perfekte dwarsskop!
+Goeie dwarsskop!
+Hy is onder druk!
+Kopskoot: trek na die doel
+Kopdoel
 ` });

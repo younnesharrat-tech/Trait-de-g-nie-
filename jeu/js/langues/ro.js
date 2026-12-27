@@ -8,7 +8,7 @@ Jucătorii se încălzesc…
 Încărcarea a eșuat. Verifică conexiunea și redeschide pagina.
 Acest browser nu afișează 3D. Încearcă Chrome sau Safari la zi.
 Carieră la club
-32 de campionate, cupe și naționale
+116 de campionate, cupe și naționale
 cu {0}
 bilanț și transferuri
 Jucătorul meu
@@ -1425,4 +1425,159 @@ Prelungiri
 De la 34 de ani, calitățile tale scad puțin în fiecare sezon.
 La 40 de ani, cariera se încheie.
 {0} ridică trofeul
+@monde
+Albania
+Andorra
+Austria
+Belarus
+Bosnia și Herțegovina
+Bulgaria
+Cipru
+Danemarca
+Estonia
+Finlanda
+Grecia
+Ungaria
+Islanda
+Irlanda
+Letonia
+Liechtenstein
+Lituania
+Luxemburg
+Macedonia de Nord
+Malta
+Republica Moldova
+Monaco
+Muntenegru
+Norvegia
+Rusia
+San Marino
+Serbia
+Slovacia
+Slovenia
+Suedia
+Cehia
+Ucraina
+Scoția
+Țara Galilor
+Irlanda de Nord
+Armenia
+Azerbaidjan
+Georgia
+Kazahstan
+Africa de Sud
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Capul Verde
+Republica Centrafricană
+Comore
+Congo-Brazzaville
+Djibouti
+Eritreea
+Eswatini
+Etiopia
+Gabon
+Gambia
+Guineea-Bissau
+Guineea Ecuatorială
+Kenya
+Lesotho
+Liberia
+Libia
+Madagascar
+Malawi
+Mauritius
+Mauritania
+Mozambic
+Namibia
+Niger
+Uganda
+Rwanda
+São Tomé și Príncipe
+Seychelles
+Sierra Leone
+Somalia
+Sudan
+Sudanul de Sud
+Tanzania
+Ciad
+Togo
+Zambia
+Zimbabwe
+Antigua și Barbuda
+Bahamas
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Republica Dominicană
+Saint Kitts și Nevis
+Sfânta Lucia
+Saint Vincent și Grenadinele
+Suriname
+Trinidad și Tobago
+Bolivia
+Venezuela
+Afganistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Cambodgia
+China
+India
+Indonezia
+Iordania
+Kârgâzstan
+Kuweit
+Laos
+Liban
+Malaysia
+Maldive
+Mongolia
+Myanmar
+Nepal
+Oman
+Pakistan
+Filipine
+Singapore
+Sri Lanka
+Siria
+Tadjikistan
+Thailanda
+Timor-Leste
+Turkmenistan
+Vietnam
+Yemen
+Australia
+Fiji
+Kiribati
+Insulele Marshall
+Micronezia
+Nauru
+Noua Zeelandă
+Palau
+Papua-Noua Guinee
+Samoa
+Insulele Solomon
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Cupa Oceaniei
+Cupa Oceaniei Tineret
+Caută o țară
+Centrare perfectă!
+Centrare bună!
+E presat!
+Cu capul: trasează spre poartă
+Gol cu capul
 ` });

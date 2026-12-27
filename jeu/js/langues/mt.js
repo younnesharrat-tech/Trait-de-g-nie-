@@ -8,7 +8,7 @@ Il-plejers qed isaħħnu…
 Ma tellax. Iċċekkja l-konnessjoni u erġa’ iftaħ il-paġna.
 Dan il-brawżer ma jistax juri 3D. Ipprova Chrome jew Safari aġġornat.
 Karriera ta’ klabb
-32 kampjonat, tazzi u nazzjonali
+116 kampjonat, tazzi u nazzjonali
 kontra {0}
 riżultati u trasferimenti
 Il-plejer tiegħi
@@ -1425,4 +1425,159 @@ Tliet partiti, l-ewwel tnejn jgħaddu.
 Minn 34 sena, il-ħiliet tiegħek jonqsu ftit kull staġun.
 Fl-età ta’ 40, il-karriera tintemm.
 {0} jerfgħu t-trofew
+@monde
+Albanija
+Andorra
+Awstrija
+Belarussja
+Bożnija-Ħerzegovina
+Bulgarija
+Ċipru
+Danimarka
+Estonja
+Finlandja
+Greċja
+Ungerija
+Iżlanda
+Irlanda
+Latvja
+Liechtenstein
+Litwanja
+Lussemburgu
+Maċedonja ta’ Fuq
+Malta
+Moldova
+Monaco
+Montenegro
+Norveġja
+Russja
+San Marino
+Serbja
+Slovakkja
+Slovenja
+Iżvezja
+Repubblika Ċeka
+Ukrajna
+Iskozja
+Wales
+Irlanda ta’ Fuq
+Armenja
+Ażerbajġan
+Georgia
+Każakistan
+Afrika t’Isfel
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Cape Verde
+Repubblika Ċentru-Afrikana
+Comoros
+Kongo-Brazzaville
+Djibouti
+Eritrea
+Eswatini
+Etjopja
+Gabon
+Gambja
+Guinea-Bissau
+Guinea Ekwatorjali
+Kenja
+Lesoto
+Liberja
+Libja
+Madagascar
+Malawi
+Mauritius
+Mauritania
+Mozambique
+Namibja
+Niġer
+Uganda
+Rwanda
+São Tomé u Príncipe
+Seychelles
+Sierra Leone
+Somalja
+Sudan
+Sudan t’Isfel
+Tanzanija
+Chad
+Togo
+Żambja
+Żimbabwe
+Antigua u Barbuda
+Bahamas
+Barbados
+Belize
+Kuba
+Dominica
+Grenada
+Guyana
+Ġamajka
+Nikaragwa
+Panama
+Repubblika Dominicana
+Saint Kitts u Nevis
+Saint Lucia
+Saint Vincent u l-Grenadini
+Suriname
+Trinidad u Tobago
+Bolivja
+Venezwela
+Afganistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Kambodja
+Ċina
+Indja
+Indoneżja
+Ġordan
+Kirgiżistan
+Kuwajt
+Laos
+Libanu
+Malasja
+Maldivi
+Mongolja
+Myanmar
+Nepal
+Oman
+Pakistan
+Filippini
+Singapore
+Sri Lanka
+Sirja
+Taġikistan
+Tajlandja
+Timor Leste
+Turkmenistan
+Vjetnam
+Jemen
+Awstralja
+Fiġi
+Kiribati
+Gżejjer Marshall
+Mikroneżja
+Nauru
+New Zealand
+Palau
+Papua New Guinea
+Samoa
+Gżejjer Solomon
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Tazza tal-Oċeanja
+Tazza tal-Oċeanja Żgħażagħ
+Fittex pajjiż
+Cross perfett!
+Cross tajjeb!
+Qegħdin jagħfsuh!
+Bir-ras: pinġi lejn il-gowl
+Gowl bir-ras
 ` });

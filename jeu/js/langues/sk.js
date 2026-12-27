@@ -8,7 +8,7 @@ Hráči sa rozcvičujú…
 Načítanie zlyhalo. Skontroluj pripojenie a otvor stránku znova.
 Tento prehliadač nevie zobraziť 3D. Skús novší Chrome alebo Safari.
 Klubová kariéra
-32 líg, poháre a reprezentácie
+116 líg, poháre a reprezentácie
 súper: {0}
 súhrn a prestupy
 Môj hráč
@@ -1425,4 +1425,159 @@ Predĺženie
 Od 34 rokov tvoje schopnosti každú sezónu trochu klesajú.
 V 40 rokoch kariéra končí.
 {0} dvíha trofej
+@monde
+Albánsko
+Andorra
+Rakúsko
+Bielorusko
+Bosna a Hercegovina
+Bulharsko
+Cyprus
+Dánsko
+Estónsko
+Fínsko
+Grécko
+Maďarsko
+Island
+Írsko
+Lotyšsko
+Lichtenštajnsko
+Litva
+Luxembursko
+Severné Macedónsko
+Malta
+Moldavsko
+Monako
+Čierna Hora
+Nórsko
+Rusko
+San Maríno
+Srbsko
+Slovensko
+Slovinsko
+Švédsko
+Česko
+Ukrajina
+Škótsko
+Wales
+Severné Írsko
+Arménsko
+Azerbajdžan
+Gruzínsko
+Kazachstan
+Južná Afrika
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Kapverdy
+Stredoafrická republika
+Komory
+Konžská republika
+Džibutsko
+Eritrea
+Eswatini
+Etiópia
+Gabon
+Gambia
+Guinea-Bissau
+Rovníková Guinea
+Keňa
+Lesotho
+Libéria
+Líbya
+Madagaskar
+Malawi
+Maurícius
+Mauritánia
+Mozambik
+Namíbia
+Niger
+Uganda
+Rwanda
+Svätý Tomáš a Princov ostrov
+Seychely
+Sierra Leone
+Somálsko
+Sudán
+Južný Sudán
+Tanzánia
+Čad
+Togo
+Zambia
+Zimbabwe
+Antigua a Barbuda
+Bahamy
+Barbados
+Belize
+Kuba
+Dominika
+Grenada
+Guyana
+Jamajka
+Nikaragua
+Panama
+Dominikánska republika
+Svätý Krištof a Nevis
+Svätá Lucia
+Svätý Vincent a Grenadíny
+Surinam
+Trinidad a Tobago
+Bolívia
+Venezuela
+Afganistan
+Bahrajn
+Bangladéš
+Bhután
+Brunej
+Kambodža
+Čína
+India
+Indonézia
+Jordánsko
+Kirgizsko
+Kuvajt
+Laos
+Libanon
+Malajzia
+Maldivy
+Mongolsko
+Mjanmarsko
+Nepál
+Omán
+Pakistan
+Filipíny
+Singapur
+Srí Lanka
+Sýria
+Tadžikistan
+Thajsko
+Východný Timor
+Turkménsko
+Vietnam
+Jemen
+Austrália
+Fidži
+Kiribati
+Marshallove ostrovy
+Mikronézia
+Nauru
+Nový Zéland
+Palau
+Papua-Nová Guinea
+Samoa
+Šalamúnove ostrovy
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Pohár Oceánie
+Pohár Oceánie do 21 rokov
+Hľadať krajinu
+Dokonalý center!
+Dobrý center!
+Je pod tlakom!
+Hlavou: kresli k bránke
+Gól hlavou
 ` });

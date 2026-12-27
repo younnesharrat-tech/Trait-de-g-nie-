@@ -8,7 +8,7 @@ D’Spiller wiermen sech op…
 Net gelueden. Kuck d’Verbindung no a maach d’Säit nei op.
 Dëse Browser weist keen 3D. Probéier en aktuelle Chrome oder Safari.
 Clubkarriär
-32 Ligaen, Coupen an Nationalekippen
+116 Ligaen, Coupen an Nationalekippen
 géint {0}
 Resultater an Transferen
 Mäi Spiller
@@ -1425,4 +1425,159 @@ Verlängerung
 Vu 34 un ginn deng Fäegkeeten all Saison e bëssen erof.
 Mat 40 ass d’Carrière eriwwer.
 {0} hëlt den Trophée
+@monde
+Albanien
+Andorra
+Éisträich
+Wäissrussland
+Bosnien an Herzegowina
+Bulgarien
+Zypern
+Dänemark
+Estland
+Finnland
+Griicheland
+Ungarn
+Island
+Irland
+Lettland
+Liechtenstein
+Litauen
+Lëtzebuerg
+Nordmazedonien
+Malta
+Moldawien
+Monaco
+Montenegro
+Norwegen
+Russland
+San Marino
+Serbien
+Slowakei
+Slowenien
+Schweden
+Tschechien
+Ukrain
+Schottland
+Wales
+Nordirland
+Armenien
+Aserbaidschan
+Georgien
+Kasachstan
+Südafrika
+Angola
+Benin
+Botsuana
+Burkina Faso
+Burundi
+Kap Verde
+Zentralafrikanesch Republik
+Komoren
+Kongo-Brazzaville
+Dschibuti
+Eritrea
+Eswatini
+Ethiopien
+Gabun
+Gambia
+Guinea-Bissau
+Equatorialguinea
+Kenia
+Lesotho
+Liberia
+Libyen
+Madagaskar
+Malawi
+Mauritius
+Mauretanien
+Mosambik
+Namibia
+Niger
+Uganda
+Ruanda
+São Tomé a Príncipe
+Seychellen
+Sierra Leone
+Somalia
+Sudan
+Südsudan
+Tansania
+Tschad
+Togo
+Sambia
+Simbabwe
+Antigua a Barbuda
+Bahamas
+Barbados
+Belize
+Kuba
+Dominica
+Grenada
+Guyana
+Jamaika
+Nicaragua
+Panama
+Dominikanesch Republik
+St. Kitts an Nevis
+St. Lucia
+St. Vincent an d’Grenadinnen
+Suriname
+Trinidad an Tobago
+Bolivien
+Venezuela
+Afghanistan
+Bahrain
+Bangladesch
+Bhutan
+Brunei
+Kambodscha
+China
+Indien
+Indonesien
+Jordanien
+Kirgisistan
+Kuwait
+Laos
+Libanon
+Malaysia
+Maldiven
+Mongolei
+Myanmar
+Nepal
+Oman
+Pakistan
+Philippinnen
+Singapur
+Sri Lanka
+Syrien
+Tadschikistan
+Thailand
+Osttimor
+Turkmenistan
+Vietnam
+Jemen
+Australien
+Fidschi
+Kiribati
+Marshallinselen
+Mikronesien
+Nauru
+Neiséiland
+Palau
+Papua-Neiguinea
+Samoa
+Salomonen
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Ozeaniecup
+Ozeaniecup Espoiren
+E Land sichen
+Perfekt Flank!
+Gutt Flank!
+Hie gëtt bedrängt!
+Mam Kapp: zéi Richtung Gol
+Kappballgol
 ` });

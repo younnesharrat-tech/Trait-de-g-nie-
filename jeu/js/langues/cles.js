@@ -8,7 +8,7 @@ Les joueurs s’échauffent…
 Le chargement a échoué. Vérifie ta connexion et rouvre la page.
 Ce navigateur n’affiche pas la 3D. Essaie avec Chrome ou Safari à jour.
 Carrière de club
-32 championnats, coupes et sélections
+116 championnats, coupes et sélections
 contre {x}
 bilan et transferts
 Mon joueur
@@ -1425,4 +1425,159 @@ Prolongation
 Dès 34 ans, tes qualités baissent un peu chaque saison.
 À 40 ans, la carrière s’arrête.
 {x} soulève le trophée
+@monde
+Albanie
+Andorre
+Autriche
+Biélorussie
+Bosnie-Herzégovine
+Bulgarie
+Chypre
+Danemark
+Estonie
+Finlande
+Grèce
+Hongrie
+Islande
+Irlande
+Lettonie
+Liechtenstein
+Lituanie
+Luxembourg
+Macédoine du Nord
+Malte
+Moldavie
+Monaco
+Monténégro
+Norvège
+Russie
+Saint-Marin
+Serbie
+Slovaquie
+Slovénie
+Suède
+Tchéquie
+Ukraine
+Écosse
+Pays de Galles
+Irlande du Nord
+Arménie
+Azerbaïdjan
+Géorgie
+Kazakhstan
+Afrique du Sud
+Angola
+Bénin
+Botswana
+Burkina Faso
+Burundi
+Cap-Vert
+République centrafricaine
+Comores
+Congo-Brazzaville
+Djibouti
+Érythrée
+Eswatini
+Éthiopie
+Gabon
+Gambie
+Guinée-Bissau
+Guinée équatoriale
+Kenya
+Lesotho
+Liberia
+Libye
+Madagascar
+Malawi
+Maurice
+Mauritanie
+Mozambique
+Namibie
+Niger
+Ouganda
+Rwanda
+Sao Tomé-et-Principe
+Seychelles
+Sierra Leone
+Somalie
+Soudan
+Soudan du Sud
+Tanzanie
+Tchad
+Togo
+Zambie
+Zimbabwe
+Antigua-et-Barbuda
+Bahamas
+Barbade
+Belize
+Cuba
+Dominique
+Grenade
+Guyana
+Jamaïque
+Nicaragua
+Panama
+République dominicaine
+Saint-Christophe-et-Niévès
+Sainte-Lucie
+Saint-Vincent-et-les Grenadines
+Suriname
+Trinité-et-Tobago
+Bolivie
+Venezuela
+Afghanistan
+Bahreïn
+Bangladesh
+Bhoutan
+Brunei
+Cambodge
+Chine
+Inde
+Indonésie
+Jordanie
+Kirghizstan
+Koweït
+Laos
+Liban
+Malaisie
+Maldives
+Mongolie
+Myanmar
+Népal
+Oman
+Pakistan
+Philippines
+Singapour
+Sri Lanka
+Syrie
+Tadjikistan
+Thaïlande
+Timor oriental
+Turkménistan
+Viêt Nam
+Yémen
+Australie
+Fidji
+Kiribati
+Îles Marshall
+Micronésie
+Nauru
+Nouvelle-Zélande
+Palaos
+Papouasie-Nouvelle-Guinée
+Samoa
+Îles Salomon
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Coupe d’Océanie
+Coupe d’Océanie Espoirs
+Chercher un pays
+Centre parfait !
+Bon centre !
+Il est gêné !
+De la tête : trace vers la cage
+But de la tête
 ` });

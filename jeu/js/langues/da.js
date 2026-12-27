@@ -8,7 +8,7 @@ Spillerne varmer op…
 Indlæsning mislykkedes. Tjek forbindelsen, og åbn siden igen.
 Denne browser viser ikke 3D. Prøv en opdateret Chrome eller Safari.
 Klubkarriere
-32 ligaer, pokaler og landshold
+116 ligaer, pokaler og landshold
 mod {0}
 opsamling og skifter
 Min spiller
@@ -1425,4 +1425,159 @@ Forlænget spilletid
 Fra du er 34, falder dine evner lidt hver sæson.
 Som 40-årig slutter karrieren.
 {0} løfter trofæet
+@monde
+Albanien
+Andorra
+Østrig
+Belarus
+Bosnien-Hercegovina
+Bulgarien
+Cypern
+Danmark
+Estland
+Finland
+Grækenland
+Ungarn
+Island
+Irland
+Letland
+Liechtenstein
+Litauen
+Luxembourg
+Nordmakedonien
+Malta
+Moldova
+Monaco
+Montenegro
+Norge
+Rusland
+San Marino
+Serbien
+Slovakiet
+Slovenien
+Sverige
+Tjekkiet
+Ukraine
+Skotland
+Wales
+Nordirland
+Armenien
+Aserbajdsjan
+Georgien
+Kasakhstan
+Sydafrika
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Kap Verde
+Den Centralafrikanske Republik
+Comorerne
+Congo-Brazzaville
+Djibouti
+Eritrea
+Eswatini
+Etiopien
+Gabon
+Gambia
+Guinea-Bissau
+Ækvatorialguinea
+Kenya
+Lesotho
+Liberia
+Libyen
+Madagaskar
+Malawi
+Mauritius
+Mauretanien
+Mozambique
+Namibia
+Niger
+Uganda
+Rwanda
+São Tomé og Príncipe
+Seychellerne
+Sierra Leone
+Somalia
+Sudan
+Sydsudan
+Tanzania
+Tchad
+Togo
+Zambia
+Zimbabwe
+Antigua og Barbuda
+Bahamas
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Den Dominikanske Republik
+Saint Kitts og Nevis
+Saint Lucia
+Saint Vincent og Grenadinerne
+Surinam
+Trinidad og Tobago
+Bolivia
+Venezuela
+Afghanistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei
+Cambodja
+Kina
+Indien
+Indonesien
+Jordan
+Kirgisistan
+Kuwait
+Laos
+Libanon
+Malaysia
+Maldiverne
+Mongoliet
+Myanmar
+Nepal
+Oman
+Pakistan
+Filippinerne
+Singapore
+Sri Lanka
+Syrien
+Tadsjikistan
+Thailand
+Timor-Leste
+Turkmenistan
+Vietnam
+Yemen
+Australien
+Fiji
+Kiribati
+Marshalløerne
+Mikronesien
+Nauru
+New Zealand
+Palau
+Papua Ny Guinea
+Samoa
+Salomonøerne
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Oceaniencup
+U21-Oceaniencup
+Søg efter et land
+Perfekt indlæg!
+Godt indlæg!
+Han er presset!
+Med hovedet: tegn mod målet
+Hovedstødsmål
 ` });

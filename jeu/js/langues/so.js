@@ -8,7 +8,7 @@ Ciyaartoydu way isdiyaarinayaan…
 Ma furmin. Hubi internetka oo mar kale fur bogga.
 Browser-kan ma soo bandhigi karo 3D. Isku day Chrome ama Safari cusub.
 Xirfadda kooxda
-32 horyaal, koobab iyo xulal
+116 horyaal, koobab iyo xulal
 vs {0}
 natiijada iyo suuqa
 Xiddigayga
@@ -1425,4 +1425,159 @@ Waqti dheeraad ah
 Laga bilaabo 34 jir, xirfadahaagu wax yar bay hoos u dhacaan xilli kasta.
 Da’da 40, ciyaartu way dhammaataa.
 {0} waxay qaadday koobka
+@monde
+Albaaniya
+Andora
+Awsteriya
+Belarus
+Boosniya & Harsegofina
+Bulgaariya
+Qubrus
+Denmark
+Estooniya
+Finland
+Giriig
+Hangari
+Ayslaand
+Ayrlaand
+Latfiya
+Liyjtensteyn
+Lituweeniya
+Luksemboorg
+Masedooniya Waqooyi
+Maalta
+Moldofa
+Moonako
+Moontenegro
+Noorweey
+Ruush
+San Marino
+Seerbiya
+Islofaakiya
+Islofeeniya
+Iswidhan
+Jekiya
+Yukrayn
+Iskotland
+Weels
+Waqooyiga Ayrland
+Armeeniya
+Asarbajan
+Joorjiya
+Kasaakhistaan
+Koonfur Afrika
+Angoola
+Biniin
+Botuswaana
+Burkiina Faaso
+Burundi
+Jasiiradda Kayb Faarde
+Jamhuuriyadda Afrikada Dhexe
+Komooros
+Kongo
+Jabuuti
+Eritreeya
+Eswaatiini
+Itoobiya
+Gaaboon
+Gambiya
+Gini-Bisaaw
+Ekuwatooriyal Gini
+Kenya
+Losooto
+Laybeeriya
+Liibya
+Madagaskar
+Malaawi
+Mawrishiyaas
+Muritaaniya
+Musambiik
+Namiibiya
+Nayjer
+Ugaanda
+Ruwanda
+Sao Tome & Birincibal
+Sishelis
+Siraaliyoon
+Soomaaliya
+Suudaan
+Koonfur Suudaan
+Tansaaniya
+Jaad
+Toogo
+Saambiya
+Simbaabwe
+Antigua & Barbuuda
+Bahaamas
+Baarbadoos
+Beliis
+Kuuba
+Dominika
+Giriinaada
+Guyana
+Jamaaika
+Nikaraaguwa
+Baanama
+Jamhuuriyaddda Dominika
+St. Kitts iyo Nevis
+St. Lusia
+St. Finsent & Girenadiins
+Surineym
+Tirinidaad & Tobago
+Boliifiya
+Fenisuweela
+Afgaanistaan
+Baxreyn
+Bangaladhesh
+Buutan
+Buruneey
+Kamboodiya
+Shiinaha
+Hindiya
+Indoneesiya
+Urdun
+Kirgistaan
+Kuwayt
+Laos
+Lubnaan
+Malaysiya
+Maaldiifis
+Mongooliya
+Mayanmar
+Nebaal
+Cumaan
+Bakistaan
+Filibiin
+Singaboor
+Sirilaanka
+Suuriya
+Tajikistan
+Taylaand
+Timor-Leste
+Turkmenistan
+Fiyetnaam
+Yaman
+Awstaraaliya
+Fiji
+Kiribati
+Jasiiradda Maarshal
+Mikroneesiya
+Nauru
+Niyuusiilaand
+Balaaw
+Babwa Niyuu Gini
+Samoowa
+Jasiiradda Solomon
+Tonga
+Tufaalu
+Fanuaatu
+@centre
+Koobka Oshiyaaniya
+Koobka Oshiyaaniya Dhallinyaro
+Raadi waddan
+Koros qumman!
+Koros fiican!
+Waa la cadaadinayaa!
+Madax: u sawir xagga goolka
+Gool madax ah
 ` });

@@ -19,7 +19,7 @@ async def main():
         async def s(t=400,L=I): await pg.wait_for_timeout(t); await ev(STEP,2); L.append(Image.open(io.BytesIO(await pg.screenshot())).convert('RGB'))
         # 1. la langue, tout de suite, sans pays ni nation
         e=await ev(ET); print('ouverture',e); assert e['carte']=='Choisis ta langue' and not e['nat']; await s(); assert not await ev(PETIT)
-        n=await ev("()=>{const o={},u=new Set();for(const b of document.querySelectorAll('#qk button')){b.click();o[b.dataset.k]=document.querySelectorAll('#ql button').length;for(const q of document.querySelectorAll('#ql button'))u.add(q.dataset.k)}return [o,u.size,TG.Langue.LIST.length]}"); print('langues par continent',n); assert n[1]==n[2]
+        n=await ev("()=>{const L=[...document.querySelectorAll('#ql button')],t=L.map(b=>b.textContent);return [L.length,TG.Langue.LIST.length,t.every((x,i)=>!i||t[i-1].localeCompare(x,'fr')<=0),document.querySelectorAll('#card .ch').length]}"); print('langues, liste alphabétique sans continents',n); assert n[0]==n[1] and n[2] and not n[3]
         for t,l in (('bres','pt'),('japon','ja'),('maroc','ar'),('deut','de'),('wolof','wo'),('suis','de')):
             await pg.fill('#qs',t); r=await ev("()=>[...document.querySelectorAll('#ql button')].map(b=>b.dataset.k)"); print(' recherche',t,r[:6]); assert r and r[0]==l,(t,r)
         await s(); await pg.fill('#qs',''); await pg.click('#qp button')

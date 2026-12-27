@@ -8,7 +8,7 @@ A játékosok bemelegítenek…
 A betöltés nem sikerült. Ellenőrizd a kapcsolatot, és nyisd meg újra az oldalt.
 Ez a böngésző nem mutat 3D-t. Próbáld friss Chrome-mal vagy Safarival.
 Klubkarrier
-32 bajnokság, kupák és válogatottak
+116 bajnokság, kupák és válogatottak
 ellenfél: {0}
 mérleg és átigazolások
 Az én játékosom
@@ -1425,4 +1425,159 @@ Hosszabbítás
 34 éves kortól a képességeid minden szezonban kicsit csökkennek.
 40 évesen véget ér a karrier.
 {0} felemeli a kupát
+@monde
+Albánia
+Andorra
+Ausztria
+Belarusz
+Bosznia-Hercegovina
+Bulgária
+Ciprus
+Dánia
+Észtország
+Finnország
+Görögország
+Magyarország
+Izland
+Írország
+Lettország
+Liechtenstein
+Litvánia
+Luxemburg
+Észak-Macedónia
+Málta
+Moldova
+Monaco
+Montenegró
+Norvégia
+Oroszország
+San Marino
+Szerbia
+Szlovákia
+Szlovénia
+Svédország
+Csehország
+Ukrajna
+Skócia
+Wales
+Észak-Írország
+Örményország
+Azerbajdzsán
+Grúzia
+Kazahsztán
+Dél-afrikai Köztársaság
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Zöld-foki Köztársaság
+Közép-afrikai Köztársaság
+Comore-szigetek
+Kongó-Brazzaville
+Dzsibuti
+Eritrea
+Szváziföld
+Etiópia
+Gabon
+Gambia
+Bissau-Guinea
+Egyenlítői-Guinea
+Kenya
+Lesotho
+Libéria
+Líbia
+Madagaszkár
+Malawi
+Mauritius
+Mauritánia
+Mozambik
+Namíbia
+Niger
+Uganda
+Ruanda
+São Tomé és Príncipe
+Seychelle-szigetek
+Sierra Leone
+Szomália
+Szudán
+Dél-Szudán
+Tanzánia
+Csád
+Togo
+Zambia
+Zimbabwe
+Antigua és Barbuda
+Bahama-szigetek
+Barbados
+Belize
+Kuba
+Dominika
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Dominikai Köztársaság
+Saint Kitts és Nevis
+Saint Lucia
+Saint Vincent
+Suriname
+Trinidad és Tobago
+Bolívia
+Venezuela
+Afganisztán
+Bahrein
+Banglades
+Bhután
+Brunei
+Kambodzsa
+Kína
+India
+Indonézia
+Jordánia
+Kirgizisztán
+Kuvait
+Laosz
+Libanon
+Malajzia
+Maldív-szigetek
+Mongólia
+Mianmar
+Nepál
+Omán
+Pakisztán
+Fülöp-szigetek
+Szingapúr
+Srí Lanka
+Szíria
+Tádzsikisztán
+Thaiföld
+Kelet-Timor
+Türkmenisztán
+Vietnám
+Jemen
+Ausztrália
+Fidzsi
+Kiribati
+Marshall-szigetek
+Mikronézia
+Nauru
+Új-Zéland
+Palau
+Pápua Új-Guinea
+Szamoa
+Salamon-szigetek
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Óceánia-kupa
+U21-es Óceánia-kupa
+Ország keresése
+Tökéletes beadás!
+Jó beadás!
+Szorongatják!
+Fejjel: rajzolj a kapu felé
+Fejes gól
 ` });

@@ -8,7 +8,7 @@ Igrači se zagrevaju…
 Učitavanje nije uspelo. Proveri vezu i ponovo otvori stranicu.
 Ovaj pregledač ne prikazuje 3D. Probaj sa novijim Chrome ili Safari.
 Klupska karijera
-32 lige, kupovi i reprezentacije
+116 lige, kupovi i reprezentacije
 protiv: {0}
 bilans i transferi
 Moj igrač
@@ -1425,4 +1425,159 @@ Produžeci
 Od 34. godine kvaliteti ti svake sezone malo padaju.
 Sa 40 godina karijera se završava.
 {0} podiže trofej
+@monde
+Albanija
+Andora
+Austrija
+Belorusija
+Bosna i Hercegovina
+Bugarska
+Kipar
+Danska
+Estonija
+Finska
+Grčka
+Mađarska
+Island
+Irska
+Letonija
+Lihtenštajn
+Litvanija
+Luksemburg
+Severna Makedonija
+Malta
+Moldavija
+Monako
+Crna Gora
+Norveška
+Rusija
+San Marino
+Srbija
+Slovačka
+Slovenija
+Švedska
+Češka
+Ukrajina
+Škotska
+Vels
+Severna Irska
+Jermenija
+Azerbejdžan
+Gruzija
+Kazahstan
+Južnoafrička Republika
+Angola
+Benin
+Bocvana
+Burkina Faso
+Burundi
+Zelenortska Ostrva
+Centralnoafrička Republika
+Komorska Ostrva
+Kongo-Brazavil
+Džibuti
+Eritreja
+Svazilend
+Etiopija
+Gabon
+Gambija
+Gvineja-Bisao
+Ekvatorijalna Gvineja
+Kenija
+Lesoto
+Liberija
+Libija
+Madagaskar
+Malavi
+Mauricijus
+Mauritanija
+Mozambik
+Namibija
+Niger
+Uganda
+Ruanda
+Sao Tome i Principe
+Sejšeli
+Sijera Leone
+Somalija
+Sudan
+Južni Sudan
+Tanzanija
+Čad
+Togo
+Zambija
+Zimbabve
+Antigva i Barbuda
+Bahami
+Barbados
+Belize
+Kuba
+Dominika
+Grenada
+Gvajana
+Jamajka
+Nikaragva
+Panama
+Dominikanska Republika
+Sent Kits i Nevis
+Sveta Lucija
+Sent Vinsent i Grenadini
+Surinam
+Trinidad i Tobago
+Bolivija
+Venecuela
+Avganistan
+Bahrein
+Bangladeš
+Butan
+Brunej
+Kambodža
+Kina
+Indija
+Indonezija
+Jordan
+Kirgistan
+Kuvajt
+Laos
+Liban
+Malezija
+Maldivi
+Mongolija
+Mijanmar
+Nepal
+Oman
+Pakistan
+Filipini
+Singapur
+Šri Lanka
+Sirija
+Tadžikistan
+Tajland
+Timor-Leste
+Turkmenistan
+Vijetnam
+Jemen
+Australija
+Fidži
+Kiribati
+Maršalska Ostrva
+Mikronezija
+Nauru
+Novi Zeland
+Palau
+Papua Nova Gvineja
+Samoa
+Solomonska Ostrva
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Kup Okeanije
+Mladi Kup Okeanije
+Potraži zemlju
+Savršen centaršut!
+Dobar centaršut!
+Pod pritiskom je!
+Glavom: crtaj ka golu
+Gol glavom
 ` });

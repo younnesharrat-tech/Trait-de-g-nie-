@@ -8,7 +8,7 @@ Igralci se ogrevajo…
 Nalaganje ni uspelo. Preveri povezavo in znova odpri stran.
 Ta brskalnik ne prikazuje 3D. Poskusi s posodobljenim Chromom ali Safarijem.
 Klubska kariera
-32 lig, pokali in reprezentance
+116 lig, pokali in reprezentance
 proti: {0}
 povzetek in prestopi
 Moj igralec
@@ -1425,4 +1425,159 @@ Podaljšek
 Od 34. leta tvoje sposobnosti vsako sezono malo padejo.
 Pri 40 letih je kariere konec.
 {0} dvigne pokal
+@monde
+Albanija
+Andora
+Avstrija
+Belorusija
+Bosna in Hercegovina
+Bolgarija
+Ciper
+Danska
+Estonija
+Finska
+Grčija
+Madžarska
+Islandija
+Irska
+Latvija
+Lihtenštajn
+Litva
+Luksemburg
+Severna Makedonija
+Malta
+Moldavija
+Monako
+Črna gora
+Norveška
+Rusija
+San Marino
+Srbija
+Slovaška
+Slovenija
+Švedska
+Češka
+Ukrajina
+Škotska
+Wales
+Severna Irska
+Armenija
+Azerbajdžan
+Gruzija
+Kazahstan
+Južnoafriška republika
+Angola
+Benin
+Bocvana
+Burkina Faso
+Burundi
+Zelenortski otoki
+Srednjeafriška republika
+Komori
+Kongo-Brazzaville
+Džibuti
+Eritreja
+Esvatini
+Etiopija
+Gabon
+Gambija
+Gvineja Bissau
+Ekvatorialna Gvineja
+Kenija
+Lesoto
+Liberija
+Libija
+Madagaskar
+Malavi
+Mavricij
+Mavretanija
+Mozambik
+Namibija
+Niger
+Uganda
+Ruanda
+Sveti Tomaž in Princ
+Sejšeli
+Sierra Leone
+Somalija
+Sudan
+Južni Sudan
+Tanzanija
+Čad
+Togo
+Zambija
+Zimbabve
+Antigva in Barbuda
+Bahami
+Barbados
+Belize
+Kuba
+Dominika
+Grenada
+Gvajana
+Jamajka
+Nikaragva
+Panama
+Dominikanska republika
+Sveti Krištof in Nevis
+Sveta Lucija
+Sveti Vincencij in Grenadine
+Surinam
+Trinidad in Tobago
+Bolivija
+Venezuela
+Afganistan
+Bahrajn
+Bangladeš
+Butan
+Brunej
+Kambodža
+Kitajska
+Indija
+Indonezija
+Jordanija
+Kirgizistan
+Kuvajt
+Laos
+Libanon
+Malezija
+Maldivi
+Mongolija
+Mjanmar
+Nepal
+Oman
+Pakistan
+Filipini
+Singapur
+Šrilanka
+Sirija
+Tadžikistan
+Tajska
+Timor-Leste
+Turkmenistan
+Vietnam
+Jemen
+Avstralija
+Fidži
+Kiribati
+Marshallovi otoki
+Mikronezija
+Nauru
+Nova Zelandija
+Palav
+Papua Nova Gvineja
+Samoa
+Salomonovi otoki
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Pokal Oceanije
+Pokal Oceanije mladih
+Poišči državo
+Popoln predložek!
+Dober predložek!
+Pod pritiskom je!
+Z glavo: nariši proti golu
+Gol z glavo
 ` });

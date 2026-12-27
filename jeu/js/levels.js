@@ -165,7 +165,7 @@ function action(h, seed, o) {
     if (is('cf')) { bx = sd * R(.6, 10); bz = R(17.5, 27 - Math.abs(bx) * .3); nm = 0; txt = `Coup franc à ${Math.round(Math.hypot(bx, bz))} mètres. Regarde le mur et le gardien.`; }
     if (is('cfx')) { bx = sd * R(13, 21); bz = R(7, 19); txt = `Coup franc excentré côté ${cote} : ça monte dans la surface.`; }
     if (is('corner')) { bx = sd * 29.5; bz = .5; /* dans le quart de cercle (rayon 1,10 m) */ txt = `Corner côté ${cote}. Trouve une tête.`; }
-    if (is('centre')) { x0 = sd * R(13, 19); z0 = R(4.5, 13); bx = -sd * R(-2.5, 4.5); bz = R(7, 11.5); txt = `Ça déborde côté ${cote}, le centre arrive sur toi !`; }
+    if (is('centre')) { x0 = sd * R(13, 19); z0 = R(4.5, 13); bx = -sd * R(-2.5, 4.5); bz = R(7, 11.5); if (Math.abs(Math.sin(seed * 3.7)) * 91 % 1 < .7) E.te = 1; txt = `Ça déborde côté ${cote}, le centre arrive sur toi !`; }
     if (is('duel')) { bx = R(-9, 9); bz = R(23, 29); nm = 0; E.carry = 6; E.sortie = 1; E.slow *= 1.2; txt = un(['Tu files seul au but, le gardien sort !', 'La défense est prise dans le dos. Face-à-face !']); }
     if (is('dos')) { bx = R(-6, 6); bz = R(12.5, 17); x0 = clamp(bx + R(-8, 8), -14, 14); z0 = bz + R(9, 13); nm = Math.min(nm, 2); txt = 'On te cherche dos au but, un défenseur sur toi.'; }
     if (is('vol')) { bx = R(-13, 13); bz = R(20, 31); nm = r() < .5 ? 1 : 0; jx = 3; E.hot += .15; E.carry = 3.6; txt = un(['Ballon volé haut ! Ils ne sont pas en place.', 'Leur relance est ratée, le ballon est pour nous !']); }
@@ -210,7 +210,7 @@ function action(h, seed, o) {
       // nous : trois avants sur la ligne, un milieu de chaque côté du porteur, quatre arrières
       const at = (l, u, x, z) => J(T.placeAtt(l, u, bx, bz, on), x, z); let AV = [0, -1, 1], MI = [0, -1, 1].filter(u => u !== me || is('aile', 'renverse', 'dedouble', 'melee', 'long')), BA = BK.slice();
       if (is('relance')) { a[0] = [bx, bz, 0, { l: 0, u: 0 }, 1]; for (const u of [-.5, .5]) { const q = at(1, u, 1, .8); a.push([q[0], q[1], 0, { l: 1, u }]); } BA = [-1.5, 1.5]; { const q = at(2, 0, 1.5, 1); a.push([q[0], q[1], 0, { l: 2, u: 0 }]); } MI = [-1, 1]; }
-      else if (is('centre')) { a[0] = [hx + R(-1.5, 1.5) - sd * -2, hz + R(3, 5), 0, { l: 3, u: 0 }]; a.push([x0, z0, 0, { l: 3, u: sd }]); AV = [-sd]; MI = [-1, 1]; { const q = at(2, 0, 2, 1); a.push([q[0], Math.max(q[1], 13), 0, { l: 2, u: 0 }]); } E.ouv = { de: 1, vers: 0, x: hx, z: hz, haut: 1, cv: R(-.05, .05) }; }
+      else if (is('centre')) { a[0] = [hx + R(-1.5, 1.5) - sd * -2, hz + R(3, 5), 0, { l: 3, u: 0 }]; a.push([x0, z0, 0, { l: 3, u: sd }]); AV = [-sd]; MI = [-1, 1]; { const q = at(2, 0, 2, 1); a.push([q[0], Math.max(q[1], 13), 0, { l: 2, u: 0 }]); } E.ouv = { de: 1, vers: 0, x: hx, z: hz, haut: 1, te: E.te, cv: R(-.05, .05) }; }
       else if (is('dos')) { a[0] = [hx + R(-1, 1), hz - .4, 0, { l: 3, u: 0 }]; a.push([x0, z0, 0, { l: 2, u: me }]); AV = [-1, 1]; E.ouv = { de: 1, vers: 0, x: hx, z: hz, cv: R(-.06, .06) }; }
       else if (is('melee')) { a[0] = [hx + R(-1, 1), hz + R(1.4, 2.2), 0, { l: 3, u: 0 }]; AV = [-1, 1]; const x = R(-1.6, 1.6), z = R(3.6, 4.6); E.ouv = { r: [x, z, (hx - x) * 1.35, R(1.6, 2.6), (hz - z) * 1.35 + 1], k: (r() < .5 ? 1 : -1) * R(1, 1.9), dn: .6 }; const P = [[hx * .55 + R(-1, 1), hz * .55], [-Math.sign(hx || 1) * R(1.4, 2.6), 1.5], [hx + R(1.6, 2.6), hz - R(.4, 1.6)], [hx - R(1.8, 3), hz - R(.6, 2)]]; d.forEach((q, i) => { if (P[i]) { q[0] = P[i][0]; q[1] = P[i][1]; } }); /* un sur la ligne, un devant la frappe, deux autour */ }
       else if (is('long')) { a[0] = [hx + R(-1.2, 1.2), hz + R(1, 2.4), 0, { l: 3, u: 0 }]; a.push([x0, z0, 0, { l: 0, u: 0 }, 1]); AV = [-1, 1]; E.ouv = { de: 1, vers: 0, x: hx, z: hz, haut: 1, cv: R(-.03, .03) }; }
@@ -228,6 +228,7 @@ function action(h, seed, o) {
       for (const q of xd) if (Math.hypot(q[0] - bx, q[1] - bz) < 3.5) q[1] = bz + 4;
     }
     if (!is('relance', 'long')) { const q = T.placeAtt(0, 0, bx, bz, 0); xa.push([q.x, q.z, { l: 0, u: 0 }, 1]); } // notre gardien
+    if (E.te) { let j = -1, m = 9; d.forEach((q, i) => { const e = Math.hypot(q[0] - hx, q[1] - hz); if (e < m) { m = e; j = i; } }); if (j >= 0) { const h = Math.abs(Math.sin(seed * 2.3 + 1)) * 83 % 1; d[j][0] = hx + (h < .5 ? -1 : 1) * (.7 + h * 1.5); d[j][1] = Math.max(2.4, hz - .5 - h * .9); } } // un défenseur dispute le ballon en l'air : parfois collé, parfois un peu loin
     if (is('centre', 'touche') || E.ouv) { bx = hx; bz = hz; }
     // 3. Le reste : gardien, temps de jeu, qui tu es
     const ko = is('avance') ? R(2.7, 3.9) : is('duel', 'deuxun') ? 1 : r() < .3 ? R(1.3, 1.9) : r() < .2 ? .5 : 1; // gardien parfois avancé, parfois collé à sa ligne

@@ -8,7 +8,7 @@ Para pemain pemanasan…
 Gagal memuat. Periksa koneksi lalu buka lagi halamannya.
 Browser ini tidak menampilkan 3D. Coba Chrome atau Safari versi baru.
 Karier klub
-32 liga, piala, dan tim nasional
+116 liga, piala, dan tim nasional
 vs {0}
 rekap dan transfer
 Pemainku
@@ -1425,4 +1425,159 @@ Perpanjangan waktu
 Mulai umur 34, kemampuanmu turun sedikit tiap musim.
 Di umur 40, karier berakhir.
 {0} mengangkat trofi
+@monde
+Albania
+Andorra
+Austria
+Belarus
+Bosnia dan Herzegovina
+Bulgaria
+Siprus
+Denmark
+Estonia
+Finlandia
+Yunani
+Hungaria
+Islandia
+Irlandia
+Latvia
+Liechtenstein
+Lituania
+Luksemburg
+Makedonia Utara
+Malta
+Moldova
+Monako
+Montenegro
+Norwegia
+Rusia
+San Marino
+Serbia
+Slovakia
+Slovenia
+Swedia
+Ceko
+Ukraina
+Skotlandia
+Wales
+Irlandia Utara
+Armenia
+Azerbaijan
+Georgia
+Kazakhstan
+Afrika Selatan
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Tanjung Verde
+Republik Afrika Tengah
+Komoro
+Kongo-Brazzaville
+Jibuti
+Eritrea
+ESwatini
+Etiopia
+Gabon
+Gambia
+Guinea-Bissau
+Guinea Ekuatorial
+Kenya
+Lesotho
+Liberia
+Libya
+Madagaskar
+Malawi
+Mauritius
+Mauritania
+Mozambik
+Namibia
+Niger
+Uganda
+Rwanda
+Sao Tome dan Principe
+Seychelles
+Sierra Leone
+Somalia
+Sudan
+Sudan Selatan
+Tanzania
+Chad
+Togo
+Zambia
+Zimbabwe
+Antigua dan Barbuda
+Bahama
+Barbados
+Belize
+Kuba
+Dominika
+Grenada
+Guyana
+Jamaika
+Nikaragua
+Panama
+Republik Dominika
+Saint Kitts dan Nevis
+Saint Lucia
+Saint Vincent dan Grenadine
+Suriname
+Trinidad dan Tobago
+Bolivia
+Venezuela
+Afganistan
+Bahrain
+Bangladesh
+Bhutan
+Brunei Darussalam
+Kamboja
+Tiongkok
+India
+Indonesia
+Yordania
+Kirgizstan
+Kuwait
+Laos
+Lebanon
+Malaysia
+Maladewa
+Mongolia
+Myanmar
+Nepal
+Oman
+Pakistan
+Filipina
+Singapura
+Sri Lanka
+Suriah
+Tajikistan
+Thailand
+Timor Leste
+Turkmenistan
+Vietnam
+Yaman
+Australia
+Fiji
+Kiribati
+Kepulauan Marshall
+Mikronesia
+Nauru
+Selandia Baru
+Palau
+Papua Nugini
+Samoa
+Kepulauan Solomon
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Piala Oseania
+Piala Oseania U-21
+Cari negara
+Umpan silang sempurna!
+Umpan silang bagus!
+Dia ditekan!
+Sundulan: gambar ke arah gawang
+Gol sundulan
 ` });

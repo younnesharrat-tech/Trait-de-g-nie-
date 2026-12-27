@@ -8,7 +8,7 @@ Vatambi vari kudziyirwa…
 Hazvina kuvhura. Tarisa indaneti wovhurazve peji.
 Bhurawuza iyi haigoni 3D. Shandisa Chrome kana Safari itsva.
 Basa rekirabhu
-Ligi 32, makapu, timu yenyika
+Ligi 116, makapu, timu yenyika
 Mutambo na {0}
 Zvabuda nezvekutama
 Mutambi wangu
@@ -1425,4 +1425,159 @@ Nguva yekuwedzera
 Kubva pamakore 34, unyanzvi hwako hunoderera zvishoma mwaka wega wega.
 Pamakore 40, basa rinopera.
 {0} yasimudza mukombe
+@monde
+Albania
+Andora
+Austria
+Belarusi
+Boznia ne Herzegovina
+Bulgaria
+Cyprus
+Denmark
+Estonia
+Finland
+Greece
+Hungary
+Iceland
+Ireland
+Latvia
+Liechtenstein
+Lithuania
+Luxembourg
+North Macedonia
+Malta
+Moldova
+Monaco
+Montenegro
+Norway
+Russia
+San Marino
+Serbia
+Slovakia
+Slovenia
+Sweden
+Czech Republic
+Ukraine
+Scotland
+Wales
+Ireland yekuMaodzanyemba
+Armenia
+Azabajani
+Georgia
+Kazakhstan
+South Africa
+Angola
+Benini
+Botswana
+Bukinafaso
+Burundi
+Zvitsuwa zveCape Verde
+Central African Republic
+Komoro
+Kongo
+Djibouti
+Eritrea
+Swaziland
+Etiopia
+Gabon
+Gambia
+Guinea-Bissau
+Equatorial Guinea
+Kenya
+Lesotho
+Liberia
+Libya
+Madagascar
+Malawi
+Mauritius
+Mauritania
+Mozambique
+Namibia
+Niger
+Uganda
+Rwanda
+São Tomé and Príncipe
+Seychelles
+Sierra Leone
+Somalia
+Sudan
+Sudan yekuChamhembe
+Tanzania
+Chadi
+Togo
+Zambia
+Zimbabwe
+Antigua ne Barbuda
+Bahama
+Barbados
+Belize
+Cuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Dominican Republic
+Saint Kitts and Nevis
+Saint Lucia
+Saint Vincent
+Suriname
+Trinidad and Tobago
+Bolivia
+Venezuela
+Afuganistani
+Bahareni
+Bangladeshi
+Bhutani
+Burunei
+Kambodia
+China
+India
+Indonesia
+Jordan
+Kyrgyzstan
+Kuwait
+Laos
+Lebanon
+Malaysia
+Maldives
+Mongolia
+Myanmar
+Nepal
+Oman
+Pakistan
+Philippines
+Singapore
+Sri Lanka
+Syria
+Tajikistan
+Thailand
+East Timor
+Turkmenistan
+Vietnam
+Yemen
+Australia
+Fiji
+Kiribati
+Zvitsuwa zveMarshall
+Micronesia
+Nauru
+New Zealand
+Palau
+Papua New Guinea
+Samoa
+Zvitsuwa zvaSolomon
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Kapu yeOceania
+Kapu yeOceania yevechidiki
+Tsvaga nyika
+Krosi yakanakisisa!
+Krosi yakanaka!
+Ari kumanikidzwa!
+Musoro: dhirowa wakananga gedhi
+Chibodzwa chemusoro
 ` });

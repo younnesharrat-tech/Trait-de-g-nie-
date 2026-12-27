@@ -8,7 +8,7 @@ Wachezaji wanapasha misuli…
 Imeshindwa kupakia. Angalia mtandao wako kisha fungua ukurasa tena.
 Kivinjari hiki hakionyeshi 3D. Jaribu Chrome au Safari mpya.
 Maisha ya klabu
-Ligi 32, vikombe na timu za taifa
+Ligi 116, vikombe na timu za taifa
 dhidi ya {0}
 tathmini na uhamisho
 Mchezaji wangu
@@ -1425,4 +1425,159 @@ Muda wa ziada
 Kuanzia miaka 34, uwezo wako unashuka kidogo kila msimu.
 Ukiwa na miaka 40, safari ya soka inaisha.
 {0} wainua kombe
+@monde
+Albania
+Andorra
+Austria
+Belarusi
+Bosnia na Hezegovina
+Bulgaria
+Saiprasi
+Denmaki
+Estonia
+Ufini
+Ugiriki
+Hungaria
+Aisilandi
+Ayalandi
+Latvia
+Liechtenstein
+Lithuania
+Lasembagi
+Masedonia ya Kaskazini
+Malta
+Moldova
+Monako
+Montenegro
+Norway
+Urusi
+San Marino
+Serbia
+Slovakia
+Slovenia
+Uswidi
+Chechia
+Ukraine
+Uskoti
+Welisi
+Ireland Kaskazini
+Armenia
+Azerbaijani
+Jojia
+Kazakistani
+Afrika Kusini
+Angola
+Benini
+Botswana
+Bukinafaso
+Burundi
+Cape Verde
+Jamhuri ya Afrika ya Kati
+Komoro
+Kongo-Brazzaville
+Jibuti
+Eritrea
+Eswatini
+Ethiopia
+Goboni
+Gambia
+Ginebisau
+Guinea ya Ikweta
+Kenya
+Lesoto
+Liberia
+Libya
+Madagaska
+Malawi
+Morisi
+Moritania
+Msumbiji
+Namibia
+Niger
+Uganda
+Rwanda
+Sao Tome na Principe
+Ushelisheli
+Siera Leoni
+Somalia
+Sudani
+Sudan Kusini
+Tanzania
+Chadi
+Togo
+Zambia
+Zimbabwe
+Antigua na Barbuda
+Bahama
+Babadosi
+Belize
+Kuba
+Dominika
+Grenada
+Guyana
+Jamaika
+Nikaragwa
+Panama
+Jamhuri ya Dominika
+St. Kitts na Nevis
+St. Lucia
+St. Vincent na Grenadines
+Suriname
+Trinidad na Tobago
+Bolivia
+Venezuela
+Afghanistan
+Bahareni
+Bangladeshi
+Bhutan
+Brunei
+Kambodia
+Uchina
+India
+Indonesia
+Jordan
+Kirigizistani
+Kuwait
+Laos
+Lebanon
+Malesia
+Maldivi
+Mongolia
+Myanmar
+Nepal
+Omani
+Pakistani
+Ufilipino
+Singapore
+Sri Lanka
+Siria
+Tajikistani
+Tailandi
+Timor-Leste
+Turkmenistan
+Vietnamu
+Yemeni
+Australia
+Fiji
+Kiribati
+Visiwa vya Marshall
+Mikronesia
+Nauru
+Nyuzilandi
+Palau
+Papua New Guinea
+Samoa
+Visiwa vya Solomon
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Kombe la Oseania
+Kombe la Oseania kwa vijana
+Tafuta nchi
+Krosi safi kabisa!
+Krosi nzuri!
+Anabanwa!
+Kichwa: chora kuelekea golini
+Goli la kichwa
 ` });

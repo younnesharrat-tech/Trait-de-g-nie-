@@ -8,7 +8,7 @@ Mängijad teevad soojendust…
 Laadimine ebaõnnestus. Kontrolli ühendust ja ava leht uuesti.
 See brauser ei näita 3D-d. Proovi uuemat Chrome’i või Safarit.
 Klubikarjäär
-32 liigat, karikad ja koondised
+116 liigat, karikad ja koondised
 vastane {0}
 kokkuvõte ja üleminekud
 Minu mängija
@@ -1425,4 +1425,159 @@ Lisaaeg
 Alates 34. eluaastast langevad su oskused igal hooajal veidi.
 40-aastaselt karjäär lõpeb.
 {0} tõstab karika
+@monde
+Albaania
+Andorra
+Austria
+Valgevene
+Bosnia ja Hertsegoviina
+Bulgaaria
+Küpros
+Taani
+Eesti
+Soome
+Kreeka
+Ungari
+Island
+Iirimaa
+Läti
+Liechtenstein
+Leedu
+Luksemburg
+Põhja-Makedoonia
+Malta
+Moldova
+Monaco
+Montenegro
+Norra
+Venemaa
+San Marino
+Serbia
+Slovakkia
+Sloveenia
+Rootsi
+Tšehhi
+Ukraina
+Šotimaa
+Wales
+Põhja-Iirimaa
+Armeenia
+Aserbaidžaan
+Gruusia
+Kasahstan
+Lõuna-Aafrika Vabariik
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Roheneemesaared
+Kesk-Aafrika Vabariik
+Komoorid
+Kongo Vabariik
+Djibouti
+Eritrea
+Svaasimaa
+Etioopia
+Gabon
+Gambia
+Guinea-Bissau
+Ekvatoriaal-Guinea
+Keenia
+Lesotho
+Libeeria
+Liibüa
+Madagaskar
+Malawi
+Mauritius
+Mauritaania
+Mosambiik
+Namiibia
+Niger
+Uganda
+Rwanda
+São Tomé ja Príncipe
+Seišellid
+Sierra Leone
+Somaalia
+Sudaan
+Lõuna-Sudaan
+Tansaania
+Tšaad
+Togo
+Sambia
+Zimbabwe
+Antigua ja Barbuda
+Bahama
+Barbados
+Belize
+Kuuba
+Dominica
+Grenada
+Guyana
+Jamaica
+Nicaragua
+Panama
+Dominikaani Vabariik
+Saint Kitts ja Nevis
+Saint Lucia
+Saint Vincent ja Grenadiinid
+Suriname
+Trinidad ja Tobago
+Boliivia
+Venezuela
+Afganistan
+Bahrein
+Bangladesh
+Bhutan
+Brunei
+Kambodža
+Hiina
+India
+Indoneesia
+Jordaania
+Kõrgõzstan
+Kuveit
+Laos
+Liibanon
+Malaisia
+Maldiivid
+Mongoolia
+Myanmar
+Nepal
+Omaan
+Pakistan
+Filipiinid
+Singapur
+Sri Lanka
+Süüria
+Tadžikistan
+Tai
+Ida-Timor
+Türkmenistan
+Vietnam
+Jeemen
+Austraalia
+Fidži
+Kiribati
+Marshalli Saared
+Mikroneesia
+Nauru
+Uus-Meremaa
+Belau
+Paapua Uus-Guinea
+Samoa
+Saalomoni Saared
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Okeaania karikas
+Okeaania U21 karikas
+Otsi riiki
+Täiuslik tsenderdus!
+Hea tsenderdus!
+Ta on surve all!
+Peaga: joonista värava poole
+Peavärav
 ` });

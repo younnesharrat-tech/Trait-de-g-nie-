@@ -8,7 +8,7 @@ Futbalkat yi ngi tàngal seen yaram…
 Ubbiwul. Xoolal internet bi, nga ubbiwaat xët wi.
 Nawigatër bii mënul 3D. Jëfandikool Chrome walla Safari bu bees.
 Liggéey ci këlëb
-32 sàmpiyonaa, kub yi, ekibu réew mi
+116 sàmpiyonaa, kub yi, ekibu réew mi
 Joŋante ak {0}
 Njureef ak tuxu
 Sama futbalkat
@@ -1425,4 +1425,159 @@ Waxtu dolli
 Li ko dalee 34 at, sa mën-mën dafay wàññiku tuuti sesoŋ bu nekk.
 Ci 40 at, liggéey bi jeex.
 {0} yékkati na kub bi
+@monde
+Albani
+Andoor
+Ótiriis
+Belaris
+Bosni Ersegowin
+Bilgari
+Siipar
+Danmàrk
+Estoni
+Finlànd
+Gerees
+Ongari
+Islànd
+Irlànd
+Letoni
+Liktensteyin
+Litiyani
+Liksàmbur
+Maseduwaan bëj Gànnaar
+Malt
+Moldawi
+Monako
+Montenegoro
+Norwees
+Risi
+San Marino
+Serbi
+Eslowaki
+Esloweni
+Suwed
+Réewum Cek
+Ikeren
+Ekos
+Pays de Galles
+Irlànd bu Bëj-gànnaar
+Armeni
+Aserbayjaŋ
+Seworsi
+Kasaxstaŋ
+Afrik di Sid
+Àngolaa
+Benee
+Botswana
+Burkina Faaso
+Burundi
+Kabo Werde
+Repiblik Sàntar Afrik
+Komoor
+Réewum Kongo
+Jibuti
+Eritere
+Suwasilànd
+Ecopi
+Gaboŋ
+Gàmbi
+Gine-Bisaawóo
+Gine Ekuwatoriyal
+Keeña
+Lesoto
+Liberiya
+Libi
+Madagaskaar
+Malawi
+Moriis
+Mooritani
+Mosàmbig
+Namibi
+Niiseer
+Ugànda
+Ruwànda
+Sawo Tome ak Pirinsipe
+Seysel
+Siyera Lewon
+Somali
+Sudaŋ
+Sudaŋ di Sid
+Taŋsani
+Càdd
+Togo
+Sàmbi
+Simbabwe
+Antiguwa ak Barbuda
+Bahamas
+Barbad
+Belis
+Kuba
+Dominik
+Garanad
+Giyaan
+Samayig
+Nikaraguwa
+Panama
+Repiblik Dominiken
+Saŋ Kits ak Newis
+Saŋ Lusi
+Saŋ Weesaa ak Garanadin
+Sirinam
+Tirinite ak Tobago
+Boliwi
+Wenesiyela
+Afganistaŋ
+Bahreyin
+Bengalades
+Butaŋ
+Burney
+Kàmboj
+Siin
+End
+Indonesi
+Sordani
+Kirgistaŋ
+Kowet
+Lawos
+Libaa
+Malesi
+Maldiiw
+Mongoli
+Miyanmaar
+Nepaal
+Omaan
+Pakistaŋ
+Filipin
+Singapuur
+Siri Lànka
+Siri
+Tajikistaŋ
+Taylànd
+Timor Leste
+Tirkmenistaŋ
+Wiyetnam
+Yaman
+Ostarali
+Fijji
+Kiribati
+Duni Marsaal
+Mikoronesi
+Nawru
+Nuwel Selànd
+Palaw
+Papuwasi Gine Gu Bees
+Samowa
+Duni Salmoon
+Tonga
+Tuwalo
+Wanuatu
+@centre
+Kubu Oseyani
+Kubu Oseyani ndaw yi
+Seet réew
+Sàntar bu mat!
+Sàntar bu baax!
+Dañu ko tanqal!
+Bopp: rëddal jëm ci kaa bi
+Bii ak bopp
 ` });

@@ -44,11 +44,11 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 
 ## Fait
 
-- **Langues** : tout le jeu (menus, tutoriel, commentaires, carrière) en 91 langues, choisies directement dans une liste, sans lien avec la nation du joueur ; arabe de droite à gauche. Drapeaux : `flag-icons` de Panayiotis Lipiridis, licence MIT.
+- **Langues** : tout le jeu (menus, tutoriel, commentaires, carrière) en 91 langues, choisies directement dans une liste alphabétique, sans lien avec la nation du joueur ; arabe de droite à gauche. Drapeaux : `flag-icons` de Panayiotis Lipiridis, licence MIT.
 - **Gardiens et équipes** : six styles de gardien annoncés avant le match, écarts nets entre divisions, poteaux et barre qui rebondissent selon l'endroit touché, aide à la visée qui baisse contre les gros.
 - **Progression** : un nombre maximum de points par saison, des niveaux de plus en plus chers, une réputation limitée par le niveau du club.
 
-- **Carrière** : clubs inspirés des vrais (Royal Madrid, Paris Club, Olympus Massilia…), 32 championnats dont 3 proposés selon la nationalité, Europe obligatoire à 21 ans, Coupes d’Europe 1, 2 et 3, espoirs, tournoi continental et Coupe du monde avec tirage au sort animé.
+- **Carrière** : clubs inspirés des vrais (Royal Madrid, Paris Club, Olympus Massilia…), 194 nations, 116 championnats dont 3 proposés selon la nationalité, Europe obligatoire à 21 ans, Coupes d’Europe 1, 2 et 3, espoirs, tournoi continental et Coupe du monde avec tirage au sort animé.
 - **Coupe du monde** : tous les quatre ans, de 20 à 36 ans ; un écran explique comment y arriver, étape par étape.
 - **Coupes** : à égalité, prolongation puis tirs au but ; un penalty dans un match à élimination sur cinq, jamais en groupes.
 - **Fin de carrière** : les qualités baissent dès 34 ans, retraite au plus tard à 40 ans.
@@ -64,6 +64,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Au doigt** : ramener le doigt sur le ballon annule le trait ; un tir tracé à côté d'un défenseur passe à côté ; les centres et les corners partent en l'air tout seuls ; le ballon part plus vite après le doigt ; l'image reste face au but au lieu de tourner à chaque passe ; plus aucun mot écrit sur la cage.
 - **Balle levée progressive** : le ballon monte juste ce qu'il faut pour passer le défenseur, sans basculer d'un coup entre « au sol » et « en l'air ».
 - **Frappes** : le joueur se place, pose son appui et touche vraiment le ballon ; 11 gestes (placée, puissante, enroulée, extérieur, piquée, volée, tête, talonnade, flottante, retourné, passe) et demi-tour quand il est dos au jeu.
+- **Têtes** : un bon centre arrive sur la tête d'un coéquipier, le temps ralentit, on trace vers la cage ; plus le centre est bon, plus la tête est forte.
 - **Un seul geste à retenir** : tracer tout de suite = passe ou tir ; appui long (un anneau se remplit autour du ballon), puis tracer = dribble. Dans toutes les vues. Un trait rapide levé trop tôt continue tout seul jusqu'à la cage ou au coéquipier visé.
 - **Dribble** : le joueur suit le trait avec le ballon ; crochet, double crochet, petit pont. Le jeu annonce avant de lâcher si ça passe ou si le défenseur prend le ballon ; on enchaîne passe, tir ou dribble sans attendre la fin. Feinte de frappe : trait vers la cage, puis retour sur le ballon.
 - **Finesse du tir** : le gardien lit le début du trait ; une courbe qui change de côté, un tir masqué par un défenseur ou frappé à contre-pied le fait partir trop tard.

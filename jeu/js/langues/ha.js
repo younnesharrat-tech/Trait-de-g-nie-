@@ -8,7 +8,7 @@ Ana zana layukan fili…
 An kasa lodawa. Duba intanet ka sake buɗe shafin.
 Wannan burauza ba ta nuna 3D. Gwada sabuwar Chrome ko Safari.
 Aikin kulob
-Lig 32, kofuna da tawagogin ƙasa
+Lig 116, kofuna da tawagogin ƙasa
 da {0}
 sakamako da cinikayya
 Ɗan wasana
@@ -1425,4 +1425,159 @@ Wasa uku, biyun farko su wuce.
 Daga shekara 34, ƙwarewarka na raguwa kaɗan kowace kaka.
 A shekara 40 sana’ar ta ƙare.
 {0} ta ɗaga kofi
+@monde
+Albaniya
+Andora
+Ostiriya
+Belarus
+Bosniya da Harzagobina
+Bulgariya
+Saifurus
+Danmark
+Estoniya
+Finlan
+Girka
+Hungari
+Aisalan
+Ayalan
+Litibiya
+Licansitan
+Lituweniya
+Lukusambur
+Macedonia ta Arewa
+Malta
+Maldoba
+Monako
+Manteneguro
+Norwe
+Rasha
+San Marino
+Sabiya
+Sulobakiya
+Sulobeniya
+Suwedan
+Czechia
+Yukaran
+Sikotilan
+Wales
+Ireland ta Arewa
+Armeniya
+Azarbaijan
+Jojiya
+Kazakistan
+Afirka Ta Kudu
+Angola
+Binin
+Baswana
+Burkina Faso
+Burundi
+Tsibiran Cape Verde
+Jamhuriyar Afirka Ta Tsakiya
+Kwamoras
+Kongo
+Jibuti
+Eritireya
+Eswatini
+Habasha
+Gabon
+Gambiya
+Gini Bisau
+Ikwatoriyal Gini
+Kenya
+Lesoto
+Laberiya
+Libiya
+Madagaskar
+Malawi
+Moritus
+Moritaniya
+Mozambik
+Namibiya
+Nijar
+Yuganda
+Ruwanda
+Sawo Tome Da Paransip
+Seychelles
+Salewo
+Somaliya
+Sudan
+Sudan ta Kudu
+Tanzaniya
+Cadi
+Togo
+Zambiya
+Zimbabuwe
+Antigua da Barbuda
+Bahamas
+Barbadas
+Beliz
+Kyuba
+Dominika
+Girnada
+Guyana
+Jamaika
+Nikaraguwa
+Panama
+Jamhuriyar Dominika
+San Kiti Da Nebis
+San Lusiya
+San Binsan Da Girnadin
+Suriname
+Tirinidad Da Tobago
+Bolibiya
+Benezuwela
+Afaganistan
+Baharen
+Bangladesh
+Butan
+Burune
+Kambodiya
+Sin
+Indiya
+Indunusiya
+Jordan
+Kirgizistan
+Kuwet
+Lawos
+Labanan
+Malesiya
+Maldibi
+Mangoliya
+Burma, Miyamar
+Nefal
+Oman
+Pakistan
+Filipin
+Singapur
+Siri Lanka
+Sham, Siriya
+Tajikistan
+Tailan
+Timor-Leste
+Turkumenistan
+Biyetinam
+Yamen
+Ostareliya
+Fiji
+Kiribati
+Tsibiran Marshal
+Mikuronesiya
+Nauru
+Nuzilan
+Palau
+Papuwa Nugini
+Samoa
+Tsibiran Salaman
+Tonga
+Tubalu
+Banuwatu
+@centre
+Kofin Oshiyaniya
+Kofin Oshiyaniya na Matasa
+Nemi ƙasa
+Kurosi mai kyau sosai!
+Kurosi mai kyau!
+An matsa masa!
+Da kai: zana zuwa raga
+Ƙwallon kai
 ` });

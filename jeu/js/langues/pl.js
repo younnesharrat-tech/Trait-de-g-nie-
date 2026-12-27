@@ -8,7 +8,7 @@ Zawodnicy się rozgrzewają…
 Nie udało się wczytać. Sprawdź połączenie i otwórz stronę ponownie.
 Ta przeglądarka nie pokazuje 3D. Spróbuj w nowszym Chrome lub Safari.
 Kariera klubowa
-32 ligi, puchary i reprezentacje
+116 ligi, puchary i reprezentacje
 rywal: {0}
 podsumowanie i transfery
 Mój zawodnik
@@ -1425,4 +1425,159 @@ Dogrywka
 Od 34 roku życia twoje umiejętności co sezon trochę spadają.
 W wieku 40 lat kariera się kończy.
 {0} wznosi trofeum
+@monde
+Albania
+Andora
+Austria
+Białoruś
+Bośnia i Hercegowina
+Bułgaria
+Cypr
+Dania
+Estonia
+Finlandia
+Grecja
+Węgry
+Islandia
+Irlandia
+Łotwa
+Liechtenstein
+Litwa
+Luksemburg
+Macedonia Północna
+Malta
+Mołdawia
+Monako
+Czarnogóra
+Norwegia
+Rosja
+San Marino
+Serbia
+Słowacja
+Słowenia
+Szwecja
+Czechy
+Ukraina
+Szkocja
+Walia
+Irlandia Północna
+Armenia
+Azerbejdżan
+Gruzja
+Kazachstan
+Republika Południowej Afryki
+Angola
+Benin
+Botswana
+Burkina Faso
+Burundi
+Republika Zielonego Przylądka
+Republika Środkowoafrykańska
+Komory
+Kongo
+Dżibuti
+Erytrea
+Eswatini
+Etiopia
+Gabon
+Gambia
+Gwinea Bissau
+Gwinea Równikowa
+Kenia
+Lesotho
+Liberia
+Libia
+Madagaskar
+Malawi
+Mauritius
+Mauretania
+Mozambik
+Namibia
+Niger
+Uganda
+Rwanda
+Wyspy Św. Tomasza i Książęca
+Seszele
+Sierra Leone
+Somalia
+Sudan
+Sudan Południowy
+Tanzania
+Czad
+Togo
+Zambia
+Zimbabwe
+Antigua i Barbuda
+Bahamy
+Barbados
+Belize
+Kuba
+Dominika
+Grenada
+Gujana
+Jamajka
+Nikaragua
+Panama
+Dominikana
+Saint Kitts i Nevis
+Saint Lucia
+Saint Vincent i Grenadyny
+Surinam
+Trynidad i Tobago
+Boliwia
+Wenezuela
+Afganistan
+Bahrajn
+Bangladesz
+Bhutan
+Brunei
+Kambodża
+Chiny
+Indie
+Indonezja
+Jordania
+Kirgistan
+Kuwejt
+Laos
+Liban
+Malezja
+Malediwy
+Mongolia
+Mjanma
+Nepal
+Oman
+Pakistan
+Filipiny
+Singapur
+Sri Lanka
+Syria
+Tadżykistan
+Tajlandia
+Timor Wschodni
+Turkmenistan
+Wietnam
+Jemen
+Australia
+Fidżi
+Kiribati
+Wyspy Marshalla
+Mikronezja
+Nauru
+Nowa Zelandia
+Palau
+Papua-Nowa Gwinea
+Samoa
+Wyspy Salomona
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Puchar Oceanii
+Młodzieżowy Puchar Oceanii
+Szukaj kraju
+Idealne dośrodkowanie!
+Dobre dośrodkowanie!
+Jest pod presją!
+Głową: rysuj w stronę bramki
+Gol głową
 ` });

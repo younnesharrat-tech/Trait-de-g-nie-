@@ -8,7 +8,7 @@ Die Spieler wärmen sich auf…
 Laden fehlgeschlagen. Prüfe deine Verbindung und öffne die Seite neu.
 Dieser Browser zeigt kein 3D. Versuche es mit aktuellem Chrome oder Safari.
 Vereinskarriere
-32 Ligen, Pokale und Nationalteams
+116 Ligen, Pokale und Nationalteams
 gegen {0}
 Bilanz und Transfers
 Mein Spieler
@@ -1425,4 +1425,159 @@ Verlängerung
 Ab 34 lassen deine Fähigkeiten jede Saison etwas nach.
 Mit 40 ist die Karriere zu Ende.
 {0} holt den Pokal
+@monde
+Albanien
+Andorra
+Österreich
+Belarus
+Bosnien und Herzegowina
+Bulgarien
+Zypern
+Dänemark
+Estland
+Finnland
+Griechenland
+Ungarn
+Island
+Irland
+Lettland
+Liechtenstein
+Litauen
+Luxemburg
+Nordmazedonien
+Malta
+Republik Moldau
+Monaco
+Montenegro
+Norwegen
+Russland
+San Marino
+Serbien
+Slowakei
+Slowenien
+Schweden
+Tschechien
+Ukraine
+Schottland
+Wales
+Nordirland
+Armenien
+Aserbaidschan
+Georgien
+Kasachstan
+Südafrika
+Angola
+Benin
+Botsuana
+Burkina Faso
+Burundi
+Cabo Verde
+Zentralafrikanische Republik
+Komoren
+Kongo-Brazzaville
+Dschibuti
+Eritrea
+Eswatini
+Äthiopien
+Gabun
+Gambia
+Guinea-Bissau
+Äquatorialguinea
+Kenia
+Lesotho
+Liberia
+Libyen
+Madagaskar
+Malawi
+Mauritius
+Mauretanien
+Mosambik
+Namibia
+Niger
+Uganda
+Ruanda
+São Tomé und Príncipe
+Seychellen
+Sierra Leone
+Somalia
+Sudan
+Südsudan
+Tansania
+Tschad
+Togo
+Sambia
+Simbabwe
+Antigua und Barbuda
+Bahamas
+Barbados
+Belize
+Kuba
+Dominica
+Grenada
+Guyana
+Jamaika
+Nicaragua
+Panama
+Dominikanische Republik
+St. Kitts und Nevis
+St. Lucia
+St. Vincent und die Grenadinen
+Suriname
+Trinidad und Tobago
+Bolivien
+Venezuela
+Afghanistan
+Bahrain
+Bangladesch
+Bhutan
+Brunei Darussalam
+Kambodscha
+China
+Indien
+Indonesien
+Jordanien
+Kirgisistan
+Kuwait
+Laos
+Libanon
+Malaysia
+Malediven
+Mongolei
+Myanmar
+Nepal
+Oman
+Pakistan
+Philippinen
+Singapur
+Sri Lanka
+Syrien
+Tadschikistan
+Thailand
+Timor-Leste
+Turkmenistan
+Vietnam
+Jemen
+Australien
+Fidschi
+Kiribati
+Marshallinseln
+Mikronesien
+Nauru
+Neuseeland
+Palau
+Papua-Neuguinea
+Samoa
+Salomonen
+Tonga
+Tuvalu
+Vanuatu
+@centre
+Ozeanien-Cup
+Ozeanien-Cup U21
+Land suchen
+Perfekte Flanke!
+Gute Flanke!
+Er wird bedrängt!
+Mit dem Kopf: zeichne zum Tor
+Kopfballtor
 ` });
