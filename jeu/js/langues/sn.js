@@ -101,7 +101,7 @@ Shumba
 Tsoka yakasimba
 Rudyi
 Ruboshwe
-Zita pajezi
+Mumhanyise
 Nhamba
 Bhutsu
 Zvimwe
@@ -722,14 +722,14 @@ Kubva pabhora, kusvika kumumwe wako
 Simudza chigunwe: pasi inoenda
 Mumhanyise
 Chigunwe pamumwe wako, dhirowa kumhanya kwake.
-Anomhanyira pawaratidza kuti awane nzvimbo.
+Chengeta chigunwe paari, dhirowa nzira yake wosiya. Wobva wamupa bhora.
 Tanga nekumhanya, wozopasa.
 Ari kumhanya! Mupe bhora.
 @niveaux3
 Wachinja pfungwa? Tumira mumwe.
-Pasi yakavharwa: isa chigunwe pamumwe wako
-Dhirowa kumhanya kwake, kune nzvimbo
-Atevera mutsetse wako
+Mutume kunzvimbo isina munhu.
+Hapana mumwe wako akasununguka
+Akasununguka: mupe bhora
 Anomhanya achitsvaga nzvimbo
 Mupe bhora
 Ariwana achimhanya
@@ -743,11 +743,11 @@ Bhora riri kukunguruka…
 Riri kukunguruka: dzvanya anogamuchira
 Dhirowa pasi inotevera izvozvi
 Anotamba asingamire
-Dhirowa pamusoro pemudziviriri, kumumwe.
+Kurosi nemusoro
 Mutsetse pamutambi: bhora rinosimuka.
-Pfuura pamusoro pake chaipo, usingamhanye.
-Vakavhara nzira
-Dhirowa pamusoro pavo, kusvika kumumwe wako
+Nguva inomira: dhirowa kubva kumusoro wake kusvika mugedhi.
+Usamhanya.
+Mutambi wako anonzi ani?
 Bhora rinosimuka richipfuura nepamusoro
 Sutu
 Dhirowa ipapo ipapo, kusvika mugedhi.
@@ -1580,4 +1580,6 @@ Krosi yakanaka!
 Ari kumanikidzwa!
 Musoro: dhirowa wakananga gedhi
 Chibodzwa chemusoro
+@tete
+Nyora zita rake
 ` });

@@ -101,7 +101,7 @@ Singa
 Kaki terkuat
 Kanan
 Kiri
-Nama di kaus
+Lari: suruh ia berlari
 Nomor
 Sepatu
 Aksesori
@@ -722,14 +722,14 @@ Dari bola ke rekanmu
 Angkat jari: umpan dilepas
 Kirim lari
 Letakkan jari di rekan, lalu gambar larinya.
-Ia berlari ke tempat pilihanmu agar bebas.
+Tahan jari padanya, gambar jalurnya, lalu lepas. Setelah itu, umpan kepadanya.
 Larinya dulu, lalu umpan kepadanya.
 Ia berlari! Sekarang umpan kepadanya.
 @niveaux3
 Berubah pikiran? Kirim pemain lain: yang pertama berhenti.
-Umpan tertutup: letakkan jari di rekan
-Gambar larinya ke ruang kosong
-Ia berangkat mengikuti garismu
+Tak ada yang bebas: kirim ia ke ruang kosong.
+Tak ada rekan yang bebas
+Ia bebas: umpan kepadanya
 Ia berlari untuk bebas
 Umpan bola kepadanya
 Ia menerimanya sambil berlari
@@ -743,11 +743,11 @@ Bola bergulir…
 Bola bergulir: tekan si penerima
 Gambar sekarang umpan berikutnya
 Ia main tanpa menunggu
-Gambar menembus bek, sampai ke rekan.
+Umpan silang dan sundulan
 Jika garis melewati pemain, bola naik.
-Lewat tepat di atas bek, dengan tenang.
-Mereka menutup jalan
-Gambar menembus mereka, sampai ke rekan
+Waktu berhenti: gambar dari kepalanya ke dalam gawang.
+Santai saja: bola menuju ujung garismu.
+Siapa nama pemainmu?
 Bola naik dan lewat di atas
 Tembakan
 Langsung gambar, dari bola ke gawang.
@@ -1580,4 +1580,6 @@ Umpan silang bagus!
 Dia ditekan!
 Sundulan: gambar ke arah gawang
 Gol sundulan
+@tete
+Tulis namanya
 ` });

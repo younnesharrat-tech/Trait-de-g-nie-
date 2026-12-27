@@ -101,7 +101,7 @@ Aslan
 Güçlü ayak
 Sağ
 Sol
-Formadaki isim
+Koşu: onu koştur
 Numara
 Kramponlar
 Aksesuarlar
@@ -722,14 +722,14 @@ Toptan takım arkadaşına
 Parmağını kaldır: pas gider
 Koşu başlat
 Parmağını arkadaşına koy ve koşusunu çiz.
-Boşa çıkmak için istediğin yere koşar.
+Parmağını üstünde tut, yolunu çiz ve bırak. Sonra ona pas ver.
 Önce koşusu, sonra ona pas ver.
 Koşuyor! Şimdi ona pas ver.
 @niveaux3
 Fikrini mi değiştirdin? Başkasını koştur: ilki durur.
-Pas kapalı: parmağını bir arkadaşına koy
-Koşusunu boş alana doğru çiz
-Çizgin boyunca koşuya çıkar
+Kimse boşta değil: onu boş alana gönder.
+Boşta takım arkadaşı yok
+Boşta: ona pas ver
 Boşa çıkmak için koşuyor
 Ona pas ver
 Pası koşarken alır
@@ -743,11 +743,11 @@ Top yuvarlanıyor…
 Top yuvarlanıyor: alacak oyuncuya bas
 Şimdi sonraki pası çiz
 Beklemeden oynar
-Defansın içinden arkadaşına çiz.
+Orta ve kafa
 Çizgin bir oyuncunun üstünden geçince top yükselir.
-Acele etmeden tam defansın üstünden geç.
-Yolu kapatıyorlar
-İçlerinden geçip arkadaşına çiz
+Zaman durur: kafasından kalenin içine çiz.
+Acele etme: top çizginin bittiği yere gider.
+Oyuncunun adı ne?
 Top yükselir ve üstten geçer
 Şut
 Hemen çiz, toptan kalenin içine.
@@ -1580,4 +1580,6 @@ Güzel orta!
 Baskı altında!
 Kafa: kaleye doğru çiz
 Kafa golü
+@tete
+Adını yaz
 ` });

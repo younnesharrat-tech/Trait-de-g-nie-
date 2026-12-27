@@ -101,7 +101,7 @@ Lew
 Lepsza noga
 Prawa
 Lewa
-Nazwisko na koszulce
+Wyślij go w bieg
 Numer
 Buty
 Dodatki
@@ -722,14 +722,14 @@ Od piłki do kolegi
 Podnosisz palec: podanie leci
 Wyślij w bieg
 Połóż palec na koledze i narysuj jego bieg.
-Biegnie, gdzie chcesz, żeby się uwolnić.
+Trzymaj na nim palec, narysuj jego drogę i puść. Potem podaj mu piłkę.
 Najpierw jego bieg, potem podaj.
 Biegnie! Teraz podaj mu piłkę.
 @niveaux3
 Zmiana zdania? Wyślij innego: pierwszy się zatrzyma.
-Podanie zamknięte: połóż palec na koledze
-Narysuj jego bieg w wolne pole
-Rusza po twojej linii
+Nikt nie jest wolny: wyślij go w wolne pole.
+Żaden kolega nie jest wolny
+Jest wolny: podaj mu piłkę
 Biegnie, żeby się uwolnić
 Podaj mu piłkę
 Dostaje ją w biegu
@@ -743,11 +743,11 @@ Piłka się toczy…
 Piłka się toczy: naciśnij odbiorcę
 Rysuj już następne podanie
 Gra bez czekania
-Rysuj przez obrońcę, aż do kolegi.
+Dośrodkowanie i główka
 Gdy linia przechodzi po zawodniku, piłka się unosi.
-Przejdź dokładnie po obrońcy, bez pośpiechu.
-Zamykają drogę
-Rysuj przez nich, aż do kolegi
+Czas staje: rysuj od jego głowy aż do bramki.
+Spokojnie: piłka poleci tam, gdzie kończy się linia.
+Jak nazywa się twój zawodnik?
 Piłka unosi się i przelatuje górą
 Strzał
 Rysuj od razu, od piłki do bramki.
@@ -1580,4 +1580,6 @@ Dobre dośrodkowanie!
 Jest pod presją!
 Głową: rysuj w stronę bramki
 Gol głową
+@tete
+Wpisz jego imię
 ` });

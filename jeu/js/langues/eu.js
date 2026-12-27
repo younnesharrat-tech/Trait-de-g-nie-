@@ -101,7 +101,7 @@ Lehoia
 Hanka ona
 Eskuina
 Ezkerra
-Izena elastikoan
+Jarri korrika
 Zenbakia
 Botak
 Osagarriak
@@ -722,14 +722,14 @@ Baloitik taldekideraino
 Altxatu hatza: pasea badoa
 Bidali korrika
 Jarri hatza taldekidean eta marraztu korrikaldia.
-Nahi duzun lekura doa, libre geratzeko.
+Eutsi hatza haren gainean, marraztu bidea eta askatu. Gero, eman baloia.
 Lehenik korrikaldia, gero pasea.
 Badoa! Orain eman baloia.
 @niveaux3
 Iritziz aldatu? Bidali beste bat: lehena gelditzen da.
-Pasea itxita: jarri hatza taldekidean
-Marraztu korrikaldia toki librera
-Zure lerroan abiatzen da
+Inor ez dago libre: bidali toki hutsera.
+Ez dago taldekiderik libre
+Libre dago: eman baloia
 Korrika doa libre geratzeko
 Eman baloia
 Korrika jasotzen du
@@ -743,11 +743,11 @@ Baloia biraka…
 Baloia biraka: sakatu hartzailea
 Marraztu jada hurrengo pasea
 Itxaron gabe jokatzen du
-Marraztu atzelariaren gainetik, taldekidera.
+Erdiraketa eta buruz
 Lerroa jokalari gainean: baloia altxatzen da.
-Pasa atzelariaren gain-gainetik, presarik gabe.
-Bidea ixten dute
-Marraztu haien gainetik, taldekideraino
+Denbora gelditzen da: marraztu burutik ate barrura.
+Lasai: baloia zure marra amaitzen den lekura doa.
+Nola du izena zure jokalariak?
 Baloia altxatu eta gainetik pasatzen da
 Jaurtiketa
 Marraztu berehala, ate barruraino.
@@ -1580,4 +1580,6 @@ Erdiraketa ona!
 Presiopean dago!
 Buruz: marraztu aterantz
 Buruzko gola
+@tete
+Idatzi bere izena
 ` });

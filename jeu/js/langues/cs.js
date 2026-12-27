@@ -101,7 +101,7 @@ Lev
 Silná noha
 Pravá
 Levá
-Jméno na dresu
+Pošli ho do běhu
 Číslo
 Kopačky
 Doplňky
@@ -722,14 +722,14 @@ Od míče ke spoluhráči
 Zvedneš prst: přihrávka letí
 Pošli do běhu
 Polož prst na spoluhráče a nakresli jeho běh.
-Běží, kam chceš, aby se uvolnil.
+Drž na něm prst, nakresli mu cestu a pusť. Pak mu přihraj.
 Nejdřív jeho běh, pak přihraj.
 Běží! Teď mu přihraj.
 @niveaux3
 Rozmyslíš si to? Pošli jiného hráče: první se zastaví.
-Přihrávka zavřená: polož prst na spoluhráče
-Nakresli jeho běh do volného místa
-Vyráží po tvé čáře
+Nikdo není volný: pošli ho do volného místa.
+Žádný spoluhráč není volný
+Je volný: přihraj mu
 Běží, aby se uvolnil
 Přihraj mu míč
 Dostává ho v běhu
@@ -743,11 +743,11 @@ Míč se kutálí…
 Míč se kutálí: stiskni toho, kdo ho dostane
 Kresli už další přihrávku
 Hraje bez čekání
-Kresli přes obránce, až ke spoluhráči.
+Centr a hlavička
 Když čára jde přes hráče, míč se zvedne.
-Jdi přesně přes obránce, beze spěchu.
-Zavírají cestu
-Kresli přes ně, až ke spoluhráči
+Čas se zastaví: kresli od jeho hlavy až do brány.
+Nespěchej: míč letí tam, kde tvá čára skončí.
+Jak se jmenuje tvůj hráč?
 Míč se zvedne a letí nad nimi
 Střela
 Kresli hned, od míče do branky.
@@ -1580,4 +1580,6 @@ Dobrý centr!
 Je pod tlakem!
 Hlavou: kresli k brance
 Gól hlavou
+@tete
+Napiš jeho jméno
 ` });

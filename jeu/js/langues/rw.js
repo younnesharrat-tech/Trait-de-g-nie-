@@ -101,7 +101,7 @@ Intare
 Ikirenge gikomeye
 Iburyo
 Ibumoso
-Izina ku mupira
+Mutume yiruke
 Nimero
 Inkweto
 Ibindi
@@ -722,14 +722,14 @@ Uhereye ku mupira, kugera kuri mugenzi
 Kura urutoki: umupira uragenda
 Kohereza
 Urutoki kuri mugenzi, shushanya aho yiruka.
-Yiruka aho werekanye ngo abone umwanya.
+Gumisha urutoki kuri we, shushanya inzira ye urekure. Hanyuma umuhe umupira.
 Banza kwiruka, hanyuma umupira.
 Ariruka! Muhe umupira.
 @niveaux3
 Wahinduye igitekerezo? Ohereza undi.
-Inzira irafunze: shyira urutoki kuri mugenzi
-Shushanya aho yiruka, ahari umwanya
-Yakurikiye umurongo wawe
+Nta n’umwe uri wenyine: mwohereze ahari umwanya.
+Nta mugenzi uri wenyine
+Ari wenyine: muhe umupira
 Yiruka ashaka umwanya
 Muhe umupira
 Awubonye yiruka
@@ -743,11 +743,11 @@ Umupira uragenda…
 Uragenda: kanda ku wufata
 Shushanya umupira ukurikira ubu
 Akina atategereje
-Shushanya hejuru ya myugariro, kuri mugenzi.
+Santere n’umutwe
 Umurongo ku mukinnyi: umupira urazamuka.
-Nyura hejuru ye neza, utihuta.
-Bafunze inzira
-Shushanya hejuru yabo, kugera kuri mugenzi
+Igihe kirahagarara: shushanya uhereye ku mutwe we ugeze mu izamu.
+Witonde.
+Umukinnyi wawe yitwa nde?
 Umupira urazamuka ukanyura hejuru
 Ishoti
 Shushanya ako kanya, kugera mu izamu.
@@ -1580,4 +1580,6 @@ Santere nziza!
 Baramubangamiye!
 Umutwe: shushanya ugana ku izamu
 Igitego cy’umutwe
+@tete
+Andika izina rye
 ` });

@@ -101,7 +101,7 @@ León
 Pé bo
 Dereito
 Esquerdo
-Nome na camiseta
+Lánzao: faino correr
 Número
 Botas
 Accesorios
@@ -722,14 +722,14 @@ Do balón ata un compañeiro
 Levanta o dedo: sae o pase
 Lánzao
 Pon o dedo nun compañeiro e traza a súa carreira.
-Corre onde queres para desmarcarse.
+Deixa o dedo sobre el, traza o seu camiño e solta. Despois, pásalle o balón.
 Primeiro a súa carreira, logo o pase.
 Corre! Agora dálle o balón.
 @niveaux3
 Cambias de idea? Lanza outro xogador: o primeiro para.
-Pase pechado: pon o dedo nun compañeiro
-Traza a súa carreira cara ao espazo libre
-Sae polo teu trazo
+Ninguén está libre: envíao ao espazo baleiro.
+Ningún compañeiro está libre
+Está libre: pásalle o balón
 Corre para desmarcarse
 Dálle o balón
 Recíbeo en carreira
@@ -743,11 +743,11 @@ O balón roda…
 O balón roda: preme en quen o recibe
 Traza xa o seguinte pase
 Xoga sen esperar
-Traza por riba do defensa, ata un compañeiro.
+Centro e cabezazo
 Se o trazo pasa sobre un xogador, o balón érguese.
-Pasa xusto por riba do defensa, sen présa.
-Pechan o paso
-Traza por riba deles, ata un compañeiro
+O tempo párase: traza desde a súa cabeza ata dentro da portería.
+Sen présa: o balón irá onde remate o teu trazo.
+Como se chama o teu xogador?
 O balón érguese e pasa por riba
 Tiro
 Traza xa, ata dentro da portería.
@@ -1580,4 +1580,6 @@ Bo centro!
 Está presionado!
 De cabeza: traza cara á portería
 Gol de cabeza
+@tete
+Escribe o seu nome
 ` });

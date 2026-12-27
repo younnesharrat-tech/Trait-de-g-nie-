@@ -101,7 +101,7 @@ Léif
 Staarke Fouss
 Riets
 Lénks
-Numm um Trikot
+Schéck e lass
 Nummer
 Schong
 Accessoiren
@@ -722,14 +722,14 @@ Vum Ball bis bei e Matspiller
 Hief de Fanger: de Pass geet fort
 Schéck e lass
 Fanger op e Matspiller, zéi säi Laf.
-Hien leeft wou s du wëlls, fir fräi ze sinn.
+Looss de Fanger op him, zéi säi Wee a looss lass. Da gëff him de Ball.
 Fir d’éischt de Laf, dann de Pass.
 Hien leeft! Gëff him elo de Ball.
 @niveaux3
 Aner Iddi? Schéck en aneren: deen éischte stoppt.
-Pass zou: Fanger op e Matspiller
-Zéi säi Laf an de fräie Raum
-Hien leeft op denger Linn
+Keen ass fräi: schéck en an de fräie Raum.
+Kee Matspiller ass fräi
+Hien ass fräi: gëff him de Ball
 Hien leeft fir fräi ze sinn
 Gëff him de Ball
 Hien kritt en am Laf
@@ -743,11 +743,11 @@ De Ball rullt…
 E rullt: dréck op den Empfänger
 Zéi den nächste Pass elo schonn
 Hien spillt ouni waarden
-Zéi iwwer de Verdeedeger, bis bei e Matspiller.
+Flank a Kappball
 Linn iwwer e Spiller: de Ball klëmmt.
-Géi genee iwwer hien, ouni Hetz.
-Si maachen de Wee zou
-Zéi iwwer si, bis bei e Matspiller
+D’Zäit bleift stoen: zéi vu sengem Kapp bis an de Gol.
+Huel der Zäit.
+Wéi heescht däi Spiller?
 De Ball klëmmt a geet driwwer
 Schoss
 Zéi direkt, bis an de Gol.
@@ -1580,4 +1580,6 @@ Gutt Flank!
 Hie gëtt bedrängt!
 Mam Kapp: zéi Richtung Gol
 Kappballgol
+@tete
+Schreif säin Numm
 ` });

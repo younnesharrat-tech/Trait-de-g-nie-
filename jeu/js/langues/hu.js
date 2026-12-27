@@ -101,7 +101,7 @@ Oroszlán
 Erősebb láb
 Jobb
 Bal
-Név a mezen
+Indítás: küldd futni
 Mezszám
 Cipő
 Kiegészítők
@@ -722,14 +722,14 @@ A labdától a társadig
 Felemeled az ujjad: megy a passz
 Indítás
 Tedd az ujjad egy társra, és rajzold meg a futását.
-Oda fut, ahová akarod, hogy üres legyen.
+Tartsd rajta az ujjad, rajzold meg az útját, és engedd el. Aztán passzolj neki.
 Előbb a futás, aztán passzolj neki.
 Fut! Most passzolj neki.
 @niveaux3
 Meggondoltad? Indíts mást: az első megáll.
-Zárt passzsáv: tedd az ujjad egy társra
-Rajzold a futását az üres hely felé
-A vonalad mentén indul
+Senki sem szabad: küldd az üres helyre.
+Egyik társ sem szabad
+Szabad: passzolj neki
 Fut, hogy üres legyen
 Passzolj neki
 Futás közben kapja meg
@@ -743,11 +743,11 @@ Gurul a labda…
 Gurul a labda: nyomd meg, aki kapja
 Rajzold már a következő passzt
 Várás nélkül játssza
-Rajzolj át a védőn, a társadig.
+Beadás és fejes
 Ha a vonal játékoson megy át, a labda felemelkedik.
-Pont a védőn menj át, ne siess.
-Elzárják az utat
-Rajzolj át rajtuk, a társadig
+Megáll az idő: rajzolj a fejétől a kapuba.
+Ráérsz: a labda oda megy, ahol a vonalad véget ér.
+Hogy hívják a játékosodat?
 A labda felemelkedik, és átmegy
 Lövés
 Rajzolj azonnal, a labdától a kapuba.
@@ -1580,4 +1580,6 @@ Jó beadás!
 Szorongatják!
 Fejjel: rajzolj a kapu felé
 Fejes gól
+@tete
+Írd be a nevét
 ` });

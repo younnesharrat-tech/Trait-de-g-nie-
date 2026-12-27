@@ -101,7 +101,7 @@ Leijona
 Vahva jalka
 Oikea
 Vasen
-Nimi paidassa
+Juoksu: pane hänet juoksemaan
 Numero
 Kengät
 Asusteet
@@ -722,14 +722,14 @@ Pallosta kaverille
 Nosta sormi: syöttö lähtee
 Lähetä juoksuun
 Laita sormi kaverin päälle ja piirrä juoksu.
-Hän juoksee minne haluat, vapaaksi.
+Pidä sormi hänen päällään, piirrä reitti ja päästä irti. Syötä sitten.
 Ensin juoksu, sitten syöttö hänelle.
 Hän juoksee! Syötä nyt hänelle.
 @niveaux3
 Muutitko mieltä? Lähetä toinen: ensimmäinen pysähtyy.
-Syöttölinja kiinni: laita sormi kaverin päälle
-Piirrä juoksu vapaaseen tilaan
-Hän lähtee viivaasi pitkin
+Kukaan ei ole vapaana: lähetä hänet tyhjään tilaan.
+Yksikään kaveri ei ole vapaana
+Hän on vapaana: syötä hänelle
 Hän juoksee vapaaksi
 Syötä hänelle
 Hän saa sen juoksuun
@@ -743,11 +743,11 @@ Pallo vierii…
 Pallo vierii: paina vastaanottajaa
 Piirrä jo seuraava syöttö
 Hän pelaa heti
-Piirrä puolustajan läpi kaverille asti.
+Keskitys ja puskumaali
 Kun viiva kulkee pelaajan yli, pallo nousee.
-Kulje tarkasti puolustajan yli, rauhassa.
-He tukkivat tien
-Piirrä heidän läpi, kaverille asti
+Aika pysähtyy: piirrä hänen päästään maaliin.
+Ei kiirettä: pallo menee sinne, mihin viivasi päättyy.
+Mikä pelaajasi nimi on?
 Pallo nousee ja menee yli
 Laukaus
 Piirrä heti, pallosta maaliin.
@@ -1580,4 +1580,6 @@ Hyvä keskitys!
 Häntä häiritään!
 Päällä: piirrä maalia kohti
 Pääpallomaali
+@tete
+Kirjoita hänen nimensä
 ` });

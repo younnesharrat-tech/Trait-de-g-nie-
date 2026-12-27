@@ -101,7 +101,7 @@ Lleó
 Peu bo
 Dret
 Esquerre
-Nom a la samarreta
+Llança’l: fes-lo córrer
 Número
 Botes
 Accessoris
@@ -722,14 +722,14 @@ De la pilota fins a un company
 Aixeca el dit: surt la passada
 Llança’l
 Posa el dit en un company i traça la seva cursa.
-Corre on vols per desmarcar-se.
+Mantén el dit sobre ell, traça el camí i deixa anar. Després, passa-li la pilota.
 Primer la seva cursa, després la passada.
 Corre! Ara dona-li la pilota.
 @niveaux3
 Canvies d’idea? Llança un altre jugador: el primer s’atura.
-Passada tancada: posa el dit en un company
-Traça la seva cursa cap a l’espai lliure
-Surt pel teu traç
+Ningú no està lliure: envia’l a l’espai buit.
+Cap company està lliure
+Està lliure: passa-li la pilota
 Corre per desmarcar-se
 Dona-li la pilota
 La rep en cursa
@@ -743,11 +743,11 @@ La pilota roda…
 La pilota roda: prem sobre qui la rep
 Traça ja la passada següent
 Juga sense esperar
-Traça per sobre del defensa, fins a un company.
+Centrada i cap
 Si el traç passa sobre un jugador, la pilota s’aixeca.
-Passa just per sobre del defensa, sense pressa.
-Tanquen el pas
-Traça per sobre d’ells, fins a un company
+El temps s’atura: traça des del seu cap fins a dins la porteria.
+Tranquil: la pilota va on acaba el teu traç.
+Com es diu el teu jugador?
 La pilota s’aixeca i passa per sobre
 Xut
 Traça de seguida, fins a dins la porteria.
@@ -1580,4 +1580,6 @@ Bona centrada!
 Està pressionat!
 De cap: traça cap a la porteria
 Gol de cap
+@tete
+Escriu el seu nom
 ` });

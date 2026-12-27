@@ -101,7 +101,7 @@ Lion
 Strong foot
 Right
 Left
-Name on the shirt
+Send a run: make him run
 Number
 Boots
 Accessories
@@ -722,14 +722,14 @@ From the ball to your teammate
 Lift your finger: the pass is off
 Send a run
 Put your finger on a teammate and draw his run.
-He runs where you want, to get free.
+Keep your finger on him, draw his path and let go. Then pass him the ball.
 First his run, then pass to him.
 He’s running! Now pass him the ball.
 @niveaux3
 Changed your mind? Send another player: the first one stops.
-Pass closed: put your finger on a teammate
-Draw his run into the open space
-He goes along your line
+Nobody is free: send him into the empty space.
+No teammate is free
+He’s free: pass him the ball
 He runs to get free
 Pass him the ball
 He receives it on the run
@@ -743,11 +743,11 @@ The ball is rolling…
 Ball rolling: press on the receiver
 Draw the next pass already
 He plays it without waiting
-Draw through the defender, to your teammate.
+Cross and header
 When your line crosses a player, the ball lifts.
-Go right over the defender, without rushing.
-They block the way
-Draw through them, to your teammate
+Time stops: draw from his head into the goal.
+Take your time: the ball goes where your line ends.
+What’s your player’s name?
 The ball lifts and goes over
 Shot
 Draw right away, from the ball into the goal.
@@ -1580,4 +1580,6 @@ Good cross!
 He’s under pressure!
 Header: draw towards the goal
 Headed goal
+@tete
+Type his name
 ` });

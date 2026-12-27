@@ -101,7 +101,7 @@ Lion
 Pied fort
 Droit
 Gauche
-Nom sur le maillot
+Relance : fais-le courir
 Numéro
 Crampons
 Accessoires
@@ -722,14 +722,14 @@ Du ballon jusqu’à ton coéquipier
 Tu lèves le doigt : la passe part
 Relance
 Pose le doigt sur un coéquipier et trace sa course.
-Il court là où tu veux, pour se démarquer.
+Garde le doigt sur lui, trace son chemin et lâche. Ensuite, passe-lui le ballon.
 D’abord sa course, puis passe-lui.
 Il court ! Maintenant, passe-lui le ballon.
 @niveaux3
 Changé d’avis ? Lance un autre joueur : le premier s’arrête.
-Passe fermée : pose le doigt sur un coéquipier
-Trace sa course vers l’espace libre
-Il part le long de ton trait
+Personne n’est libre : envoie-le dans l’espace vide.
+Aucun coéquipier n’est libre
+Il est libre : passe-lui le ballon
 Il court se démarquer
 Passe-lui le ballon
 Il la reçoit dans sa course
@@ -743,11 +743,11 @@ Le ballon roule…
 Le ballon roule : appuie sur celui qui le reçoit
 Trace déjà la passe suivante
 Il rejoue sans attendre
-Trace à travers le défenseur, jusqu’à ton coéquipier.
+Centre et tête
 Quand ton trait passe sur un joueur, le ballon se lève.
-Passe bien sur le défenseur, sans te presser.
-Ils bouchent le passage
-Trace à travers eux, jusqu’à ton coéquipier
+Le temps s’arrête : trace de sa tête jusque dans la cage.
+Prends ton temps : le ballon ira où ton trait finit.
+Comment s’appelle ton joueur ?
 Le ballon se lève et passe au-dessus
 Tir
 Trace tout de suite, du ballon jusque dans la cage.
@@ -1580,4 +1580,6 @@ Bon centre !
 Il est gêné !
 De la tête : trace vers la cage
 But de la tête
+@tete
+Écris son nom
 ` });

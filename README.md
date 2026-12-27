@@ -64,7 +64,9 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Au doigt** : ramener le doigt sur le ballon annule le trait ; un tir tracé à côté d'un défenseur passe à côté ; les centres et les corners partent en l'air tout seuls ; le ballon part plus vite après le doigt ; l'image reste face au but au lieu de tourner à chaque passe ; plus aucun mot écrit sur la cage.
 - **Balle levée progressive** : le ballon monte juste ce qu'il faut pour passer le défenseur, sans basculer d'un coup entre « au sol » et « en l'air ».
 - **Frappes** : le joueur se place, pose son appui et touche vraiment le ballon ; 11 gestes (placée, puissante, enroulée, extérieur, piquée, volée, tête, talonnade, flottante, retourné, passe) et demi-tour quand il est dos au jeu.
-- **Têtes** : un bon centre arrive sur la tête d'un coéquipier, le temps ralentit, on trace vers la cage ; plus le centre est bon, plus la tête est forte.
+- **Têtes** : un bon centre arrive sur la tête d'un coéquipier, le temps s'arrête, on trace de sa tête à la cage ; plus le centre est bon, plus la tête est forte. Cinquième action du tutoriel, et montrée au doigt les trois premières fois en match.
+- **Toucher un coéquipier** : le jeu dit à quoi ça sert (le faire courir), montre le geste, puis rappelle de lui passer le ballon.
+- **Nom du joueur** : choisi à la création, et demandé une fois à ceux qui avaient commencé avant.
 - **Un seul geste à retenir** : tracer tout de suite = passe ou tir ; appui long (un anneau se remplit autour du ballon), puis tracer = dribble. Dans toutes les vues. Un trait rapide levé trop tôt continue tout seul jusqu'à la cage ou au coéquipier visé.
 - **Dribble** : le joueur suit le trait avec le ballon ; crochet, double crochet, petit pont. Le jeu annonce avant de lâcher si ça passe ou si le défenseur prend le ballon ; on enchaîne passe, tir ou dribble sans attendre la fin. Feinte de frappe : trait vers la cage, puis retour sur le ballon.
 - **Finesse du tir** : le gardien lit le début du trait ; une courbe qui change de côté, un tir masqué par un défenseur ou frappé à contre-pied le fait partir trop tard.

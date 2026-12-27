@@ -101,7 +101,7 @@ Løve
 Beste fot
 Høyre
 Venstre
-Navn på drakten
+Løp: få ham til å løpe
 Nummer
 Sko
 Tilbehør
@@ -722,14 +722,14 @@ Fra ballen til lagkameraten
 Løft fingeren: pasningen går
 Send i løp
 Legg fingeren på en lagkamerat og tegn løpet.
-Han løper dit du vil, for å bli fri.
+Hold fingeren på ham, tegn veien og slipp. Slå så pasningen til ham.
 Først løpet, så pasningen til ham.
 Han løper! Slå pasningen nå.
 @niveaux3
 Ombestemt deg? Send en annen: den første stopper.
-Stengt pasning: legg fingeren på en lagkamerat
-Tegn løpet mot det ledige rommet
-Han løper langs streken din
+Ingen er fri: send ham ut i det tomme rommet.
+Ingen lagkamerat er fri
+Han er fri: slå pasningen til ham
 Han løper seg fri
 Slå ballen til ham
 Han får den i løpet
@@ -743,11 +743,11 @@ Ballen ruller…
 Ballen ruller: trykk på mottakeren
 Tegn allerede neste pasning
 Han spiller direkte
-Tegn gjennom forsvareren, til lagkameraten.
+Innlegg og heading
 Når streken går over en spiller, løfter ballen seg.
-Gå rett over forsvareren, ta det rolig.
-De stenger veien
-Tegn gjennom dem, til lagkameraten
+Tiden stopper: tegn fra hodet hans og inn i målet.
+Ta deg tid: ballen går dit streken din slutter.
+Hva heter spilleren din?
 Ballen løfter seg og går over
 Skudd
 Tegn med en gang, fra ballen inn i målet.
@@ -1580,4 +1580,6 @@ Godt innlegg!
 Han er under press!
 Med hodet: tegn mot målet
 Hodemål
+@tete
+Skriv navnet hans
 ` });

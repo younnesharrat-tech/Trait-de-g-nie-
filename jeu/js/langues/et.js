@@ -101,7 +101,7 @@ Lõvi
 Tugevam jalg
 Parem
 Vasak
-Nimi särgil
+Jooks: pane ta jooksma
 Number
 Jalatsid
 Lisandid
@@ -722,14 +722,14 @@ Pallist kaaslaseni
 Tõsta sõrm: sööt läheb
 Saada jooksma
 Pane sõrm kaaslasele ja joonista jooks.
-Ta jookseb sinna, kuhu tahad, et vabaneda.
+Hoia sõrme temal, joonista tee ja lase lahti. Siis sööda talle.
 Enne jooks, siis sööda talle.
 Ta jookseb! Sööda nüüd talle.
 @niveaux3
 Mõtlesid ümber? Saada teine: esimene peatub.
-Söödutee kinni: pane sõrm kaaslasele
-Joonista jooks vabasse ruumi
-Ta läheb mööda su joont
+Keegi pole vaba: saada ta tühja ruumi.
+Ükski kaaslane pole vaba
+Ta on vaba: sööda talle
 Ta jookseb end vabaks
 Sööda talle pall
 Ta saab palli jooksu pealt
@@ -743,11 +743,11 @@ Pall veereb…
 Pall veereb: vajuta vastuvõtjale
 Joonista juba järgmine sööt
 Ta mängib ootamata
-Joonista läbi kaitsja, kaaslaseni.
+Tsenderdus ja peapall
 Kui joon läheb üle mängija, pall tõuseb.
-Mine täpselt üle kaitsja, rahulikult.
-Nad sulgevad tee
-Joonista neist läbi, kaaslaseni
+Aeg peatub: joonista tema peast väravasse.
+Võta aega: pall läheb sinna, kus joon lõpeb.
+Mis on su mängija nimi?
 Pall tõuseb ja läheb üle
 Löök
 Joonista kohe, pallist väravasse.
@@ -1580,4 +1580,6 @@ Hea tsenderdus!
 Ta on surve all!
 Peaga: joonista värava poole
 Peavärav
+@tete
+Kirjuta tema nimi
 ` });

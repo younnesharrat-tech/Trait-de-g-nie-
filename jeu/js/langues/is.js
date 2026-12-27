@@ -101,7 +101,7 @@ Ljón
 Sterkari fótur
 Hægri
 Vinstri
-Nafn á treyju
+Láttu hann hlaupa
 Númer
 Skór
 Aukahlutir
@@ -722,14 +722,14 @@ Frá boltanum að félaga
 Lyftu fingri: sendingin fer
 Sendu hann af stað
 Settu fingur á félaga og teiknaðu hlaupið.
-Hann hleypur þangað sem þú vilt.
+Haltu fingrinum á honum, teiknaðu leiðina og slepptu. Gefðu honum svo boltann.
 Fyrst hlaupið, svo sendingin.
 Hann hleypur! Gefðu honum nú boltann.
 @niveaux3
 Hættirðu við? Sendu annan leikmann: sá fyrri stoppar.
-Sending lokuð: settu fingur á félaga
-Teiknaðu hlaupið í auða svæðið
-Hann fer eftir línunni þinni
+Enginn er laus: sendu hann í auða svæðið.
+Enginn félagi er laus
+Hann er laus: gefðu honum boltann
 Hann hleypur til að losna
 Gefðu honum boltann
 Hann fær hann á ferðinni
@@ -743,11 +743,11 @@ Boltinn rúllar…
 Boltinn rúllar: þrýstu á móttakandann
 Teiknaðu strax næstu sendingu
 Hann spilar strax
-Teiknaðu yfir varnarmanninn, að félaga.
+Fyrirgjöf og skalli
 Lína yfir leikmann: boltinn lyftist.
-Farðu beint yfir varnarmanninn, rólega.
-Þeir loka leiðinni
-Teiknaðu yfir þá, að félaga
+Tíminn stoppar: teiknaðu frá höfði hans í markið.
+Engin asi: boltinn fer þangað sem línan endar.
+Hvað heitir leikmaðurinn þinn?
 Boltinn lyftist og fer yfir
 Skot
 Teiknaðu strax, í markið.
@@ -1580,4 +1580,6 @@ Góð fyrirgjöf!
 Hann er undir pressu!
 Skalli: teiknaðu að markinu
 Skallamark
+@tete
+Skrifaðu nafnið hans
 ` });

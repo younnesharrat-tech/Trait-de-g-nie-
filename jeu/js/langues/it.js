@@ -101,7 +101,7 @@ Leone
 Piede forte
 Destro
 Sinistro
-Nome sulla maglia
+Scatto: fallo correre
 Numero
 Scarpini
 Accessori
@@ -722,14 +722,14 @@ Dalla palla fino al compagno
 Alzi il dito: il passaggio parte
 Lanciare uno scatto
 Metti il dito su un compagno e traccia la sua corsa.
-Corre dove vuoi tu, per smarcarsi.
+Tieni il dito su di lui, traccia il suo percorso e lascia. Poi passagli la palla.
 Prima la sua corsa, poi passagliela.
 Corre! Ora passagli la palla.
 @niveaux3
 Cambiato idea? Lancia un altro giocatore: il primo si ferma.
-Passaggio chiuso: metti il dito su un compagno
-Traccia la sua corsa verso lo spazio libero
-Parte lungo il tuo tratto
+Nessuno è libero: mandalo nello spazio vuoto.
+Nessun compagno è libero
+È libero: passagli la palla
 Corre a smarcarsi
 Passagli la palla
 La riceve in corsa
@@ -743,11 +743,11 @@ La palla rotola…
 La palla rotola: premi su chi la riceve
 Traccia già il passaggio dopo
 Gioca senza aspettare
-Traccia sopra il difensore, fino al compagno.
+Cross e colpo di testa
 Se il tratto passa su un giocatore, la palla si alza.
-Passa bene sopra il difensore, senza fretta.
-Chiudono il passaggio
-Traccia attraverso di loro, fino al compagno
+Il tempo si ferma: traccia dalla sua testa fin dentro la porta.
+Con calma: la palla va dove finisce la tua linea.
+Come si chiama il tuo giocatore?
 La palla si alza e passa sopra
 Tiro
 Traccia subito, dalla palla fin dentro la porta.
@@ -1580,4 +1580,6 @@ Bel cross!
 È pressato!
 Di testa: traccia verso la porta
 Gol di testa
+@tete
+Scrivi il suo nome
 ` });

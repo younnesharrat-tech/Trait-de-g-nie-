@@ -101,7 +101,7 @@ Löwe
 Starker Fuß
 Rechts
 Links
-Name auf dem Trikot
+Laufweg: schick ihn los
 Nummer
 Schuhe
 Zubehör
@@ -722,14 +722,14 @@ Vom Ball bis zum Mitspieler
 Finger hoch: Der Pass geht raus
 Laufweg schicken
 Leg den Finger auf einen Mitspieler und zeichne seinen Lauf.
-Er läuft, wohin du willst, um frei zu werden.
+Finger auf ihm lassen, Weg zeichnen, loslassen. Dann spiel ihm den Ball zu.
 Erst sein Lauf, dann der Pass.
 Er läuft! Jetzt spiel ihm den Ball zu.
 @niveaux3
 Umentschieden? Schick einen anderen: Der erste bleibt stehen.
-Pass zu: Leg den Finger auf einen Mitspieler
-Zeichne seinen Lauf in den freien Raum
-Er läuft deine Linie entlang
+Keiner ist frei: Schick ihn in den freien Raum.
+Kein Mitspieler ist frei
+Er ist frei: Spiel ihm den Ball zu
 Er läuft sich frei
 Spiel ihm den Ball zu
 Er bekommt ihn im Lauf
@@ -743,11 +743,11 @@ Der Ball rollt…
 Der Ball rollt: Drück auf den Empfänger
 Zeichne schon den nächsten Pass
 Er spielt ohne zu warten
-Zeichne durch den Verteidiger zum Mitspieler.
+Flanke und Kopfball
 Geht deine Linie über einen Spieler, steigt der Ball.
-Geh in Ruhe genau über den Verteidiger.
-Sie versperren den Weg
-Zeichne durch sie hindurch zum Mitspieler
+Die Zeit steht still: Zeichne von seinem Kopf ins Tor.
+Lass dir Zeit.
+Wie heißt dein Spieler?
 Der Ball steigt und fliegt drüber
 Schuss
 Zeichne sofort, vom Ball bis ins Tor.
@@ -1580,4 +1580,6 @@ Gute Flanke!
 Er wird bedrängt!
 Mit dem Kopf: zeichne zum Tor
 Kopfballtor
+@tete
+Gib seinen Namen ein
 ` });

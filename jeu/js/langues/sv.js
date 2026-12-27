@@ -101,7 +101,7 @@ Lejon
 Bästa fot
 Höger
 Vänster
-Namn på tröjan
+Löpning: få honom att springa
 Nummer
 Skor
 Tillbehör
@@ -722,14 +722,14 @@ Från bollen till lagkamraten
 Lyft fingret: passningen går
 Skicka löpning
 Sätt fingret på en lagkamrat och rita löpningen.
-Han springer dit du vill, för att bli fri.
+Håll fingret på honom, rita vägen och släpp. Passa honom sedan.
 Först löpningen, passa sedan.
 Han springer! Passa honom nu.
 @niveaux3
 Ångrat dig? Skicka en annan: den första stannar.
-Stängd passning: sätt fingret på en lagkamrat
-Rita löpningen mot fri yta
-Han springer längs din linje
+Ingen är fri: skicka honom till den tomma ytan.
+Ingen lagkamrat är fri
+Han är fri: passa honom
 Han springer sig fri
 Passa honom bollen
 Han får den i löpningen
@@ -743,11 +743,11 @@ Bollen rullar…
 Bollen rullar: tryck på mottagaren
 Rita redan nästa passning
 Han spelar direkt
-Rita genom försvararen, till lagkamraten.
+Inlägg och nick
 När linjen går över en spelare lyfter bollen.
-Gå rakt över försvararen, ta det lugnt.
-De stänger vägen
-Rita genom dem, till lagkamraten
+Tiden stannar: rita från hans huvud in i målet.
+Ta det lugnt: bollen går dit ditt streck slutar.
+Vad heter din spelare?
 Bollen lyfter och går över
 Skott
 Rita direkt, från bollen in i målet.
@@ -1580,4 +1580,6 @@ Bra inlägg!
 Han är pressad!
 Med huvudet: rita mot målet
 Nickmål
+@tete
+Skriv hans namn
 ` });

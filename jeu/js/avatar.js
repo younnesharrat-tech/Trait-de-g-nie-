@@ -12,7 +12,7 @@ const STYLES = ['Crâne nu', 'Rasé', 'Dégradé', 'Court', 'Bouclé', 'Afro', '
 const MESH = [0, 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const BEARDS = ['Aucune', 'Barbe de 3 jours', 'Bouc', 'Moustache', 'Courte', 'Pleine'];
 const CELEB = [['plane', 'L’avion'], ['knees', 'Glissade'], ['cheer', 'Poings au ciel'], ['cross', 'Bras croisés'], ['ear', 'J’entends rien'], ['spin', 'Saut tourné'], ['dance', 'La danse'], ['point', 'Doigts au ciel'], ['poing', 'La rage'], ['coeur', 'Le cœur']];
-const DEF_AV = { name: 'Génie', num: 10, skin: 3, hair: 2, hc: 0, brow: 1, beard: 1, eye: 0, h: .5, w: .45, jaw: .5, nose: .5, foot: 0, boots: '#f4f4f0', boots2: '#d8341a', ls: 0, gl: 0, hb: 0, wr: 0, cap: 0, tat: 0, tm: 0, cel: 0 };
+const DEF_AV = { name: '', num: 10, skin: 3, hair: 2, hc: 0, brow: 1, beard: 1, eye: 0, h: .5, w: .45, jaw: .5, nose: .5, foot: 0, boots: '#f4f4f0', boots2: '#d8341a', ls: 0, gl: 0, hb: 0, wr: 0, cap: 0, tat: 0, tm: 0, cel: 0 };
 
 /* ================= Géométries ================= */
 let DATA = null; const GEO = {};
@@ -444,7 +444,7 @@ class Squad {
     P.forEach((p, i) => {
       const gk = p.role === 'k', h = this.h[i], hero = i === o.hero, g = !!p.g && !p.team, k = gk ? kits.gk : g ? kits.gk2 || (kits.gk2 = tenueGB(kits)) : p.team ? kits.them : kits.us, team = p.team ? o.them : o.us; let L = look(r, gk || g), nm = NAMES[Math.floor(r() * NAMES.length)], nu = gk || g ? 1 : p.team ? dn[d++ % 11] : nums[a++ % 11];
       if (team && team.length) { const q = gk || g ? team[0] : team[1 + (p.team ? d - 1 : ia++) % (team.length - 1)]; if (q) { L = look(T.rng(q.s), gk || g); nm = q.n; nu = q.k; } }
-      if (hero && o.av) { L = o.av; nm = o.av.name === 'Toi' && T.tr ? T.tr('Toi') : o.av.name; nu = o.av.num; } else if (o.av && !p.team && nu === o.av.num) nu = nu % 28 + 2;
+      if (hero && o.av) { L = o.av; nm = (!o.av.name || o.av.name === 'Toi') && T.tr ? T.tr('Toi') : o.av.name; nu = o.av.num; } else if (o.av && !p.team && nu === o.av.num) nu = nu % 28 + 2;
       h.gk = gk; h.cle = ''; h.px = h.yw = undefined; h.dress(k, L, { gk: gk || g, num: nu, name: nm }); h.pose = null; h.hero = hero; h.bg = !!p.bg; h.off = false; h.body.castShadow = h.head.castShadow = h.hair.castShadow = !p.bg; p.nm = nm; p.nu = nu; p.lf = L.foot ? 1 : 0; p.cel = hero ? L.cel : null;
     });
     this.glow();

@@ -101,7 +101,7 @@ Sư tử
 Chân thuận
 Phải
 Trái
-Tên trên áo
+Gọi chạy: cho anh ấy chạy
 Số áo
 Giày
 Phụ kiện
@@ -722,14 +722,14 @@ Từ bóng tới đồng đội
 Nhấc ngón: bóng đi
 Gọi chạy
 Đặt ngón lên đồng đội và vẽ đường chạy.
-Anh ấy chạy tới nơi bạn muốn để thoát kèm.
+Giữ ngón trên anh ấy, vẽ đường chạy rồi thả. Sau đó chuyền bóng cho anh ấy.
 Vẽ đường chạy trước, rồi chuyền.
 Anh ấy chạy rồi! Chuyền bóng đi.
 @niveaux3
 Đổi ý? Gọi người khác chạy: người đầu dừng lại.
-Đường chuyền bị bít: đặt ngón lên đồng đội
-Vẽ đường chạy tới chỗ trống
-Anh ấy chạy theo nét vẽ
+Không ai trống: đưa anh ấy vào khoảng trống.
+Không đồng đội nào trống
+Anh ấy trống rồi: chuyền bóng đi
 Anh ấy chạy thoát kèm
 Chuyền bóng cho anh ấy
 Anh ấy nhận bóng khi đang chạy
@@ -743,11 +743,11 @@ Bóng đang lăn…
 Bóng đang lăn: nhấn vào người nhận
 Vẽ luôn đường chuyền tiếp
 Anh ấy chơi ngay
-Vẽ xuyên hậu vệ, tới đồng đội.
+Tạt bóng và đánh đầu
 Nét đi qua cầu thủ thì bóng bổng lên.
-Đi đúng qua hậu vệ, từ tốn.
-Họ chặn mất lối
-Vẽ xuyên qua họ, tới đồng đội
+Thời gian dừng lại: vẽ từ đầu anh ấy vào trong khung thành.
+Cứ từ từ: bóng sẽ đến nơi nét vẽ kết thúc.
+Cầu thủ của bạn tên gì?
 Bóng bổng lên và bay qua
 Sút
 Vẽ ngay, từ bóng vào khung thành.
@@ -1580,4 +1580,6 @@ Tạt bóng tốt!
 Anh ấy bị kèm sát!
 Đánh đầu: vẽ về phía khung thành
 Bàn thắng bằng đầu
+@tete
+Nhập tên anh ấy
 ` });

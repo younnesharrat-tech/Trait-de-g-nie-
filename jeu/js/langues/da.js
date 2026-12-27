@@ -101,7 +101,7 @@ Løve
 Bedste fod
 Højre
 Venstre
-Navn på trøjen
+Løb: få ham til at løbe
 Nummer
 Støvler
 Tilbehør
@@ -722,14 +722,14 @@ Fra bolden til holdkammeraten
 Løft fingeren: afleveringen går
 Send i løb
 Sæt fingeren på en holdkammerat, og tegn løbet.
-Han løber derhen, du vil, for at blive fri.
+Hold fingeren på ham, tegn hans vej, og slip. Aflever så til ham.
 Først løbet, så afleveringen til ham.
 Han løber! Aflever til ham nu.
 @niveaux3
 Skiftet mening? Send en anden: den første stopper.
-Lukket aflevering: sæt fingeren på en holdkammerat
-Tegn løbet mod det frie rum
-Han løber langs din streg
+Ingen er fri: send ham ud i det tomme rum.
+Ingen holdkammerat er fri
+Han er fri: aflever til ham
 Han løber sig fri
 Aflever bolden til ham
 Han får den i løbet
@@ -743,11 +743,11 @@ Bolden ruller…
 Bolden ruller: tryk på modtageren
 Tegn allerede næste aflevering
 Han spiller direkte
-Tegn gennem forsvareren, til holdkammeraten.
+Indlæg og hovedstød
 Når stregen går over en spiller, løfter bolden sig.
-Gå lige hen over forsvareren, tag det roligt.
-De lukker vejen
-Tegn gennem dem, til holdkammeraten
+Tiden står stille: tegn fra hans hoved og ind i målet.
+Tag dig god tid: bolden lander, hvor din streg slutter.
+Hvad hedder din spiller?
 Bolden løfter sig og går over
 Skud
 Tegn med det samme, fra bolden ind i målet.
@@ -1580,4 +1580,6 @@ Godt indlæg!
 Han er presset!
 Med hovedet: tegn mod målet
 Hovedstødsmål
+@tete
+Skriv hans navn
 ` });

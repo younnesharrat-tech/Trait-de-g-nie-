@@ -101,7 +101,7 @@ Leon
 Malakas na paa
 Kanan
 Kaliwa
-Pangalan sa jersey
+Patakbuhin siya
 Numero
 Sapatos
 Accessory
@@ -722,14 +722,14 @@ Mula sa bola hanggang kakampi
 Iangat ang daliri: aalis ang pasa
 Patakbuhin
 Daliri sa kakampi, iguhit ang takbo niya.
-Tatakbo siya kung saan mo gusto.
+Panatilihin ang daliri sa kanya, iguhit ang daan at bitawan. Saka ipasa ang bola.
 Takbo muna, saka pasa.
 Tumakbo na! Ipasa na sa kanya.
 @niveaux3
 Nagbago ang isip? Magpadala ng iba: hihinto ang una.
-Sarado ang pasa: daliri sa kakampi
-Iguhit ang takbo niya sa bakante
-Aalis siya sa guhit mo
+Walang libre: ipadala siya sa bakanteng espasyo.
+Walang libreng kakampi
+Libre siya: ipasa ang bola
 Tatakbo siya para makawala
 Ibigay ang bola
 Sasaluhin niya habang tumatakbo
@@ -743,11 +743,11 @@ Gumugulong ang bola…
 Gumugulong ang bola: diinan ang sasalo
 Iguhit na ang susunod na pasa
 Lalaro siya agad
-Gumuhit sa ibabaw ng defender, sa kakampi.
+Krus at ulo
 Guhit sa ibabaw ng player: aangat ang bola.
-Dumaan sa ibabaw mismo niya, dahan-dahan.
-Sarado nila ang daan
-Gumuhit sa ibabaw nila, sa kakampi
+Hihinto ang oras: gumuhit mula sa ulo niya hanggang loob ng goal.
+Huwag magmadali.
+Ano ang pangalan ng manlalaro mo?
 Aangat ang bola at lalampas
 Tira
 Gumuhit agad, hanggang goal.
@@ -1580,4 +1580,6 @@ Magandang cross!
 Ginigipit siya!
 Ulo: gumuhit papunta sa goal
 Goal sa ulo
+@tete
+I-type ang pangalan niya
 ` });

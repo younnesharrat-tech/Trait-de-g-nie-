@@ -101,7 +101,7 @@ Lev
 Silná noha
 Pravá
 Ľavá
-Meno na drese
+Pošli ho do behu
 Číslo
 Kopačky
 Doplnky
@@ -722,14 +722,14 @@ Od lopty k spoluhráčovi
 Zdvihneš prst: prihrávka letí
 Pošli do behu
 Polož prst na spoluhráča a nakresli jeho beh.
-Beží, kam chceš, aby sa uvoľnil.
+Drž na ňom prst, nakresli mu cestu a pusti. Potom mu prihraj.
 Najprv jeho beh, potom prihraj.
 Beží! Teraz mu prihraj.
 @niveaux3
 Rozmyslíš si to? Pošli iného hráča: prvý sa zastaví.
-Prihrávka zavretá: polož prst na spoluhráča
-Nakresli jeho beh do voľného miesta
-Vyráža po tvojej čiare
+Nikto nie je voľný: pošli ho do voľného miesta.
+Žiadny spoluhráč nie je voľný
+Je voľný: prihraj mu
 Beží, aby sa uvoľnil
 Prihraj mu loptu
 Dostáva ju v behu
@@ -743,11 +743,11 @@ Lopta sa kotúľa…
 Lopta sa kotúľa: stlač toho, kto ju dostane
 Kresli už ďalšiu prihrávku
 Hrá bez čakania
-Kresli cez obrancu, až k spoluhráčovi.
+Center a hlavička
 Keď čiara ide cez hráča, lopta sa zdvihne.
-Choď presne cez obrancu, bez náhlenia.
-Zatvárajú cestu
-Kresli cez nich, až k spoluhráčovi
+Čas sa zastaví: kresli od jeho hlavy až do brány.
+Neponáhľaj sa: lopta letí tam, kde sa čiara skončí.
+Ako sa volá tvoj hráč?
 Lopta sa zdvihne a letí ponad nich
 Strela
 Kresli hneď, od lopty do bránky.
@@ -1580,4 +1580,6 @@ Dobrý center!
 Je pod tlakom!
 Hlavou: kresli k bránke
 Gól hlavou
+@tete
+Napíš jeho meno
 ` });

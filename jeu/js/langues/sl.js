@@ -101,7 +101,7 @@ Lev
 Močnejša noga
 Desna
 Leva
-Ime na dresu
+Pošlji ga v tek
 Številka
 Kopačke
 Dodatki
@@ -722,14 +722,14 @@ Od žoge do soigralca
 Dvigneš prst: podaja gre
 Pošlji v tek
 Položi prst na soigralca in nariši njegov tek.
-Teče, kamor hočeš, da se odkrije.
+Drži prst na njem, nariši pot in spusti. Nato mu podaj žogo.
 Najprej njegov tek, nato mu podaj.
 Teče! Zdaj mu podaj žogo.
 @niveaux3
 Si si premislil? Pošlji drugega igralca: prvi se ustavi.
-Podaja zaprta: položi prst na soigralca
-Nariši njegov tek v prazen prostor
-Steče po tvoji črti
+Nihče ni prost: pošlji ga v prazen prostor.
+Noben soigralec ni prost
+Prost je: podaj mu žogo
 Teče, da se odkrije
 Podaj mu žogo
 Sprejme jo v teku
@@ -743,11 +743,11 @@ Podaj
 Žoga se kotali: pritisni na sprejemnika
 Že nariši naslednjo podajo
 Odigra brez čakanja
-Riši skozi branilca do soigralca.
+Predložek in glava
 Ko tvoja črta prečka igralca, se žoga dvigne.
-Pojdi točno čez branilca, brez naglice.
-Zapirajo pot
-Riši skoznje do soigralca
+Čas se ustavi: nariši od njegove glave v gol.
+Brez hitenja: žoga gre tja, kjer se črta konča.
+Kako je ime tvojemu igralcu?
 Žoga se dvigne in gre čez
 Strel
 Nariši takoj, od žoge do gola.
@@ -1580,4 +1580,6 @@ Dober predložek!
 Pod pritiskom je!
 Z glavo: nariši proti golu
 Gol z glavo
+@tete
+Vpiši njegovo ime
 ` });

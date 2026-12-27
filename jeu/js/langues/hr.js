@@ -101,7 +101,7 @@ Lav
 Jača noga
 Desna
 Lijeva
-Ime na dresu
+Utrčavanje: natjeraj ga da trči
 Broj
 Kopačke
 Dodaci
@@ -722,14 +722,14 @@ Od lopte do suigrača
 Podigneš prst: pas ide
 Pošalji u trk
 Stavi prst na suigrača i nacrtaj mu trk.
-Trči kamo ti želiš, da se otvori.
+Drži prst na njemu, nacrtaj mu put i pusti. Zatim mu dodaj loptu.
 Prvo njegov trk, pa mu dodaj.
 Trči! Sada mu dodaj loptu.
 @niveaux3
 Predomislio si se? Pošalji drugog igrača: prvi staje.
-Pas zatvoren: stavi prst na suigrača
-Nacrtaj mu trk u slobodan prostor
-Kreće duž tvoje linije
+Nitko nije slobodan: pošalji ga u prazan prostor.
+Nijedan suigrač nije slobodan
+Slobodan je: dodaj mu loptu
 Trči da se otvori
 Dodaj mu loptu
 Prima je u trku
@@ -743,11 +743,11 @@ Lopta se kotrlja…
 Lopta se kotrlja: pritisni onoga tko je prima
 Crtaj već sljedeći pas
 Igra bez čekanja
-Crtaj kroz braniča, do suigrača.
+Centaršut i glava
 Kad linija pređe preko igrača, lopta se diže.
-Prijeđi točno preko braniča, bez žurbe.
-Zatvaraju prolaz
-Crtaj kroz njih, do suigrača
+Vrijeme staje: crtaj od njegove glave do u gol.
+Ne žuri: lopta ide tamo gdje linija završi.
+Kako se zove tvoj igrač?
 Lopta se diže i prelazi preko
 Šut
 Crtaj odmah, od lopte u gol.
@@ -1580,4 +1580,6 @@ Dobar ubačaj!
 Pod pritiskom je!
 Glavom: crtaj prema golu
 Gol glavom
+@tete
+Upiši mu ime
 ` });

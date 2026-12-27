@@ -101,7 +101,7 @@ León
 Pie bueno
 Derecho
 Izquierdo
-Nombre en la camiseta
+Desmarque: hazlo correr
 Número
 Botas
 Accesorios
@@ -722,14 +722,14 @@ Del balón hasta tu compañero
 Levantas el dedo: sale el pase
 Lanzar un desmarque
 Pon el dedo en un compañero y traza su carrera.
-Corre adonde quieras, para desmarcarse.
+Deja el dedo sobre él, traza su camino y suelta. Después, pásale el balón.
 Primero su carrera, luego pásale.
 ¡Corre! Ahora pásale el balón.
 @niveaux3
 ¿Cambias de idea? Lanza a otro jugador: el primero se detiene.
-Pase cerrado: pon el dedo en un compañero
-Traza su carrera hacia el espacio libre
-Sale siguiendo tu trazo
+Nadie está libre: envíalo al espacio vacío.
+Ningún compañero está libre
+Está libre: pásale el balón
 Corre a desmarcarse
 Pásale el balón
 La recibe en carrera
@@ -743,11 +743,11 @@ El balón rueda…
 El balón rueda: pulsa sobre quien lo recibe
 Traza ya el pase siguiente
 Juega sin esperar
-Traza a través del defensa, hasta el compañero.
+Centro y cabezazo
 Si tu trazo pasa sobre un jugador, el balón sube.
-Pasa bien por encima del defensa, sin prisa.
-Cierran el paso
-Traza a través de ellos, hasta tu compañero
+El tiempo se para: traza desde su cabeza hasta dentro de la portería.
+Sin prisa: el balón irá donde acabe tu trazo.
+¿Cómo se llama tu jugador?
 El balón se eleva y pasa por encima
 Tiro
 Traza ya, del balón hasta dentro de la portería.
@@ -1580,4 +1580,6 @@ Buscar un país
 ¡Lo presionan!
 De cabeza: traza hacia la portería
 Gol de cabeza
+@tete
+Escribe su nombre
 ` });

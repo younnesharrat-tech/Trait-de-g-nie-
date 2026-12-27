@@ -101,7 +101,7 @@ Dalğalar
 Güclü ayaq
 Sağ
 Sol
-Köynəkdə ad
+Onu qaçır
 Nömrə
 Butsı
 Aksesuarlar
@@ -722,14 +722,14 @@ Topdan yoldaşa qədər
 Barmağını qaldır: ötürmə gedir
 Onu qaçır
 Barmağını yoldaşa qoy və qaçışını çək.
-Boş qalmaq üçün istədiyin yerə qaçır.
+Barmağını onun üstündə saxla, yolunu çək və burax. Sonra topu ona ver.
 Əvvəl qaçış, sonra ötürmə.
 Qaçır! İndi topu ona ver.
 @niveaux3
 Fikrini dəyişdin? Başqasını göndər: birinci dayanır.
-Ötürmə bağlıdır: barmağını yoldaşa qoy
-Qaçışını boş yerə çək
-Xəttinlə gedir
+Heç kim boş deyil: onu boş yerə göndər.
+Heç bir yoldaş boş deyil
+O boşdur: topu ona ver
 Boş qalmaq üçün qaçır
 Topu ona ver
 Qaça-qaça alır
@@ -743,11 +743,11 @@ Top yuvarlanır…
 Top yuvarlanır: alacaq oyunçuya bas
 Növbəti ötürməni indidən çək
 Dərhal oynayır
-Müdafiəçinin üstündən yoldaşa çək.
+Ötürmə və başla zərbə
 Xətt oyunçunun üstündən keçirsə, top qalxır.
-Müdafiəçinin düz üstündən keç, tələsmə.
-Yolu bağlayırlar
-Üstlərindən yoldaşa qədər çək
+Vaxt dayanır: onun başından qapının içinə çək.
+Tələsmə: top xəttin bitdiyi yerə gedəcək.
+Oyunçunun adı nədir?
 Top qalxır və üstdən keçir
 Zərbə
 Dərhal qapıya qədər çək.
@@ -1580,4 +1580,6 @@ Yaxşı asma ötürmə!
 Ona mane olurlar!
 Başla: qapıya doğru çək
 Başla qol
+@tete
+Adını yaz
 ` });

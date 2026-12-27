@@ -101,7 +101,7 @@ Libaax
 Lug xoogan
 Midig
 Bidix
-Magaca funaanadda
+Ordsii isaga
 Lambar
 Kabo
 Qalab
@@ -722,14 +722,14 @@ Kubadda ilaa saaxiib
 Farta kor u qaad: baasku wuu baxaa
 Ordsii
 Farta saaxiib saar oo orodkiisa sawir.
-Halka aad rabto ayuu u ordaa si uu xor u noqdo.
+Farta ku hay, jidkiisa sawir oo sii daa. Kadib kubadda u dhiib.
 Orodka hore, kaddib baaska.
 Wuu ordayaa! Hadda kubadda sii.
 @niveaux3
 Ma beddeshay? Mid kale dir: kii hore wuu joogsadaa.
-Baasku waa xiran yahay: farta saaxiib saar
-Orodkiisa u sawir meel bannaan
-Xariiqdaada ayuu ku socdaa
+Qofna ma bannaana: u dir meesha bannaan.
+Saaxiib bannaan ma jiro
+Wuu bannaan yahay: kubadda sii
 Wuu ordaa si uu xor u noqdo
 Kubadda sii
 Isagoo ordaya ayuu qaataa
@@ -743,11 +743,11 @@ Kubaddu way rogmanaysaa…
 Kubaddu way rogmanaysaa: taabo qaataha
 Hadda sawir baaska xiga
 Sugid la'aan ayuu ciyaaraa
-Daafaca korkiisa ka sawir, ilaa saaxiib.
+Karoos iyo madax
 Xariiq ciyaartoy dul marta: kubaddu way kacdaa.
-Daafaca korkiisa toos u mari, si deggan.
-Jidka ayay xidheen
-Korkooda ka sawir, ilaa saaxiib
+Waqtigu wuu istaagaa: ka sawir madaxiisa ilaa goolka gudihiisa.
+Ha degdegin.
+Magaca ciyaaryahankaagu waa maxay?
 Kubaddu way kacdaa oo kor martaa
 Laad
 Isla markiiba sawir, ilaa goolka gudihiisa.
@@ -1580,4 +1580,6 @@ Koros fiican!
 Waa la cadaadinayaa!
 Madax: u sawir xagga goolka
 Gool madax ah
+@tete
+Qor magaciisa
 ` });

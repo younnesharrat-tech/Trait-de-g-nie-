@@ -101,7 +101,7 @@ Leu
 Picior bun
 Drept
 Stâng
-Numele de pe tricou
+Cursă: fă-l să alerge
 Număr
 Ghete
 Accesorii
@@ -722,14 +722,14 @@ De la minge până la coechipier
 Ridici degetul: pasa pleacă
 Trimite în cursă
 Pune degetul pe un coechipier și trasează-i cursa.
-Aleargă unde vrei tu, ca să se demarce.
+Ține degetul pe el, trasează-i drumul și ridică. Apoi pasează-i mingea.
 Întâi cursa lui, apoi pasează-i.
 Aleargă! Acum pasează-i mingea.
 @niveaux3
 Te-ai răzgândit? Trimite alt jucător: primul se oprește.
-Pasă închisă: pune degetul pe un coechipier
-Trasează-i cursa spre spațiul liber
-Pleacă de-a lungul liniei tale
+Nimeni nu e liber: trimite-l în spațiul gol.
+Niciun coechipier nu e liber
+E liber: pasează-i mingea
 Aleargă să se demarce
 Pasează-i mingea
 O primește în cursă
@@ -743,11 +743,11 @@ Mingea se rostogolește…
 Mingea se rostogolește: apasă pe cel care o primește
 Trasează deja pasa următoare
 Joacă fără să aștepte
-Trasează prin fundaș, până la coechipier.
+Centrare și lovitură de cap
 Când linia trece peste un jucător, mingea se ridică.
-Treci chiar peste fundaș, fără grabă.
-Blochează drumul
-Trasează prin ei, până la coechipier
+Timpul se oprește: trasează de la capul lui până în poartă.
+Nu te grăbi: mingea merge unde se termină linia ta.
+Cum îl cheamă pe jucătorul tău?
 Mingea se ridică și trece peste ei
 Șut
 Trasează imediat, de la minge până în poartă.
@@ -1580,4 +1580,6 @@ Centrare bună!
 E presat!
 Cu capul: trasează spre poartă
 Gol cu capul
+@tete
+Scrie numele lui
 ` });

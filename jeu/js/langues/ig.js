@@ -101,7 +101,7 @@ Ebili mmiri
 Ụkwụ siri ike
 Aka nri
 Aka ekpe
-Aha n’uwe
+Mee ka ọ gbaa ọsọ
 Nọmba
 Akpụkpọ ụkwụ
 Ihe ịchọ mma
@@ -722,14 +722,14 @@ Site na bọọlụ ruo onye otu
 Welie mkpịsị aka: nnyefe apụọ
 Mee ka ọ gbaa
 Tinye mkpịsị aka n’onye otu see ọsọ ya.
-Ọ na-agba ebe ị chọrọ iji nweta oghere.
+Debe mkpịsị aka n’ahụ ya, see ụzọ ya ma hapụ. Mgbe ahụ nye ya bọọlụ.
 Ọsọ mbụ, nnyefe emesịa.
 Ọ na-agba! Nye ya bọọlụ ugbu a.
 @niveaux3
 Ị gbanwere uche? Zipu onye ọzọ: nke mbụ akwụsị.
-Nnyefe emechiela: mkpịsị aka n’onye otu
-See ọsọ ya ruo n’oghere
-Ọ na-aga n’ahịrị gị
+Ọ dịghị onye nọ n’efu: ziga ya n’oghere.
+Ọ dịghị onye otu nọ n’efu
+Ọ nọ n’efu: nye ya bọọlụ
 Ọ na-agba iji nweta oghere
 Nye ya bọọlụ
 Ọ natara ya n’ọsọ
@@ -743,11 +743,11 @@ Bọọlụ na-atụgharị…
 Bọọlụ na-atụgharị: pịa onye nnata
 See nnyefe na-eso ugbu a
 Ọ na-agba echeghị eche
-See n’elu onye nchekwa, ruo onye otu.
+Kros na isi
 Ahịrị n’elu onye egwuregwu: ọ na-ebili.
-Gafee kpọmkwem n’elu ya, nwayọ.
-Ha na-egbochi ụzọ
-See n’elu ha, ruo onye otu
+Oge kwụsịrị: see site n’isi ya banye na goolu.
+Were nwayọ: bọọlụ ga-aga ebe ahịrị gị kwụsịrị.
+Gịnị bụ aha onye egwuregwu gị?
 Bọọlụ na-ebili gafee n’elu
 Ọgbụgba
 See ozugbo, ruo n’ime goolu.
@@ -1580,4 +1580,6 @@ Ezigbo krọọsụ!
 A na-akpagide ya!
 Isi: see gaa na goolu
 Goolu isi
+@tete
+Dee aha ya
 ` });

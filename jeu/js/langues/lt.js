@@ -101,7 +101,7 @@ Liūtas
 Stipri koja
 Dešinė
 Kairė
-Vardas ant marškinėlių
+Priversk jį bėgti
 Numeris
 Bateliai
 Priedai
@@ -722,14 +722,14 @@ Nuo kamuolio iki draugo
 Pakeli pirštą: perdavimas išlekia
 Pasiųsk bėgti
 Dėk pirštą ant draugo ir brėžk jo bėgimą.
-Jis bėga, kur nori, kad atsidengtų.
+Laikyk pirštą ant jo, nubrėžk kelią ir paleisk. Tada perduok jam kamuolį.
 Pirma jo bėgimas, tada perduok.
 Jis bėga! Dabar perduok jam kamuolį.
 @niveaux3
 Persigalvojai? Pasiųsk kitą žaidėją: pirmas sustoja.
-Perdavimas uždarytas: dėk pirštą ant draugo
-Brėžk jo bėgimą į laisvą erdvę
-Jis bėga tavo linija
+Niekas nelaisvas: pasiųsk jį į laisvą erdvę.
+Nėra laisvo draugo
+Jis laisvas: perduok jam kamuolį
 Jis bėga atsidengti
 Perduok jam kamuolį
 Jis gauna bėgdamas
@@ -743,11 +743,11 @@ Kamuolys rieda…
 Kamuolys rieda: spausk gavėją
 Jau brėžk kitą perdavimą
 Jis žaidžia nelaukdamas
-Brėžk per gynėją iki draugo.
+Kėlimas ir smūgis galva
 Kai linija kerta žaidėją, kamuolys pakyla.
-Eik tiksliai per gynėją, neskubėk.
-Jie užstoja kelią
-Brėžk per juos iki draugo
+Laikas sustoja: brėžk nuo jo galvos į vartus.
+Neskubėk: kamuolys skries ten, kur baigsis linija.
+Kuo vardu tavo žaidėjas?
 Kamuolys pakyla ir praskrieja virš
 Smūgis
 Brėžk iškart, nuo kamuolio į vartus.
@@ -1580,4 +1580,6 @@ Geras kėlimas!
 Jam trukdo!
 Galva: brėžk į vartus
 Įvartis galva
+@tete
+Įrašyk jo vardą
 ` });

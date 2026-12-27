@@ -101,7 +101,7 @@ Luan
 Këmba e fortë
 E djathta
 E majta
-Emri në fanellë
+Bëje të vrapojë
 Numri
 Këpucët
 Aksesorë
@@ -722,14 +722,14 @@ Nga topi te shoku
 Ngre gishtin: pasimi niset
 Nise në vrap
 Vendos gishtin te një shok dhe vizato vrapin e tij.
-Vrapon ku do ti, për t’u liruar.
+Mbaje gishtin mbi të, vizato rrugën dhe lëshoje. Pastaj pasoji topin.
 Së pari vrapi i tij, pastaj pasoji.
 Po vrapon! Tani pasoji topin.
 @niveaux3
 Ndërrove mendje? Nis një lojtar tjetër: i pari ndalet.
-Pasim i mbyllur: vendos gishtin te një shok
-Vizato vrapin e tij drejt hapësirës
-Niset përgjatë vijës sate
+Askush s’është i lirë: nise drejt hapësirës bosh.
+Asnjë shok s’është i lirë
+Është i lirë: pasoji topin
 Vrapon për t’u liruar
 Pasoji topin
 E merr në vrap
@@ -743,11 +743,11 @@ Topi rrokulliset…
 Topi rrokulliset: shtyp te marrësi
 Vizato tashmë pasimin tjetër
 Luan pa pritur
-Vizato përmes mbrojtësit, deri te shoku.
+Krosim dhe kokë
 Kur vija kalon mbi një lojtar, topi ngrihet.
-Kalo pikërisht mbi mbrojtësin, pa nxitim.
-Mbyllin rrugën
-Vizato përmes tyre, deri te shoku
+Koha ndalet: vizato nga koka e tij deri brenda portës.
+Pa nxitim: topi shkon ku mbaron vija jote.
+Si quhet lojtari yt?
 Topi ngrihet dhe kalon sipër
 Gjuajtje
 Vizato menjëherë, nga topi deri në portë.
@@ -1580,4 +1580,6 @@ Krosim i mirë!
 Është nën presion!
 Me kokë: vizato drejt portës
 Gol me kokë
+@tete
+Shkruaj emrin e tij
 ` });

@@ -101,7 +101,7 @@ Ingonyama
 Unyawo olunamandla
 Ekunene
 Ekhohlo
-Igama ejezini
+Mbalekise
 Inombolo
 Izihlangu
 Izinto zokuhomba
@@ -722,14 +722,14 @@ Ukusuka ebholeni ukuya kugxa
 Phakamisa umnwe: ipasi iyahamba
 Mbalekise
 Beka umnwe kugxa, zoba ukubaleka.
-Ubalekela apho ufuna khona ukuze akhululeke.
+Gcina umnwe kuye, zoba indlela yakhe uyeke. Emva koko mnike ibhola.
 Ukubaleka kuqala, emva koko ipasi.
 Uyabaleka! Mnike ibhola ngoku.
 @niveaux3
 Utshintshe ingqondo? Thumela omnye: owokuqala uyema.
-Ipasi ivaliwe: beka umnwe kugxa
-Zoba ukubaleka kwakhe esithubeni
-Uhamba kumgca wakho
+Akukho ukhululekileyo: mthumele kwindawo engenamntu.
+Akukho mdlali ukhululekileyo
+Ukhululekile: mnike ibhola
 Uyabaleka ukuze akhululeke
 Mnike ibhola
 Uyifumana ebaleka
@@ -743,11 +743,11 @@ Ibhola iyaqengqeleka…
 Ibhola iyaqengqeleka: cofa oyifumanayo
 Zoba ipasi elandelayo ngoku
 Udlala engalindi
-Zoba phezu komkhuseli, uye kugxa.
+Ikrosi nentloko
 Umgca phezu komdlali: iyaphakama.
-Gqitha kanye phezu kwakhe, ungangxami.
-Bavale indlela
-Zoba phezu kwabo, uye kugxa
+Ixesha liyema: zoba ususela entlokweni yakhe ungene egolini.
+Sukungxama.
+Ngubani igama lomdlali wakho?
 Ibhola iyaphakama igqithe phezulu
 Ukukhaba
 Zoba ngoko, uye ngaphakathi egolini.
@@ -1580,4 +1580,6 @@ Ikrosi entle!
 Bayamcinezela!
 Ngentloko: zoba usiya egolini
 Igoli ngentloko
+@tete
+Bhala igama lakhe
 ` });

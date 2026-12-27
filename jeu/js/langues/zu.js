@@ -101,7 +101,7 @@ Ibhubesi
 Unyawo olunamandla
 Kwesokudla
 Kwesobunxele
-Igama ejezini
+Mgijimise
 Inombolo
 Izicathulo
 Izinsiza
@@ -722,14 +722,14 @@ Kusuka ebholeni kuya kuzakwenu
 Phakamisa umunwe: iphasi liyahamba
 Mgijimise
 Beka umunwe kuzakwenu, dweba ukugijima.
-Ugijimela lapho ufuna ukuze akhululeke.
+Gcina umunwe kuye, dweba indlela yakhe uyeke. Bese umnika ibhola.
 Ukugijima kuqala, bese kuba iphasi.
 Uyagijima! Mnike ibhola manje.
 @niveaux3
 Ushintshe umqondo? Thuma omunye: owokuqala uyama.
-Iphasi livaliwe: beka umunwe kuzakwenu
-Dweba ukugijima kwakhe esikhaleni
-Uhamba emugqeni wakho
+Mthumele esikhaleni esingenalutho.
+Akekho ozakwenu okhululekile
+Ukhululekile: mnike ibhola
 Uyagijima ukuze akhululeke
 Mnike ibhola
 Ulithola egijima
@@ -743,11 +743,11 @@ Ibhola liyagingqika…
 Ibhola liyagingqika: cindezela olamukelayo
 Dweba iphasi elilandelayo manje
 Udlala engalindi
-Dweba phezu komvikeli, uye kuzakwenu.
+Ikrosi nekhanda
 Umugqa phezu komdlali: liyaphakama.
-Dlula ngqo phezu kwakhe, ungajahi.
-Bavimbe indlela
-Dweba phezu kwabo, uye kuzakwenu
+Isikhathi siyama: dweba usuka ekhanda lakhe ungene egolini.
+Ungajahi.
+Ngubani igama lomdlali wakho?
 Ibhola liyaphakama lidlule phezulu
 Ukushaya
 Dweba ngokushesha, uye phakathi egolini.
@@ -1580,4 +1580,6 @@ Ikhrosi enhle!
 Bayamcindezela!
 Ngekhanda: dweba uye egolini
 Igoli ngekhanda
+@tete
+Bhala igama lakhe
 ` });

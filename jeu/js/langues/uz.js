@@ -101,7 +101,7 @@ Sher
 Kuchli oyoq
 O‘ng
 Chap
-Futbolkadagi ism
+Uni yugurtir
 Raqam
 Butsa
 Aksessuarlar
@@ -722,14 +722,14 @@ To‘pdan sherikkacha
 Barmoqni ko‘tarsang, pas ketadi
 Yugurtir
 Barmoqni sherikka qo‘yib, yugurish yo‘lini chiz.
-U sen xohlagan joyga yugurib, ochiladi.
+Barmoqni undan olma, yo‘lini chiz va qo‘yib yubor. Keyin unga pas ber.
 Avval yugurishi, keyin pas ber.
 U yugurdi! Endi pas ber.
 @niveaux3
 Fikring o‘zgardimi? Boshqasini yugurtir: birinchisi to‘xtaydi.
-Pas yopiq: barmoqni sherikka qo‘y
-Bo‘sh joyga yugurish yo‘lini chiz
-U chizig‘ingdan yuguradi
+Hech kim bo‘sh emas: uni bo‘sh joyga yubor.
+Bo‘sh sherik yo‘q
+U bo‘sh: unga pas ber
 U ochilish uchun yuguradi
 Unga pas ber
 U yugurib kelib oladi
@@ -743,11 +743,11 @@ To‘p yumalayapti…
 To‘p yumalayapti: oladigan o‘yinchini bos
 Keyingi pasni hozirdan chiz
 U kutmay o‘ynaydi
-Himoyachi ustidan sherikkacha chiz.
+Oshirma va bosh
 Chizig‘ing o‘yinchidan o‘tsa, to‘p ko‘tariladi.
-Aynan himoyachi ustidan, shoshmasdan o‘t.
-Ular yo‘lni to‘sib turibdi
-Ustidan sherikkacha chiz
+Vaqt to‘xtaydi: uning boshidan darvoza ichiga chiz.
+Shoshma: to‘p chizig‘ing tugagan joyga boradi.
+O‘yinchingning ismi nima?
 To‘p ko‘tarilib, ustidan o‘tadi
 Zarba
 Darrov chiz, to‘pdan darvozagacha.
@@ -1580,4 +1580,6 @@ Yaxshi oshirma pas!
 Unga xalaqit berishyapti!
 Bosh bilan: darvoza tomon chiz
 Bosh bilan gol
+@tete
+Ismini yoz
 ` });

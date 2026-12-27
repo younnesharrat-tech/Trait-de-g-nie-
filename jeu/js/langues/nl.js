@@ -101,7 +101,7 @@ Leeuw
 Sterke voet
 Rechts
 Links
-Naam op het shirt
+Stuur weg: laat hem lopen
 Nummer
 Schoenen
 Accessoires
@@ -722,14 +722,14 @@ Van de bal naar een teamgenoot
 Vinger omhoog: de pass vertrekt
 Stuur weg
 Zet je vinger op een teamgenoot en teken zijn loopactie.
-Hij loopt waar jij wilt, om vrij te komen.
+Houd je vinger op hem, teken zijn weg en laat los. Geef hem dan de bal.
 Eerst zijn loopactie, dan de pass.
 Hij loopt! Geef hem nu de bal.
 @niveaux3
 Toch een ander? Stuur een andere speler weg: de eerste stopt.
-Pass dicht: zet je vinger op een teamgenoot
-Teken zijn loopactie naar de ruimte
-Hij start op jouw lijn
+Niemand is vrij: stuur hem de lege ruimte in.
+Geen teamgenoot is vrij
+Hij is vrij: geef hem de bal
 Hij loopt zich vrij
 Geef hem de bal
 Hij krijgt hem in de loop
@@ -743,11 +743,11 @@ De bal rolt…
 De bal rolt: druk op wie hem krijgt
 Teken de volgende pass al
 Hij speelt zonder te wachten
-Teken door de verdediger heen, tot een teamgenoot.
+Voorzet en kopbal
 Gaat de lijn over een speler, dan gaat de bal omhoog.
-Ga precies over de verdediger, zonder haast.
-Ze sluiten de weg af
-Teken door ze heen, tot een teamgenoot
+De tijd staat stil: teken van zijn hoofd tot in het doel.
+Rustig aan: de bal gaat waar je lijn eindigt.
+Hoe heet je speler?
 De bal gaat omhoog en eroverheen
 Schot
 Teken meteen, van de bal tot in het doel.
@@ -1580,4 +1580,6 @@ Goede voorzet!
 Hij staat onder druk!
 Kopbal: teken naar het doel
 Kopdoelpunt
+@tete
+Typ zijn naam
 ` });

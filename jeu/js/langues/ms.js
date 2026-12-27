@@ -101,7 +101,7 @@ Singa
 Kaki utama
 Kanan
 Kiri
-Nama pada jersi
+Larian: suruh dia berlari
 Nombor
 Kasut
 Aksesori
@@ -722,14 +722,14 @@ Dari bola ke rakan anda
 Angkat jari: hantaran dilepaskan
 Hantar larian
 Letak jari pada rakan dan lukis lariannya.
-Beliau berlari ke tempat pilihan anda.
+Kekalkan jari padanya, lukis laluannya dan lepas. Kemudian hantar bola kepadanya.
 Lariannya dahulu, kemudian hantar kepadanya.
 Beliau berlari! Hantar bola sekarang.
 @niveaux3
 Berubah fikiran? Hantar pemain lain: yang pertama berhenti.
-Hantaran tertutup: letak jari pada rakan
-Lukis lariannya ke ruang kosong
-Beliau bergerak ikut garisan anda
+Tiada yang bebas: hantar dia ke ruang kosong.
+Tiada rakan yang bebas
+Dia bebas: hantar bola kepadanya
 Beliau berlari untuk bebas
 Hantar bola kepadanya
 Beliau menerimanya sambil berlari
@@ -743,11 +743,11 @@ Bola bergolek…
 Bola bergolek: tekan si penerima
 Lukis hantaran seterusnya sekarang
 Beliau main tanpa menunggu
-Lukis menembusi pertahanan, sampai ke rakan.
+Hantaran lintang dan tandukan
 Garisan melepasi pemain: bola naik.
-Lalu tepat di atas pertahanan, dengan tenang.
-Mereka menutup laluan
-Lukis menembusi mereka, sampai ke rakan
+Masa terhenti: lukis dari kepalanya ke dalam gol.
+Jangan gopoh: bola pergi ke hujung garisan anda.
+Siapakah nama pemain anda?
 Bola naik dan melepasi mereka
 Rembatan
 Lukis terus, dari bola ke dalam gol.
@@ -1580,4 +1580,6 @@ Hantaran silang bagus!
 Dia ditekan!
 Tandukan: lukis ke arah gol
 Gol tandukan
+@tete
+Tulis namanya
 ` });

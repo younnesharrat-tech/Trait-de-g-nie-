@@ -101,7 +101,7 @@ Lyon
 Pi bon pye
 Dwat
 Goch
-Non sou mayo a
+Fè l kouri
 Nimewo
 Soulye
 Akseswa
@@ -722,14 +722,14 @@ Soti nan boul la jiska yon kanmarad
 Leve dwèt ou: pas la pati
 Voye l kouri
 Dwèt sou yon kanmarad, trase kous li.
-Li kouri kote ou vle pou l lib.
+Kenbe dwèt ou sou li, trase chemen li epi lage. Apre sa, ba li boul la.
 Kous la anvan, apre sa pas la.
 L ap kouri! Ba li boul la kounye a.
 @niveaux3
 Ou chanje lide? Voye yon lòt: premye a kanpe.
-Pas la fèmen: dwèt sou yon kanmarad
-Trase kous li kote ki vid
-Li pati sou trè ou a
+Pèsonn pa lib: voye l nan espas vid la.
+Okenn kanmarad pa lib
+Li lib: ba li boul la
 Li kouri pou l lib
 Ba li boul la
 Li resevwa l nan kous li
@@ -743,11 +743,11 @@ Boul la ap woule…
 Li woule: peze sou moun ki resevwa a
 Trase pwochen pas la depi kounye a
 Li jwe san tann
-Trase sou tèt defansè a, jiska yon kanmarad.
+Sant ak tèt
 Trè a pase sou yon jwè: boul la leve.
-Pase byen anlè tèt li, san prese.
-Y ap fèmen wout la
-Trase sou tèt yo, jiska yon kanmarad
+Tan an rete: trase soti nan tèt li rive nan kan an.
+Pran tan w: boul la ap ale kote liy ou fini.
+Kijan jwè ou a rele?
 Boul la leve epi li pase anlè
 Fwap
 Trase tousuit, jis nan kan an.
@@ -1580,4 +1580,6 @@ Bon sant!
 Yo jennen l!
 Tèt: trase nan direksyon kan an
 Gòl ak tèt
+@tete
+Ekri non li
 ` });

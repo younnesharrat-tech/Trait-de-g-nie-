@@ -101,7 +101,7 @@ Iljun
 L-aħjar sieq
 Lemin
 Xellug
-Isem fuq il-flokk
+Ġiegħlu jiġri
 Numru
 Żraben
 Aċċessorji
@@ -722,14 +722,14 @@ Mill-ballun sa sieħbek
 Erfa’ subgħajk: jitlaq il-passaġġ
 Ibagħtu jiġri
 Subgħajk fuq sieħbek, pinġi l-ġirja.
-Jiġri fejn trid int biex jinħeles.
+Żomm subgħajk fuqu, pinġi triqtu u itlaq. Imbagħad agħtih il-ballun.
 L-ewwel il-ġirja, imbagħad il-passaġġ.
 Qed jiġri! Agħtih il-ballun issa.
 @niveaux3
 Biddilt fehmtek? Ibgħat lil ieħor: l-ewwel jieqaf.
-Passaġġ magħluq: subgħajk fuq sieħbek
-Pinġi l-ġirja tiegħu lejn l-ispazju
-Jitlaq fuq il-linja tiegħek
+Ħadd mhu liberu: ibagħtu fl-ispazju vojt.
+L-ebda sieħeb mhu liberu
+Huwa liberu: agħtih il-ballun
 Jiġri biex jinħeles
 Agħtih il-ballun
 Jirċevih waqt il-ġirja
@@ -743,11 +743,11 @@ Il-ballun qed jiddawwar…
 Qed jiddawwar: agħfas fuq min jirċievi
 Pinġi l-passaġġ li jmiss minn issa
 Jilgħab bla ma jistenna
-Pinġi fuq id-difensur, sa sieħbek.
+Kross u ras
 Linja fuq plejer: il-ballun jogħla.
-Għaddi eżatt minn fuqu, bla għaġla.
-Qed jagħlqu t-triq
-Pinġi minn fuqhom, sa sieħbek
+Il-ħin jieqaf: pinġi minn rasu sa ġol-gowl.
+Ħu l-ħin: il-ballun imur fejn tispiċċa l-linja.
+X’jismu l-plejer tiegħek?
 Il-ballun jogħla u jgħaddi minn fuq
 Xutt
 Pinġi mill-ewwel, sal-gowl.
@@ -1580,4 +1580,6 @@ Cross tajjeb!
 Qegħdin jagħfsuh!
 Bir-ras: pinġi lejn il-gowl
 Gowl bir-ras
+@tete
+Ikteb ismu
 ` });

@@ -101,7 +101,7 @@ Leeu
 Sterk voet
 Regs
 Links
-Naam op die trui
+Laat hom hardloop
 Nommer
 Stewels
 Bykomstighede
@@ -722,14 +722,14 @@ Van die bal tot by ’n spanmaat
 Lig jou vinger: die aangee gaan
 Stuur hom weg
 Sit jou vinger op ’n spanmaat en trek sy lopie.
-Hy hardloop waar jy wil om oop te kom.
+Hou jou vinger op hom, trek sy pad en laat los. Gee hom dan die bal.
 Eers sy lopie, dan die aangee.
 Hy hardloop! Gee hom nou die bal.
 @niveaux3
 Van plan verander? Stuur ’n ander speler: die eerste een stop.
-Aangee toe: sit jou vinger op ’n spanmaat
-Trek sy lopie na die oop ruimte
-Hy vertrek op jou lyn
+Niemand is vry nie: stuur hom na die oop ruimte.
+Geen spanmaat is vry nie
+Hy is vry: gee hom die bal
 Hy hardloop om oop te kom
 Gee hom die bal
 Hy kry hom op die loop
@@ -743,11 +743,11 @@ Die bal rol…
 Die bal rol: druk op die ontvanger
 Trek al die volgende aangee
 Hy speel sonder om te wag
-Trek oor die verdediger, tot by ’n spanmaat.
+Voorset en kopskoot
 As die lyn oor ’n speler gaan, styg die bal.
-Gaan reg oor die verdediger, sonder haas.
-Hulle maak die pad toe
-Trek oor hulle, tot by ’n spanmaat
+Die tyd staan stil: trek van sy kop tot in die doel.
+Vat jou tyd: die bal gaan waar jou lyn eindig.
+Wat is jou speler se naam?
 Die bal styg en gaan bo-oor
 Skot
 Trek dadelik, tot in die doel.
@@ -1580,4 +1580,6 @@ Goeie dwarsskop!
 Hy is onder druk!
 Kopskoot: trek na die doel
 Kopdoel
+@tete
+Tik sy naam
 ` });

@@ -101,7 +101,7 @@ Liona
 Tongotra mahery
 Havanana
 Havia
-Anarana eo amin’ny akanjo
+Ampihazakazaho izy
 Laharana
 Kiraro
 Fanampiny
@@ -722,14 +722,14 @@ Avy amin’ny baolina ho any amin’ny namana
 Esory ny rantsana: lasa ny pasy
 Alefaso izy
 Rantsana amin’ny namana, soriteo ny lalany.
-Mihazakazaka any amin’izay tianao izy.
+Tazony eo aminy ny rantsana, soriteo ny lalany dia avelao. Avy eo omeo azy ny baolina.
 Ny hazakazaka aloha, avy eo ny pasy.
 Mihazakazaka izy! Omeo azy izao ny baolina.
 @niveaux3
 Niova hevitra? Mandefasa hafa.
-Mihidy ny pasy: apetraho amin’ny namana ny rantsana
-Soriteo any amin’ny malalaka ny lalany
-Lasa manaraka ny tsipikao izy
+Alefaso any amin’ny toerana foana izy.
+Tsy misy namana malalaka
+Malalaka izy: omeo azy ny baolina
 Mihazakazaka mba ho afaka izy
 Omeo azy ny baolina
 Raisiny eo am-pihazakazahana
@@ -743,11 +743,11 @@ Mikodia ny baolina…
 Mikodia ny baolina: tsindrio ny mpandray
 Soriteo dieny izao ny pasy manaraka
 Milalao tsy miandry izy
-Soriteo ambonin’ny mpiaro, hatrany amin’ny namana.
+Santra sy loha
 Tsipika ambonin’ny mpilalao: miakatra.
-Mandalova ambonin’ny mpiaro mihitsy, moramora.
-Manakana ny lalana izy ireo
-Soriteo ambonin’izy ireo, hatrany amin’ny namana
+Mijanona ny fotoana: soriteo avy amin’ny lohany ka hatrao anaty tsatokazo.
+Aza maika.
+Iza no anaran’ny mpilalaonao?
 Miakatra ny baolina ka mandalo ambony
 Daka
 Soriteo avy hatrany, hatrany anaty tsato-by.
@@ -1580,4 +1580,6 @@ Centre tsara!
 Voasakana izy!
 Amin’ny loha: soriteo mankany amin’ny tsatokazo
 Baolina amin’ny loha
+@tete
+Soraty ny anarany
 ` });

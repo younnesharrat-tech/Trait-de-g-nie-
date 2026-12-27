@@ -101,7 +101,7 @@ Llew
 Troed orau
 De
 Chwith
-Enw ar y crys
+Gwna iddo redeg
 Rhif
 Esgidiau
 Ategolion
@@ -722,14 +722,14 @@ O’r bêl at gyd-chwaraewr
 Coda dy fys: mae’r bàs yn mynd
 Gwna iddo redeg
 Bys ar gyd-chwaraewr, tynna ei rediad.
-Mae’n rhedeg lle ti’n dymuno i fod yn rhydd.
+Cadw dy fys arno, tynna ei lwybr a gollwng. Yna rho’r bêl iddo.
 Y rhediad yn gyntaf, yna’r bàs.
 Mae’n rhedeg! Rho’r bêl iddo nawr.
 @niveaux3
 Newid meddwl? Anfon un arall: mae’r cyntaf yn stopio.
-Pàs ar gau: bys ar gyd-chwaraewr
-Tynna ei rediad i’r gofod
-Mae’n mynd ar dy linell
+Does neb yn rhydd: anfon ef i’r gofod.
+Does dim cyd-chwaraewr yn rhydd
+Mae’n rhydd: rho’r bêl iddo
 Mae’n rhedeg i fod yn rhydd
 Rho’r bêl iddo
 Mae’n ei chael wrth redeg
@@ -743,11 +743,11 @@ Mae’r bêl yn rholio…
 Mae’n rholio: pwysa ar y derbynnydd
 Tynna’r bàs nesaf nawr
 Mae’n chwarae heb aros
-Tynna dros yr amddiffynnwr, at gyd-chwaraewr.
+Croesiad a pheniad
 Llinell dros chwaraewr: mae’r bêl yn codi.
-Cer yn union drosto, heb frysio.
-Maen nhw’n cau’r ffordd
-Tynna drostyn nhw, at gyd-chwaraewr
+Mae amser yn stopio: tynna o’i ben i mewn i’r gôl.
+Cymer dy amser: aiff y bêl i ben dy linell.
+Beth yw enw dy chwaraewr?
 Mae’r bêl yn codi ac yn mynd drosodd
 Ergyd
 Tynna ar unwaith, i mewn i’r gôl.
@@ -1580,4 +1580,6 @@ Croesiad da!
 Mae dan bwysau!
 Â’r pen: tynna at y gôl
 Gôl â’r pen
+@tete
+Ysgrifenna ei enw
 ` });

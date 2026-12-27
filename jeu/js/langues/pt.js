@@ -101,7 +101,7 @@ Leão
 Pé bom
 Direito
 Esquerdo
-Nome na camisa
+Arrancada: faça ele correr
 Número
 Chuteiras
 Acessórios
@@ -722,14 +722,14 @@ Da bola até seu colega
 Você levanta o dedo: o passe sai
 Lançar uma arrancada
 Ponha o dedo em um colega e trace a corrida dele.
-Ele corre para onde você quiser, para se desmarcar.
+Mantenha o dedo nele, trace o caminho e solte. Depois, passe a bola para ele.
 Primeiro a corrida dele, depois passe.
 Ele corre! Agora passe a bola para ele.
 @niveaux3
 Mudou de ideia? Lance outro jogador: o primeiro para.
-Passe fechado: ponha o dedo em um colega
-Trace a corrida dele para o espaço livre
-Ele sai seguindo seu traço
+Ninguém está livre: mande ele para o espaço vazio.
+Nenhum colega está livre
+Ele está livre: passe a bola
 Ele corre para se desmarcar
 Passe a bola para ele
 Ele recebe na corrida
@@ -743,11 +743,11 @@ A bola rola…
 A bola rola: toque em quem vai recebê-la
 Já trace o passe seguinte
 Ele joga sem esperar
-Trace através do defensor, até seu colega.
+Cruzamento e cabeçada
 Quando seu traço passa sobre um jogador, a bola sobe.
-Passe bem por cima do defensor, sem pressa.
-Eles fecham a passagem
-Trace através deles, até seu colega
+O tempo para: trace da cabeça dele até dentro do gol.
+Sem pressa: a bola vai para onde seu traço termina.
+Qual é o nome do seu jogador?
 A bola sobe e passa por cima
 Chute
 Trace logo, da bola até dentro do gol.
@@ -1580,4 +1580,6 @@ Bom cruzamento!
 Ele está pressionado!
 De cabeça: trace em direção ao gol
 Gol de cabeça
+@tete
+Digite o nome dele
 ` });

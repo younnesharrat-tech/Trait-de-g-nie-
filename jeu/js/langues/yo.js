@@ -101,7 +101,7 @@ Kìnnìún
 Ẹsẹ̀ tó lágbára
 Ọ̀tún
 Òsì
-Orúkọ lára aṣọ
+Jẹ́ kó sáré
 Nọ́ńbà
 Bàtà
 Ohun ọ̀ṣọ́
@@ -722,14 +722,14 @@ Láti bọ́ọ̀lù dé ẹlẹgbẹ́
 Gbé ìka sókè: páàsì lọ
 Jẹ́ kó sáré
 Fi ìka sórí ẹlẹgbẹ́, ya eré rẹ̀.
-Ó sá lọ síbi tí o fẹ́.
+Fi ìka sórí rẹ̀, ya ọ̀nà rẹ̀, kí o sì tú u. Lẹ́yìn náà fún un ní bọ́ọ̀lù.
 Eré sísá kọ́kọ́, páàsì tẹ̀lé e.
 Ó ń sá! Fún un ní bọ́ọ̀lù báyìí.
 @niveaux3
 O yí ọkàn padà? Rán ẹlòmíì: ẹni àkọ́kọ́ dúró.
-Páàsì tì: fi ìka sórí ẹlẹgbẹ́
-Ya eré rẹ̀ sí ààyè
-Ó lọ lórí ìlà rẹ
+Kò sẹ́ni tó wà lófìfo: rán an lọ sí ààyè òfìfo.
+Kò sí ẹlẹgbẹ́ tó wà lófìfo
+Ó wà lófìfo: fún un ní bọ́ọ̀lù
 Ó ń sá láti rí ààyè
 Fún un ní bọ́ọ̀lù
 Ó gbà á nínú eré sísá
@@ -743,11 +743,11 @@ Bọ́ọ̀lù ń yí lọ…
 Bọ́ọ̀lù ń yí lọ: tẹ agbàbọ́ọ̀lù
 Ya páàsì tó kàn báyìí
 Ó gbá a láìdúró
-Ya lórí olùgbèjà, dé ẹlẹgbẹ́.
+Kírọ́ọ̀sì àti orí
 Ìlà lórí agbábọ́ọ̀lù: bọ́ọ̀lù gòkè.
-Kọjá lórí olùgbèjà gan-an, pẹ̀lẹ́.
-Wọ́n dí ọ̀nà
-Ya lórí wọn, dé ẹlẹgbẹ́
+Àkókò dúró: ya láti orí rẹ̀ wọ inú gòólù.
+Má kánjú: bọ́ọ̀lù á lọ síbi tí ìlà rẹ parí.
+Kí ni orúkọ agbábọ́ọ̀lù rẹ?
 Bọ́ọ̀lù gòkè, ó kọjá lókè
 Gbígbá
 Ya báyìí, dé inú gòólù.
@@ -1580,4 +1580,6 @@ Kírọ́ọ̀sì tó dára!
 Wọ́n ń dí i lọ́wọ́!
 Orí: yà á sí gòólù
 Gòólù orí
+@tete
+Kọ orúkọ rẹ̀
 ` });

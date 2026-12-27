@@ -101,7 +101,7 @@ Lauva
 Stiprā kāja
 Labā
 Kreisā
-Vārds uz krekla
+Skrējiens: liec viņam skriet
 Numurs
 Apavi
 Aksesuāri
@@ -722,14 +722,14 @@ No bumbas līdz biedram
 Pacel pirkstu: piespēle aiziet
 Sūtīt skriet
 Uzliec pirkstu uz biedra un zīmē skrējienu.
-Viņš skrien, kur vēlies, lai atbrīvotos.
+Turi pirkstu uz viņa, uzzīmē ceļu un atlaid. Tad piespēlē viņam.
 Vispirms skrējiens, tad piespēlē viņam.
 Viņš skrien! Tagad piespēlē viņam.
 @niveaux3
 Pārdomāji? Sūti citu: pirmais apstājas.
-Piespēle slēgta: uzliec pirkstu uz biedra
-Zīmē viņa skrējienu uz brīvo vietu
-Viņš dodas pa tavu līniju
+Neviens nav brīvs: sūti viņu brīvajā vietā.
+Neviens biedrs nav brīvs
+Viņš ir brīvs: piespēlē viņam
 Viņš skrien, lai atbrīvotos
 Piespēlē viņam bumbu
 Viņš to saņem skrējienā
@@ -743,11 +743,11 @@ Bumba ripo…
 Bumba ripo: spied uz saņēmēja
 Zīmē jau nākamo piespēli
 Viņš spēlē negaidot
-Zīmē cauri aizsargam, līdz biedram.
+Centrējums un galva
 Kad līnija iet pāri spēlētājam, bumba paceļas.
-Ej tieši pāri aizsargam, nesteidzoties.
-Viņi aizver ceļu
-Zīmē viņiem cauri, līdz biedram
+Laiks apstājas: zīmē no viņa galvas līdz vārtiem.
+Nesteidzies: bumba lidos tur, kur beigsies līnija.
+Kā sauc tavu spēlētāju?
 Bumba paceļas un pārlido
 Sitiens
 Zīmē uzreiz, no bumbas vārtos.
@@ -1580,4 +1580,6 @@ Labs centrējums!
 Viņam traucē!
 Ar galvu: zīmē uz vārtiem
 Vārti ar galvu
+@tete
+Ieraksti viņa vārdu
 ` });

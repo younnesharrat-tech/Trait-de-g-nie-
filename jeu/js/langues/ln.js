@@ -101,7 +101,7 @@ Nkɔ́si
 Lokolo ya makási
 Mobali
 Mwasí
-Nkómbó na maiyo
+Potísá ye mbángu
 Nimero
 Sapato
 Biloko mosusu
@@ -722,14 +722,14 @@ Banda na ndembó, kino epái ya moninga
 Longolá mosapi: pase ekei
 Tindá ye mbángu
 Mosapi na moninga, yemá kopota na ye.
-Akopota esika olakisi mpo na kozwa esika.
+Tiká mosapi likoló na ye, yemá nzela na ye mpe tiká. Na nsima pesá ye ndembó.
 Naíno kopota, na sima pase.
 Azali kopota! Pesá ye ndembó.
 @niveaux3
 Obóngoli makanisi? Tindá mosusu.
-Pase ekangami: tyá mosapi na moninga
-Yemá kopota na ye, na esika ya polele
-Alandí molɔngɔ na yo
+Tindá ye na esika ya mpamba.
+Moninga moko te azali polele
+Azali polele: pesá ye ndembó
 Azali kopota mpo na koluka esika
 Pesá ye ndembó
 Azwi yangó na kopota
@@ -743,11 +743,11 @@ Ndembó ezali kotambola…
 Ezali kotambola: finá moto akozwa
 Yemá pase ekolanda sikoyo
 Abɛti kozela te
-Yemá likoló ya mobateli, kino moninga.
+Santre mpe motó
 Molɔngɔ na mobɛti: ndembó ekomata.
-Leká likoló na ye mpenzá, mbángu te.
-Bakangi nzelá
-Yemá likoló na bangó, kino epái ya moninga
+Ntángo etɛlɛ́mi: yemá banda na motó na ye kino na goli.
+Zwá ntángo.
+Nkombo ya mobɛti na yo nani?
 Ndembó ekomata mpe ekoleka likoló
 Tir
 Yemá mbala mɔ́kɔ́, kino na kati ya goli.
@@ -1580,4 +1580,6 @@ Centre ya malámu!
 Bazali kotungisa ye!
 Motó: yemá na goli
 Goli ya motó
+@tete
+Komá nkombo na ye
 ` });

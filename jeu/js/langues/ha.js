@@ -101,7 +101,7 @@ Zaki
 Ƙafa mai ƙarfi
 Dama
 Hagu
-Suna a riga
+Sa shi ya yi gudu
 Lamba
 Takalma
 Kayan ado
@@ -722,14 +722,14 @@ Daga ƙwallo zuwa abokin wasa
 Ɗaga yatsa: fasi ya tafi
 Sa shi gudu
 Sa yatsa a kan abokin wasa ka zana gudunsa.
-Yana gudu inda kake so don ya sami sarari.
+Riƙe yatsa a kansa, zana hanyarsa ka saki. Sannan ka ba shi ƙwallo.
 Gudu farko, sannan fasi.
 Ya ruga! Yanzu ba shi ƙwallo.
 @niveaux3
 Ka canja ra’ayi? Aika wani: na farko zai tsaya.
-Fasi a rufe: sa yatsa a kan abokin wasa
-Zana gudunsa zuwa sarari
-Ya tafi a layinka
+Tura shi zuwa wurin da ba kowa.
+Babu abokin wasa mai sarari
+Yana da sarari: ba shi ƙwallo
 Yana gudu don ya sami sarari
 Ba shi ƙwallo
 Yana karɓa yana gudu
@@ -743,11 +743,11 @@ Ba da fasi
 Ƙwallo tana birgima: danna mai karɓa
 Zana fasi na gaba tun yanzu
 Yana bugawa nan take
-Zana ta saman ɗan baya, zuwa abokin wasa.
+Kurosin da kai
 Layi a kan ɗan wasa: ƙwallo tana tashi.
-Wuce daidai ta saman ɗan baya, a hankali.
-Suna rufe hanya
-Zana ta samansu, zuwa abokin wasa
+Lokaci ya tsaya: zana daga kansa zuwa cikin raga.
+Kada ka yi sauri.
+Mene ne sunan ɗan wasanka?
 Ƙwallo tana tashi ta wuce ta sama
 Harbi
 Zana nan take, har cikin raga.
@@ -1580,4 +1580,6 @@ Kurosi mai kyau!
 An matsa masa!
 Da kai: zana zuwa raga
 Ƙwallon kai
+@tete
+Rubuta sunansa
 ` });

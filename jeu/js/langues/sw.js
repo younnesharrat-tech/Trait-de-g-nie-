@@ -101,7 +101,7 @@ Simba
 Mguu bora
 Kulia
 Kushoto
-Jina kwenye jezi
+Mfanye akimbie
 Namba
 Viatu
 Vifaa
@@ -722,14 +722,14 @@ Kutoka kwenye mpira hadi kwa mwenzako
 Inua kidole: pasi inaondoka
 Mtume akimbie
 Weka kidole kwa mwenzako na uchore mbio zake.
-Anakimbia utakapo, ili ajifungue.
+Shikilia kidole juu yake, chora njia yake kisha achia. Halafu mpe mpira.
 Kwanza mbio zake, kisha pasi.
 Anakimbia! Sasa mpe mpira.
 @niveaux3
 Umebadili mawazo? Mtume mchezaji mwingine: wa kwanza anasimama.
-Pasi imefungwa: weka kidole kwa mwenzako
-Chora mbio zake kuelekea nafasi tupu
-Anaondoka kwa mstari wako
+Hakuna aliye huru: mtume kwenye nafasi tupu.
+Hakuna mwenzako aliye huru
+Yuko huru: mpe mpira
 Anakimbia ili ajifungue
 Mpe mpira
 Anaupokea akikimbia
@@ -743,11 +743,11 @@ Mpira unaviringika…
 Mpira unaviringika: bonyeza atakayeupokea
 Chora pasi inayofuata tayari
 Anacheza bila kusubiri
-Chora juu ya beki, hadi kwa mwenzako.
+Krosi na kichwa
 Mstari ukipita juu ya mchezaji, mpira unainuka.
-Pita juu ya beki kabisa, bila haraka.
-Wanafunga njia
-Chora juu yao, hadi kwa mwenzako
+Muda unasimama: chora kutoka kichwani mwake hadi ndani ya goli.
+Usiharakishe.
+Mchezaji wako anaitwa nani?
 Mpira unainuka na kupita juu
 Shuti
 Chora mara moja, hadi golini.
@@ -1580,4 +1580,6 @@ Krosi nzuri!
 Anabanwa!
 Kichwa: chora kuelekea golini
 Goli la kichwa
+@tete
+Andika jina lake
 ` });

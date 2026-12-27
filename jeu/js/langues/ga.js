@@ -101,7 +101,7 @@ Leon
 Cos láidir
 Deas
 Clé
-Ainm ar an ngeansaí
+Cuir ag rith é
 Uimhir
 Bróga
 Gabhálais
@@ -722,14 +722,14 @@ Pas: tarraing láithreach
 Tóg an mhéar: imíonn an pas
 Cuir ag rith é
 Méar ar chomhimreoir, tarraing a rith.
-Ritheann sé mar is mian leat le bheith saor.
+Coinnigh do mhéar air, tarraing a chosán agus scaoil. Ansin tabhair an liathróid dó.
 An rith ar dtús, ansin an pas.
 Tá sé ag rith! Tabhair an liathróid dó anois.
 @niveaux3
 D’athraigh tú d’intinn? Seol duine eile: stopann an chéad duine.
-Pas dúnta: méar ar chomhimreoir
-Tarraing a rith go dtí an spás
-Imíonn sé ar do líne
+Níl aon duine saor: cuir chuig an spás folamh é.
+Níl comhimreoir ar bith saor
+Tá sé saor: tabhair an liathróid dó
 Ritheann sé le bheith saor
 Tabhair an liathróid dó
 Faigheann sé í sa rith
@@ -743,11 +743,11 @@ An liathróid ag rolladh…
 Tá sí ag rolladh: brúigh ar an nglacadóir
 Tarraing an chéad phas eile anois
 Imríonn sé gan fanacht
-Tarraing os cionn an chosantóra, go comhimreoir.
+Cros agus ceann
 Líne os cionn imreora: éiríonn sí.
-Téigh díreach os a chionn, gan deifir.
-Tá siad ag dúnadh an bhealaigh
-Tarraing os a gcionn, go comhimreoir
+Stopann an t-am: tarraing óna cheann isteach sa chúl.
+Tóg d’am.
+Cén t-ainm atá ar d’imreoir?
 Éiríonn an liathróid agus téann sí thart
 Cic
 Tarraing láithreach, isteach sa chúl.
@@ -1580,4 +1580,6 @@ Trasphas maith!
 Tá brú air!
 Leis an gceann: tarraing chuig an gcúl
 Cúl leis an gceann
+@tete
+Scríobh a ainm
 ` });

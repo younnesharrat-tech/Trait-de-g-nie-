@@ -101,7 +101,7 @@ Gaynde
 Tànk bu dëgër
 Ndeyjoor
 Càmmooñ
-Tur ci mayo bi
+Dawloo ko
 Limat
 Dàll
 Yeneen
@@ -722,14 +722,14 @@ Jóge ci bal bi, ba ci naataango
 Yékkatil baaraam bi: paas bi dem
 Dawloo ko
 Baaraam ci naataango, rëdd fi muy daw.
-Day daw fi nga ko won ngir am bërëb.
+Bàyyil sa baaraam ci kawam, rëddal yoonam te bàyyi. Ginaaw loolu, jox ko bal bi.
 Daw bi njëkk, topp paas bi.
 Mu ngi daw! Jox ko bal bi.
 @niveaux3
 Soppi nga xalaat? Yónnil beneen.
-Paas bi tëju na: tegal baaraam ci naataango
-Rëddal daw bi, fi bërëb nekk
-Topp na sa rëdd
+Kenn féexul: yónni ko ca bërëb bu wéet ba.
+Amul benn naataango bu féex
+Féex na: jox ko bal bi
 Mu ngi daw di wut bërëb
 Jox ko bal bi
 Mu am ko ci daw bi
@@ -743,11 +743,11 @@ Bal bi mi ngi daw…
 Mi ngi daw: bësal ci ki koy jot
 Rëddal paas bi ci topp léegi
 Day futbal te du xaar
-Rëddal ci kaw aarkat bi, ba naataango.
+Santar ak bopp
 Rëdd ci futbalkat: bal bi day yéeg.
-Jaaral ci kawam xóot, bul gaaw.
-Dañu tëj yoon wi
-Rëddal ci seen kaw, ba ci naataango
+Jamono taxaw na: rëddal ci boppam ba ci biir kaa bi.
+Bul yàkkamti: bal bi dina dem fa sa rëdd jeexe.
+Naka la sa futbalkat tudd?
 Bal bi day yéeg, jaar ci kaw
 Dóor
 Rëddal ci saa si, ba ci biir kaa bi.
@@ -1580,4 +1580,6 @@ Sàntar bu baax!
 Dañu ko tanqal!
 Bopp: rëddal jëm ci kaa bi
 Bii ak bopp
+@tete
+Bindal turam
 ` });
