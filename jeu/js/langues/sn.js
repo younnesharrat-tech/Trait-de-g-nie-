@@ -1372,8 +1372,6 @@ Wasvika pamuganhu wemwaka.
 Zinga repamusoro rinodhura.
 Sarudza nyika yako
 Sarudza mutauro wako
-Tsvaga nyika
-Mitauro yese
 America
 Oceania
 Mwaka mutsva. Mutori wenhau anobvunza chinangwa chako.
@@ -1410,4 +1408,18 @@ Muhoro: {0}
 Vimbiso: kuva shasha
 Vimbiso: kupinza zvakawanda
 Kondirakiti yawedzerwa: mumwe mwaka mukirabhu.
+@zero
+Tanga patsva
+Dzokera kumutambo wangu mumwe
+Mutambo uchavhurika sepekutanga chaipo.
+Mutambo wako wazvino uchachengetwa parutivi. Unogona kuutora muzvirongwa.
+@debut
+Tsvaga mutauro
+Basa rinotsanangurwa
+Gadzira mutambi wangu
+Kukunda: mapoinzi 3, dhirowa: poindi 1. Vekutanga vanokwira, vekupedzisira vanodzika.
+Mutambo mumwe pachikamu, anokundwa anobuda. Dhirowa: mapenariti.
+Kumatimu akanakisa edhivhizheni yekutanga, mwaka unotevera.
+Nyika yako inokudana kana mukurumbira wako wakwana. Pakupedzisira: Mukombe weNyika.
+Tamba zvakanaka: unowana mapoinzi ekukura.
 ` });

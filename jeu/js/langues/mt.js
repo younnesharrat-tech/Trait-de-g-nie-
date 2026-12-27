@@ -1372,8 +1372,6 @@ Massimu tal-istaġun milħuq.
 Livell ogħla jiswa iktar.
 Agħżel pajjiżek
 Agħżel il-lingwa tiegħek
-Fittex pajjiż
-Il-lingwi kollha
 Ameriki
 Oċeanja
 Staġun ġdid. Ġurnalist jistaqsi l-mira tiegħek.
@@ -1410,4 +1408,18 @@ Paga: {0}
 Wegħda: insir ċampjin
 Wegħda: insir l-aqwa skorer
 Iffirmajt: staġun ieħor fil-klabb.
+@zero
+Ibda mix-xejn
+Lura għal-logħba l-oħra tiegħi
+Il-logħba tinfetaħ bħall-ewwel darba.
+Il-logħba tiegħek ta’ issa titwarrab fil-ġenb. Tista’ tiħodha lura mis-settings.
+@debut
+Fittex lingwa
+Il-karriera spjegata
+Oħloq il-plejer tiegħi
+Rebħa: 3 punti, draw: punt 1. L-ewwel jitilgħu, l-aħħar jinżlu.
+Partita waħda kull rawnd, min jitlef joħroġ. Draw: penalties.
+Għall-aqwa timijiet tal-ewwel diviżjoni, l-istaġun ta’ wara.
+Pajjiżek isejjaħlek jekk il-fama tiegħek tkun biżżejjed. Fl-aħħar: it-Tazza tad-Dinja.
+Ilgħab tajjeb: taqla’ punti biex titjieb.
 ` });

@@ -1372,8 +1372,6 @@ Massimo della stagione raggiunto.
 Più il livello è alto, più costa.
 Scegli il tuo paese
 Scegli la tua lingua
-Cerca un paese
-Tutte le lingue
 America
 Oceania
 Nuova stagione. Un giornalista ti chiede il tuo obiettivo.
@@ -1410,4 +1408,18 @@ Stipendio: {0}
 Promessa: vincere il campionato
 Promessa: finire capocannoniere
 Hai rinnovato: resti nel club un’altra stagione.
+@zero
+Ricominciare da zero
+Riprendere l’altra partita
+Il gioco si apre come la prima volta.
+La tua partita attuale viene messa da parte. Potrai riprenderla nelle impostazioni.
+@debut
+Cerca una lingua
+La carriera spiegata
+Crea il mio giocatore
+Vittoria: 3 punti, pareggio: 1 punto. Le prime salgono, le ultime retrocedono.
+Una partita per turno, chi perde è fuori. Pareggio: rigori.
+Per le migliori della prima divisione, la stagione dopo.
+Il tuo paese ti chiama se la tua reputazione basta. Alla fine, il Mondiale.
+Gioca bene: guadagni punti per migliorare.
 ` });

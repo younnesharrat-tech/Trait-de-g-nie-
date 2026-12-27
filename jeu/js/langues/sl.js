@@ -1372,8 +1372,6 @@ Dosežen največ za to sezono.
 Višja ko je stopnja, dražja je.
 Izberi svojo državo
 Izberi svoj jezik
-Poišči državo
-Vsi jeziki
 Amerika
 Oceanija
 Nova sezona. Novinar te vpraša po cilju.
@@ -1410,4 +1408,18 @@ Plača: {0}
 Obljuba: postati prvak
 Obljuba: najboljši strelec
 Podaljšal si: v klubu ostajaš še eno sezono.
+@zero
+Začni od začetka
+Nazaj na mojo drugo igro
+Igra se odpre kot čisto prvič.
+Tvoja sedanja igra se shrani posebej. Dobiš jo nazaj v nastavitvah.
+@debut
+Poišči jezik
+Kariera na kratko
+Ustvari mojega igralca
+Zmaga: 3 točke, remi: 1 točka. Prvi napredujejo, zadnji izpadejo.
+Ena tekma na krog, poraženec izpade. Remi: enajstmetrovke.
+Za najboljše iz prve lige, naslednjo sezono.
+Država te pokliče, če je tvoj ugled dovolj velik. Na koncu: svetovno prvenstvo.
+Igraj dobro: dobiš točke za napredek.
 ` });

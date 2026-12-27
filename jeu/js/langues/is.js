@@ -1372,8 +1372,6 @@ Hámarki tímabilsins náð.
 Því hærra stig, því dýrara.
 Veldu landið þitt
 Veldu tungumálið þitt
-Leita að landi
-Öll tungumál
 Ameríka
 Eyjaálfa
 Nýtt tímabil. Blaðamaður spyr um markmið þitt.
@@ -1410,4 +1408,18 @@ Laun: {0}
 Loforð: verða meistari
 Loforð: verða markakóngur
 Þú framlengdir: eitt tímabil enn hjá félaginu.
+@zero
+Byrja á núlli
+Aftur í hinn leikinn minn
+Leikurinn opnast eins og í allra fyrsta sinn.
+Núverandi leikur þinn er lagður til hliðar. Þú getur sótt hann í stillingunum.
+@debut
+Leita að tungumáli
+Ferillinn útskýrður
+Búa til leikmanninn minn
+Sigur: 3 stig, jafntefli: 1 stig. Efstu liðin fara upp, neðstu falla.
+Einn leikur í umferð, sá sem tapar er úr leik. Jafntefli: vítakeppni.
+Fyrir bestu lið fyrstu deildar, næsta tímabil.
+Landið þitt kallar á þig ef orðsporið nægir. Að lokum: heimsmeistaramótið.
+Spilaðu vel: þú færð stig til að bæta þig.
 ` });

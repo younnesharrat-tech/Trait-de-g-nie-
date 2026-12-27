@@ -1372,8 +1372,6 @@ Had musim ini dicapai.
 Makin tinggi tahap, makin mahal.
 Pilih negara anda
 Pilih bahasa anda
-Cari negara
-Semua bahasa
 Amerika
 Oceania
 Musim baharu. Wartawan bertanya sasaranmu.
@@ -1410,4 +1408,18 @@ Gaji: {0}
 Janji: menjadi juara
 Janji: penjaring terbanyak
 Kontrakmu dilanjutkan: kau kekal semusim lagi.
+@zero
+Mula dari kosong
+Kembali ke permainan saya yang lain
+Permainan dibuka seperti kali pertama.
+Permainan kamu sekarang disimpan berasingan. Boleh diambil semula di tetapan.
+@debut
+Cari bahasa
+Penjelasan kerjaya
+Cipta pemain saya
+Menang: 3 mata, seri: 1 mata. Pasukan teratas naik, pasukan terbawah tersingkir.
+Satu perlawanan setiap pusingan, yang kalah tersingkir. Seri: penentuan penalti.
+Untuk pasukan terbaik divisyen satu, musim berikutnya.
+Negara memanggil anda jika reputasi mencukupi. Kemuncaknya: Piala Dunia.
+Main dengan baik: anda dapat mata untuk maju.
 ` });

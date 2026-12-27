@@ -1372,8 +1372,6 @@ Máximo da temporada atingido.
 Quanto mais alto o nível, mais caro ele custa.
 Escolha seu país
 Escolha seu idioma
-Procurar um país
-Todos os idiomas
 América
 Oceania
 Nova temporada. Um jornalista pergunta qual é o seu objetivo.
@@ -1410,4 +1408,18 @@ Salário: {0}
 Promessa: ser campeão
 Promessa: terminar como artilheiro
 Você renovou: fica mais uma temporada no clube.
+@zero
+Começar do zero
+Voltar ao meu outro jogo
+O jogo abre como na primeira vez.
+O teu jogo atual fica guardado à parte. Podes recuperá-lo nos ajustes.
+@debut
+Procurar um idioma
+A carreira explicada
+Criar meu jogador
+Vitória: 3 pontos, empate: 1 ponto. Os primeiros sobem, os últimos caem.
+Um jogo por fase, quem perde sai. Empate: pênaltis.
+Para os mais bem colocados da primeira divisão, na temporada seguinte.
+Seu país convoca você se sua reputação for suficiente. No fim, a Copa do Mundo.
+Jogue bem: você ganha pontos para evoluir.
 ` });

@@ -1372,8 +1372,6 @@ Dostignut je maksimum sezone.
 Što je razina viša, to je skuplja.
 Izaberi državu
 Izaberi jezik
-Potraži državu
-Svi jezici
 Amerika
 Oceanija
 Nova sezona. Novinar te pita za cilj.
@@ -1410,4 +1408,18 @@ Plaća: {0}
 Obećanje: biti prvak
 Obećanje: biti najbolji strijelac
 Produžio si ugovor: ostaješ u klubu još jednu sezonu.
+@zero
+Kreni ispočetka
+Vrati moju drugu igru
+Igra se otvara kao prvi put.
+Tvoja sadašnja igra sprema se sa strane. Možeš je vratiti u postavkama.
+@debut
+Potraži jezik
+Karijera ukratko
+Napravi mog igrača
+Pobjeda: 3 boda, neriješeno: 1 bod. Prvi idu gore, posljednji ispadaju.
+Jedna utakmica po kolu, poraženi ispada. Neriješeno: jedanaesterci.
+Za najbolje iz prve lige, sljedeće sezone.
+Zemlja te zove ako ti je ugled dovoljan. Na kraju: Svjetsko prvenstvo.
+Igraj dobro: dobivaš bodove za napredak.
 ` });

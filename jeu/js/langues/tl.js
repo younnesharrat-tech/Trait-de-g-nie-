@@ -1372,8 +1372,6 @@ Naabot na ang sagad ng season.
 Mas mataas ang antas, mas mahal.
 Piliin ang bansa mo
 Piliin ang wika mo
-Maghanap ng bansa
-Lahat ng wika
 Amerika
 Oseaniya
 Bagong season. Tinatanong ng mamamahayag ang layunin mo.
@@ -1410,4 +1408,18 @@ Sahod: {0}
 Pangako: maging kampeon
 Pangako: maging top scorer
 Pumirma ka ulit: isa pang season sa club.
+@zero
+Magsimula sa zero
+Balik sa isa kong laro
+Bubukas ang laro na parang unang beses.
+Itatabi ang laro mo ngayon. Maibabalik mo ito sa mga setting.
+@debut
+Maghanap ng wika
+Paano ang karera
+Gawin ang player ko
+Panalo: 3 puntos, tabla: 1 puntos. Umaakyat ang mga nasa taas, bumababa ang mga nasa huli.
+Isang laro bawat round, labas ang talo. Tabla: penalty shootout.
+Para sa pinakamahuhusay ng unang dibisyon, sa susunod na season.
+Tatawagin ka ng bansa mo kung sapat ang reputasyon mo. Sa dulo: ang World Cup.
+Maglaro nang mahusay: may puntos ka para gumaling.
 ` });

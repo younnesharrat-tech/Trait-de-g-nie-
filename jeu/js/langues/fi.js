@@ -1372,8 +1372,6 @@ Kauden enimmäismäärä saavutettu.
 Mitä korkeampi taso, sitä kalliimpi.
 Valitse maasi
 Valitse kielesi
-Etsi maa
-Kaikki kielet
 Amerikka
 Oseania
 Uusi kausi. Toimittaja kysyy tavoitettasi.
@@ -1410,4 +1408,18 @@ Palkka: {0}
 Lupaus: mestaruus
 Lupaus: paras maalintekijä
 Jatkoit sopimusta: pysyt seurassa vielä kauden.
+@zero
+Aloita alusta
+Palaa toiseen peliini
+Peli avautuu kuin aivan ensi kerralla.
+Nykyinen pelisi pannaan talteen. Voit palauttaa sen asetuksista.
+@debut
+Etsi kieli
+Näin ura toimii
+Luo oma pelaaja
+Voitto: 3 pistettä, tasapeli: 1 piste. Kärki nousee, viimeiset putoavat.
+Yksi ottelu per kierros, häviäjä putoaa. Tasapeli: rangaistuspotkukilpailu.
+Ensimmäisen divisioonan parhaille, seuraavalla kaudella.
+Maasi kutsuu sinut, jos maineesi riittää. Lopussa odottavat MM-kisat.
+Pelaa hyvin: saat pisteitä kehittymiseen.
 ` });

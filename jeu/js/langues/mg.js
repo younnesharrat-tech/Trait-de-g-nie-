@@ -1372,8 +1372,6 @@ Tratra ny fara-tampon’ny taona.
 Lafo kokoa ny ambaratonga ambony.
 Fidio ny firenenao
 Fidio ny fiteninao
-Hitady firenena
-Fiteny rehetra
 Amerika
 Oseania
 Taona vaovao. Manontany ny tanjonao ny mpanao gazety.
@@ -1410,4 +1408,18 @@ Karama: {0}
 Toky: ho tompon-daka
 Toky: ho mpampiditra be indrindra
 Nohalavainao: taona iray fanampiny ao amin’ny klioba.
+@zero
+Hanomboka amin’ny aotra
+Hiverina amin’ny lalaoko hafa
+Hisokatra toy ny tamin’ny voalohany ny lalao.
+Tehirizina mitokana ny lalaonao ankehitriny. Azonao averina ao amin’ny fandrindrana.
+@debut
+Hitady fiteny
+Ny asa hazavaina
+Hamorona ny mpilalaoko
+Fandresena: isa 3, ady sahala: isa 1. Miakatra ny voalohany, midina ny farany.
+Lalao iray isaky ny dingana, mivoaka ny resy. Ady sahala: penalty.
+Ho an’ny tsara indrindra ao amin’ny divizionina voalohany, ny taom-pilalaovana manaraka.
+Miantso anao ny firenenao raha ampy ny lazanao. Any am-parany: ny Amboaran’Izao Tontolo Izao.
+Milalaova tsara: mahazo isa ianao mba handrosoana.
 ` });

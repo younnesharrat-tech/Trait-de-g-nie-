@@ -49,7 +49,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 
 ## Fait
 
-- **Langues** : tout le jeu (menus, tutoriel, commentaires, carrière) en 91 langues ; on choisit son pays, puis sa langue ; arabe de droite à gauche. Drapeaux : `flag-icons` de Panayiotis Lipiridis, licence MIT.
+- **Langues** : tout le jeu (menus, tutoriel, commentaires, carrière) en 91 langues, choisies directement dans une liste, sans lien avec la nation du joueur ; arabe de droite à gauche. Drapeaux : `flag-icons` de Panayiotis Lipiridis, licence MIT.
 - **Gardiens et équipes** : six styles de gardien annoncés avant le match, écarts nets entre divisions, poteaux et barre qui rebondissent selon l'endroit touché, aide à la visée qui baisse contre les gros.
 - **Progression** : un nombre maximum de points par saison, des niveaux de plus en plus chers, une réputation limitée par le niveau du club.
 

@@ -1372,8 +1372,6 @@ Pasiektas sezono maksimumas.
 Kuo aukštesnis lygis, tuo brangesnis.
 Pasirink savo šalį
 Pasirink savo kalbą
-Ieškoti šalies
-Visos kalbos
 Amerika
 Okeanija
 Naujas sezonas. Žurnalistas klausia tavo tikslo.
@@ -1410,4 +1408,18 @@ Alga: {0}
 Pažadas: tapti čempionu
 Pažadas: geriausias snaiperis
 Pratęsei sutartį: lieki klube dar sezonui.
+@zero
+Pradėti nuo nulio
+Grįžti į kitą mano žaidimą
+Žaidimas atsivers kaip patį pirmą kartą.
+Dabartinis žaidimas bus padėtas į šalį. Galėsi jį susigrąžinti nustatymuose.
+@debut
+Ieškoti kalbos
+Kaip vyksta karjera
+Sukurti mano žaidėją
+Pergalė: 3 taškai, lygiosios: 1 taškas. Pirmieji kyla, paskutiniai iškrinta.
+Vienos rungtynės per etapą, pralaimėjęs iškrinta. Lygiosios: baudinių serija.
+Geriausiems pirmojo diviziono klubams, kitą sezoną.
+Šalis kviečia, jei tavo reputacijos pakanka. Pabaigoje laukia pasaulio čempionatas.
+Žaisk gerai: gausi taškų tobulėti.
 ` });

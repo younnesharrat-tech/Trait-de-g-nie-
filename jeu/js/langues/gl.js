@@ -1372,8 +1372,6 @@ Máximo da tempada acadado.
 Canto máis alto o nivel, máis custa.
 Escolle o teu país
 Escolle a lingua
-Buscar un país
-Todas as linguas
 América
 Oceanía
 Tempada nova. Un xornalista pregúntache o obxectivo.
@@ -1410,4 +1408,18 @@ Soldo: {0}
 Promesa: ser campión
 Promesa: ser máximo goleador
 Renovaches: unha tempada máis no club.
+@zero
+Comezar de cero
+Volver á miña outra partida
+O xogo ábrese como a primeira vez.
+A túa partida actual queda gardada á parte. Poderás recuperala nos axustes.
+@debut
+Buscar un idioma
+A carreira explicada
+Crear o meu xogador
+Vitoria: 3 puntos, empate: 1 punto. Os primeiros soben, os últimos baixan.
+Un partido por rolda, quen perde queda fóra. Empate: penaltis.
+Para os mellor clasificados de primeira división, a tempada seguinte.
+O teu país chámate se a túa reputación abonda. Ao final, o Mundial.
+Xoga ben: gañas puntos para progresar.
 ` });

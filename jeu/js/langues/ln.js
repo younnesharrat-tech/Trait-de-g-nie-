@@ -1372,8 +1372,6 @@ Okómi na ndelo ya mobú.
 Nivo ya likoló ezali ntálo.
 Poná ekólo na yo
 Poná lokótá na yo
-Luká ekólo
-Nkótá nyɔ́nsɔ
 Amerika
 Osiania
 Mobú ya sika. Mopanzi-nsango atúni mokáno na yo.
@@ -1410,4 +1408,18 @@ Lifuta: {0}
 Elaka: kokóma shampion
 Elaka: kobɛta bagoli mingi
 Kɔntra ebakisami: mobú mosusu na ekipe.
+@zero
+Kobanda na zéro
+Kozonga na lisano na ngáí mosusu
+Lisano ekofungwama lokóla mbala ya liboso.
+Lisano na yo ya sikoyo ekobombama pembeni. Okoki kozwa yangó na bobongisi.
+@debut
+Luká lokótá
+Ndimbola ya mosala
+Salá mobɛti na ngáí
+Bolóngi: 3 pwɛ́, bokokáni: 1 pwɛ́. Ya liboso bamati, ya nsúka bakiti.
+Match mɔ̌kɔ́ na etápe, oyo akweí abimí. Bokokáni: penaltí.
+Mpɔ na bato ya malámu ya divizyɔ́ ya liboso, na sezɔ́ elandí.
+Ekólo na yɔ̌ ebengi yɔ̌ sókí lokúmu ekokí. Na nsúka: Kopo ya Mokili.
+Bɛ́tá malámu: ozwi pwɛ́ mpɔ na kokóla.
 ` });

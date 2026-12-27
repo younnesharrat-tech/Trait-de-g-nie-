@@ -1372,8 +1372,6 @@ Sezonun en yükseğine ulaşıldı.
 Seviye ne kadar yüksekse o kadar pahalı.
 Ülkeni seç
 Dilini seç
-Ülke ara
-Tüm diller
 Amerika
 Okyanusya
 Yeni sezon. Bir gazeteci hedefini soruyor.
@@ -1410,4 +1408,18 @@ Maaş: {0}
 Söz: şampiyon olmak
 Söz: gol kralı olmak
 Sözleşmeni uzattın: kulüpte bir sezon daha kalıyorsun.
+@zero
+Sıfırdan başla
+Diğer oyunuma dön
+Oyun ilk günkü gibi açılır.
+Şu anki oyunun kenarda saklanır. Ayarlardan geri alabilirsin.
+@debut
+Dil ara
+Kariyer nasıl işler
+Oyuncumu oluştur
+Galibiyet: 3 puan, beraberlik: 1 puan. İlk sıradakiler yükselir, sondakiler düşer.
+Her turda tek maç, kaybeden elenir. Beraberlik: penaltılar.
+Birinci ligin en iyileri için, bir sonraki sezon.
+İtibarın yeterse ülken seni çağırır. Sonunda: Dünya Kupası.
+İyi oyna: gelişmek için puan kazanırsın.
 ` });

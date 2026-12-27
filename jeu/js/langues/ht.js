@@ -1372,8 +1372,6 @@ Maksimòm sezon an rive.
 Yon nivo ki pi wo koute plis.
 Chwazi peyi ou
 Chwazi lang ou
-Chèche yon peyi
-Tout lang yo
 Amerik
 Oseyani
 Nouvo sezon. Yon jounalis mande objektif ou.
@@ -1410,4 +1408,18 @@ Salè: {0}
 Pwomès: vin chanpyon
 Pwomès: pi bon bitè
 Kontra pwolonje: yon sezon anplis nan klib la.
+@zero
+Kòmanse a zewo
+Retounen nan lòt pati mwen
+Jwèt la ap louvri tankou premye fwa a.
+Pati w ap jwe kounye a sere sou kote. W ap ka reprann li nan reglaj yo.
+@debut
+Chèche yon lang
+Karyè a eksplike
+Kreye jwè mwen
+Viktwa: 3 pwen, egalite: 1 pwen. Premye yo monte, dènye yo desann.
+Yon match pa tou, sa ki pèdi a soti. Egalite: penalite.
+Pou pi bon ekip premye divizyon yo, sezon apre a.
+Peyi ou rele ou si repitasyon ou ase. Nan bout la: Koup di Mond.
+Jwe byen: ou genyen pwen pou ou vin pi bon.
 ` });

@@ -7,12 +7,17 @@ const $ = i => document.getElementById(i), calm = matchMedia('(prefers-reduced-m
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 
 /* ---------------- Sauvegarde (sur cet appareil) ---------------- */
-const KEY = 'trait-de-genie-1';
-const NEUVE = (() => { try { return !localStorage.getItem(KEY); } catch (e) { return false; } })(); // toute première ouverture : on choisit son pays et sa langue
-const save = Object.assign({ st: {}, best: { g: 0, s: 0 }, day: { d: '', g: 0 }, kit: 0, ink: 0, snd: true, seen: {}, av: null, car: null, useClub: true, q: 'auto' }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
-if (save.car) { if (save.car.v !== 2) try { localStorage.setItem(KEY + '-v1', JSON.stringify(save.car)); } catch (e) {} T.Car.migrate(save.car); } // copie de secours des anciennes parties, puis mise à niveau
+const KEY = T.Partie.KEY;
+const NEUVE = (() => { try { return !localStorage.getItem(KEY); } catch (e) { return false; } })(); // toute première ouverture : langue, tutoriel, carrière expliquée (menus.js)
+const save = {}, keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+function charge() { // remplit save, le même objet pour tout le jeu, avec la partie gardée sur l'appareil
+  for (const k in save) delete save[k];
+  Object.assign(save, { st: {}, best: { g: 0, s: 0 }, day: { d: '', g: 0 }, kit: 0, ink: 0, snd: true, seen: {}, av: null, car: null, useClub: true, q: 'auto' }, (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })());
+  if (save.car) { if (save.car.v !== 2) try { localStorage.setItem(KEY + '-v1', JSON.stringify(save.car)); } catch (e) {} T.Car.migrate(save.car); } // copie de secours des anciennes parties, puis mise à niveau
+  save.av = Object.assign({}, T.DEF_AV, save.av || {});
+}
+charge();
 const tenue = n => { const V = save.car && save.car.vi; return V && V.cap && !save.av.cap && !(n && n.t === 'N') ? Object.assign({}, save.av, { cap: 1 }) : save.av; }; // le capitaine porte le brassard
-save.av = Object.assign({}, T.DEF_AV, save.av || {}); const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
 const bits = m => (m & 1) + (m >> 1 & 1) + (m >> 2 & 1);
 const stars = () => Object.values(save.st).reduce((a, b) => a + bits(b), 0);
 const unlocked = i => i === 0 || (save.st[i - 1] & 1);
@@ -52,7 +57,7 @@ try { await T.loadHumans(() => { $('loadT').textContent = 'Les joueurs s’écha
 R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.12;
 let pr = 1, W = 1, H = 1;
 // Qualité : 0 fluide, 1 équilibré, 2 beau. En automatique, le jeu mesure et ajuste tout seul.
-const DPR = window.devicePixelRatio || 1, mob = matchMedia('(pointer:coarse)').matches; let Q = save.q === 'auto' ? (save.qa ?? (mob ? 1 : 2)) : +save.q;
+const DPR = window.devicePixelRatio || 1, mob = matchMedia('(pointer:coarse)').matches; const palier = () => save.q === 'auto' ? (save.qa ?? (mob ? 1 : 2)) : +save.q; let Q = palier();
 function quality(q, keepPr) { Q = q; if (!keepPr) pr = Math.min(DPR, [1, 1.4, 2][q]); R.shadowMap.enabled = q > 0; squad.lodD = [6.5, 11, 17][q]; world.quality(q); scene.traverse(o => { if (o.material && !o.isSprite) [].concat(o.material).forEach(m => { m.needsUpdate = true; }); }); size(); warmUp(); }
 // Prépare tous les programmes graphiques d'avance : pas d'à-coup au premier but
 function warmUp() { try { R.compile(scene, cam); } catch (e) {} }
@@ -258,7 +263,7 @@ function tutoCard() { G.tw = 0; G.ex = null; cine(); card(`<h2>Tu sais jouer</h2
 // Un seul parcours : un bouton pour le suivre, et les dix actions numérotées pour en revoir une.
 function tutoList() {
   G.tw = 0; G.ex = null; G.seul = 0; cine(); refait(); const e = resteE(), n = T.TUTO.length;
-  card(`<h2>Tutoriel</h2><button class="btn red w ess" id="aA"><b>${e < 0 ? 'Tout revoir' : e ? 'Continuer' : 'Commencer'}</b><small>${e > 0 ? `Action ${e + 1} sur ${n} : ${T.TUTO[e].n.toLowerCase()}` : `${n} actions, avec un exemple à chaque fois`}</small></button><div class="lec">${T.TUTO.map((l, i) => `<button data-l="${i}"${fait(i) ? ' class="ok"' : ''}><i>${fait(i) ? '✓' : i + 1}</i>${l.n}</button>`).join('')}</div><div class="acts"><button class="btn w" id="aR">Comment jouer, en images</button><button class="btn w" id="aO">${G.td ? 'Aller au match' : 'Retour'}</button></div>`); on('aR', () => aideCard(tutoList));
+  card(`<h2>Tutoriel</h2><button class="btn red w ess" id="aA"><b>${e < 0 ? 'Tout revoir' : e ? 'Continuer' : 'Commencer'}</b><small>${e > 0 ? `Action ${e + 1} sur ${n} : ${T.TUTO[e].n.toLowerCase()}` : `${n} actions, avec un exemple à chaque fois`}</small></button><div class="lec">${T.TUTO.map((l, i) => `<button data-l="${i}"${fait(i) ? ' class="ok"' : ''}><i>${fait(i) ? '✓' : i + 1}</i>${l.n}</button>`).join('')}</div><div class="acts"><button class="btn w" id="aR">Comment jouer, en images</button><button class="btn w" id="aO">${G.td ? save.deb ? 'Passer' : 'Aller au match' : 'Retour'}</button></div>`); on('aR', () => aideCard(tutoList));
   const go = (i, k) => { G.seul = k; wipe(() => startTuto(i)); }; on('aO', () => G.td || G.mode === 'tuto' ? tutoOut() : home()); on('aA', () => { G.tout = e < 0; go(Math.max(0, e), 0); }); $('card').querySelector('.lec').onclick = e => { const b = e.target.closest('button'); if (b) { snd.play('tap'); go(+b.dataset.l, 1); } };
 }
 function tutoOut() { G.ex = null; cine(); $('bCam').classList.remove('pulse'); const d = G.td; G.td = null; G.tw = 0; G.mode = 'career'; G.paused = false; if (d) d(); else wipe(home); }
@@ -832,9 +837,14 @@ function training() {
 $('bPause').innerHTML = I.pause; $('bBack').innerHTML = I.back; on('bPause', pause); $('bCam').innerHTML = I.cam; on('bCam', nextView); $('bEx').innerHTML = I.voir; on('bEx', revoir); on('bBack', () => { if (!G.bg) homeScene(); show('home'); training(); }); on('bTr', training); on('bHelp', tutoList); on('skip', endReplay);
 document.addEventListener('visibilitychange', () => { snd.pause(document.hidden); if (document.hidden) pause(); }); addEventListener('resize', size); addEventListener('resize', () => { if (matchMedia('(orientation:landscape) and (max-height:520px) and (min-width:560px)').matches) pause(); }); new ResizeObserver(size).observe(document.body);
 
-T.api = { line, tutoCard, tutoList, aide: aideCard, angles: v => { RV = v; }, suites: SUITES, G, R, VUES, setZoom, zoom, show, card, on, wipe, begin, home, homeScene, dressHome, kits, myClub, save, keep, snd, call, make, rewind, endRewind, startReplay, vie, world, squad, stage, quality, tint, hud, INKS, KITS, stars, sound, I, get Q() { return Q; }, fps: () => Math.min(120, Math.round(fps)), fin: () => { G.sim = null; G.bg = true; } };
+// Passe à l'autre partie, ou à un jeu tout neuf s'il n'y en a pas (Réglages), sans recharger la page.
+async function change() {
+  if (!T.Partie.echange()) return; const neuf = !T.Partie.lit(KEY); charge(); G.vx = 0; quality(palier()); tint(); snd.set(save.snd);
+  await T.Langue.mettre(T.Langue.depart()); home(); if (neuf) T.UI.langues(null, 1); else T.UI.suiteDebut();
+}
+T.api = { change, reste: resteE, line, tutoCard, tutoList, aide: aideCard, angles: v => { RV = v; }, suites: SUITES, G, R, VUES, setZoom, zoom, show, card, on, wipe, begin, home, homeScene, dressHome, kits, myClub, save, keep, snd, call, make, rewind, endRewind, startReplay, vie, world, squad, stage, quality, tint, hud, INKS, KITS, stars, sound, I, get Q() { return Q; }, fps: () => Math.min(120, Math.round(fps)), fin: () => { G.sim = null; G.bg = true; } };
 T.initUI();
-quality(Q); tint(); snd.set(save.snd); home(); if (NEUVE) T.UI.langues(null, 1);
+quality(Q); tint(); snd.set(save.snd); home(); if (NEUVE) T.UI.langues(null, 1); else T.UI.suiteDebut();
 // Si la page se met à jour pendant une partie, on la reprend au début de l'action en cours.
 try { const hot = window.claude && window.claude.hot; if (hot) { hot.snapshot(() => G.sim && !G.bg && !isM() && G.mode !== 'tuto' ? { m: G.mode, lv: G.lv, n: G.n, sc: G.score, sd: G.seed, va: G.vars, dk: G.dayK } : {}); hot.ready(d => { if (!d || !d.m) return; G.bg = false; if (d.m === 'career') startLevel(d.lv | 0); else { Object.assign(G, { mode: d.m, n: d.n, score: d.sc, seed: d.sd, vars: d.va, dayK: d.dk }); show('hud'); begin(T.endless(G.n, G.seed)); } }); } } catch (e) {} T.G = G; Object.assign(T.api, { tick, startTuto, training, startLevel, startEndless, render: () => R.render(scene, cam), cam, toScreen, R });
 G.cp.copy(V3(1.2, 1.45, 21.6)); tick(.016); R.render(scene, cam); requestAnimationFrame(t => { last = t; requestAnimationFrame(loop); }); $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 450);

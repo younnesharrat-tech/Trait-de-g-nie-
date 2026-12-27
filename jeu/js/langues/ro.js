@@ -1372,8 +1372,6 @@ Maximul sezonului a fost atins.
 Cu cât nivelul e mai înalt, cu atât costă mai mult.
 Alege-ți țara
 Alege-ți limba
-Caută o țară
-Toate limbile
 America
 Oceania
 Sezon nou. Un ziarist te întreabă ce obiectiv ai.
@@ -1410,4 +1408,18 @@ Salariu: {0}
 Promisiune: campion
 Promisiune: golgheter
 Ai prelungit contractul: mai rămâi un sezon la club.
+@zero
+Începe de la zero
+Înapoi la celălalt joc al meu
+Jocul se deschide ca prima dată.
+Jocul tău actual este pus deoparte. Îl poți recupera din setări.
+@debut
+Caută o limbă
+Cariera pe scurt
+Creează jucătorul meu
+Victorie: 3 puncte, egal: 1 punct. Primii promovează, ultimii retrogradează.
+Un meci pe tur, cine pierde iese. Egal: lovituri de departajare.
+Pentru cei mai buni din prima divizie, sezonul următor.
+Țara te cheamă dacă ai destulă reputație. La final: Cupa Mondială.
+Joacă bine: câștigi puncte ca să crești.
 ` });

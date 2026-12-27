@@ -1372,8 +1372,6 @@ Eruola oke nke oge.
 Ogo dị elu, ọnụ dị elu.
 Họrọ mba gị
 Họrọ asụsụ gị
-Chọọ mba
-Asụsụ niile
 Amerịka
 Oshịanịa
 Oge ọhụrụ. Onye nta akụkọ na-ajụ ebumnobi gị.
@@ -1410,4 +1408,18 @@ Onye nkuzi na-eche. Ugbu a, goolu.
 Nkwa: ịbụ ọkaibe
 Nkwa: ịbụ onye kacha gbaa goolu
 Ị gbatịrị ya: otu oge ọzọ n’otu.
+@zero
+Malite ọhụrụ
+Laghachi n’egwuregwu m nke ọzọ
+Egwuregwu ga-emepe ka ọ dị na mbụ.
+A ga-edebe egwuregwu gị ugbu a n’akụkụ. Ị ga-ewereghachi ya na ntọala.
+@debut
+Chọọ asụsụ
+Ka ọrụ si aga
+Mepụta onye egwuregwu m
+Mmeri: akara 3, nha nha: akara 1. Ndị mbụ na-arịgo, ndị ikpeazụ na-ada.
+Otu egwuregwu n’agba ọ bụla, onye meriri apụọ. Nha nha: penariti.
+Maka ndị kacha mma na ngalaba mbụ, n’oge na-esote.
+Mba gị ga-akpọ gị ma aha gị zuo. N’ikpeazụ: Iko Mbaụwa.
+Gwuo nke ọma: ị ga-enweta akara iji kaa mma.
 ` });

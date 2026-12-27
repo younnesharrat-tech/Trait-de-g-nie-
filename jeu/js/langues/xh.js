@@ -1372,8 +1372,6 @@ Umda wesizini ufikelelwe.
 Inqanaba liphezulu, ixabiso liphezulu.
 Khetha ilizwe lakho
 Khetha ulwimi lwakho
-Khangela ilizwe
-Zonke iilwimi
 Melika
 Oshiyaniya
 Isizini entsha. Intatheli ibuza injongo yakho.
@@ -1410,4 +1408,18 @@ Umvuzo: {0}
 Isithembiso: ukuba yintshatsheli
 Isithembiso: umfaki-magoli ophambili
 Wongezile: enye isizini eklabhini.
+@zero
+Qala ekuqaleni
+Buyela komnye umdlalo wam
+Umdlalo uvuleka njengokokuqala.
+Umdlalo wakho wangoku ubekelwa ecaleni. Ungawubuyisela kwiisetingi.
+@debut
+Khangela ulwimi
+Umsebenzi ucacisiwe
+Yenza umdlali wam
+Uloyiso: amanqaku 3, ukulingana: inqaku 1. Abokuqala bayenyuka, abokugqibela bayehla.
+Umdlalo omnye kumjikelo, owoyisiweyo uyaphuma. Ukulingana: iipenalti.
+Kwamaqela aphambili ecandelo lokuqala, kwisizini elandelayo.
+Ilizwe lakho liya kukubiza ukuba udumo lwakho lwanele. Ekugqibeleni: iNdebe yeHlabathi.
+Dlala kakuhle: ufumana amanqaku okuphucula.
 ` });

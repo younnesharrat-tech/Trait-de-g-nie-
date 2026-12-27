@@ -1372,8 +1372,6 @@ Sezonas maksimums sasniegts.
 Jo augstāks līmenis, jo dārgāks.
 Izvēlies savu valsti
 Izvēlies savu valodu
-Meklēt valsti
-Visas valodas
 Amerika
 Okeānija
 Jauna sezona. Žurnālists jautā par tavu mērķi.
@@ -1410,4 +1408,18 @@ Alga: {0}
 Solījums: kļūt par čempionu
 Solījums: labākais vārtu guvējs
 Tu pagarināji līgumu: paliec klubā vēl vienu sezonu.
+@zero
+Sākt no nulles
+Atgriezties otrā spēlē
+Spēle atvērsies kā pašā pirmajā reizē.
+Tava pašreizējā spēle tiks nolikta malā. Varēsi to atgūt iestatījumos.
+@debut
+Meklēt valodu
+Kā notiek karjera
+Izveidot manu spēlētāju
+Uzvara: 3 punkti, neizšķirts: 1 punkts. Pirmie iekļūst augstāk, pēdējie izkrīt.
+Viena spēle kārtā, zaudētājs izstājas. Neizšķirts: pendeļu sērija.
+Pirmās divīzijas labākajiem, nākamajā sezonā.
+Valsts tevi sauc, ja pietiek reputācijas. Beigās gaida Pasaules kauss.
+Spēlē labi: saņem punktus, lai augtu.
 ` });

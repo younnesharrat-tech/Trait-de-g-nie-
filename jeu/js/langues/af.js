@@ -1372,8 +1372,6 @@ Seisoen se maksimum bereik.
 Hoe hoër die vlak, hoe duurder is dit.
 Kies jou land
 Kies jou taal
-Soek ’n land
-Alle tale
 Amerika
 Oseanië
 Nuwe seisoen. ’n Joernalis vra na jou doelwit.
@@ -1410,4 +1408,18 @@ Salaris: {0}
 Belofte: kampioen word
 Belofte: topdoelskieter word
 Jy het verleng: jy bly nog ’n seisoen by die klub.
+@zero
+Begin van nuuts af
+Gaan terug na my ander spel
+Die speletjie open soos die heel eerste keer.
+Jou huidige spel word eenkant gehou. Jy kan dit in Instellings terugkry.
+@debut
+Soek ’n taal
+Die loopbaan verduidelik
+Skep my speler
+Wen: 3 punte, gelykop: 1 punt. Die boonstes styg, die onderstes sak af.
+Een wedstryd per ronde, die verloorder is uit. Gelykop: strafskoppe.
+Vir die beste spanne van die eerste afdeling, die volgende seisoen.
+Jou land roep jou as jou reputasie goed genoeg is. Aan die einde: die Wêreldbeker.
+Speel goed: jy verdien punte om beter te word.
 ` });

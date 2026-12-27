@@ -1372,8 +1372,6 @@ Dosaženo maxima sezony.
 Čím vyšší úroveň, tím je dražší.
 Vyber si zemi
 Vyber si jazyk
-Hledat zemi
-Všechny jazyky
 Amerika
 Oceánie
 Nová sezona. Novinář se ptá na tvůj cíl.
@@ -1410,4 +1408,18 @@ Plat: {0}
 Slib: stát se mistrem
 Slib: nejlepší střelec
 Smlouva prodloužená: v klubu zůstáváš další sezonu.
+@zero
+Začít od nuly
+Vrátit se k druhé hře
+Hra se otevře jako úplně poprvé.
+Tvoje současná hra zůstane uložená stranou. Vrátíš se k ní v nastavení.
+@debut
+Hledat jazyk
+Jak funguje kariéra
+Vytvořit hráče
+Výhra: 3 body, remíza: 1 bod. První postupují, poslední sestupují.
+Jeden zápas na kolo, poražený končí. Remíza: penalty.
+Pro nejlepší z první ligy, v další sezoně.
+Tvoje země tě povolá, když máš dost dobrou pověst. Na konci čeká mistrovství světa.
+Hraj dobře: získáš body na zlepšení.
 ` });

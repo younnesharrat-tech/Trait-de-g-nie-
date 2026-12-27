@@ -1372,8 +1372,6 @@ Umkhawulo wesizini ufikiwe.
 Izinga liphezulu, intengo iphezulu.
 Khetha izwe lakho
 Khetha ulimi lwakho
-Funa izwe
-Zonke izilimi
 iMelika
 I-Oceania
 Isizini entsha. Intatheli ibuza inhloso yakho.
@@ -1410,4 +1408,18 @@ Iholo: {0}
 Isethembiso: ukuba ngompetha
 Isethembiso: ukuba ngumshayi magoli
 Unwebile: enye isizini eklabhini.
+@zero
+Qala phansi
+Buyela komunye umdlalo wami
+Umdlalo uvuleka njengokokuqala.
+Umdlalo wakho wamanje ubekwa eceleni. Ungawubuyisa kuzilungiselelo.
+@debut
+Funa ulimi
+Umsebenzi uchaziwe
+Dala umdlali wami
+Ukuwina: amaphuzu 3, ukulingana: iphuzu 1. Abokuqala bayenyuka, abokugcina bayehla.
+Umdlalo owodwa emzuliswaneni, ohluliwe uyaphuma. Ukulingana: amaphenathi.
+Kwamaqembu ahamba phambili esigabeni sokuqala, ngesizini elandelayo.
+Izwe lakho liyakubiza uma udumo lwakho lwanele. Ekugcineni: iNdebe Yomhlaba.
+Dlala kahle: uthola amaphuzu okuthuthuka.
 ` });

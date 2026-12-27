@@ -1372,8 +1372,6 @@ Elérted a szezon maximumát.
 Minél magasabb a szint, annál drágább.
 Válaszd ki az országod
 Válaszd ki a nyelved
-Ország keresése
-Minden nyelv
 Amerika
 Óceánia
 Új szezon. Egy újságíró a célodról kérdez.
@@ -1410,4 +1408,18 @@ Fizetés: {0}
 Ígéret: bajnoki cím
 Ígéret: gólkirályi cím
 Hosszabbítottál: még egy szezont maradsz a klubnál.
+@zero
+Kezdés nulláról
+Vissza a másik játékomhoz
+A játék úgy indul, mint legelőször.
+A mostani játékod félre lesz téve. A beállításokban visszaveheted.
+@debut
+Nyelv keresése
+Így működik a karrier
+Játékosom létrehozása
+Győzelem: 3 pont, döntetlen: 1 pont. Az elsők feljutnak, az utolsók kiesnek.
+Körönként egy meccs, a vesztes kiesik. Döntetlen: tizenegyespárbaj.
+Az első osztály legjobbjainak, a következő szezonban.
+A hazád meghív, ha elég nagy a hírneved. A végén ott a világbajnokság.
+Játssz jól: pontokat kapsz a fejlődéshez.
 ` });

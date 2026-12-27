@@ -1372,8 +1372,6 @@ Mavsum chegarasiga yetding.
 Daraja qancha baland bo‘lsa, shuncha qimmat.
 Davlatingni tanla
 Tilingni tanla
-Davlat izlash
-Barcha tillar
 Amerika
 Okeaniya
 Yangi mavsum. Jurnalist maqsadingni so‘radi.
@@ -1410,4 +1408,18 @@ Maosh: {0}
 Va’da: chempion bo‘lish
 Va’da: eng yaxshi to‘purar
 Shartnomani uzaytirding: klubda yana bir mavsum qolasan.
+@zero
+Noldan boshlash
+Boshqa o‘yinimga qaytish
+O‘yin eng birinchi martadagidek ochiladi.
+Hozirgi o‘yining alohida saqlanadi. Uni sozlamalardan qaytarib olasan.
+@debut
+Til izlash
+Karyera qanday kechadi
+O‘yinchimni yaratish
+G‘alaba: 3 ochko, durang: 1 ochko. Birinchilar ko‘tariladi, oxirgilar tushadi.
+Har bosqichda bitta o‘yin, yutqazgan chiqadi. Durang: penaltilar.
+Birinchi divizionning eng yaxshilari uchun, keyingi mavsumda.
+Obro‘ing yetsa, davlating seni chaqiradi. Oxirida: Jahon chempionati.
+Yaxshi o‘yna: o‘sish uchun ochko olasan.
 ` });

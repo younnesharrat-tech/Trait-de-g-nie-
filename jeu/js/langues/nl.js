@@ -1372,8 +1372,6 @@ Maximum van het seizoen bereikt.
 Hoe hoger het niveau, hoe duurder het is.
 Kies je land
 Kies je taal
-Zoek een land
-Alle talen
 Amerika
 Oceanië
 Nieuw seizoen. Een journalist vraagt naar je doel.
@@ -1410,4 +1408,18 @@ Salaris: {0}
 Belofte: kampioen worden
 Belofte: topscorer worden
 Je hebt verlengd: je blijft nog een seizoen bij de club.
+@zero
+Vanaf nul beginnen
+Terug naar mijn andere spel
+Het spel opent zoals de allereerste keer.
+Je huidige spel wordt apart bewaard. Je kunt het terughalen in de instellingen.
+@debut
+Zoek een taal
+De carrière uitgelegd
+Mijn speler maken
+Winst: 3 punten, gelijkspel: 1 punt. De bovenste stijgen, de onderste degraderen.
+Eén wedstrijd per ronde, de verliezer ligt eruit. Gelijkspel: strafschoppen.
+Voor de besten van de eerste divisie, het seizoen erna.
+Je land roept je op als je reputatie goed genoeg is. Het einddoel: de Wereldbeker.
+Speel goed: je verdient punten om beter te worden.
 ` });

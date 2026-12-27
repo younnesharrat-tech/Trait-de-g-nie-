@@ -1372,8 +1372,6 @@ Sæsonens maksimum er nået.
 Jo højere niveau, jo dyrere.
 Vælg dit land
 Vælg dit sprog
-Søg efter et land
-Alle sprog
 Amerika
 Oceanien
 Ny sæson. En journalist spørger om dit mål.
@@ -1410,4 +1408,18 @@ Løn: {0}
 Løfte: blive mester
 Løfte: blive topscorer
 Du har forlænget: du bliver en sæson mere i klubben.
+@zero
+Start helt forfra
+Hent mit andet spil
+Spillet åbner som allerførste gang.
+Dit nuværende spil lægges til side. Du kan hente det igen i indstillingerne.
+@debut
+Søg efter et sprog
+Karrieren forklaret
+Lav min spiller
+Sejr: 3 point, uafgjort: 1 point. De øverste rykker op, de nederste rykker ned.
+Én kamp pr. runde, taberen er ude. Uafgjort: straffesparkskonkurrence.
+For de bedst placerede i første division, næste sæson.
+Dit land udtager dig, hvis dit omdømme er godt nok. Målet: VM.
+Spil godt: du får point til at blive bedre.
 ` });

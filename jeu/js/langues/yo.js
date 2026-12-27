@@ -1372,8 +1372,6 @@ O ti dé òpin sáà.
 Bí ipele bá ṣe ga, bẹ́ẹ̀ ló ṣe wọ́n.
 Yan orílẹ̀-èdè rẹ
 Yan èdè rẹ
-Wá orílẹ̀-èdè
-Gbogbo èdè
 Amẹ́ríkà
 Òṣéáníà
 Sáà tuntun. Oníròyìn ń béèrè àfojúsùn rẹ.
@@ -1410,4 +1408,18 @@ Owó oṣù: {0}
 Ìlérí: di aṣẹ́gun
 Ìlérí: di olùjẹ gòólù jù
 O ti fi kún un: sáà kan sí i ní ẹgbẹ́.
+@zero
+Bẹ̀rẹ̀ láti òdo
+Padà sí eré mi kejì
+Eré náà máa ṣí bíi ìgbà àkọ́kọ́.
+A máa pa eré rẹ ti báyìí mọ́ sẹ́gbẹ̀ẹ́. O lè gbà á padà nínú ètò.
+@debut
+Wá èdè
+Àlàyé iṣẹ́ náà
+Dá agbábọ́ọ̀lù mi
+Ìṣẹ́gun: 3 àmì, ọ̀mì: 1 àmì. Àwọn àkọ́kọ́ ń gòkè, àwọn ìkẹyìn ń sọ̀ kalẹ̀.
+Ìdíje kan ní ìpele kọ̀ọ̀kan, ẹni tó bá pàdánù á jáde. Ọ̀mì: pẹ́nárítì.
+Fún àwọn ikọ̀ tó dára jù ní ìpín àkọ́kọ́, ní sáà tó ń bọ̀.
+Orílẹ̀-èdè rẹ á pè ọ́ bí òkìkí rẹ bá tó. Ní ìparí: Ife Àgbáyé.
+Gbá dáadáa: wàá gba àmì láti dàgbà.
 ` });

@@ -1372,8 +1372,6 @@ U arrit maksimumi i sezonit.
 Sa më i lartë niveli, aq më shtrenjtë.
 Zgjidh shtetin tënd
 Zgjidh gjuhën tënde
-Kërko një shtet
-Të gjitha gjuhët
 Amerika
 Oqeania
 Sezon i ri. Një gazetar pyet për objektivin tënd.
@@ -1410,4 +1408,18 @@ Rroga: {0}
 Premtim: kampion
 Premtim: golashënuesi më i mirë
 E zgjate kontratën: qëndron në klub edhe një sezon.
+@zero
+Nis nga zeroja
+Kthehu te loja ime tjetër
+Loja hapet si herën e parë.
+Loja jote e tanishme ruhet mënjanë. Mund ta rimarrësh te cilësimet.
+@debut
+Kërko një gjuhë
+Karriera e shpjeguar
+Krijo lojtarin tim
+Fitore: 3 pikë, barazim: 1 pikë. Të parët ngjiten, të fundit zbresin.
+Një ndeshje për raund, humbësi del jashtë. Barazim: penallti.
+Për më të mirët e divizionit të parë, sezonin tjetër.
+Vendi të thërret nëse fama të mjafton. Në fund: Kupa e Botës.
+Luaj mirë: fiton pikë për t’u përmirësuar.
 ` });

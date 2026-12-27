@@ -1372,8 +1372,6 @@ An kai iyakar kaka.
 Mataki ya hau, farashi ya hau.
 Zaɓi ƙasarka
 Zaɓi harshenka
-Nemi ƙasa
-Duk harsuna
 Amurka
 Oshiyaniya
 Sabuwar kaka. Ɗan jarida yana tambayar burinka.
@@ -1410,4 +1408,18 @@ Albashi: {0}
 Alkawari: zama zakara
 Alkawari: zama mafi yawan ƙwallaye
 Ka tsawaita: ƙarin kaka ɗaya a kulob.
+@zero
+Fara daga farko
+Koma wasana na dabam
+Wasan zai buɗe kamar ranar farko.
+Za a ajiye wasanka na yanzu a gefe. Za ka iya dawo da shi a saituna.
+@debut
+Nemi harshe
+Bayanin sana’a
+Ƙirƙiri ɗan wasana
+Nasara: maki 3, kunnen doki: maki 1. Na farko suna hawa, na ƙarshe suna sauka.
+Wasa ɗaya a zagaye, wanda ya sha kashi ya fita. Kunnen doki: bugun fanareti.
+Ga ƙungiyoyin da suka fi a rukunin farko, a kaka mai zuwa.
+Ƙasarka za ta kira ka idan sunanka ya isa. A ƙarshe: Kofin Duniya.
+Yi wasa da kyau: za ka sami maki don ka ci gaba.
 ` });

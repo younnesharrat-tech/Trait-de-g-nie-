@@ -1372,8 +1372,6 @@ Denboraldiko gehienera iritsita.
 Zenbat eta maila altuagoa, orduan eta garestiagoa.
 Aukeratu zure herrialdea
 Aukeratu hizkuntza
-Bilatu herrialdea
-Hizkuntza guztiak
 Amerika
 Ozeania
 Denboraldi berria. Kazetari batek helburua galdetu dizu.
@@ -1410,4 +1408,18 @@ Soldata: {0}
 Hitza: txapeldun izatea
 Hitza: golegile nagusi izatea
 Berritu duzu: beste denboraldi bat klubean.
+@zero
+Hasi zerotik
+Itzuli nire beste partidara
+Jokoa lehen aldian bezala irekiko da.
+Oraingo partida alde batera gordeko da. Ezarpenetan berreskuratu ahal izango duzu.
+@debut
+Bilatu hizkuntza
+Karrera nola dabilen
+Sortu nire jokalaria
+Garaipena: 3 puntu, berdinketa: puntu 1. Lehenak igo, azkenak jaitsi.
+Partida bat txandako, galtzailea kanpora. Berdinketa: penaltiak.
+Lehen mailako onenentzat, hurrengo denboraldian.
+Zure herrialdeak deituko dizu ospea nahikoa bada. Amaieran, Munduko Kopa.
+Ondo jokatu: puntuak irabazten dituzu hobetzeko.
 ` });

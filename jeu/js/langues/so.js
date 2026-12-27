@@ -1372,8 +1372,6 @@ Ugu badnaantii xilliga waa la gaadhay.
 Heerku markuu kaco, qiimuhuna wuu kacaa.
 Dooro waddankaaga
 Dooro luqaddaada
-Raadi waddan
-Luqado kale
 Ameerika
 Oshiyaaniya
 Xilli cusub. Saxafi ayaa hadafkaaga weydiiyay.
@@ -1410,4 +1408,18 @@ Mushahar: {0}
 Ballan: inaad horyaal noqoto
 Ballan: gooldhaliyaha ugu sarreeya
 Waad kordhisay: hal xilli oo kale kooxda.
+@zero
+Eber ka bilow
+Ku noqo ciyaartayda kale
+Ciyaartu waxay u furmaysaa sidii markii ugu horreysay.
+Ciyaartaada hadda dhinac baa la dhigayaa. Waxaad ka soo ceshan kartaa dejinta.
+@debut
+Raadi luqad
+Sida xirfaddu u socoto
+Samee xiddigayga
+Guul: 3 dhibcood, bareejo: 1 dhibic. Kuwa hore way kacaan, kuwa dambe way dhacaan.
+Hal ciyaar wareeg kasta, kii laga adkaado wuu baxaa. Bareejo: rigooreyaal.
+Kooxaha ugu fiican qaybta koowaad, xilli ciyaareedka xiga.
+Dalkaagu wuu kuu yeeraa haddii sumcaddaadu ku filan tahay. Ugu dambayn: Koobka Adduunka.
+Si fiican u ciyaar: waxaad heshaa dhibco aad ku horumarto.
 ` });

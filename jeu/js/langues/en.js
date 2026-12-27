@@ -1372,8 +1372,6 @@ Season maximum reached.
 The higher the level, the more it costs.
 Choose your country
 Choose your language
-Search for a country
-All languages
 Americas
 Oceania
 New season. A reporter asks for your goal this year.
@@ -1410,4 +1408,18 @@ Wages: {0}
 Promise: win the league
 Promise: finish top scorer
 You extended your contract: you stay one more season.
+@zero
+Start from scratch
+Go back to my other game
+The game opens like the very first time.
+Your current game is set aside. You can get it back in Settings.
+@debut
+Search for a language
+How the career works
+Create my player
+Win: 3 points, draw: 1 point. The top teams go up, the bottom teams go down.
+One match per round, the loser is out. Draw: penalty shootout.
+For the best-placed first division teams, the season after.
+Your country calls you up if your reputation is high enough. The dream: the World Cup.
+Play well: you earn points to get better.
 ` });

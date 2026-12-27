@@ -1372,8 +1372,6 @@ Uasmhéid an tséasúir bainte amach.
 Leibhéal níos airde, praghas níos airde.
 Roghnaigh do thír
 Roghnaigh do theanga
-Cuardaigh tír
-Gach teanga
 Meiriceá
 An Aigéine
 Séasúr nua. Cuireann iriseoir ceist faoi d’aidhm.
@@ -1410,4 +1408,18 @@ Tuarastal: {0}
 Gealltanas: bheith i do churadh
 Gealltanas: príomhscórálaí
 Conradh sínithe: séasúr eile sa chlub.
+@zero
+Tosaigh ón tús
+Ar ais chuig mo chluiche eile
+Osclaíonn an cluiche mar a rinne an chéad uair.
+Cuirtear do chluiche reatha i leataobh. Is féidir é a fháil ar ais sna socruithe.
+@debut
+Cuardaigh teanga
+An ghairm bheatha mínithe
+Cruthaigh m’imreoir
+Bua: 3 phointe, comhscór: 1 phointe. Téann na chéad fhoirne suas, téann na foirne deireanacha síos.
+Cluiche amháin sa bhabhta, bíonn an cailliúnaí amuigh. Comhscór: ciceanna éirice.
+Do na foirne is fearr sa chéad roinn, an séasúr ina dhiaidh.
+Glaonn do thír ort má tá do cháil sách maith. Ag an deireadh: Corn an Domhain.
+Imir go maith: gheobhaidh tú pointí le dul chun cinn.
 ` });

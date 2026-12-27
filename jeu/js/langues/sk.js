@@ -1372,8 +1372,6 @@ Dosiahnuté maximum sezóny.
 Čím vyššia úroveň, tým je drahšia.
 Vyber si krajinu
 Vyber si jazyk
-Hľadať krajinu
-Všetky jazyky
 Amerika
 Oceánia
 Nová sezóna. Novinár sa pýta na tvoj cieľ.
@@ -1410,4 +1408,18 @@ Plat: {0}
 Sľub: stať sa majstrom
 Sľub: najlepší strelec
 Zmluva predĺžená: v klube zostávaš ďalšiu sezónu.
+@zero
+Začať od nuly
+Vrátiť sa k druhej hre
+Hra sa otvorí ako úplne prvýkrát.
+Tvoja súčasná hra zostane odložená bokom. Vrátiš sa k nej v nastaveniach.
+@debut
+Hľadať jazyk
+Ako funguje kariéra
+Vytvoriť hráča
+Výhra: 3 body, remíza: 1 bod. Prví postupujú, poslední vypadávajú.
+Jeden zápas na kolo, porazený končí. Remíza: penalty.
+Pre najlepších z prvej ligy, v ďalšej sezóne.
+Krajina ťa povolá, ak máš dosť dobrú povesť. Na konci čakajú majstrovstvá sveta.
+Hraj dobre: získaš body na zlepšenie.
 ` });

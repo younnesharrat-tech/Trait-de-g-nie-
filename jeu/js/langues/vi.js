@@ -1372,8 +1372,6 @@ Mùa này: đã được {0} điểm, tối đa {1}.
 Cấp càng cao thì càng đắt.
 Chọn đất nước của bạn
 Chọn ngôn ngữ của bạn
-Tìm một nước
-Tất cả ngôn ngữ
 Châu Mỹ
 Châu Đại Dương
 Mùa giải mới. Một nhà báo hỏi mục tiêu của bạn.
@@ -1410,4 +1408,18 @@ Lương: {0}
 Lời hứa: vô địch
 Lời hứa: làm vua phá lưới
 Bạn đã gia hạn: ở lại CLB thêm một mùa.
+@zero
+Bắt đầu từ con số không
+Quay lại ván kia của tôi
+Trò chơi mở ra như lần đầu tiên.
+Ván hiện tại được cất riêng. Bạn có thể lấy lại trong phần cài đặt.
+@debut
+Tìm một ngôn ngữ
+Giải thích sự nghiệp
+Tạo cầu thủ của tôi
+Thắng: 3 điểm, hòa: 1 điểm. Đội đầu bảng lên hạng, đội cuối bảng xuống hạng.
+Mỗi vòng một trận, thua là bị loại. Hòa: đá luân lưu.
+Dành cho các đội tốt nhất hạng nhất, ở mùa sau.
+Đất nước gọi bạn nếu đủ danh tiếng. Đích đến: World Cup.
+Chơi hay: bạn được điểm để tiến bộ.
 ` });

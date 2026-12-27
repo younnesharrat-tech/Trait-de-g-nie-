@@ -1372,8 +1372,6 @@ Kikomo cha msimu kimefikiwa.
 Kiwango kikipanda, bei inapanda.
 Chagua nchi yako
 Chagua lugha yako
-Tafuta nchi
-Lugha zote
 Amerika
 Oseania
 Msimu mpya. Mwandishi anauliza lengo lako.
@@ -1410,4 +1408,18 @@ Mshahara: {0}
 Ahadi: kuwa bingwa
 Ahadi: kuwa mfungaji bora
 Umeongeza mkataba: unabaki klabuni msimu mwingine.
+@zero
+Anza kutoka sifuri
+Rudi kwenye mchezo wangu mwingine
+Mchezo utafunguka kama mara ya kwanza kabisa.
+Mchezo wako wa sasa utawekwa kando. Unaweza kuurudisha kwenye mipangilio.
+@debut
+Tafuta lugha
+Maelezo ya taaluma
+Unda mchezaji wangu
+Ushindi: pointi 3, sare: pointi 1. Za kwanza zinapanda, za mwisho zinashuka.
+Mechi moja kwa raundi, anayeshindwa anatoka. Sare: penalti.
+Kwa timu bora za daraja la kwanza, msimu unaofuata.
+Nchi yako inakuita sifa yako ikitosha. Mwishoni: Kombe la Dunia.
+Cheza vizuri: unapata pointi za kukua.
 ` });

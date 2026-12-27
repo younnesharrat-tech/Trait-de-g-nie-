@@ -1372,8 +1372,6 @@ Uchafswm y tymor wedi’i gyrraedd.
 Lefel uwch, pris uwch.
 Dewis dy wlad
 Dewis dy iaith
-Chwilio am wlad
-Pob iaith
 America
 Oceania
 Tymor newydd. Mae newyddiadurwr yn holi am dy nod.
@@ -1410,4 +1408,18 @@ Cyflog: {0}
 Addewid: bod yn bencampwr
 Addewid: bod yn brif sgoriwr
 Estynnaist: tymor arall yn y clwb.
+@zero
+Dechrau o’r dechrau
+Yn ôl i fy ngêm arall
+Mae’r gêm yn agor fel y tro cyntaf un.
+Cedwir dy gêm bresennol o’r neilltu. Gelli di ei chael yn ôl yn y gosodiadau.
+@debut
+Chwilio am iaith
+Egluro’r yrfa
+Creu fy chwaraewr
+Ennill: 3 phwynt, cyfartal: 1 pwynt. Mae’r rhai cyntaf yn codi, y rhai olaf yn disgyn.
+Un gêm bob rownd, mae’r collwr allan. Cyfartal: ciciau o’r smotyn.
+I’r timau gorau yn yr adran gyntaf, y tymor wedyn.
+Mae dy wlad yn dy alw os wyt ti’n ddigon enwog. Yn y pen draw: Cwpan y Byd.
+Chwaraea’n dda: rwyt ti’n ennill pwyntiau i wella.
 ` });

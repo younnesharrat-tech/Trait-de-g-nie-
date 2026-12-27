@@ -1372,8 +1372,6 @@ Hooaja ülempiir on käes.
 Mida kõrgem tase, seda kallim.
 Vali oma riik
 Vali oma keel
-Otsi riiki
-Kõik keeled
 Ameerika
 Okeaania
 Uus hooaeg. Ajakirjanik küsib su eesmärki.
@@ -1410,4 +1408,18 @@ Palk: {0}
 Lubadus: meistritiitel
 Lubadus: parim väravakütt
 Pikendasid lepingut: jääd klubisse veel üheks hooajaks.
+@zero
+Alusta nullist
+Tagasi teise mängu juurde
+Mäng avaneb nagu päris esimest korda.
+Su praegune mäng pannakse kõrvale. Saad selle seadetest tagasi.
+@debut
+Otsi keelt
+Kuidas karjäär käib
+Loo minu mängija
+Võit: 3 punkti, viik: 1 punkt. Esimesed tõusevad, viimased langevad välja.
+Üks mäng ringis, kaotaja langeb välja. Viik: penaltiseeria.
+Esimese divisjoni parimatele, järgmisel hooajal.
+Riik kutsub sind, kui su maine on piisav. Lõpuks ootab MM.
+Mängi hästi: saad punkte, et areneda.
 ` });

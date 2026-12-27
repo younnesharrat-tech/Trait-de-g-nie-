@@ -1372,8 +1372,6 @@ Maximum de la saison atteint.
 Plus un niveau est haut, plus il coûte cher.
 Choisis ton pays
 Choisis ta langue
-Chercher un pays
-Toutes les langues
 Amérique
 Océanie
 Nouvelle saison. Un journaliste te demande ton objectif.
@@ -1410,4 +1408,18 @@ Salaire : {x}
 Promesse : être champion
 Promesse : finir meilleur buteur
 Tu as prolongé : tu restes au club une saison de plus.
+@zero
+Repartir de zéro
+Reprendre mon autre partie
+Le jeu s’ouvre comme la toute première fois.
+Ta partie d’aujourd’hui est mise de côté. Tu pourras la reprendre dans les réglages.
+@debut
+Chercher une langue
+La carrière expliquée
+Créer mon joueur
+Victoire : 3 points, nul : 1 point. Les premiers montent, les derniers descendent.
+Un match par tour, le perdant sort. Égalité : tirs au but.
+Pour les mieux classés de première division, la saison suivante.
+Ton pays t’appelle si ta réputation suffit. Au bout, la Coupe du monde.
+Joue bien : tu gagnes des points pour progresser.
 ` });

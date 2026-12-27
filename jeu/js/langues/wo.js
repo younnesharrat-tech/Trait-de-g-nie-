@@ -1372,8 +1372,6 @@ Yegg nga ci dàyo at mi.
 Tolluwaay bu kawe jafe na.
 Tànnal sa réew
 Tànnal sa làkk
-Seet réew
-Làkk yépp
 Amerig
 Oseyani
 At mu bees. Taskatu xibaar bi laaj na sa jubluwaay.
@@ -1410,4 +1408,18 @@ Pey: {0}
 Kàddu: doon sàmpiyoŋ
 Kàddu: dugal lu ëpp ñépp
 Kontraa bi yokk nañu ko: beneen at ci këlëb bi.
+@zero
+Tàmbali ci dara
+Dellu ci sama beneen po
+Po mi day ubbiku ni bés bu njëkk ba.
+Sa po mu tey dees na ko denc ci wet. Mën nga ko jëlaat ci tànneef yi.
+@debut
+Seet làkk
+Naka la karyeer bi di doxe
+Sos sama futbalkat
+Ndam: 3 poñ, timboo: 1 poñ. Yi njëkk dañuy yéeg, yi mujj dañuy wàcc.
+Benn match ci tuur bu nekk, ki ñu dóor génn. Timboo: penalti.
+Ngir ekib yi gëna baax ci divisioŋ bu njëkk, atum futbal bi ci topp.
+Sa réew dina la woo su sa tur matee. Ci mujj gi: Kubu Àdduna.
+Futbalal bu baax: dangay am poñ ngir gëna mën.
 ` });

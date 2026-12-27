@@ -1372,8 +1372,6 @@ Màxim de la temporada assolit.
 Com més alt el nivell, més costa.
 Tria el teu país
 Tria l’idioma
-Busca un país
-Tots els idiomes
 Amèrica
 Oceania
 Temporada nova. Un periodista et demana l’objectiu.
@@ -1410,4 +1408,18 @@ Sou: {0}
 Promesa: ser campió
 Promesa: ser màxim golejador
 Has renovat: una temporada més al club.
+@zero
+Començar de zero
+Reprendre l’altra partida
+El joc s’obre com el primer dia.
+La teva partida actual queda guardada a part. La podràs reprendre als ajustos.
+@debut
+Busca un idioma
+La carrera explicada
+Crear el meu jugador
+Victòria: 3 punts, empat: 1 punt. Els primers pugen, els últims baixen.
+Un partit per ronda, qui perd queda fora. Empat: penals.
+Per als més ben classificats de primera divisió, la temporada següent.
+El teu país et crida si tens prou reputació. Al final, el Mundial.
+Juga bé: guanyes punts per progressar.
 ` });

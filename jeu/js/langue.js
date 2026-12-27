@@ -123,6 +123,6 @@ function depart() {
   const P = { hr: 'bs', sh: 'srl', me: 'cnr', cnr: 'srl', be: 'ru', uk: 'ru', kk: 'ru', ky: 'ru', tg: 'ru', ur: 'hi', ca: 'es', gl: 'es', eu: 'es', nb: 'no', nn: 'no', in: 'id', fil: 'tl', mo: 'ro', yue: 'zt' }, a = c => LIST.some(z => z[0] === c);
   for (const q of root.navigator.languages || [root.navigator.language || 'en']) { const c = q.toLowerCase(), b = c.split('-')[0]; if (/^zh.*(tw|hk|mo|hant)/.test(c) && a('zt')) return 'zt'; if (/^sr.*-me/.test(c) && a('cnr')) return 'cnr'; if (/^sr-latn/.test(c)) return 'srl'; if (c === 'ro-md' && a('mo')) return 'mo'; if (a(b)) return b; if (a(P[b])) return P[b]; } return 'en';
 }
-T.Langue = { LIST, tr, mettre, prepare, miss, HL, fichier, ALPHA, get code() { return lang; } }; T.tr = tr;
+T.Langue = { LIST, tr, mettre, depart, prepare, miss, HL, fichier, ALPHA, get code() { return lang; } }; T.tr = tr;
 if (doc) { const l = depart(); if (l !== 'fr') { doc.documentElement.classList.add('tr0'); mettre(l); } }
 })(typeof window !== 'undefined' ? window : globalThis);

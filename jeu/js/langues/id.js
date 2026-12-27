@@ -1372,8 +1372,6 @@ Batas musim ini tercapai.
 Makin tinggi levelnya, makin mahal.
 Pilih negaramu
 Pilih bahasamu
-Cari negara
-Semua bahasa
 Amerika
 Oseania
 Musim baru. Wartawan menanyakan targetmu.
@@ -1410,4 +1408,18 @@ Gaji: {0}
 Janji: jadi juara
 Janji: jadi pencetak gol terbanyak
 Kontrakmu diperpanjang: kamu bertahan satu musim lagi.
+@zero
+Mulai dari nol
+Kembali ke permainanku yang lain
+Game terbuka seperti pertama kali.
+Permainanmu sekarang disimpan terpisah. Bisa kamu ambil lagi di pengaturan.
+@debut
+Cari bahasa
+Cara kerja karier
+Buat pemainku
+Menang: 3 poin, seri: 1 poin. Tim teratas promosi, tim terbawah degradasi.
+Satu laga per babak, yang kalah gugur. Seri: adu penalti.
+Untuk tim terbaik divisi satu, musim berikutnya.
+Negaramu memanggilmu jika reputasimu cukup. Puncaknya: Piala Dunia.
+Main bagus: kamu dapat poin untuk berkembang.
 ` });

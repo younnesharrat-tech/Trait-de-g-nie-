@@ -1372,8 +1372,6 @@ Wageze ku ntarengwa y’umwaka.
 Urwego rwo hejuru rurahenda.
 Hitamo igihugu cyawe
 Hitamo ururimi rwawe
-Shaka igihugu
-Indimi zose
 Amerika
 Oseyaniya
 Umwaka mushya. Umunyamakuru arakubaza intego.
@@ -1410,4 +1408,18 @@ Umushahara: {0}
 Isezerano: kuba nyampinga
 Isezerano: gutsinda ibitego byinshi
 Amasezerano yongerewe: undi mwaka mu ikipe.
+@zero
+Tangira kuri zeru
+Subira mu wundi mukino wanjye
+Umukino uzafunguka nk’ubwa mbere.
+Umukino wawe w’ubu uzabikwa ku ruhande. Uzawusubirana mu igenamiterere.
+@debut
+Shaka ururimi
+Uko umwuga ugenda
+Kora umukinnyi wanjye
+Gutsinda: amanota 3, kunganya: inota 1. Aba mbere bazamuka, aba nyuma bakamanuka.
+Umukino umwe mu cyiciro, utsinzwe avamo. Kunganya: penaliti.
+Ku makipe meza yo mu cyiciro cya mbere, mu mwaka ukurikira.
+Igihugu cyawe kiguhamagara iyo ubwamamare buhagije. Ku iherezo: Igikombe cy’Isi.
+Kina neza: ubona amanota yo gutera imbere.
 ` });

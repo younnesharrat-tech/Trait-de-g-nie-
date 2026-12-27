@@ -1372,8 +1372,6 @@ Sesongens maks er nådd.
 Jo høyere nivå, jo dyrere.
 Velg landet ditt
 Velg språket ditt
-Søk etter et land
-Alle språk
 Amerika
 Oseania
 Ny sesong. En journalist spør om målet ditt.
@@ -1410,4 +1408,18 @@ Lønn: {0}
 Løfte: bli mester
 Løfte: bli toppscorer
 Du har forlenget: du blir en sesong til i klubben.
+@zero
+Start fra null
+Tilbake til det andre spillet
+Spillet åpner som aller første gang.
+Spillet du har nå, legges til side. Du kan hente det tilbake i innstillingene.
+@debut
+Søk etter et språk
+Slik fungerer karrieren
+Lag spilleren min
+Seier: 3 poeng, uavgjort: 1 poeng. De øverste rykker opp, de nederste rykker ned.
+Én kamp per runde, taperen er ute. Uavgjort: straffesparkkonkurranse.
+For de beste i første divisjon, neste sesong.
+Landet ditt tar deg ut hvis omdømmet er godt nok. Målet: VM.
+Spill bra: du får poeng til å bli bedre.
 ` });

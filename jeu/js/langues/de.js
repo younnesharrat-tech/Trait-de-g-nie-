@@ -1372,8 +1372,6 @@ Maximum der Saison erreicht.
 Je höher die Stufe, desto teurer ist sie.
 Wähle dein Land
 Wähle deine Sprache
-Land suchen
-Alle Sprachen
 Amerika
 Ozeanien
 Neue Saison. Ein Reporter fragt nach deinem Ziel.
@@ -1410,4 +1408,18 @@ Gehalt: {0}
 Versprechen: Meister werden
 Versprechen: Torschützenkönig werden
 Du hast verlängert: Du bleibst noch eine Saison im Klub.
+@zero
+Bei null anfangen
+Mein anderes Spiel fortsetzen
+Das Spiel öffnet sich wie beim allerersten Mal.
+Dein jetziges Spiel wird beiseitegelegt. Du kannst es in den Einstellungen zurückholen.
+@debut
+Sprache suchen
+So läuft die Karriere
+Meinen Spieler erstellen
+Sieg: 3 Punkte, Remis: 1 Punkt. Die Ersten steigen auf, die Letzten steigen ab.
+Ein Spiel pro Runde, der Verlierer ist raus. Unentschieden: Elfmeterschießen.
+Für die Besten der ersten Liga, in der nächsten Saison.
+Dein Land ruft dich, wenn dein Ansehen reicht. Das große Ziel: die Weltmeisterschaft.
+Spiel gut: Du bekommst Punkte, um besser zu werden.
 ` });

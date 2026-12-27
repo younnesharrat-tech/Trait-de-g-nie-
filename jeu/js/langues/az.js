@@ -1372,8 +1372,6 @@ Mövsümün həddinə çatdın.
 Səviyyə artdıqca, bahalaşır.
 Ölkəni seç
 Dilini seç
-Ölkə axtar
-Bütün dillər
 Amerika
 Okeaniya
 Yeni mövsüm. Jurnalist məqsədini soruşur.
@@ -1410,4 +1408,18 @@ Maaş: {0}
 Vəd: çempion olmaq
 Vəd: ən yaxşı bombardir olmaq
 Müqaviləni uzatdın: klubda daha bir mövsüm.
+@zero
+Sıfırdan başla
+O biri oyunuma qayıt
+Oyun ilk dəfəki kimi açılır.
+İndiki oyunun kənarda saxlanılır. Onu Ayarlarda geri ala bilərsən.
+@debut
+Dil axtar
+Karyera necə işləyir
+Oyunçumu yarat
+Qələbə: 3 xal, heç-heçə: 1 xal. Birincilər yüksəlir, sonuncular düşür.
+Hər turda bir oyun, uduzan çıxır. Heç-heçə: penaltilər.
+Birinci divizionun ən yaxşıları üçün, növbəti mövsümdə.
+Reputasiyan yetərlidirsə, ölkən səni çağırır. Sonda Dünya Kuboku var.
+Yaxşı oyna: inkişaf üçün xal qazanırsan.
 ` });

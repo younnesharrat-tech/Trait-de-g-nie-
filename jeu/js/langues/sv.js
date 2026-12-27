@@ -1372,8 +1372,6 @@ Säsongens max är nått.
 Ju högre nivå, desto dyrare.
 Välj ditt land
 Välj ditt språk
-Sök efter ett land
-Alla språk
 Amerika
 Oceanien
 Ny säsong. En journalist frågar om ditt mål.
@@ -1410,4 +1408,18 @@ Lön: {0}
 Löfte: bli mästare
 Löfte: bli skyttekung
 Du har förlängt: du stannar en säsong till i klubben.
+@zero
+Börja från noll
+Tillbaka till mitt andra spel
+Spelet öppnas som allra första gången.
+Ditt nuvarande spel läggs åt sidan. Du kan hämta tillbaka det i inställningarna.
+@debut
+Sök efter ett språk
+Så funkar karriären
+Skapa min spelare
+Vinst: 3 poäng, oavgjort: 1 poäng. De främsta går upp, de sista åker ur.
+En match per omgång, förloraren åker ut. Oavgjort: straffläggning.
+För de bästa i första divisionen, säsongen efter.
+Ditt land tar ut dig om ditt rykte räcker. Målet: VM.
+Spela bra: du får poäng för att bli bättre.
 ` });

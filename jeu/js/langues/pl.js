@@ -1372,8 +1372,6 @@ Osiągnięto maksimum sezonu.
 Im wyższy poziom, tym droższy.
 Wybierz kraj
 Wybierz język
-Szukaj kraju
-Wszystkie języki
 Ameryka
 Oceania
 Nowy sezon. Dziennikarz pyta o twój cel.
@@ -1410,4 +1408,18 @@ Pensja: {0}
 Obietnica: mistrzostwo
 Obietnica: król strzelców
 Kontrakt przedłużony: zostajesz w klubie jeszcze sezon.
+@zero
+Zacznij od zera
+Wróć do mojej drugiej gry
+Gra otworzy się jak za pierwszym razem.
+Twoja obecna gra zostanie odłożona na bok. Odzyskasz ją w ustawieniach.
+@debut
+Szukaj języka
+Jak działa kariera
+Stwórz mojego zawodnika
+Wygrana: 3 punkty, remis: 1 punkt. Pierwsi awansują, ostatni spadają.
+Jeden mecz na rundę, przegrany odpada. Remis: rzuty karne.
+Dla najlepszych z pierwszej ligi, w następnym sezonie.
+Kraj powoła cię, gdy reputacja wystarczy. Na końcu czekają Mistrzostwa Świata.
+Graj dobrze: zdobywasz punkty na rozwój.
 ` });

@@ -1,4 +1,4 @@
-// KickLine Soccer — pays : on choisit son pays, puis sa langue. Données et drapeaux, sans écran (l'écran est dans menus.js).
+// KickLine Soccer — pays et drapeaux : quelles langues on parle où, pour ranger et chercher les langues. Données, sans écran (l'écran est dans menus.js). Rien à voir avec la nation du joueur.
 // Une ligne = un pays : code, puis ses langues, la plus parlée d'abord. Une langue qui n'existe pas encore dans le jeu est ignorée : elle apparaît toute seule dès qu'elle est ajoutée à LIST (langue.js).
 // Les territoires au drapeau disputé n'y sont pas, par précaution, demandé par l'utilisateur : ne pas en ajouter. « Toutes les langues » reste ouvert à tous.
 (function (root) {

@@ -1372,8 +1372,6 @@ Maximum vun der Saison erreecht.
 Méi héijen Niveau, méi deier.
 Wiel däi Land
 Wiel deng Sprooch
-E Land sichen
-All Sproochen
 Amerika
 Ozeanien
 Nei Saison. E Journalist freet no dengem Zil.
@@ -1410,4 +1408,18 @@ Loun: {0}
 Verspriechen: Champion ginn
 Verspriechen: beschte Golschütz ginn
 Verlängert: eng Saison méi am Club.
+@zero
+Vun Null ufänken
+Zréck bei mäin anert Spill
+D’Spill geet op wéi déi éischte Kéier.
+Däin aktuellt Spill gëtt op d’Säit geluecht. Du kanns et an den Astellungen zréckhuelen.
+@debut
+Eng Sprooch sichen
+D’Karriär erkläert
+Mäi Spiller maachen
+Victoire: 3 Punkten, Remis: 1 Punkt. Déi éischt klammen op, déi lescht klammen of.
+E Match pro Ronn, de Verléierer ass eraus. Remis: Penaltyen.
+Fir déi bescht aus der éischter Divisioun, an der nächster Saison.
+Däi Land rifft dech, wann däi Ruff duergeet. Um Enn: d’Weltmeeschterschaft.
+Spill gutt: du kriss Punkten, fir besser ze ginn.
 ` });
