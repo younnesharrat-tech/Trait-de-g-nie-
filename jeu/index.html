@@ -38,7 +38,7 @@ svg{display:block}
 /* Langues : les polices de chaque alphabet sont dans langue.js (POL). */
 html.tr0 #load p{visibility:hidden}
 html.droit *{font-style:normal!important}
-html.haut *{line-height:1.42!important}html.haut .con{flex-wrap:wrap!important}html.haut .con button{white-space:nowrap;padding:0 9px!important}html.haut .band h3{top:8px}html.haut .band small{top:49px}
+html.haut *{line-height:1.42!important}html.droit .con{flex-wrap:wrap!important}html.droit .con button{white-space:nowrap}html.haut .con button{padding:0 9px!important}html.haut .band h3{top:8px}html.haut .band small{top:49px}
 [dir=rtl] .cd{background:linear-gradient(270deg,#10252af2 12%,#10252a99 55%,#10252a26),var(--im) center/cover}
 [dir=rtl] :is(#edb,#bBack,#cBk) svg{transform:scaleX(-1)}
 #bLg{position:absolute;top:max(10px,1.4vh);left:12px;pointer-events:auto;width:44px;height:44px;justify-content:center;border-radius:22px;background:#10252ac0;box-shadow:inset 0 0 0 2px #fff6e333;color:var(--cream);font:700 16px/1 var(--cond);display:flex;align-items:center;gap:6px}
@@ -204,8 +204,8 @@ table.t{width:100%;border-collapse:collapse;font:600 17px/1.15 var(--cond);font-
 .t td{padding:7px 3px;border-top:1px solid var(--line);text-align:center}
 .t td.n{text-align:start}.t td.n span{display:flex;gap:8px;align-items:center}.t .cr{width:24px;height:28px;flex:none}
 .t tr.me td{background:#d8341a;color:#fff}.t tr.up td:first-child{box-shadow:inset 5px 0 #2f8a55}.t tr.dn td:first-child{box-shadow:inset 5px 0 #8a8f8f}
-.li{display:grid;gap:8px}.li>div{display:grid;grid-template-columns:28px 1fr auto auto;gap:10px;align-items:center;font:600 17px/1.15 var(--cond)}
-.li .cr{width:26px;height:30px}.li b{font-weight:700}
+.li{display:grid;gap:8px}.li>div{display:grid;grid-template-columns:28px minmax(min-content,1fr) auto auto;gap:10px;align-items:center;font:600 17px/1.15 var(--cond)}
+.li .cr{width:26px;height:30px}.li b{font-weight:700}html.droit .li>div>span:not(.pi){white-space:normal;text-align:end}
 .pi{min-width:34px;padding:4px 6px;border-radius:7px;text-align:center;color:#fff;background:#6d7a7a}.pi.v{background:#2f8a55}.pi.d{background:#a92410}
 .at{display:grid;gap:12px}.at>div{display:grid;grid-template-columns:40px 1fr auto;gap:4px 12px;align-items:center}
 .at p{font:700 18px/1.1 var(--cond)}.at small{display:block;font:600 15px/1.15 var(--cond);color:var(--soft)}
