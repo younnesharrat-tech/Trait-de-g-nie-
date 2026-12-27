@@ -289,8 +289,6 @@ lálẹ́
 ní líìgì
 máàkì àárín
 Eré àìpẹ́
-Àǹfààní gòólù 2 sí 7 nínú eré.
-Alátakò náà ń jẹ gòólù, ṣùgbọ́n àǹfààní kan máa ń kù láti dáhùn.
 @club3
 Gbogbo ìdíje
 Padà sí ẹgbẹ́
@@ -323,15 +321,9 @@ Gbá báyìí
 Ọjọ́ dábì ni òní.
 Níwájú wa {0}.
 Ìwọ lo wọ ìdè balógun.
-Àǹfààní
 Pẹnáritì {0}–{1}
 Pẹnáritì {0}
-Àǹfààní {0} nínú {1}
 A nílò gòólù!
-Àǹfààní {0} ló kù láti dọ́gba.
-Àǹfààní kan ló kù láti dọ́gba.
-Ọ̀mì, àǹfààní {0} sí i láti ṣíwájú.
-Ọ̀mì, àǹfààní kan sí i láti ṣíwájú.
 Ìsinmi, {0}–{1}.
 Kóòṣì: “Ó wà lọ́wọ́ wa, ṣùgbọ́n a ò padà sẹ́yìn.”
 Kóòṣì rẹ́rìn-ín: “Ọ̀kan sí i, ó parí.”
@@ -1418,8 +1410,19 @@ Wá èdè
 Àlàyé iṣẹ́ náà
 Dá agbábọ́ọ̀lù mi
 Ìṣẹ́gun: 3 àmì, ọ̀mì: 1 àmì. Àwọn àkọ́kọ́ ń gòkè, àwọn ìkẹyìn ń sọ̀ kalẹ̀.
-Ìdíje kan ní ìpele kọ̀ọ̀kan, ẹni tó bá pàdánù á jáde. Ọ̀mì: pẹ́nárítì.
+Ìdíje kan ní ìpele kọ̀ọ̀kan, ẹni tó bá pàdánù á jáde.
 Fún àwọn ikọ̀ tó dára jù ní ìpín àkọ́kọ́, ní sáà tó ń bọ̀.
-Orílẹ̀-èdè rẹ á pè ọ́ bí òkìkí rẹ bá tó. Ní ìparí: Ife Àgbáyé.
+Orílẹ̀-èdè rẹ á pè ọ́ bí òkìkí rẹ bá tó.
 Gbá dáadáa: wàá gba àmì láti dàgbà.
+@carriere
+Ọ̀mì: àfikún àkókò, lẹ́yìn náà pẹ́nárítì.
+Ọdún mẹ́rin-mẹ́rin, láti ọmọ ọdún 20, bí orílẹ̀-èdè rẹ bá pè ọ́. Ìdíje mẹ́ta ní àwùjọ, lẹ́yìn náà mẹ́rin fún ife.
+Bí o ṣe lè débẹ̀
+Ní ọmọ ọdún 20, 24, 28, 32 àti 36
+Lẹ́yìn sáà {0}
+Ìdíje mẹ́ta, àwọn méjì àkọ́kọ́ ń tẹ̀síwájú.
+Àfikún àkókò
+Láti ọmọ ọdún 34, agbára rẹ ń dínkù díẹ̀ ní sáà kọ̀ọ̀kan.
+Ní ọmọ ọdún 40, iṣẹ́ náà parí.
+{0} gbé ife sókè
 ` });

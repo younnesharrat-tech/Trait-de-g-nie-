@@ -289,8 +289,6 @@ kechki o‘yin
 jadvalda
 o‘rt. baho
 So‘nggi o‘yinlar
-Bir o‘yinda gol uchun 2 dan 7 gacha imkoniyat.
-Raqib ham gol uradi, lekin javob berishga doim bitta imkoniyat qoladi.
 @club3
 Barcha turnirlar
 Klubga qaytish
@@ -323,15 +321,9 @@ Murabbiy topshirig‘i: {0}.
 Bugun derbi.
 Qarshingda {0}.
 Sardor bog‘ichi senda.
-Imkoniyatlar
 Penaltilar seriyasi {0}–{1}
 {0}-penalti
-{0}-imkoniyat, jami {1}
 Gol urish kerak!
-Tenglashtirishga {0} imkoniyating bor.
-Tenglashtirishga bitta imkoniyating qoldi.
-Durang, oldinga chiqishga yana {0} imkoniyat.
-Durang, oldinga chiqishga yana bitta imkoniyat.
 Tanaffus, {0}–{1}.
 Murabbiy: «Nazorat bizda, lekin chekinmaymiz.»
 Murabbiy jilmaydi: «Yana bitta, keyin tamom.»
@@ -1418,8 +1410,19 @@ Til izlash
 Karyera qanday kechadi
 O‘yinchimni yaratish
 G‘alaba: 3 ochko, durang: 1 ochko. Birinchilar ko‘tariladi, oxirgilar tushadi.
-Har bosqichda bitta o‘yin, yutqazgan chiqadi. Durang: penaltilar.
+Har bosqichda bitta o‘yin, yutqazgan chiqadi.
 Birinchi divizionning eng yaxshilari uchun, keyingi mavsumda.
-Obro‘ing yetsa, davlating seni chaqiradi. Oxirida: Jahon chempionati.
+Obro‘ing yetsa, davlating seni chaqiradi.
 Yaxshi o‘yna: o‘sish uchun ochko olasan.
+@carriere
+Durang: qo‘shimcha vaqt, keyin penaltilar.
+Har to‘rt yilda, 20 yoshdan, davlating chaqirsa. Guruhda uch o‘yin, keyin unvon uchun to‘rt o‘yin.
+U yerga qanday yetish mumkin
+20, 24, 28, 32 va 36 yoshda
+{0} mavsumdan keyin
+Uch o‘yin, birinchi ikkitasi o‘tadi.
+Qo‘shimcha vaqt
+34 yoshdan qobiliyatlaring har mavsum biroz pasayadi.
+40 yoshda karyera tugaydi.
+{0} kubokni ko‘tardi
 ` });

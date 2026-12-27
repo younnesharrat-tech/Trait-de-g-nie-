@@ -289,8 +289,6 @@ nën drita
 në renditje
 nota mes.
 Ndeshjet e fundit
-Nga 2 deri në 7 raste për gol në çdo ndeshje.
-Edhe kundërshtari shënon, por të mbetet gjithmonë një rast për t’u përgjigjur.
 @club3
 Të gjitha garat
 Kthehu te klubi
@@ -323,15 +321,9 @@ Udhëzimi i trajnerit: {0}.
 Është ditë derbi.
 Përballë është {0}.
 Mban shiritin e kapitenit.
-Rastet
 Penalltitë {0}–{1}
 Penalltia {0}
-Rasti {0} nga {1}
 Duhet shënuar!
-Të mbeten {0} raste për ta barazuar.
-Të mbetet një rast për ta barazuar.
-Barazim, edhe {0} raste për të kaluar përpara.
-Barazim, edhe një rast për të kaluar përpara.
 Pjesa e parë mbaron, {0}–{1}.
 Trajneri: «E kontrollojmë, por nuk tërhiqemi.»
 Trajneri buzëqesh: «Edhe një dhe mbaroi.»
@@ -1418,8 +1410,19 @@ Kërko një gjuhë
 Karriera e shpjeguar
 Krijo lojtarin tim
 Fitore: 3 pikë, barazim: 1 pikë. Të parët ngjiten, të fundit zbresin.
-Një ndeshje për raund, humbësi del jashtë. Barazim: penallti.
+Një ndeshje për raund, humbësi del jashtë.
 Për më të mirët e divizionit të parë, sezonin tjetër.
-Vendi të thërret nëse fama të mjafton. Në fund: Kupa e Botës.
+Vendi të thërret nëse fama të mjafton.
 Luaj mirë: fiton pikë për t’u përmirësuar.
+@carriere
+Barazim: kohë shtesë, pastaj penallti.
+Çdo katër vjet, nga mosha 20, nëse të thërret vendi. Tri ndeshje në grup, pastaj katër për titullin.
+Si të arrish atje
+Në moshën 20, 24, 28, 32 dhe 36
+Pas {0} sezonesh
+Tri ndeshje, dy të parët kalojnë.
+Koha shtesë
+Nga mosha 34, aftësitë e tua bien pak çdo sezon.
+Në moshën 40, karriera mbaron.
+{0} ngre trofeun
 ` });

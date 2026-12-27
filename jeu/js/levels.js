@@ -126,10 +126,10 @@ function decor(v) {
    Chaque action raconte autre chose : place du ballon, nombre de défenseurs, façon dont le ballon arrive. Poids = fréquence dans le tirage. */
 const SIT = { place: 9, dosdef: 6, bas: 6, loin: 6, relance: 4, aile: 6, contre: 7, cf: 6, cfx: 5, corner: 8, centre: 8, duel: 7, dos: 7, vol: 7, second: 7, tir: 5, touche: 6, deuxun: 6, retrait: 6, piege: 6, avance: 4, long: 5, melee: 5, renverse: 5, vite: 4, dedouble: 5 };
 const NOM = { place: 'Attaque placée', dosdef: 'Défense haute', bas: 'Bloc bas', loin: 'Longue action', relance: 'Ballon au gardien', aile: 'Débordement', contre: 'Contre-attaque', cf: 'Coup franc', cfx: 'Coup franc excentré', corner: 'Corner', centre: 'Centre', duel: 'Face-à-face', dos: 'Dos au but', vol: 'Ballon volé', second: 'Second ballon', tir: 'Frappe de loin', touche: 'Touche', deuxun: 'Deux contre un', retrait: 'Centre en retrait', piege: 'Piège du hors-jeu', avance: 'Gardien avancé', long: 'Long dégagement', melee: 'Mêlée', renverse: 'Changement d’aile', vite: 'Coup franc vite joué', dedouble: 'Dédoublement', pen: 'Penalty' };
-// Tire n situations différentes. deja : celles du match précédent, évitées. coupe : un penalty un match sur deux environ, jamais en championnat.
+// Tire n situations différentes. deja : celles du match précédent, évitées. coupe : un penalty dans un match à élimination sur cinq environ (demandé par l'utilisateur), jamais en championnat ni en groupes.
 function tirer(r, n, deja, coupe) {
   const o = []; while (o.length < n) { let S = 0, k = ''; const w = q => SIT[q] * (o.includes(q) ? o.length < 16 ? 0 : 1 : 1) * (deja && deja.includes(q) ? .15 : 1); for (const q in SIT) S += w(q); let x = r() * S; for (const q in SIT) { k = q; x -= w(q); if (x < 0 && w(q)) break; } o.push(k); }
-  if (coupe && r() < .55) { const i = Math.floor(r() * n); o[i] = 'pen'; if (n > 4 && r() < .12) o[(i + 2) % n] = 'pen'; } return o;
+  if (coupe && r() < .19) o[Math.floor(r() * n)] = 'pen'; return o;
 }
 /* ------------- Mode sans fin : une action générée, vérifiée gagnable ------------- */
 function endless(n, seed) { const k = Object.keys(SIT).length, D = tirer(rng(seed * 3 + Math.floor((n - 1) / k) * 977 + 5), k); return action(1 - Math.exp(-n / 11), seed + n * 7919, { v: Math.floor(n / 4) % 5, n, gk: { st: Math.floor(Math.abs(Math.sin(seed * 3.1 + n * 12.7)) * 997) % 6 }, kind: n < 1 ? 'place' : D[(n - 1) % k] }); }

@@ -289,8 +289,6 @@ villanyfénynél
 a tabellán
 átlag
 Legutóbbi meccsek
-Meccsenként 2–7 gólhelyzet.
-Az ellenfél is lő gólt, de mindig marad helyzeted a válaszra.
 @club3
 Minden sorozat
 Vissza a klubhoz
@@ -323,15 +321,9 @@ Edzői feladat: {0}.
 Ma rangadó van.
 {0} a túloldalon.
 Nálad a karszalag.
-Helyzetek
 Tizenegyesek {0}–{1}
 {0}. tizenegyes
-Helyzet {0}/{1}
 Gólt kell lőni!
-Még {0} helyzeted van az egyenlítésre.
-Még egy helyzeted van az egyenlítésre.
-Döntetlen, még {0} helyzet a vezetéshez.
-Döntetlen, még egy helyzet a vezetéshez.
 Félidő, {0}–{1}.
 Az edző: „Kézben tartjuk, de nem hátrálunk.”
 Az edző mosolyog: „Még egy, és kész.”
@@ -1418,8 +1410,19 @@ Nyelv keresése
 Így működik a karrier
 Játékosom létrehozása
 Győzelem: 3 pont, döntetlen: 1 pont. Az elsők feljutnak, az utolsók kiesnek.
-Körönként egy meccs, a vesztes kiesik. Döntetlen: tizenegyespárbaj.
+Körönként egy meccs, a vesztes kiesik.
 Az első osztály legjobbjainak, a következő szezonban.
-A hazád meghív, ha elég nagy a hírneved. A végén ott a világbajnokság.
+A hazád meghív, ha elég nagy a hírneved.
 Játssz jól: pontokat kapsz a fejlődéshez.
+@carriere
+Döntetlen: hosszabbítás, aztán tizenegyesek.
+Négyévente, 20 éves kortól, ha a hazád meghív. Három csoportmeccs, aztán négy a címért.
+Hogyan juthatsz el oda
+20, 24, 28, 32 és 36 évesen
+{0} szezon múlva
+Három meccs, az első kettő jut tovább.
+Hosszabbítás
+34 éves kortól a képességeid minden szezonban kicsit csökkennek.
+40 évesen véget ér a karrier.
+{0} felemeli a kupát
 ` });

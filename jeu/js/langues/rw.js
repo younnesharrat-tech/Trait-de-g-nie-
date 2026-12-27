@@ -289,8 +289,6 @@ Nijoro
 Muri shampiyona
 Mpuza
 Imikino iheruka
-Amahirwe 2 kugeza 7 yo gutsinda ku mukino.
-Uwo muhanganye na we yatsinda, ariko uhorana amahirwe yo gusubiza.
 @club3
 Amarushanwa yose
 Subira ku ikipe
@@ -323,15 +321,9 @@ Inama y’umutoza: {0}.
 Uyu munsi ni derby.
 Imbere yacu {0}.
 Wambaye igitambaro cya kapiteni.
-Amahirwe
 Penaliti {0}–{1}
 Penaliti {0}
-Amahirwe {0}/{1}
 Ugomba gutsinda!
-Usigaranye amahirwe {0} yo kunganya.
-Usigaranye amahirwe amwe yo kunganya.
-Muranganya, hasigaye amahirwe {0} yo kujya imbere.
-Muranganya, hasigaye amahirwe amwe yo kujya imbere.
 Igice cya mbere kirangiye, {0}–{1}.
 Umutoza: “Turayoboye, ariko ntidusubire inyuma.”
 Umutoza aramwenyura: “Kindi kimwe, birangire.”
@@ -1418,8 +1410,19 @@ Shaka ururimi
 Uko umwuga ugenda
 Kora umukinnyi wanjye
 Gutsinda: amanota 3, kunganya: inota 1. Aba mbere bazamuka, aba nyuma bakamanuka.
-Umukino umwe mu cyiciro, utsinzwe avamo. Kunganya: penaliti.
+Umukino umwe mu cyiciro, utsinzwe avamo.
 Ku makipe meza yo mu cyiciro cya mbere, mu mwaka ukurikira.
-Igihugu cyawe kiguhamagara iyo ubwamamare buhagije. Ku iherezo: Igikombe cy’Isi.
+Igihugu cyawe kiguhamagara iyo ubwamamare buhagije.
 Kina neza: ubona amanota yo gutera imbere.
+@carriere
+Kunganya: iminota y’inyongera, hanyuma penaliti.
+Buri myaka ine, guhera ku myaka 20, igihugu cyawe niguhamagara. Imikino itatu mu itsinda, hanyuma ine y’igikombe.
+Uko wahagera
+Ku myaka 20, 24, 28, 32 na 36
+Nyuma ya shampiyona {0}
+Imikino itatu, babiri ba mbere bakomeza.
+Iminota y’inyongera
+Guhera ku myaka 34, ubushobozi bwawe bugabanuka gato buri shampiyona.
+Ku myaka 40, umwuga urarangira.
+{0} iteruye igikombe
 ` });

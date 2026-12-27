@@ -289,8 +289,6 @@ en nocturne
 au classement
 note moy.
 Derniers matchs
-De 2 à 7 occasions par match pour marquer.
-L’adversaire marque aussi de son côté, mais il te reste toujours une occasion pour répondre.
 @club3
 Toutes les compétitions
 Retour au club
@@ -323,15 +321,9 @@ Consigne du coach : {x}.
 C’est jour de derby.
 {x} est en face.
 Tu portes le brassard.
-Occasions
 Tirs au but {n}–{n}
 Tir au but {n}
-Occasion {n} sur {n}
 Il faut marquer !
-Il te reste {n} occasions pour revenir.
-Il te reste une occasion pour revenir.
-Égalité, encore {n} occasions pour repasser devant.
-Égalité, encore une occasion pour repasser devant.
 Mi-temps, {n}–{n}.
 Le coach : « On gère, mais on ne recule pas. »
 Le coach sourit : « Encore un et c’est plié. »
@@ -1418,8 +1410,19 @@ Chercher une langue
 La carrière expliquée
 Créer mon joueur
 Victoire : 3 points, nul : 1 point. Les premiers montent, les derniers descendent.
-Un match par tour, le perdant sort. Égalité : tirs au but.
+Un match par tour, le perdant sort.
 Pour les mieux classés de première division, la saison suivante.
-Ton pays t’appelle si ta réputation suffit. Au bout, la Coupe du monde.
+Ton pays t’appelle si ta réputation suffit.
 Joue bien : tu gagnes des points pour progresser.
+@carriere
+Égalité : prolongation, puis tirs au but.
+Tous les quatre ans, à partir de 20 ans, si ton pays t’appelle. Trois matchs de groupe, puis quatre pour le titre.
+Comment y arriver
+À 20, 24, 28, 32 et 36 ans
+Dans {n} saisons
+Trois matchs, les deux premiers passent.
+Prolongation
+Dès 34 ans, tes qualités baissent un peu chaque saison.
+À 40 ans, la carrière s’arrête.
+{x} soulève le trophée
 ` });

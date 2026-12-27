@@ -289,8 +289,6 @@ i kvällsljus
 i tabellen
 snittbetyg
 Senaste matcherna
-2 till 7 målchanser per match.
-Motståndaren gör också mål, men du har alltid en chans kvar att svara.
 @club3
 Alla tävlingar
 Tillbaka till klubben
@@ -323,15 +321,9 @@ Tränarens uppdrag: {0}.
 Det är derbydag.
 {0} står på andra sidan.
 Du bär bindeln.
-Målchanser
 Straffar {0}–{1}
 Straff {0}
-Chans {0} av {1}
 Nu måste det bli mål!
-Du har {0} chanser kvar att kvittera.
-Du har en chans kvar att kvittera.
-Lika, {0} chanser kvar att ta ledningen.
-Lika, en chans kvar att ta ledningen.
 Halvtid, {0}–{1}.
 Tränaren: ”Vi styr, men vi backar inte.”
 Tränaren ler: ”Ett till, så är det klart.”
@@ -1418,8 +1410,19 @@ Sök efter ett språk
 Så funkar karriären
 Skapa min spelare
 Vinst: 3 poäng, oavgjort: 1 poäng. De främsta går upp, de sista åker ur.
-En match per omgång, förloraren åker ut. Oavgjort: straffläggning.
+En match per omgång, förloraren åker ut.
 För de bästa i första divisionen, säsongen efter.
-Ditt land tar ut dig om ditt rykte räcker. Målet: VM.
+Ditt land tar ut dig om ditt rykte räcker.
 Spela bra: du får poäng för att bli bättre.
+@carriere
+Oavgjort: förlängning, sedan straffar.
+Vart fjärde år, från 20 års ålder, om ditt land tar ut dig. Tre gruppmatcher, sedan fyra om titeln.
+Så tar du dig dit
+Vid 20, 24, 28, 32 och 36 års ålder
+Om {0} säsonger
+Tre matcher, de två första går vidare.
+Förlängning
+Från 34 års ålder sjunker dina färdigheter lite varje säsong.
+Vid 40 är karriären slut.
+{0} lyfter pokalen
 ` });

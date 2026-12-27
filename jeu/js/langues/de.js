@@ -289,8 +289,6 @@ unter Flutlicht
 in der Tabelle
 Ø-Note
 Letzte Spiele
-2 bis 7 Chancen pro Spiel, um zu treffen.
-Der Gegner trifft auch, aber dir bleibt immer eine Chance zu antworten.
 @club3
 Alle Turniere
 Zurück zum Verein
@@ -323,15 +321,9 @@ Auftrag vom Trainer: {0}.
 Heute ist Derbytag.
 {0} steht auf der anderen Seite.
 Du trägst die Kapitänsbinde.
-Chancen
 Elfmeterschießen {0}–{1}
 Elfmeter {0}
-Chance {0} von {1}
 Du brauchst ein Tor!
-Dir bleiben {0} Chancen, um zurückzukommen.
-Dir bleibt eine Chance, um zurückzukommen.
-Ausgleich, noch {0} Chancen für die Führung.
-Ausgleich, noch eine Chance für die Führung.
 Halbzeit, {0}–{1}.
 Der Trainer: „Wir verwalten, aber wir ziehen uns nicht zurück.“
 Der Trainer lächelt: „Noch eins und die Sache ist durch.“
@@ -1418,8 +1410,19 @@ Sprache suchen
 So läuft die Karriere
 Meinen Spieler erstellen
 Sieg: 3 Punkte, Remis: 1 Punkt. Die Ersten steigen auf, die Letzten steigen ab.
-Ein Spiel pro Runde, der Verlierer ist raus. Unentschieden: Elfmeterschießen.
+Ein Spiel pro Runde, der Verlierer ist raus.
 Für die Besten der ersten Liga, in der nächsten Saison.
-Dein Land ruft dich, wenn dein Ansehen reicht. Das große Ziel: die Weltmeisterschaft.
+Dein Land ruft dich, wenn dein Ansehen reicht.
 Spiel gut: Du bekommst Punkte, um besser zu werden.
+@carriere
+Unentschieden: Verlängerung, dann Elfmeterschießen.
+Alle vier Jahre, ab 20, wenn dein Land dich ruft. Drei Gruppenspiele, dann vier um den Titel.
+So kommst du hin
+Mit 20, 24, 28, 32 und 36 Jahren
+In {0} Saisons
+Drei Spiele, die ersten zwei kommen weiter.
+Verlängerung
+Ab 34 lassen deine Fähigkeiten jede Saison etwas nach.
+Mit 40 ist die Karriere zu Ende.
+{0} holt den Pokal
 ` });

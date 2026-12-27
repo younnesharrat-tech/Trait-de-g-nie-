@@ -40,12 +40,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 1. **Fluidité** : environ 50 images par seconde sur la vidéo d'une vraie partie (36 sur un corner) ; pas encore mesurée sur un téléphone plus modeste. Les Réglages du jeu affichent les images par seconde.
 2. **Prise en main** : corrigée d'après cette vidéo (voir « Au doigt ») ; à revoir sur une nouvelle partie filmée, avec les vues automatiques près du but, les nouveaux lobs et les nouveaux duels.
 
-3. **Carrière : défauts mesurés sur des carrières entières, à corriger quand l'utilisateur aura choisi comment**
-   - Coupe du monde tous les 2 ans, donc beaucoup de trophées ;
-   - coupes : tirs au but juste après 90 minutes (23 % des matchs à élimination), un penalty prévu dans 55 % des matchs de coupe, d'Europe et de sélection, même en groupe ;
-   - le journal ne parle jamais d'un titre gagné ;
-   - l'argent s'accumule sans rien à acheter après les projets ; retraite jamais obligatoire.
-4. **Langues** : 91 faites. Traductions jamais relues par des personnes dont c’est la langue. Pas de kurde ni d'hébreu. Méthode : `outils/langues/LISEZ-MOI.md`.
+3. **Langues** : 91 faites. Traductions jamais relues par des personnes dont c’est la langue. Pas de kurde ni d'hébreu. Méthode : `outils/langues/LISEZ-MOI.md`.
 
 ## Fait
 
@@ -54,11 +49,15 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Progression** : un nombre maximum de points par saison, des niveaux de plus en plus chers, une réputation limitée par le niveau du club.
 
 - **Carrière** : clubs inspirés des vrais (Royal Madrid, Paris Club, Olympus Massilia…), 32 championnats dont 3 proposés selon la nationalité, Europe obligatoire à 21 ans, Coupes d’Europe 1, 2 et 3, espoirs, tournoi continental et Coupe du monde avec tirage au sort animé.
+- **Coupe du monde** : tous les quatre ans, de 20 à 36 ans ; un écran explique comment y arriver, étape par étape.
+- **Coupes** : à égalité, prolongation puis tirs au but ; un penalty dans un match à élimination sur cinq, jamais en groupes.
+- **Fin de carrière** : les qualités baissent dès 34 ans, retraite au plus tard à 40 ans.
+- **Qualités** : chaque point se sent sur le terrain, mesuré (`tests/qualites.js`).
 - **Vie de la carrière** : consigne du coach à chaque match, objectif du club sur la saison, journal après le match, prochains matchs, faits marquants, buteurs sur la feuille de match.
 - **Hors du terrain** : 34 moments à choix avant les matchs, relations avec le coach, le vestiaire et les supporters, un rival qui te suit, derbys, brassard de capitaine, salaire, entourage et projets, cérémonie du Trait d'or, historique et records, anciens joueurs gardés en mémoire.
 - **Ambiance** : matchs sous la pluie, en nocturne ou par temps normal, annoncés avant le coup d'envoi ; tribune qui chante, tape des mains et joue du tambour, rumeur qui monte près du but, vagues à la plage et vent à la station, réaction différente au but adverse à domicile et à l'extérieur.
 - **Jeu** : tout se fait au trait (placée, puissante, enroulée, flottante, par-dessus). Frappes à vitesse réelle, gardien refait, plus de jauge, VAR coupée pour le moment, défenseurs plus rapides en match.
-- **Matchs** : onze contre onze organisé (4-3-3 contre 4-4-2, blocs qui bougent avec le ballon) sur un terrain entier, 2 à 7 occasions, 27 situations différentes (corner en quatre variantes, touche, deux contre un, centre en retrait, piège du hors-jeu, mêlée, changement d'aile…) sans répétition dans un match, attaquants parfois hors-jeu, corners et touches qui s'enchaînent, ballon perdu qu'on peut regagner aussitôt, fautes, coups francs variés, penaltys en coupe, passe possible à notre gardien.
+- **Matchs** : onze contre onze organisé (4-3-3 contre 4-4-2, blocs qui bougent avec le ballon) sur un terrain entier, 27 situations différentes (corner en quatre variantes, touche, deux contre un, centre en retrait, piège du hors-jeu, mêlée, changement d'aile…) sans répétition dans un match, attaquants parfois hors-jeu, corners et touches qui s'enchaînent, ballon perdu qu'on peut regagner aussitôt, fautes, coups francs variés, penaltys en match à élimination, passe possible à notre gardien.
 - **Jeu en mouvement** : le receveur contrôle en avançant et part vers l'espace libre ; on peut tracer la suite pendant que la passe arrive pour jouer en une touche (passe ou reprise) ; un joueur serré dos au but remise seul quand un coéquipier est libre.
 - **Explications** : chaque consigne en deux phrases (le geste, puis à quoi il sert), la vraie raison quand c'est raté, et une page « Comment jouer » en dessins depuis la pause et le tutoriel.
 - **Gardiens** : le nôtre avance et dribble balle au pied ; celui d'en face s'efface d'un crochet, la cage reste vide.
@@ -70,7 +69,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 - **Finesse du tir** : le gardien lit le début du trait ; une courbe qui change de côté, un tir masqué par un défenseur ou frappé à contre-pied le fait partir trop tard.
 - **Clarté** : une consigne courte à chaque occasion, une croix rouge là où ton ballon serait coupé, une flèche sur le coéquipier le mieux placé si tu hésites, « Tu peux tirer ! » quand c'est ouvert. Réglable (« Avec les conseils »). Plus aucun joueur n'apparaît d'un coup à l'image.
 - **Championnat** : jamais de penalty ni de tirs au but ; la compétition est écrite au-dessus du score.
-- **Buts adverses** : racontés dans le fil du match, avec les occasions qu'il te reste pour revenir. Tu ne joues jamais le gardien. Si ton gardien perd le ballon, c'est but contre toi : l'adversaire part marquer dans ta cage vide.
+- **Buts adverses** : racontés dans le fil du match. Le nombre d'occasions d'un match n'est jamais montré. Tu ne joues jamais le gardien. Si ton gardien perd le ballon, c'est but contre toi : l'adversaire part marquer dans ta cage vide.
 - **Mouvements** : foulée calculée pied par pied (marche, trot, sprint, reculons, pas de côté), vrais appels des attaquants, défenseurs qui suivent leur homme sans lui marcher dessus, accélérations et freinages d'un vrai corps, chacun réagit à son rythme, faux appels, une-deux, coéquipiers libres qui lèvent le bras, gardiens vivants, gestes différents pour la passe, la frappe placée et la frappe puissante.
 - **Animations** : raccord entre tous les gestes (plus de membre qui saute), 10 célébrations, coéquipiers qui viennent embrasser le buteur, réactions différentes après une occasion manquée.
 - **Caméra** : vues télé, épaule et tactique, zoom à deux doigts ; elle voyage avec le ballon sur les passes et les tirs, sans à-coup ni zoom brusque ; face au but, elle se rapproche toute seule dès 28 m. Le jeu se joue debout, la vue paysage a été retirée.

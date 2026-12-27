@@ -289,8 +289,6 @@ n’abalị
 na lig
 nkezi skọ
 Asọmpi ndị gara aga
-Ohere goolu 2 ruo 7 n’asọmpi.
-Onye iro na-agbakwa goolu, mana ohere ịzaghachi na-adị mgbe niile.
 @club3
 Asọmpi niile
 Laghachi n’otu
@@ -323,15 +321,9 @@ Iwu onye nkuzi: {0}.
 Taa bụ ụbọchị dabị.
 N’ihu anyị {0}.
 Ị na-eyi akara onyeisi.
-Ohere
 Penalti {0}–{1}
 Penalti {0}
-Ohere {0} n’ime {1}
 Achọrọ goolu!
-Ohere {0} fọrọ gị ịhaghachi.
-Otu ohere fọrọ gị ịhaghachi.
-Ha ka ha, ohere {0} ọzọ iji gaa n’ihu.
-Ha ka ha, otu ohere ọzọ iji gaa n’ihu.
 Ezumike, {0}–{1}.
 Onye nkuzi: “Anyị ji ya, mana anyị agaghị alaghachi azụ.”
 Onye nkuzi mụmụrụ ọnụ: “Otu ọzọ, ọ gwụ.”
@@ -1418,8 +1410,19 @@ Chọọ asụsụ
 Ka ọrụ si aga
 Mepụta onye egwuregwu m
 Mmeri: akara 3, nha nha: akara 1. Ndị mbụ na-arịgo, ndị ikpeazụ na-ada.
-Otu egwuregwu n’agba ọ bụla, onye meriri apụọ. Nha nha: penariti.
+Otu egwuregwu n’agba ọ bụla, onye meriri apụọ.
 Maka ndị kacha mma na ngalaba mbụ, n’oge na-esote.
-Mba gị ga-akpọ gị ma aha gị zuo. N’ikpeazụ: Iko Mbaụwa.
+Mba gị ga-akpọ gị ma aha gị zuo.
 Gwuo nke ọma: ị ga-enweta akara iji kaa mma.
+@carriere
+Nha nha: oge mgbakwunye, wee penariti.
+Kwa afọ anọ, site n’afọ 20, ma mba gị kpọọ gị. Egwuregwu atọ n’otu, wee anọ maka iko.
+Otu esi eru ebe ahụ
+N’afọ 20, 24, 28, 32 na 36
+N’ime oge egwuregwu {0}
+Egwuregwu atọ, abụọ mbụ na-agafe.
+Oge mgbakwunye
+Site n’afọ 34, nka gị na-ebelata ntakịrị kwa oge egwuregwu.
+N’afọ 40, ọrụ egwuregwu agwụ.
+{0} buliri iko
 ` });

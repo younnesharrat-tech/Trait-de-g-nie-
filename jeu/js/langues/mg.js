@@ -289,8 +289,6 @@ amin’ny alina
 amin’ny ligy
 salanisa
 Lalao farany
-2 hatramin’ny 7 ny fahafahana mampiditra isan-dalao.
-Mampiditra koa ny mpifanandrina, fa misy foana ny fahafahana hamaliana.
 @club3
 Fifaninanana rehetra
 Hiverina amin’ny klioba
@@ -323,15 +321,9 @@ Baikon’ny mpanazatra: {0}.
 Andron’ny derby androany.
 Eo anoloantsika i {0}.
 Anao ny fehin’ny kapiteny.
-Fahafahana
 Penalty {0}–{1}
 Penalty {0}
-Fahafahana {0} amin’ny {1}
 Mila baolina!
-Mbola misy fahafahana {0} hanasahalana.
-Mbola misy fahafahana iray hanasahalana.
-Sahala, fahafahana {0} mbola hitarihana.
-Sahala, fahafahana iray mbola hitarihana.
 Fiatoana, {0}–{1}.
 Mpanazatra: “Eo am-pelatanana, fa aza miverin-dalana.”
 Mitsiky ny mpanazatra: “Iray koa, dia vita.”
@@ -1418,8 +1410,19 @@ Hitady fiteny
 Ny asa hazavaina
 Hamorona ny mpilalaoko
 Fandresena: isa 3, ady sahala: isa 1. Miakatra ny voalohany, midina ny farany.
-Lalao iray isaky ny dingana, mivoaka ny resy. Ady sahala: penalty.
+Lalao iray isaky ny dingana, mivoaka ny resy.
 Ho an’ny tsara indrindra ao amin’ny divizionina voalohany, ny taom-pilalaovana manaraka.
-Miantso anao ny firenenao raha ampy ny lazanao. Any am-parany: ny Amboaran’Izao Tontolo Izao.
+Miantso anao ny firenenao raha ampy ny lazanao.
 Milalaova tsara: mahazo isa ianao mba handrosoana.
+@carriere
+Ady sahala: fanalavam-potoana, avy eo penalty.
+Isaky ny efa-taona, manomboka amin’ny 20 taona, raha miantso ny firenenao. Lalao telo ao amin’ny vondrona, avy eo efatra ho an’ny amboara.
+Ahoana no ahatongavana any
+Amin’ny 20, 24, 28, 32 ary 36 taona
+Afaka taom-pilalaovana {0}
+Lalao telo, miakatra ny roa voalohany.
+Fanalavam-potoana
+Manomboka amin’ny 34 taona, mihena kely isan-taom-pilalaovana ny fahaizanao.
+Amin’ny 40 taona, tapitra ny asa.
+{0} manainga ny amboara
 ` });

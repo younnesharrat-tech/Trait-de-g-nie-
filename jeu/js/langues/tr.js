@@ -289,8 +289,6 @@ Gece maçı
 Puan durumunda
 Ortalama not
 Son maçlar
-Maç başına 2 ila 7 gol fırsatı.
-Rakip de gol atar ama sana hep cevap verecek bir fırsat kalır.
 @club3
 Tüm turnuvalar
 Kulübe dön
@@ -323,15 +321,9 @@ Hocanın görevi: {0}.
 Bugün derbi günü.
 Karşıda {0} var.
 Kaptanlık bandı sende.
-Fırsatlar
 Penaltılar {0}–{1}
 {0}. penaltı
-Fırsat {0}/{1}
 Gol şart!
-Geri dönmek için {0} fırsatın kaldı.
-Geri dönmek için bir fırsatın kaldı.
-Beraberlik, öne geçmek için {0} fırsat kaldı.
-Beraberlik, öne geçmek için bir fırsat kaldı.
 Devre arası, {0}–{1}.
 Hoca: “Kontrol bizde ama geri çekilmek yok.”
 Hoca gülümsüyor: “Bir tane daha ve bu iş biter.”
@@ -1418,8 +1410,19 @@ Dil ara
 Kariyer nasıl işler
 Oyuncumu oluştur
 Galibiyet: 3 puan, beraberlik: 1 puan. İlk sıradakiler yükselir, sondakiler düşer.
-Her turda tek maç, kaybeden elenir. Beraberlik: penaltılar.
+Her turda tek maç, kaybeden elenir.
 Birinci ligin en iyileri için, bir sonraki sezon.
-İtibarın yeterse ülken seni çağırır. Sonunda: Dünya Kupası.
+İtibarın yeterse ülken seni çağırır.
 İyi oyna: gelişmek için puan kazanırsın.
+@carriere
+Beraberlik: uzatmalar, sonra penaltılar.
+Dört yılda bir, 20 yaşından itibaren, ülken seni çağırırsa. Üç grup maçı, sonra kupa için dört maç.
+Oraya nasıl gidilir
+20, 24, 28, 32 ve 36 yaşında
+{0} sezon sonra
+Üç maç, ilk ikisi turu geçer.
+Uzatmalar
+34 yaşından itibaren özelliklerin her sezon biraz düşer.
+40 yaşında kariyer biter.
+{0} kupayı kaldırıyor
 ` });

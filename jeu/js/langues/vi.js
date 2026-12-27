@@ -289,8 +289,6 @@ buổi tối
 trên bảng xếp hạng
 điểm TB
 Các trận gần đây
-Mỗi trận có 2 đến 7 cơ hội ghi bàn.
-Đối thủ cũng ghi bàn, nhưng bạn luôn còn một cơ hội đáp trả.
 @club3
 Tất cả giải đấu
 Về câu lạc bộ
@@ -323,15 +321,9 @@ Nhiệm vụ của HLV: {0}.
 Hôm nay là ngày derby.
 {0} ở bên kia chiến tuyến.
 Bạn đeo băng đội trưởng.
-Cơ hội
 Luân lưu {0}–{1}
 Lượt sút {0}
-Cơ hội {0}/{1}
 Phải ghi bàn!
-Còn {0} cơ hội để gỡ.
-Còn một cơ hội để gỡ.
-Đang hòa, còn {0} cơ hội để vượt lên.
-Đang hòa, còn một cơ hội để vượt lên.
 Nghỉ giữa hiệp, {0}–{1}.
 HLV: “Giữ nhịp, nhưng không lùi.”
 HLV mỉm cười: “Thêm một bàn là xong.”
@@ -1418,8 +1410,19 @@ Tìm một ngôn ngữ
 Giải thích sự nghiệp
 Tạo cầu thủ của tôi
 Thắng: 3 điểm, hòa: 1 điểm. Đội đầu bảng lên hạng, đội cuối bảng xuống hạng.
-Mỗi vòng một trận, thua là bị loại. Hòa: đá luân lưu.
+Mỗi vòng một trận, thua là bị loại.
 Dành cho các đội tốt nhất hạng nhất, ở mùa sau.
-Đất nước gọi bạn nếu đủ danh tiếng. Đích đến: World Cup.
+Đất nước gọi bạn nếu đủ danh tiếng.
 Chơi hay: bạn được điểm để tiến bộ.
+@carriere
+Hòa: hiệp phụ, rồi đá luân lưu.
+Bốn năm một lần, từ 20 tuổi, nếu đất nước gọi bạn. Ba trận vòng bảng, rồi bốn trận để vô địch.
+Làm sao để đến đó
+Lúc 20, 24, 28, 32 và 36 tuổi
+Sau {0} mùa giải
+Ba trận, hai đội đầu đi tiếp.
+Hiệp phụ
+Từ 34 tuổi, kỹ năng của bạn giảm một chút mỗi mùa.
+40 tuổi, sự nghiệp kết thúc.
+{0} nâng cúp
 ` });

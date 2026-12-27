@@ -6,10 +6,10 @@ async def main():
         async def shot(n): await pg.wait_for_timeout(450); await pg.screenshot(path=f'n_{n}.png')
         try:
             await pg.evaluate(STEP,60); await shot('home')
-            await pg.evaluate("()=>document.getElementById('bCar').click()"); await pg.evaluate("()=>document.querySelector('[data-v=ma]').click()"); await pg.evaluate(STEP,50); await shot('av1')
-            await pg.evaluate("()=>{document.querySelector('[data-t=Tête]').click();document.querySelector('[data-k=hair] [data-v=\"4\"]').click()}"); await pg.evaluate(STEP,30); await shot('av2')
-            await pg.evaluate("()=>{document.querySelector('[data-t=Tenue]').click()}"); await pg.evaluate(STEP,60); await shot('av3')
-            await pg.evaluate("()=>document.getElementById('edS').click()"); await shot('choose')
+            await pg.evaluate("()=>document.getElementById('bCar').click()"); await pg.evaluate(STEP,50); await shot('av1')
+            await pg.evaluate("()=>{document.querySelector('[data-k=hair] [data-v=\"4\"]').click()}"); await pg.evaluate(STEP,30); await shot('av2')
+            await pg.evaluate("()=>{edS.click();edS.click()}"); await pg.evaluate(STEP,60); await shot('av3')
+            await pg.evaluate("()=>{edS.click();if(!edS.disabled)throw 'nation déjà choisie';document.querySelector('#edo [data-v=ma]').click();edS.click()}"); await shot('choose')
             await pg.evaluate("()=>{if(document.getElementById('cOwn'))throw 'création de club encore là';document.querySelector('#cbody .cl button').click()}")
             await shot('hub')
             for t in ('Compétitions','Joueur','Club'):

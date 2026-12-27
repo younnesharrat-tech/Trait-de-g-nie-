@@ -289,8 +289,6 @@ de noche
 en la tabla
 nota media
 Últimos partidos
-De 2 a 7 ocasiones por partido para marcar.
-El rival también marca, pero siempre te queda una ocasión para responder.
 @club3
 Todas las competiciones
 Volver al club
@@ -323,15 +321,9 @@ Consigna del entrenador: {0}.
 Hoy es día de derbi.
 {0} está enfrente.
 Llevas el brazalete.
-Ocasiones
 Penaltis {0}–{1}
 Penalti {0}
-Ocasión {0} de {1}
 ¡Hay que marcar!
-Te quedan {0} ocasiones para remontar.
-Te queda una ocasión para remontar.
-Empate, {0} ocasiones más para ponerte por delante.
-Empate, una ocasión más para ponerte por delante.
 Descanso, {0}–{1}.
 El entrenador: «Controlamos, pero sin echarnos atrás».
 El entrenador sonríe: «Uno más y está hecho».
@@ -1418,8 +1410,19 @@ Buscar un idioma
 La carrera explicada
 Crear mi jugador
 Victoria: 3 puntos, empate: 1 punto. Los primeros suben, los últimos descienden.
-Un partido por ronda, el que pierde queda fuera. Empate: penaltis.
+Un partido por ronda, el que pierde queda fuera.
 Para los mejor clasificados de primera división, la temporada siguiente.
-Tu país te llama si tu reputación es suficiente. Al final, el Mundial.
+Tu país te llama si tu reputación es suficiente.
 Juega bien: ganas puntos para progresar.
+@carriere
+Empate: prórroga y luego penaltis.
+Cada cuatro años, desde los 20, si tu país te llama. Tres partidos de grupo y luego cuatro por el título.
+Cómo llegar
+A los 20, 24, 28, 32 y 36 años
+En {0} temporadas
+Tres partidos, pasan los dos primeros.
+Prórroga
+Desde los 34, tus cualidades bajan un poco cada temporada.
+A los 40 se acaba la carrera.
+{0} levanta el trofeo
 ` });

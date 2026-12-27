@@ -289,8 +289,6 @@ de noite
 na clasificación
 nota media
 Últimos partidos
-De 2 a 7 ocasións de gol por partido.
-O rival tamén marca, pero sempre che queda unha ocasión para responder.
 @club3
 Todas as competicións
 Volver ao club
@@ -323,15 +321,9 @@ Consigna do adestrador: {0}.
 É día de derbi.
 Diante de nós {0}.
 Levas o brazalete de capitán.
-Ocasións
 Penaltis {0}–{1}
 Penalti {0}
-Ocasión {0} de {1}
 Hai que marcar!
-Quédanche {0} {0|ocasión|ocasións} para empatar.
-Quédache unha ocasión para empatar.
-Empate, {0} {0|ocasión|ocasións} máis para adiantarnos.
-Empate, unha ocasión máis para adiantarnos.
 Descanso, {0}–{1}.
 O adestrador: «Controlamos, pero non recuamos.»
 O adestrador sorrí: «Outro máis e acabouse.»
@@ -1418,8 +1410,19 @@ Buscar un idioma
 A carreira explicada
 Crear o meu xogador
 Vitoria: 3 puntos, empate: 1 punto. Os primeiros soben, os últimos baixan.
-Un partido por rolda, quen perde queda fóra. Empate: penaltis.
+Un partido por rolda, quen perde queda fóra.
 Para os mellor clasificados de primeira división, a tempada seguinte.
-O teu país chámate se a túa reputación abonda. Ao final, o Mundial.
+O teu país chámate se a túa reputación abonda.
 Xoga ben: gañas puntos para progresar.
+@carriere
+Empate: prórroga e despois penaltis.
+Cada catro anos, desde os 20, se o teu país te chama. Tres partidos de grupo e despois catro polo título.
+Como chegar
+Aos 20, 24, 28, 32 e 36 anos
+En {0} tempadas
+Tres partidos, pasan os dous primeiros.
+Prórroga
+Desde os 34, as túas calidades baixan un pouco cada tempada.
+Aos 40 remata a carreira.
+{0} levanta o trofeo
 ` });

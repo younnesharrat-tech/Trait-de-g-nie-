@@ -289,8 +289,6 @@ owes
 an der Liga
 Duerchschnëtt
 Lescht Matcher
-2 bis 7 Chancë pro Match.
-De Géigner kann och Goler schéissen, mee du hues ëmmer nach eng Chance fir z’äntweren.
 @club3
 All Bewerber
 Zréck bei de Club
@@ -323,15 +321,9 @@ Uerder vum Trainer: {0}.
 Haut ass Derby.
 Vis-à-vis {0}.
 D’Kapitänsband ass fir dech.
-Chancen
 Elfmeterschéissen {0}–{1}
 Elfmeterschéissen {0}
-Chance {0} vun {1}
 Et brauch e Gol!
-Du hues nach {0} Chancë fir auszegläichen.
-Du hues nach eng Chance fir auszegläichen.
-Gläich, nach {0} Chancë fir a Féierung.
-Gläich, nach eng Chance fir a Féierung.
 Hallefzäit, {0}–{1}.
 Den Trainer: „Mir hunn et, mee net zréckzéien.“
 Den Trainer laacht: „Nach een an et ass gelaf.“
@@ -1418,8 +1410,19 @@ Eng Sprooch sichen
 D’Karriär erkläert
 Mäi Spiller maachen
 Victoire: 3 Punkten, Remis: 1 Punkt. Déi éischt klammen op, déi lescht klammen of.
-E Match pro Ronn, de Verléierer ass eraus. Remis: Penaltyen.
+E Match pro Ronn, de Verléierer ass eraus.
 Fir déi bescht aus der éischter Divisioun, an der nächster Saison.
-Däi Land rifft dech, wann däi Ruff duergeet. Um Enn: d’Weltmeeschterschaft.
+Däi Land rifft dech, wann däi Ruff duergeet.
 Spill gutt: du kriss Punkten, fir besser ze ginn.
+@carriere
+Remis: Verlängerung, dann Penaltyen.
+All véier Joer, vun 20 un, wann däi Land dech rifft. Dräi Gruppematcher, dann véier fir den Titel.
+Sou kënns de dohin
+Mat 20, 24, 28, 32 a 36 Joer
+An {0} Saisonen
+Dräi Matcher, déi éischt zwee kommen weider.
+Verlängerung
+Vu 34 un ginn deng Fäegkeeten all Saison e bëssen erof.
+Mat 40 ass d’Carrière eriwwer.
+{0} hëlt den Trophée
 ` });

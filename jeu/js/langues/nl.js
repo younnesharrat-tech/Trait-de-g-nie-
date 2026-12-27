@@ -289,8 +289,6 @@ onder de lampen
 in de stand
 gem. cijfer
 Laatste wedstrijden
-2 tot 7 kansen per wedstrijd om te scoren.
-De tegenstander scoort ook, maar je houdt altijd een kans om te antwoorden.
 @club3
 Alle toernooien
 Terug naar de club
@@ -323,15 +321,9 @@ Opdracht van de trainer: {0}.
 Het is derbydag.
 Aan de overkant: {0}.
 Jij draagt de aanvoerdersband.
-Kansen
 Strafschoppenreeks {0}–{1}
 Strafschop {0}
-Kans {0} van {1}
 Er moet gescoord worden!
-Nog {0} {0|kans|kansen} om terug te komen.
-Nog één kans om terug te komen.
-Gelijk, nog {0} {0|kans|kansen} om voor te komen.
-Gelijk, nog één kans om voor te komen.
 Rust, {0}–{1}.
 De trainer: “We hebben controle, maar we zakken niet terug.”
 De trainer lacht: “Nog één en het is klaar.”
@@ -1418,8 +1410,19 @@ Zoek een taal
 De carrière uitgelegd
 Mijn speler maken
 Winst: 3 punten, gelijkspel: 1 punt. De bovenste stijgen, de onderste degraderen.
-Eén wedstrijd per ronde, de verliezer ligt eruit. Gelijkspel: strafschoppen.
+Eén wedstrijd per ronde, de verliezer ligt eruit.
 Voor de besten van de eerste divisie, het seizoen erna.
-Je land roept je op als je reputatie goed genoeg is. Het einddoel: de Wereldbeker.
+Je land roept je op als je reputatie goed genoeg is.
 Speel goed: je verdient punten om beter te worden.
+@carriere
+Gelijkspel: verlenging, dan strafschoppen.
+Elke vier jaar, vanaf je 20e, als je land je oproept. Drie groepswedstrijden, dan vier voor de titel.
+Zo kom je er
+Op je 20e, 24e, 28e, 32e en 36e
+Over {0} seizoenen
+Drie wedstrijden, de beste twee gaan door.
+Verlenging
+Vanaf je 34e gaan je kwaliteiten elk seizoen iets achteruit.
+Op je 40e stopt je carrière.
+{0} tilt de beker omhoog
 ` });

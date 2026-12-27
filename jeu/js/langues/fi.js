@@ -289,8 +289,6 @@ iltavalaistuksessa
 taulukossa
 keskiarvo
 Viime ottelut
-Ottelussa on 2–7 maalipaikkaa.
-Vastustajakin tekee maaleja, mutta sinulle jää aina paikka vastata.
 @club3
 Kaikki kilpailut
 Takaisin seuraan
@@ -323,15 +321,9 @@ Valmentajan tehtävä: {0}.
 Tänään on paikallispeli.
 {0} on vastassa.
 Sinulla on kapteeninnauha.
-Maalipaikat
 Rangaistuspotkut {0}–{1}
 Rangaistuspotku {0}
-Paikka {0}/{1}
 Nyt tarvitaan maali!
-Sinulla on {0} paikkaa tasoittaa.
-Sinulla on yksi paikka tasoittaa.
-Tasan, vielä {0} paikkaa mennä johtoon.
-Tasan, vielä yksi paikka mennä johtoon.
 Puoliaika, {0}–{1}.
 Valmentaja: ”Hallitaan peliä, mutta ei peräännytä.”
 Valmentaja hymyilee: ”Vielä yksi, niin tämä on selvä.”
@@ -1418,8 +1410,19 @@ Etsi kieli
 Näin ura toimii
 Luo oma pelaaja
 Voitto: 3 pistettä, tasapeli: 1 piste. Kärki nousee, viimeiset putoavat.
-Yksi ottelu per kierros, häviäjä putoaa. Tasapeli: rangaistuspotkukilpailu.
+Yksi ottelu per kierros, häviäjä putoaa.
 Ensimmäisen divisioonan parhaille, seuraavalla kaudella.
-Maasi kutsuu sinut, jos maineesi riittää. Lopussa odottavat MM-kisat.
+Maasi kutsuu sinut, jos maineesi riittää.
 Pelaa hyvin: saat pisteitä kehittymiseen.
+@carriere
+Tasapeli: jatkoaika, sitten rangaistuspotkut.
+Joka neljäs vuosi, 20-vuotiaasta alkaen, jos maasi kutsuu. Kolme lohko-ottelua, sitten neljä mestaruudesta.
+Miten sinne pääsee
+20-, 24-, 28-, 32- ja 36-vuotiaana
+{0} kauden päästä
+Kolme ottelua, kaksi parasta jatkaa.
+Jatkoaika
+34-vuotiaasta alkaen taitosi laskevat hieman joka kausi.
+40-vuotiaana ura päättyy.
+{0} nostaa pokaalin
 ` });

@@ -289,8 +289,6 @@ pod reflektormi
 v tabuľke
 priem. známka
 Posledné zápasy
-2 až 7 šancí na gól za zápas.
-Súper tiež dáva góly, ale vždy ti zostane šanca odpovedať.
 @club3
 Všetky súťaže
 Späť do klubu
@@ -323,15 +321,9 @@ Hrať hneď
 Dnes je derby.
 Na druhej strane: {0}.
 Máš kapitánsku pásku.
-Šance
 Penaltový rozstrel {0}–{1}
 Penalta {0}
-Šanca {0} z {1}
 Treba dať gól!
-Zostáva {0} {0|šanca|šance|šancí} na vyrovnanie.
-Zostáva jedna šanca na vyrovnanie.
-Nerozhodne, ešte {0} {0|šanca|šance|šancí} na vedenie.
-Nerozhodne, ešte jedna šanca na vedenie.
 Polčas, {0}–{1}.
 Tréner: „Máme to pod kontrolou, ale neustupujte.“
 Tréner sa usmieva: „Ešte jeden a je hotovo.“
@@ -1418,8 +1410,19 @@ Hľadať jazyk
 Ako funguje kariéra
 Vytvoriť hráča
 Výhra: 3 body, remíza: 1 bod. Prví postupujú, poslední vypadávajú.
-Jeden zápas na kolo, porazený končí. Remíza: penalty.
+Jeden zápas na kolo, porazený končí.
 Pre najlepších z prvej ligy, v ďalšej sezóne.
-Krajina ťa povolá, ak máš dosť dobrú povesť. Na konci čakajú majstrovstvá sveta.
+Krajina ťa povolá, ak máš dosť dobrú povesť.
 Hraj dobre: získaš body na zlepšenie.
+@carriere
+Remíza: predĺženie, potom penalty.
+Každé štyri roky, od 20 rokov, ak ťa krajina povolá. Tri zápasy v skupine, potom štyri o titul.
+Ako sa tam dostať
+Vo veku 20, 24, 28, 32 a 36 rokov
+O {0} sezóny
+Tri zápasy, prví dvaja postupujú.
+Predĺženie
+Od 34 rokov tvoje schopnosti každú sezónu trochu klesajú.
+V 40 rokoch kariéra končí.
+{0} dvíha trofej
 ` });

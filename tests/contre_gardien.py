@@ -4,11 +4,11 @@ import asyncio,io
 from shot import *
 from suivi import GO
 from PIL import Image
-JS="""([cas,sd])=>{const A=TG.api,G=TG.G;go(TG.action(.4,sd,{v:3,kind:'relance',hero:1,pk:TG.perks(A.save.car.at)}));const M=G.match;M.P.n=3;M.P.h=[.3,.3,.3];M.P.ev=[{m:20,k:'act',i:0},{m:40,k:'act',i:1},{m:70,k:'act',i:2}];M.acts=[0,1,2].map(i=>Promise.resolve(TG.action(.3,60+i,{v:3,hero:1})));M.i=1;M.min=20;M.us=0;M.them=0;M.tb=[];M.oc=[];TG.UI.score(document.getElementById('obj'));
+JS="""([cas,sd])=>{const A=TG.api,G=TG.G;go(TG.action(.4,sd,{v:3,kind:'relance',hero:1,pk:TG.perks(A.save.car.at)}));const M=G.match;M.P.n=3;M.P.h=[.3,.3,.3];M.P.ev=[{m:20,k:'act',i:0},{m:40,k:'act',i:1},{m:70,k:'act',i:2}];M.acts=[0,1,2].map(i=>Promise.resolve(TG.action(.3,60+i,{v:3,hero:1})));M.i=1;M.min=20;M.us=0;M.them=0;M.tb=[];TG.UI.score(document.getElementById('obj'));
  for(let i=0;i<60;i++)A.tick(1/60);const s=G.sim,b=s.b,g=s.P.find(p=>p.g);let w=null,d=1e9;for(const p of s.P)if(p.team&&p.role==='f'){const e=Math.hypot(p.x-b.x,p.z-b.z);if(e<d){d=e;w=p}}
  if(cas==='tacle'){w.x=b.x+.6;w.z=b.z-1;s.play(w,'slide');s.play(g,'fall');s.fail('tacle',w.i)}else{s.last=g.i;b.x+=5;b.z-=11;w.x=b.x;w.z=b.z-.5;s.play(w,'ctrl');s.fail('interception',w.i)}
  return [!!s.contre,M.them,M.tb.length,s.P[s.contre.i].nm]}"""
-ETAT="""()=>{const G=TG.G,s=G.sim,M=G.match;return s?{ph:s.phase,e:s.contre&&s.contre.e,b:[s.b.x,s.b.y,s.b.z].map(v=>+v.toFixed(1)),sc:document.getElementById('obj').textContent,over:G.over}:{fil:[...document.querySelectorAll('#fd span')].map(x=>x.textContent),sc:document.querySelector('#sb em').textContent,miss:M.miss,oc:M.oc[0]}}"""
+ETAT="""()=>{const G=TG.G,s=G.sim,M=G.match;return s?{ph:s.phase,e:s.contre&&s.contre.e,b:[s.b.x,s.b.y,s.b.z].map(v=>+v.toFixed(1)),sc:document.getElementById('obj').textContent,over:G.over}:{fil:[...document.querySelectorAll('#fd span')].map(x=>x.textContent),sc:document.querySelector('#sb em').textContent,miss:M.miss}}"""
 async def main():
     async with async_playwright() as p:
         w,h=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (360,740)
@@ -34,11 +34,11 @@ async def main():
                 await pg.wait_for_timeout(60); q=await ev(ETAT)
                 if 'fil' in q: e=q
                 if any('reste' in x for x in e.get('fil',[])): break
-            dit(cas+' : fil du match',e.get('sc')=='0–1' and e.get('oc')==0 and any('cage vide' in x for x in e['fil']) and any('reste 2' in x for x in e['fil']),e); await pg.screenshot(path=f'cg_fil_{cas}.png')
+            dit(cas+' : fil du match',e.get('sc')=='0–1' and e.get('miss')==1 and any('cage vide' in x for x in e['fil']) and not any('ccasion' in x for x in e['fil']),e); await pg.screenshot(path=f'cg_fil_{cas}.png')
             for i in range(80): # l'occasion suivante commence bien
                 await pg.wait_for_timeout(60); e=await ev(ETAT)
                 if 'ph' in e: break
-            dit(cas+' : l’occasion suivante commence',e.get('ph')=='aim' and 'Occasion 2' in e['sc'],e); await pg.wait_for_timeout(600)
+            dit(cas+' : l’occasion suivante commence',e.get('ph')=='aim' and '40’' in e['sc'] and 'ccasion' not in e['sc'],e); await pg.wait_for_timeout(600)
         r=await ev(JS,['tacle',47]); await ev("([w,h])=>{const A=TG.api;for(let i=0;i<40;i++)A.tick(1/60);document.getElementById('cv').dispatchEvent(new PointerEvent('pointerdown',{pointerId:3,clientX:w/2,clientY:h/2,bubbles:true}));for(let i=0;i<4;i++)A.tick(1/60)}",[w,h]); await pg.wait_for_timeout(1200); e=await ev(ETAT); dit('scène passée au doigt : le but compte une seule fois',e.get('sc')=='0–1',e)
         r=await ev("()=>{const A=TG.api,G=TG.G;G.match=null;A.startEndless();for(let i=0;i<30;i++)A.tick(1/60);A.begin(TG.action(.4,41,{v:1,kind:'relance',endless:1}));for(let i=0;i<60;i++)A.tick(1/60);const s=G.sim,g=s.P.find(p=>p.g),w=s.P.find(p=>p.team&&p.role==='f');w.x=s.b.x;w.z=s.b.z-1;s.play(g,'fall');s.fail('tacle',w.i);for(let i=0;i<420&&G.scr==='hud';i++)A.tick(1/60);return [G.scr,(document.querySelector('#card h2')||{}).textContent,document.getElementById('card').textContent.slice(0,140)]}"); dit('sans fin : la série s’arrête sur ce but',r[0]=='sheet' and 'gardien' in r[2],r)
         print('erreurs',ko,[x[:400] for x in logs if x.startswith('ERR')]); await b.close(); sys.exit(1 if ko else 0)

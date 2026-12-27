@@ -289,8 +289,6 @@ gyda’r nos
 yn y gynghrair
 marc cyfartalog
 Gemau diweddar
-2 i 7 cyfle i sgorio fesul gêm.
-Mae’r tîm arall yn sgorio hefyd, ond mae cyfle ar ôl bob tro i ymateb.
 @club3
 Pob cystadleuaeth
 Yn ôl i’r clwb
@@ -323,15 +321,9 @@ Gorchymyn y rheolwr: {0}.
 Diwrnod darbi yw hi.
 O’n blaenau {0}.
 Ti sy’n gwisgo band y capten.
-Cyfleoedd
 Ciciau cosb {0}–{1}
 Ciciau cosb {0}
-Cyfle {0} o {1}
 Mae angen gôl!
-Mae gen ti {0} cyfle i ddod yn gyfartal.
-Mae gen ti un cyfle i ddod yn gyfartal.
-Cyfartal, {0} cyfle arall i fynd ar y blaen.
-Cyfartal, un cyfle arall i fynd ar y blaen.
 Hanner amser, {0}–{1}.
 Y rheolwr: “Mae hi gyda ni, ond dim cilio.”
 Mae’r rheolwr yn gwenu: “Un arall ac mae ar ben.”
@@ -1418,8 +1410,19 @@ Chwilio am iaith
 Egluro’r yrfa
 Creu fy chwaraewr
 Ennill: 3 phwynt, cyfartal: 1 pwynt. Mae’r rhai cyntaf yn codi, y rhai olaf yn disgyn.
-Un gêm bob rownd, mae’r collwr allan. Cyfartal: ciciau o’r smotyn.
+Un gêm bob rownd, mae’r collwr allan.
 I’r timau gorau yn yr adran gyntaf, y tymor wedyn.
-Mae dy wlad yn dy alw os wyt ti’n ddigon enwog. Yn y pen draw: Cwpan y Byd.
+Mae dy wlad yn dy alw os wyt ti’n ddigon enwog.
 Chwaraea’n dda: rwyt ti’n ennill pwyntiau i wella.
+@carriere
+Cyfartal: amser ychwanegol, yna ciciau o’r smotyn.
+Bob pedair blynedd, o 20 oed, os yw dy wlad yn dy alw. Tair gêm grŵp, yna pedair am y teitl.
+Sut i gyrraedd yno
+Yn 20, 24, 28, 32 a 36 oed
+Ymhen {0} tymor
+Tair gêm, y ddau gyntaf yn mynd drwodd.
+Amser ychwanegol
+O 34 oed, mae dy sgiliau’n gostwng ychydig bob tymor.
+Yn 40 oed, mae’r yrfa ar ben.
+{0} yn codi’r tlws
 ` });

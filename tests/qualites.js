@@ -1,0 +1,30 @@
+// Les points placés changent-ils vraiment le jeu ? Même doigt imprécis, mêmes occasions, une seule qualité change (niveau 2, 6, 10 ; les autres à 4).
+// node qualites.js [actions] [force adverse] [qualité : tir eff vit enc, ou toutes] ; JEU= compare deux versions
+const J = process.env.JEU || '../jeu'; for (const f of ['sim', 'levels', 'ligues', 'club']) require(J + '/js/' + f + '.js');
+const T = globalThis.TG, n = +process.argv[2] || 26, h = +process.argv[3] || .4, Q = process.argv[4] ? [process.argv[4]] : ['tir', 'eff', 'vit', 'enc'], K = Object.keys(T.SIT).filter(k => !['pen', 'touche', 'relance', 'corner', 'cfx', 'centre'].includes(k));
+const at = (q, l) => T.perks(Object.assign({ tir: 4, eff: 4, vis: 4, vit: 4, enc: 4 }, q ? { [q]: l } : {}));
+function tirs(pk, courbe) { // part de buts, tir vers un coin, droit ou enroulé
+  const r = T.rng(7), gs = () => (r() + r() + r() + r() - 2) * 1.73, D = [[0, 0], [0, 0]];
+  for (let i = 0; i < n; i++) { const kd = courbe && i % 3 === 0 ? 'cf' : K[i % K.length], L = T.action(h, 4000 + i * 37, { v: 0, kind: kd, hero: 1, pk }), s0 = new T.Sim(L); if (s0.phase !== 'aim' && T.runOut(s0) !== 'aim') continue;
+    const S = []; if (s0.b.z < 27) S.push(s0); for (const o of T.options(s0)) { if (o.k !== 'passe' || S.length > 2) continue; const c = s0.clone(); c.kick(o.path); if (T.runOut(c) === 'aim' && c.b.z < 27) S.push(c); }
+    for (const s of S) for (let e = 0; e < 8; e++) { const c = s.clone(); for (let q = 0; q < 50 + r() * 80; q++) c.keeperLive(1 / 60); const d = Math.hypot(c.b.x, c.b.z), kx = c.P[c.k].x, sd = r() < .75 ? kx > 0 ? -1 : 1 : kx > 0 ? 1 : -1, tx = sd * 3, ty = r() < .6 ? .6 : 1.9; let best = null, bm = -9;
+      for (const cv of courbe ? [.16, -.16, .24, -.24] : [0, .06, -.06]) { const pts = []; for (let j = 1; j < 10; j++) { const u = j / 10, k = cv * 4 * u * (1 - u); pts.push({ x: c.b.x + (tx - c.b.x) * u + c.b.z * k, z: c.b.z * (1 - u) + (tx - c.b.x) * k }); } let m = 2; for (const p of c.P) if (p.team === 1 && p.role === 'f') for (const q of pts) m = Math.min(m, Math.hypot(q.x - p.x, q.z - p.z)); m -= Math.abs(cv) * .5; if (m > bm) { bm = m; best = pts; } }
+      const er = .045 * d; let g = { x: tx + gs() * er, y: Math.max(.15, ty + gs() * er * .6) }; g = T.viser(g, c.L.va); const P = T.geste(c, { pts: best, goal: g, pw: r() * .75, volley: c.canVolley() }); if (!P) continue; c.kick(P); const f = T.runOut(c), z = d < 17 ? 0 : 1; D[z][1]++; if (f === 'goal') D[z][0]++; } }
+  return D.map(q => q[1] ? (100 * q[0] / q[1]).toFixed(0) + ' %' : '-').join(' / ') + ` (${D[0][1] + D[1][1]})`;
+}
+const vers = (s, x, z) => { const o = []; for (let j = 1; j < 9; j++) o.push({ x: s.b.x + (x - s.b.x) * j / 8, z: s.b.z + (z - s.b.z) * j / 8 }); return o; };
+function passes(pk) { // passe trois mètres devant un coéquipier : arrive-t-elle, est-il libre une demi-seconde après ?
+  let c = 0, ok = 0, seul = 0, pl = 0; for (let i = 0; i < n; i++) { const kind = ['place', 'bas', 'loin', 'contre', 'vol', 'dosdef', 'second'][i % 7], s0 = new T.Sim(T.action(h, i * 53 + 11, { v: 3, kind, hero: 1, pk })); if (s0.phase !== 'aim' && T.runOut(s0) !== 'aim') continue; const l = s0.offLine();
+    for (const p of s0.P) { if (p.team || p.g || p.i === s0.c || p.bg && p.z > s0.b.z + 8 || p.z < l) continue; const D = Math.hypot(p.x - s0.b.x, p.z - s0.b.z); if (D < 7 || D > 26) continue;
+      for (const av of [0, 3]) { const s = s0.clone(), q = s.P[p.i], e = { x: q.x, z: q.z - av }; if (e.z < 2) continue; const pts = vers(s, e.x, e.z), a = T.aimant(s, e, .5); if (a) pts[7] = a; const P = T.geste(s, { pts, pw: .45 }); if (!P) continue; P.vl = a && a.vl; s.strike(P); let g = 0; c++; while (s.phase === 'aim' && s.prep && g++ < 200) s.step(1 / 60); while ((s.phase === 'fly' || s.phase === 'loose') && g++ < 600) s.step(1 / 60); if (s.phase !== 'aim') continue; ok++;
+        for (let k = 0; k < 30 && s.phase === 'aim'; k++) s.step(1 / 60); if (s.phase !== 'aim') continue; let d = 9; for (const w of s.P) if (w.team && w.role === 'f') d = Math.min(d, Math.hypot(w.x - s.b.x, w.z - s.b.z)); pl += d; if (d > 2.5) seul++; } } }
+  return `${(100 * ok / c).toFixed(0)} % arrivent, ${(100 * seul / c).toFixed(0)} % donnent un joueur libre, ${(pl / ok).toFixed(2)} m de place (${c})`;
+}
+function duels(pk) { // crochets devant le défenseur qui sort, des deux côtés
+  let c = 0, ok = 0, pl = 0, m = 0, S = 0; for (let i = 0; i < n * 3 && S < n * 1.5; i++) { const s0 = new T.Sim(T.action(h, 700 + i * 29, { v: 0, kinds: 1, hero: 1, pk })); if (s0.phase !== 'aim' && T.runOut(s0) !== 'aim' || s0.mort() || s0.volT > 0 || s0.b.z < 14 || s0.b.z > 40 || s0.P[s0.c].g) continue; for (let k = 0; k < 18 && s0.phase === 'aim'; k++) s0.step(1 / 60); if (s0.phase !== 'aim' || s0.press < 0) continue;
+    const p = s0.P[s0.press], b0 = s0.b, d = Math.hypot(p.x - b0.x, p.z - b0.z), a = Math.atan2(p.x - b0.x, p.z - b0.z), g = Math.atan2(-b0.x * .7, -b0.z); if (d < 1.8 || d > 6 || p.z > b0.z) continue; S++;
+    for (const e of [1.3, 1.9, 2.6]) if (d - e > .5) for (const w of [1, -1]) { const s = s0.clone(), pts = []; let x = s.b.x, z = s.b.z; for (const [r, l] of [[a, (d - e) * .62], [a + w * 1.35, 2.2], [g, 2.5]]) { const k = Math.ceil(l / .3); for (let j = 0; j < k; j++) { x += Math.sin(r) * l / k; z += Math.cos(r) * l / k; pts.push({ x, z }); } }
+      const P = T.geste(s, { pts, pw: .4, dri: 1 }); if (!P) continue; s.strike(P); let q = 0; while (s.porte && s.phase === 'aim' && q++ < 400) s.step(1 / 60); for (let k = 0; k < 18 && s.phase === 'aim'; k++) s.step(1 / 60); c++; if (s.phase !== 'aim') continue; ok++; m += b0.z - s.b.z; let f = 9; for (const w2 of s.P) if (w2.team && w2.role === 'f' && w2.z < s.b.z + .5) f = Math.min(f, Math.hypot(w2.x - s.b.x, w2.z - s.b.z)); pl += f; } }
+  return `${(100 * ok / c).toFixed(0)} % de crochets réussis, ${(pl / ok).toFixed(2)} m de place après (${c})`;
+}
+for (const q of Q) for (const l of [2, 6, 10]) { const pk = at(q, l); console.log(q, 'niveau', l, '|', q === 'tir' ? 'buts de près / de loin ' + tirs(pk) : q === 'eff' ? 'buts enroulés ' + tirs(pk, 1) : q === 'enc' ? passes(pk) : duels(pk)); }

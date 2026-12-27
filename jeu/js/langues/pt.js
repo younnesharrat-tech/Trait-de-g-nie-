@@ -289,8 +289,6 @@ na chuva
 na tabela
 nota média
 Últimos jogos
-De 2 a 7 chances por jogo para marcar.
-O adversário também marca, mas sempre sobra uma chance para você responder.
 @club3
 Todas as competições
 Voltar ao clube
@@ -323,15 +321,9 @@ Ordem do técnico: {0}.
 Hoje é dia de clássico.
 {0} está do outro lado.
 Você usa a braçadeira.
-Chances
 Pênaltis {0}–{1}
 Pênalti {0}
-Chance {0} de {1}
 É preciso marcar!
-Restam {0} chances para reagir.
-Resta uma chance para reagir.
-Empate, mais {0} chances para passar à frente.
-Empate, mais uma chance para passar à frente.
 Intervalo, {0}–{1}.
 O técnico: “A gente controla, mas não recua.”
 O técnico sorri: “Mais um e acabou.”
@@ -1418,8 +1410,19 @@ Procurar um idioma
 A carreira explicada
 Criar meu jogador
 Vitória: 3 pontos, empate: 1 ponto. Os primeiros sobem, os últimos caem.
-Um jogo por fase, quem perde sai. Empate: pênaltis.
+Um jogo por fase, quem perde sai.
 Para os mais bem colocados da primeira divisão, na temporada seguinte.
-Seu país convoca você se sua reputação for suficiente. No fim, a Copa do Mundo.
+Seu país convoca você se sua reputação for suficiente.
 Jogue bem: você ganha pontos para evoluir.
+@carriere
+Empate: prorrogação, depois pênaltis.
+A cada quatro anos, a partir dos 20, se seu país convocar você. Três jogos de grupo, depois quatro pelo título.
+Como chegar lá
+Aos 20, 24, 28, 32 e 36 anos
+Daqui a {0} temporadas
+Três jogos, os dois primeiros passam.
+Prorrogação
+A partir dos 34, suas qualidades caem um pouco a cada temporada.
+Aos 40, a carreira acaba.
+{0} levanta o troféu
 ` });

@@ -289,8 +289,6 @@ i projektørlys
 i stillingen
 snit
 Seneste kampe
-2 til 7 målchancer pr. kamp.
-Modstanderen scorer også, men du har altid en chance tilbage for at svare.
 @club3
 Alle turneringer
 Tilbage til klubben
@@ -323,15 +321,9 @@ Trænerens opgave: {0}.
 Det er derbydag.
 {0} står på den anden side.
 Du bærer bindet.
-Chancer
 Straffe {0}–{1}
 Straffe {0}
-Chance {0} af {1}
 Nu skal der scores!
-Du har {0} chancer tilbage for at udligne.
-Du har én chance tilbage for at udligne.
-Uafgjort, {0} chancer tilbage for at komme foran.
-Uafgjort, én chance tilbage for at komme foran.
 Pause, {0}–{1}.
 Træneren: “Vi styrer den, men vi bakker ikke.”
 Træneren smiler: “En til, så er den hjemme.”
@@ -1418,8 +1410,19 @@ Søg efter et sprog
 Karrieren forklaret
 Lav min spiller
 Sejr: 3 point, uafgjort: 1 point. De øverste rykker op, de nederste rykker ned.
-Én kamp pr. runde, taberen er ude. Uafgjort: straffesparkskonkurrence.
+Én kamp pr. runde, taberen er ude.
 For de bedst placerede i første division, næste sæson.
-Dit land udtager dig, hvis dit omdømme er godt nok. Målet: VM.
+Dit land udtager dig, hvis dit omdømme er godt nok.
 Spil godt: du får point til at blive bedre.
+@carriere
+Uafgjort: forlænget spilletid, så straffespark.
+Hvert fjerde år, fra du er 20, hvis dit land udtager dig. Tre gruppekampe, så fire om titlen.
+Sådan når du dertil
+Som 20-, 24-, 28-, 32- og 36-årig
+Om {0} sæsoner
+Tre kampe, de to første går videre.
+Forlænget spilletid
+Fra du er 34, falder dine evner lidt hver sæson.
+Som 40-årig slutter karrieren.
+{0} løfter trofæet
 ` });

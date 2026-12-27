@@ -289,8 +289,6 @@ aswè
 nan chanpyona
 nòt mwayen
 Dènye match yo
-2 a 7 okazyon pou make pa match.
-Advèsè a ka make tou, men ou toujou gen yon okazyon pou reponn.
 @club3
 Tout konpetisyon
 Retounen nan klib la
@@ -323,15 +321,9 @@ Konsiy antrenè a: {0}.
 Jodi a se jou dèbi.
 Anfas nou {0}.
 Bando kapitèn nan pou ou.
-Okazyon
 Tir penalti {0}–{1}
 Tir penalti {0}
-Okazyon {0} sou {1}
 Fòk ou make!
-Ou rete {0} okazyon pou egalize.
-Ou rete yon okazyon pou egalize.
-Egalite, {0} okazyon ankò pou pran devan.
-Egalite, yon okazyon ankò pou pran devan.
 Mitan, {0}–{1}.
 Antrenè a: “Nou kenbe l, men nou pa fè bak.”
 Antrenè a souri: “Yon lòt ankò epi se fini.”
@@ -1418,8 +1410,19 @@ Chèche yon lang
 Karyè a eksplike
 Kreye jwè mwen
 Viktwa: 3 pwen, egalite: 1 pwen. Premye yo monte, dènye yo desann.
-Yon match pa tou, sa ki pèdi a soti. Egalite: penalite.
+Yon match pa tou, sa ki pèdi a soti.
 Pou pi bon ekip premye divizyon yo, sezon apre a.
-Peyi ou rele ou si repitasyon ou ase. Nan bout la: Koup di Mond.
+Peyi ou rele ou si repitasyon ou ase.
 Jwe byen: ou genyen pwen pou ou vin pi bon.
+@carriere
+Egalite: pwolongasyon, apre sa penalite.
+Chak kat ane, depi 20 an, si peyi ou rele ou. Twa match nan gwoup, apre sa kat pou tit la.
+Kijan pou rive la
+A 20, 24, 28, 32 ak 36 an
+Nan {0} sezon
+Twa match, de premye yo pase.
+Pwolongasyon
+Depi 34 an, kalite ou yo bese yon ti kras chak sezon.
+A 40 an, karyè a fini.
+{0} leve twofe a
 ` });

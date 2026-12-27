@@ -289,8 +289,6 @@ ebusuku
 eligini
 isilinganiso
 Imidlalo yakamuva
-Amathuba angu-2 kuya ku-7 ngomdlalo.
-Ophikisana nawe naye uyashaya, kodwa ihlala likhona ithuba lokuphendula.
 @club3
 Yonke imincintiswano
 Buyela eklabhini
@@ -323,15 +321,9 @@ Umyalelo womqeqeshi: {0}.
 Namuhla usuku lwedabhi.
 Phambi kwethu {0}.
 Ugqoke ibhande lekaputeni.
-Amathuba
 Amaphenali {0}–{1}
 Amaphenali {0}
-Ithuba {0} kwangu-{1}
 Kudingeka igoli!
-Usalelwe amathuba angu-{0} ukuze ulinganise.
-Usalelwe ithuba elilodwa ukuze ulinganise.
-Kuyalingana, amanye amathuba angu-{0} ukuze uhole.
-Kuyalingana, elinye ithuba ukuze uhole.
 Ikhefu, {0}–{1}.
 Umqeqeshi: “Umdlalo siwuphethe, kodwa asihlehli.”
 Umqeqeshi uyamamatheka: “Elinye nje, kuphelile.”
@@ -1418,8 +1410,19 @@ Funa ulimi
 Umsebenzi uchaziwe
 Dala umdlali wami
 Ukuwina: amaphuzu 3, ukulingana: iphuzu 1. Abokuqala bayenyuka, abokugcina bayehla.
-Umdlalo owodwa emzuliswaneni, ohluliwe uyaphuma. Ukulingana: amaphenathi.
+Umdlalo owodwa emzuliswaneni, ohluliwe uyaphuma.
 Kwamaqembu ahamba phambili esigabeni sokuqala, ngesizini elandelayo.
-Izwe lakho liyakubiza uma udumo lwakho lwanele. Ekugcineni: iNdebe Yomhlaba.
+Izwe lakho liyakubiza uma udumo lwakho lwanele.
 Dlala kahle: uthola amaphuzu okuthuthuka.
+@carriere
+Ukulingana: isikhathi esengeziwe, bese kuba amaphenathi.
+Njalo eminyakeni emine, kusukela ku-20, uma izwe lakho likubiza. Imidlalo emithathu yeqembu, bese kuba emine yendebe.
+Ungafika kanjani lapho
+Uma uno-20, 24, 28, 32 no-36
+Ngemva kwamasizini angu-{0}
+Imidlalo emithathu, ababili bokuqala bayaqhubeka.
+Isikhathi esengeziwe
+Kusukela ku-34, amakhono akho ehla kancane isizini ngayinye.
+Uma uno-40, umsebenzi uyaphela.
+{0} iphakamisa indebe
 ` });

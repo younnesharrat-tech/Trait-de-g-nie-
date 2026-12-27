@@ -30,7 +30,10 @@ async def main():
         await ev("()=>TG.api.tutoCard()"); await s(); await pg.click('#aO'); await pg.wait_for_timeout(1500); e=await ev(ET); print('après le tutoriel',e); assert e['carte']=='La carrière expliquée'; await s()
         r=await ev("()=>{const c=document.getElementById('card');return [c.scrollHeight-c.clientHeight,[...document.querySelectorAll('#card .reg p')].map(q=>Math.round((q.offsetHeight-q.firstChild.offsetHeight)/parseFloat(getComputedStyle(q).lineHeight)))]}"); print('défilement, lignes',r); assert max(r[1])<=4
         # 4. la nation, à part, jamais devinée ; puis le club, puis le premier match sans reproposer le tutoriel
-        await pg.click('#aO'); await pg.wait_for_timeout(700); r=await ev("()=>[edS.disabled,edS.textContent,document.querySelector('#edn [aria-selected=true]').textContent,document.querySelectorAll('#edo [aria-pressed=true]').length]"); print('nation',r); assert r==[True,'Choisis ton pays','Nation',0]; await s()
+        await pg.click('#aO'); await pg.wait_for_timeout(700); r=await ev("()=>[edS.disabled,edS.textContent,document.querySelector('#edn [aria-selected=true]').textContent,document.querySelectorAll('#edo [aria-pressed=true]').length]"); print('premier onglet',r); assert r[:3]==[False,'Continuer','Tête']; await s()
+        for t in ('Corps','Tenue','Nation'):
+            await pg.click('#edS'); await pg.wait_for_timeout(350); r=await ev("()=>[edS.disabled,edS.textContent,document.querySelector('#edn [aria-selected=true]').textContent,edo.scrollTop,document.querySelectorAll('#edo [data-k=nat] [aria-pressed=true]').length]"); print(' onglet',r); assert r==([True,'Choisis ton pays','Nation',0,0] if t=='Nation' else [False,'Continuer',t,0,0])
+        await s()
         await ev("()=>document.querySelector('#edo [data-v=\"ma\"]').click()"); r=await ev("()=>[edS.disabled,edS.textContent,TG.api.save.av.nat]"); print('nation choisie',r); assert r==[False,'Choisir mon club','ma']; await s()
         await pg.click('#edS'); await pg.wait_for_timeout(500); await s(); await ev("()=>document.querySelector('#cbody .cl button').click()"); await pg.wait_for_timeout(500); await s()
         await ev("()=>document.getElementById('cPl').click()"); await pg.wait_for_timeout(1300); e=await ev(ET); print('premier match',e); assert e['mode']=='match' and not e['deb']

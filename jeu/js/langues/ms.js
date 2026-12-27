@@ -289,8 +289,6 @@ aksi malam
 dalam liga
 purata
 Aksi terkini
-Ada 2 hingga 7 peluang gol setiap aksi.
-Lawan juga menjaringkan gol, tetapi anda sentiasa ada peluang untuk membalas.
 @club3
 Semua pertandingan
 Kembali ke kelab
@@ -323,15 +321,9 @@ Tugasan jurulatih: {0}.
 Hari ini hari derbi.
 {0} berada di pihak lawan.
 Anda memakai lilit lengan kapten.
-Peluang
 Penalti {0}–{1}
 Penalti {0}
-Peluang {0} daripada {1}
 Perlu gol sekarang!
-Tinggal {0} peluang untuk menyamakan.
-Tinggal satu peluang untuk menyamakan.
-Seri, tinggal {0} peluang untuk mendahului.
-Seri, tinggal satu peluang untuk mendahului.
 Separuh masa, {0}–{1}.
 Jurulatih: “Kita kawal permainan, tetapi jangan berundur.”
 Jurulatih tersenyum: “Satu lagi dan selesai.”
@@ -1418,8 +1410,19 @@ Cari bahasa
 Penjelasan kerjaya
 Cipta pemain saya
 Menang: 3 mata, seri: 1 mata. Pasukan teratas naik, pasukan terbawah tersingkir.
-Satu perlawanan setiap pusingan, yang kalah tersingkir. Seri: penentuan penalti.
+Satu perlawanan setiap pusingan, yang kalah tersingkir.
 Untuk pasukan terbaik divisyen satu, musim berikutnya.
-Negara memanggil anda jika reputasi mencukupi. Kemuncaknya: Piala Dunia.
+Negara memanggil anda jika reputasi mencukupi.
 Main dengan baik: anda dapat mata untuk maju.
+@carriere
+Seri: masa tambahan, kemudian penalti.
+Setiap empat tahun, mulai umur 20, jika negara memanggil anda. Tiga perlawanan kumpulan, kemudian empat untuk gelaran.
+Cara untuk ke sana
+Pada umur 20, 24, 28, 32 dan 36
+{0} musim lagi
+Tiga perlawanan, dua teratas mara.
+Masa tambahan
+Mulai umur 34, kemahiran anda turun sedikit setiap musim.
+Pada umur 40, kerjaya tamat.
+{0} menjulang trofi
 ` });

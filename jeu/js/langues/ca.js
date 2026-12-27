@@ -289,8 +289,6 @@ de nit
 a la classificació
 nota mitjana
 Últims partits
-De 2 a 7 ocasions de gol per partit.
-El rival també marca, però sempre et queda una ocasió per respondre.
 @club3
 Totes les competicions
 Torna al club
@@ -323,15 +321,9 @@ Consigna de l’entrenador: {0}.
 És dia de derbi.
 Davant nostre {0}.
 Portes el braçalet de capità.
-Ocasions
 Penals {0}–{1}
 Penal {0}
-Ocasió {0} de {1}
 Cal marcar!
-Et queden {0} {0|ocasió|ocasions} per empatar.
-Et queda una ocasió per empatar.
-Empat, {0} {0|ocasió|ocasions} més per avançar-nos.
-Empat, una ocasió més per avançar-nos.
 Mitja part, {0}–{1}.
 L’entrenador: «Ho tenim controlat, però no reculem.»
 L’entrenador somriu: «Un altre i s’ha acabat.»
@@ -1418,8 +1410,19 @@ Busca un idioma
 La carrera explicada
 Crear el meu jugador
 Victòria: 3 punts, empat: 1 punt. Els primers pugen, els últims baixen.
-Un partit per ronda, qui perd queda fora. Empat: penals.
+Un partit per ronda, qui perd queda fora.
 Per als més ben classificats de primera divisió, la temporada següent.
-El teu país et crida si tens prou reputació. Al final, el Mundial.
+El teu país et crida si tens prou reputació.
 Juga bé: guanyes punts per progressar.
+@carriere
+Empat: pròrroga i després penals.
+Cada quatre anys, a partir dels 20, si el teu país et crida. Tres partits de grup i després quatre pel títol.
+Com arribar-hi
+Als 20, 24, 28, 32 i 36 anys
+D’aquí a {0} temporades
+Tres partits, passen els dos primers.
+Pròrroga
+A partir dels 34 anys, les teves qualitats baixen una mica cada temporada.
+Als 40 anys s’acaba la carrera.
+{0} aixeca el trofeu
 ` });

@@ -289,8 +289,6 @@ habeen
 horyaalka
 celceliska qiimaha
 Ciyaarihii u dambeeyay
-2 ilaa 7 fursadood oo gool ciyaartiiba.
-Kooxda kalena way dhalisaa, laakiin mar walba fursad aad uga jawaabto ayaa kuu hadha.
 @club3
 Dhammaan tartamada
 Ku noqo kooxda
@@ -323,15 +321,9 @@ Amarka tababaraha: {0}.
 Maanta waa maalinta derby-ga.
 Hortayada {0}.
 Waxaad xidhan tahay suunka kabtanka.
-Fursado
 Rigoore {0}–{1}
 Rigoore {0}
-Fursad {0} ee {1}
 Gool baa loo baahan yahay!
-Waxaa kuu hadhay {0} fursadood si aad u barbarayso.
-Waxaa kuu hadhay hal fursad si aad u barbarayso.
-Barbaro, {0} fursadood oo kale si aad u hogaamiso.
-Barbaro, hal fursad oo kale si aad u hogaamiso.
 Nasasho, {0}–{1}.
 Tababaraha: «Waannu haynaa, laakiin dib ha u noqonina.»
 Tababaruhu wuu dhoolla caddeeyay: «Mid kale, waa dhammaatay.»
@@ -1418,8 +1410,19 @@ Raadi luqad
 Sida xirfaddu u socoto
 Samee xiddigayga
 Guul: 3 dhibcood, bareejo: 1 dhibic. Kuwa hore way kacaan, kuwa dambe way dhacaan.
-Hal ciyaar wareeg kasta, kii laga adkaado wuu baxaa. Bareejo: rigooreyaal.
+Hal ciyaar wareeg kasta, kii laga adkaado wuu baxaa.
 Kooxaha ugu fiican qaybta koowaad, xilli ciyaareedka xiga.
-Dalkaagu wuu kuu yeeraa haddii sumcaddaadu ku filan tahay. Ugu dambayn: Koobka Adduunka.
+Dalkaagu wuu kuu yeeraa haddii sumcaddaadu ku filan tahay.
 Si fiican u ciyaar: waxaad heshaa dhibco aad ku horumarto.
+@carriere
+Bareejo: waqti dheeraad ah, kadib rigooreyaal.
+Afartii sanoba mar, laga bilaabo 20 jir, haddii dalkaagu kuu yeero. Saddex ciyaar oo guruub ah, kadib afar koobka ah.
+Sida loo gaaro
+Da’da 20, 24, 28, 32 iyo 36
+{0} xilli ciyaareed kadib
+Saddex ciyaar, labada hore ayaa gudba.
+Waqti dheeraad ah
+Laga bilaabo 34 jir, xirfadahaagu wax yar bay hoos u dhacaan xilli kasta.
+Da’da 40, ciyaartu way dhammaataa.
+{0} waxay qaadday koobka
 ` });

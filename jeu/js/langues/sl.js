@@ -289,8 +289,6 @@ pod žarometi
 na lestvici
 povpr. ocena
 Zadnje tekme
-Od 2 do 7 priložnosti za gol na tekmo.
-Tudi tekmec zabija, a vedno ti ostane priložnost za odgovor.
 @club3
 Vsa tekmovanja
 Nazaj v klub
@@ -323,15 +321,9 @@ Trenerjevo navodilo: {0}.
 Dan derbija.
 Nasproti stoji {0}.
 Nosiš kapetanski trak.
-Priložnosti
 Streli z 11 m {0}–{1}
 Strel z 11 m {0}
-Priložnost {0} od {1}
 Treba je zadeti!
-Imaš še {0} {0|priložnost|priložnosti|priložnosti|priložnosti} za izenačenje.
-Imaš še eno priložnost za izenačenje.
-Izenačeno, še {0} {0|priložnost|priložnosti|priložnosti|priložnosti} za vodstvo.
-Izenačeno, še ena priložnost za vodstvo.
 Polčas, {0}–{1}.
 Trener: »Obvladujemo, a ne popuščamo.«
 Trener se nasmehne: »Še en gol in je konec.«
@@ -1418,8 +1410,19 @@ Poišči jezik
 Kariera na kratko
 Ustvari mojega igralca
 Zmaga: 3 točke, remi: 1 točka. Prvi napredujejo, zadnji izpadejo.
-Ena tekma na krog, poraženec izpade. Remi: enajstmetrovke.
+Ena tekma na krog, poraženec izpade.
 Za najboljše iz prve lige, naslednjo sezono.
-Država te pokliče, če je tvoj ugled dovolj velik. Na koncu: svetovno prvenstvo.
+Država te pokliče, če je tvoj ugled dovolj velik.
 Igraj dobro: dobiš točke za napredek.
+@carriere
+Remi: podaljšek, nato enajstmetrovke.
+Vsaka štiri leta, od 20. leta, če te pokliče država. Tri tekme v skupini, nato štiri za naslov.
+Kako priti tja
+Pri 20, 24, 28, 32 in 36 letih
+Čez {0} {0|sezono|sezoni|sezone|sezon}
+Tri tekme, prva dva gresta naprej.
+Podaljšek
+Od 34. leta tvoje sposobnosti vsako sezono malo padejo.
+Pri 40 letih je kariere konec.
+{0} dvigne pokal
 ` });

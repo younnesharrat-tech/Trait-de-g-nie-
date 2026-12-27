@@ -289,8 +289,6 @@ ebusuku
 kwiligi
 umyinge
 Imidlalo yakutshanje
-Amathuba a-2 ukuya ku-7 ngomdlalo.
-Nentshaba iyafaka, kodwa lihlala likhona ithuba lokuphendula.
 @club3
 Lonke ukhuphiswano
 Buyela eklabhini
@@ -323,15 +321,9 @@ Umyalelo womqeqeshi: {0}.
 Namhlanje lusuku lwedabhi.
 Phambi kwethu {0}.
 Unxibe ibhanti yekapteni.
-Amathuba
 Iipenalti {0}–{1}
 Iipenalti {0}
-Ithuba {0} kwi-{1}
 Kufuneka igoli!
-Usele namathuba a-{0} okulinganisa.
-Usele nethuba elinye lokulinganisa.
-Kuyalingana, amanye amathuba a-{0} okukhokela.
-Kuyalingana, elinye ithuba lokukhokela.
 Ikhefu, {0}–{1}.
 Umqeqeshi: “Siwuphethe, kodwa asibuyi mva.”
 Umqeqeshi uyancuma: “Elinye nje, kuphelile.”
@@ -1418,8 +1410,19 @@ Khangela ulwimi
 Umsebenzi ucacisiwe
 Yenza umdlali wam
 Uloyiso: amanqaku 3, ukulingana: inqaku 1. Abokuqala bayenyuka, abokugqibela bayehla.
-Umdlalo omnye kumjikelo, owoyisiweyo uyaphuma. Ukulingana: iipenalti.
+Umdlalo omnye kumjikelo, owoyisiweyo uyaphuma.
 Kwamaqela aphambili ecandelo lokuqala, kwisizini elandelayo.
-Ilizwe lakho liya kukubiza ukuba udumo lwakho lwanele. Ekugqibeleni: iNdebe yeHlabathi.
+Ilizwe lakho liya kukubiza ukuba udumo lwakho lwanele.
 Dlala kakuhle: ufumana amanqaku okuphucula.
+@carriere
+Ukulingana: ixesha elongezelelweyo, emva koko iipenalti.
+Rhoqo kwiminyaka emine, ukusuka kwi-20, ukuba ilizwe lakho liyakubiza. Imidlalo emithathu yeqela, emva koko emine yendebe.
+Indlela yokufika apho
+Xa une-20, 24, 28, 32 no-36
+Emva kwamaxesha onyaka angu-{0}
+Imidlalo emithathu, ababini bokuqala bayadlula.
+Ixesha elongezelelweyo
+Ukusuka kwi-34, izakhono zakho ziyehla kancinci rhoqo ngexesha.
+Xa une-40, umsebenzi uyaphela.
+{0} iphakamisa indebe
 ` });

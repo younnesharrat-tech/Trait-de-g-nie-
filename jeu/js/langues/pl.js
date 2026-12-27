@@ -289,8 +289,6 @@ przy światłach
 w tabeli
 śr. ocena
 Ostatnie mecze
-Od 2 do 7 okazji na gola w meczu.
-Rywal też strzela, ale zawsze zostaje ci okazja, żeby odpowiedzieć.
 @club3
 Wszystkie rozgrywki
 Wróć do klubu
@@ -323,15 +321,9 @@ Zadanie od trenera: {0}.
 Dziś derby.
 Naprzeciw: {0}.
 Nosisz opaskę kapitana.
-Okazje
 Rzuty karne {0}–{1}
 Karny {0}
-Okazja {0} z {1}
 Trzeba strzelić!
-Zostało {0} {0|okazja|okazje|okazji}, żeby wyrównać.
-Została jedna okazja, żeby wyrównać.
-Remis, jeszcze {0} {0|okazja|okazje|okazji} na prowadzenie.
-Remis, jeszcze jedna okazja na prowadzenie.
 Przerwa, {0}–{1}.
 Trener: „Panujemy nad grą, ale się nie cofamy.”
 Trener się uśmiecha: „Jeszcze jeden i po wszystkim.”
@@ -1418,8 +1410,19 @@ Szukaj języka
 Jak działa kariera
 Stwórz mojego zawodnika
 Wygrana: 3 punkty, remis: 1 punkt. Pierwsi awansują, ostatni spadają.
-Jeden mecz na rundę, przegrany odpada. Remis: rzuty karne.
+Jeden mecz na rundę, przegrany odpada.
 Dla najlepszych z pierwszej ligi, w następnym sezonie.
-Kraj powoła cię, gdy reputacja wystarczy. Na końcu czekają Mistrzostwa Świata.
+Kraj powoła cię, gdy reputacja wystarczy.
 Graj dobrze: zdobywasz punkty na rozwój.
+@carriere
+Remis: dogrywka, potem karne.
+Co cztery lata, od 20 roku życia, jeśli kraj cię powoła. Trzy mecze w grupie, potem cztery o tytuł.
+Jak tam dotrzeć
+W wieku 20, 24, 28, 32 i 36 lat
+Za {0} sezony
+Trzy mecze, dwaj pierwsi przechodzą dalej.
+Dogrywka
+Od 34 roku życia twoje umiejętności co sezon trochę spadają.
+W wieku 40 lat kariera się kończy.
+{0} wznosi trofeum
 ` });

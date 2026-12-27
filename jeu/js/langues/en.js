@@ -289,8 +289,6 @@ under the lights
 in the table
 avg. rating
 Latest matches
-2 to 7 chances per match to score.
-Your opponents score too, but you always have a chance left to answer.
 @club3
 All competitions
 Back to the club
@@ -323,15 +321,9 @@ Coach’s orders: {0}.
 It’s derby day.
 {0} is on the other side.
 You wear the armband.
-Chances
 Shootout {0}–{1}
 Penalty {0}
-Chance {0} of {1}
 You need a goal!
-You have {0} chances left to come back.
-You have one chance left to come back.
-Level, {0} more chances to take the lead.
-Level, one more chance to take the lead.
 Half-time, {0}–{1}.
 Coach: “We manage it, but we don’t sit back.”
 The coach smiles: “One more and it’s done.”
@@ -1418,8 +1410,19 @@ Search for a language
 How the career works
 Create my player
 Win: 3 points, draw: 1 point. The top teams go up, the bottom teams go down.
-One match per round, the loser is out. Draw: penalty shootout.
+One match per round, the loser is out.
 For the best-placed first division teams, the season after.
-Your country calls you up if your reputation is high enough. The dream: the World Cup.
+Your country calls you up if your reputation is high enough.
 Play well: you earn points to get better.
+@carriere
+Draw: extra time, then penalties.
+Every four years, from age 20, if your country calls you up. Three group matches, then four for the title.
+How to get there
+At 20, 24, 28, 32 and 36
+In {0} seasons
+Three matches, the top two go through.
+Extra time
+From 34, your skills drop a little every season.
+At 40, the career ends.
+{0} lift the trophy
 ` });

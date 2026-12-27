@@ -289,8 +289,6 @@ Ci guddi
 Ci sàmpiyonaa
 Yemandoo
 Joŋante yi weesu
-2 ba 7 jamono yu mana jur but ci joŋante bu nekk.
-Ki ngay joŋanteel mën na dugal, waaye dangay am jamono ngir tontu.
 @club3
 Joŋante yépp
 Dellu ci këlëb bi
@@ -323,15 +321,9 @@ Ndigalu tàggatkat bi: {0}.
 Tey bésu derby la.
 Ci sunu kanam {0}.
 Yaa sol brassaaru kàpiteen bi.
-Jamono
 Penalti {0}–{1}
 Penalti {0}
-Jamono {0}/{1}
 Danga wara dugal!
-{0} jamono ñoo la dese ngir yem.
-Benn jamono moo la dese ngir yem.
-Yem nañu, {0} jamono ñoo des ngir jiitu.
-Yem nañu, benn jamono moo des ngir jiitu.
 Mi-tan, {0}–{1}.
 Tàggatkat bi: “Noo jiite, waaye buleen dellu ginnaaw.”
 Tàggatkat bi muuñ: “Beneen, mu jeex.”
@@ -1418,8 +1410,19 @@ Seet làkk
 Naka la karyeer bi di doxe
 Sos sama futbalkat
 Ndam: 3 poñ, timboo: 1 poñ. Yi njëkk dañuy yéeg, yi mujj dañuy wàcc.
-Benn match ci tuur bu nekk, ki ñu dóor génn. Timboo: penalti.
+Benn match ci tuur bu nekk, ki ñu dóor génn.
 Ngir ekib yi gëna baax ci divisioŋ bu njëkk, atum futbal bi ci topp.
-Sa réew dina la woo su sa tur matee. Ci mujj gi: Kubu Àdduna.
+Sa réew dina la woo su sa tur matee.
 Futbalal bu baax: dangay am poñ ngir gëna mën.
+@carriere
+Timboo: waxtu dolli, ba noppi penalti.
+Ñeenti at yu nekk, li ko dalee 20 at, su la sa réew woowee. Ñatti match ci kurel gi, ba noppi ñeent ngir kub bi.
+Nan ngay yegge foofu
+Ci 20, 24, 28, 32 ak 36 at
+Ci {0} sesoŋ
+Ñatti match, ñaari ñu jëkk ñoo jàll.
+Waxtu dolli
+Li ko dalee 34 at, sa mën-mën dafay wàññiku tuuti sesoŋ bu nekk.
+Ci 40 at, liggéey bi jeex.
+{0} yékkati na kub bi
 ` });

@@ -289,8 +289,6 @@ pod reflektorima
 na tabeli
 prosj. ocjena
 Posljednje utakmice
-Od 2 do 7 šansi po utakmici da postigneš gol.
-I protivnik daje golove, ali ti uvijek ostaje šansa da odgovoriš.
 @club3
 Sva takmičenja
 Nazad u klub
@@ -323,15 +321,9 @@ Zadatak trenera: {0}.
 Danas je derbi.
 Na drugoj strani je {0}.
 Nosiš kapitensku traku.
-Šanse
 Penali {0}–{1}
 Penal {0}
-Šansa {0} od {1}
 Treba gol!
-Ostalo ti je još {0} {0|šansa|šanse|šansi} da se vratiš.
-Ostala ti je jedna šansa da se vratiš.
-Izjednačeno, još {0} {0|šansa|šanse|šansi} za vođstvo.
-Izjednačeno, još jedna šansa za vođstvo.
 Poluvrijeme, {0}–{1}.
 Trener: „Kontroliramo, ali se ne povlačimo.“
 Trener se smiješi: „Još jedan i gotovo je.“
@@ -1418,8 +1410,19 @@ Potraži jezik
 Karijera ukratko
 Napravi mog igrača
 Pobjeda: 3 boda, neriješeno: 1 bod. Prvi idu gore, posljednji ispadaju.
-Jedna utakmica po kolu, poraženi ispada. Neriješeno: penali.
+Jedna utakmica po kolu, poraženi ispada.
 Za najbolje iz prve lige, naredne sezone.
-Zemlja te zove ako ti je ugled dovoljan. Na kraju: Svjetsko prvenstvo.
+Zemlja te zove ako ti je ugled dovoljan.
 Igraj dobro: dobijaš bodove za napredak.
+@carriere
+Neriješeno: produžeci, pa penali.
+Svake četiri godine, od 20. godine, ako te zemlja pozove. Tri utakmice u grupi, pa četiri za titulu.
+Kako stići tamo
+Sa 20, 24, 28, 32 i 36 godina
+Za {0} sezone
+Tri utakmice, prva dva prolaze.
+Produžeci
+Od 34. godine kvaliteti ti svake sezone malo padaju.
+Sa 40 godina karijera se završava.
+{0} podiže trofej
 ` });

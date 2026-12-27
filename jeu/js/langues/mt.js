@@ -289,8 +289,6 @@ bil-lejl
 fil-kampjonat
 medja
 L-aħħar partiti
-Minn 2 sa 7 ċansijiet kull partita.
-L-avversarju wkoll jista’ jiskorja, imma dejjem ikollok ċans biex tirrispondi.
 @club3
 Il-kompetizzjonijiet kollha
 Lura għall-klabb
@@ -323,15 +321,9 @@ Ordni tal-kowċ: {0}.
 Illum jum id-derby.
 Quddiemna {0}.
 Il-faxxa tal-kaptan għalik.
-Ċansijiet
 Penalties {0}–{1}
 Penalties {0}
-Ċans {0} minn {1}
 Irridu gowl!
-Baqagħlek {0} {0|ċans|ċansijiet|ċansijiet|ċans|ċans} biex iġġib draw.
-Baqagħlek ċans wieħed biex iġġib draw.
-Draw, {0} {0|ċans ieħor|ċansijiet oħra|ċansijiet oħra|ċans ieħor|ċans ieħor} biex tmur fuq.
-Draw, ċans ieħor biex tmur fuq.
 Nofs il-ħin, {0}–{1}.
 Il-kowċ: “F’idejna, imma ma nersqux lura.”
 Il-kowċ jitbissem: “Ieħor, u lest.”
@@ -1418,8 +1410,19 @@ Fittex lingwa
 Il-karriera spjegata
 Oħloq il-plejer tiegħi
 Rebħa: 3 punti, draw: punt 1. L-ewwel jitilgħu, l-aħħar jinżlu.
-Partita waħda kull rawnd, min jitlef joħroġ. Draw: penalties.
+Partita waħda kull rawnd, min jitlef joħroġ.
 Għall-aqwa timijiet tal-ewwel diviżjoni, l-istaġun ta’ wara.
-Pajjiżek isejjaħlek jekk il-fama tiegħek tkun biżżejjed. Fl-aħħar: it-Tazza tad-Dinja.
+Pajjiżek isejjaħlek jekk il-fama tiegħek tkun biżżejjed.
 Ilgħab tajjeb: taqla’ punti biex titjieb.
+@carriere
+Draw: ħin żejjed, imbagħad penalties.
+Kull erba’ snin, minn 20 sena, jekk pajjiżek isejjaħlek. Tliet partiti fil-grupp, imbagħad erbgħa għat-titlu.
+Kif tasal hemm
+Fl-età ta’ 20, 24, 28, 32 u 36
+Wara {0} {0|staġun|staġuni|staġuni|staġun|staġun}
+Tliet partiti, l-ewwel tnejn jgħaddu.
+Ħin żejjed
+Minn 34 sena, il-ħiliet tiegħek jonqsu ftit kull staġun.
+Fl-età ta’ 40, il-karriera tintemm.
+{0} jerfgħu t-trofew
 ` });

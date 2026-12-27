@@ -289,8 +289,6 @@ laga malam
 di klasemen
 rata-rata
 Laga terakhir
-Ada 2 sampai 7 peluang gol per laga.
-Lawan juga mencetak gol, tapi kamu selalu punya peluang untuk membalas.
 @club3
 Semua kompetisi
 Kembali ke klub
@@ -323,15 +321,9 @@ Tugas dari pelatih: {0}.
 Hari ini derbi.
 {0} ada di kubu lawan.
 Kamu memakai ban kapten.
-Peluang
 Adu penalti {0}–{1}
 Penalti {0}
-Peluang {0} dari {1}
 Harus cetak gol!
-Tersisa {0} peluang untuk menyamakan.
-Tersisa satu peluang untuk menyamakan.
-Imbang, tersisa {0} peluang untuk unggul.
-Imbang, tersisa satu peluang untuk unggul.
 Turun minum, {0}–{1}.
 Pelatih: “Kita kendalikan, tapi jangan mundur.”
 Pelatih tersenyum: “Satu gol lagi, selesai.”
@@ -1418,8 +1410,19 @@ Cari bahasa
 Cara kerja karier
 Buat pemainku
 Menang: 3 poin, seri: 1 poin. Tim teratas promosi, tim terbawah degradasi.
-Satu laga per babak, yang kalah gugur. Seri: adu penalti.
+Satu laga per babak, yang kalah gugur.
 Untuk tim terbaik divisi satu, musim berikutnya.
-Negaramu memanggilmu jika reputasimu cukup. Puncaknya: Piala Dunia.
+Negaramu memanggilmu jika reputasimu cukup.
 Main bagus: kamu dapat poin untuk berkembang.
+@carriere
+Seri: perpanjangan waktu, lalu adu penalti.
+Setiap empat tahun, mulai umur 20, jika negaramu memanggil. Tiga laga grup, lalu empat demi gelar.
+Cara mencapainya
+Di umur 20, 24, 28, 32, dan 36
+{0} musim lagi
+Tiga laga, dua teratas lolos.
+Perpanjangan waktu
+Mulai umur 34, kemampuanmu turun sedikit tiap musim.
+Di umur 40, karier berakhir.
+{0} mengangkat trofi
 ` });

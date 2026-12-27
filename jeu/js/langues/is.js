@@ -289,8 +289,6 @@ undir ljósum
 í deildinni
 meðaleinkunn
 Síðustu leikir
-2 til 7 marktækifæri í leik.
-Andstæðingurinn skorar líka, en þú átt alltaf eftir færi til að svara.
 @club3
 Allar keppnir
 Aftur í félagið
@@ -323,15 +321,9 @@ Fyrirmæli þjálfarans: {0}.
 Það er nágrannaslagur í dag.
 Á móti okkur: {0}.
 Þú berð fyrirliðabandið.
-Færi
 Vítakeppni {0}–{1}
 Víti {0}
-Færi {0} af {1}
 Við verðum að skora!
-Þú átt {0} færi eftir til að jafna.
-Þú átt eitt færi eftir til að jafna.
-Jafnt, {0} færi í viðbót til að komast yfir.
-Jafnt, eitt færi í viðbót til að komast yfir.
 Hálfleikur, {0}–{1}.
 Þjálfarinn: „Við stjórnum þessu, en við bökkum ekki.“
 Þjálfarinn brosir: „Eitt enn og þetta er búið.“
@@ -1418,8 +1410,19 @@ Leita að tungumáli
 Ferillinn útskýrður
 Búa til leikmanninn minn
 Sigur: 3 stig, jafntefli: 1 stig. Efstu liðin fara upp, neðstu falla.
-Einn leikur í umferð, sá sem tapar er úr leik. Jafntefli: vítakeppni.
+Einn leikur í umferð, sá sem tapar er úr leik.
 Fyrir bestu lið fyrstu deildar, næsta tímabil.
-Landið þitt kallar á þig ef orðsporið nægir. Að lokum: heimsmeistaramótið.
+Landið þitt kallar á þig ef orðsporið nægir.
 Spilaðu vel: þú færð stig til að bæta þig.
+@carriere
+Jafntefli: framlenging, svo vítakeppni.
+Á fjögurra ára fresti, frá tvítugu, ef landið kallar. Þrír leikir í riðli, svo fjórir um titilinn.
+Svona kemstu þangað
+20, 24, 28, 32 og 36 ára
+Eftir {0} tímabil
+Þrír leikir, tveir efstu fara áfram.
+Framlenging
+Frá 34 ára aldri dala hæfileikarnir aðeins á hverju tímabili.
+Við fertugt lýkur ferlinum.
+{0} lyftir bikarnum
 ` });

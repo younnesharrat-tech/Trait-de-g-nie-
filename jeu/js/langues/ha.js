@@ -289,8 +289,6 @@ da dare
 a lig
 matsakaicin maki
 Wasannin baya
-Damar cin ƙwallo 2 zuwa 7 a wasa.
-Abokin karawa ma yana ci, amma koyaushe akwai damar mayar da martani.
 @club3
 Duk gasanni
 Koma kulob
@@ -323,15 +321,9 @@ Umarnin koci: {0}.
 Yau ranar dabi ce.
 A gabanmu {0}.
 Kai ke sanye da ɗaurin kyaftin.
-Dama
 Fenareti {0}–{1}
 Fenareti {0}
-Dama {0} cikin {1}
 Ana buƙatar ƙwallo!
-Saura dama {0} ka rama.
-Saura dama ɗaya ka rama.
-Kunnen doki, saura dama {0} ku shiga gaba.
-Kunnen doki, saura dama ɗaya ku shiga gaba.
 Hutun rabin lokaci, {0}–{1}.
 Koci: “Wasan a hannunmu yake, amma kada mu ja baya.”
 Koci ya yi murmushi: “Saura ɗaya, shi ke nan.”
@@ -1418,8 +1410,19 @@ Nemi harshe
 Bayanin sana’a
 Ƙirƙiri ɗan wasana
 Nasara: maki 3, kunnen doki: maki 1. Na farko suna hawa, na ƙarshe suna sauka.
-Wasa ɗaya a zagaye, wanda ya sha kashi ya fita. Kunnen doki: bugun fanareti.
+Wasa ɗaya a zagaye, wanda ya sha kashi ya fita.
 Ga ƙungiyoyin da suka fi a rukunin farko, a kaka mai zuwa.
-Ƙasarka za ta kira ka idan sunanka ya isa. A ƙarshe: Kofin Duniya.
+Ƙasarka za ta kira ka idan sunanka ya isa.
 Yi wasa da kyau: za ka sami maki don ka ci gaba.
+@carriere
+Kunnen doki: ƙarin lokaci, sannan fanareti.
+Kowace shekara huɗu, daga shekara 20, idan ƙasarka ta kira ka. Wasa uku a rukuni, sannan huɗu don kofi.
+Yadda za ka kai can
+A shekara 20, 24, 28, 32 da 36
+Nan da kaka {0}
+Wasa uku, biyun farko su wuce.
+Ƙarin lokaci
+Daga shekara 34, ƙwarewarka na raguwa kaɗan kowace kaka.
+A shekara 40 sana’ar ta ƙare.
+{0} ta ɗaga kofi
 ` });

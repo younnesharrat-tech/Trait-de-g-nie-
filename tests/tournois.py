@@ -20,7 +20,7 @@ async def main():
             await ev("()=>document.getElementById('tS').textContent==='Passer'&&document.getElementById('tS').click()"); await pg.wait_for_timeout(400); await ev(STEP,14); await pg.screenshot(path=f't_{n}_fin.png')
         await draw('esp',[2200])
         # Coupe du monde : saison paire, bonne réputation
-        await ev("()=>{const c=TG.api.save.car,K=TG.Car;TG.G.fly=0;c.season=2;c.age=18;c.rep=80;K.start(c);let m;while((m=K.next(c))&&m.t!=='N')K.played(c,m,%s);TG.UI.hub('Match')}"%OK); await shot('hub_wc')
+        await ev("()=>{const c=TG.api.save.car,K=TG.Car;TG.G.fly=0;c.season=4;c.age=20;c.rep=80;K.start(c);let m;while((m=K.next(c))&&m.t!=='N')K.played(c,m,%s);TG.UI.hub('Match')}"%OK); await shot('hub_wc')
         await draw('wc',[2600,5200])
         await ev("()=>document.getElementById('tS').click()"); await pg.wait_for_timeout(1200); await ev(STEP,10); await shot('wc_match')
         await ev("()=>{const c=TG.api.save.car,K=TG.Car,G=TG.G;G.match=null;G.fly=0;G.flow=0;let m,i=0;while(i++<4&&(m=K.next(c)))K.played(c,m,%s);TG.UI.hub('Compétitions');document.querySelector('.cp[data-k=Nwc]').click()}"%OK); await shot('wc_vue')

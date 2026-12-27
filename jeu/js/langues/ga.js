@@ -289,8 +289,6 @@ san oíche
 sa tsraith
 meánmharc
 Cluichí le déanaí
-2 go 7 seans in aghaidh an chluiche.
-Scórálann an fhoireann eile freisin, ach bíonn seans fágtha agat i gcónaí.
 @club3
 Gach comórtas
 Ar ais go dtí an club
@@ -323,15 +321,9 @@ Ordú an bhainisteora: {0}.
 Lá derby atá ann.
 Os ár gcomhair {0}.
 Tá banda an chaptaein ort.
-Seansanna
 Ciceanna pionóis {0}–{1}
 Ciceanna pionóis {0}
-Seans {0} as {1}
 Cúl ag teastáil!
-Tá {0} seans fágtha agat le cothromú.
-Tá seans amháin fágtha agat le cothromú.
-Cothrom, {0} seans eile le dul chun tosaigh.
-Cothrom, seans amháin eile le dul chun tosaigh.
 Leath ama, {0}–{1}.
 An bainisteoir: “Tá sé againn, ach ná téimis siar.”
 Miongháire ón mbainisteoir: “Ceann eile agus tá sé thart.”
@@ -1418,8 +1410,19 @@ Cuardaigh teanga
 An ghairm bheatha mínithe
 Cruthaigh m’imreoir
 Bua: 3 phointe, comhscór: 1 phointe. Téann na chéad fhoirne suas, téann na foirne deireanacha síos.
-Cluiche amháin sa bhabhta, bíonn an cailliúnaí amuigh. Comhscór: ciceanna éirice.
+Cluiche amháin sa bhabhta, bíonn an cailliúnaí amuigh.
 Do na foirne is fearr sa chéad roinn, an séasúr ina dhiaidh.
-Glaonn do thír ort má tá do cháil sách maith. Ag an deireadh: Corn an Domhain.
+Glaonn do thír ort má tá do cháil sách maith.
 Imir go maith: gheobhaidh tú pointí le dul chun cinn.
+@carriere
+Comhscór: am breise, ansin ciceanna éirice.
+Gach ceithre bliana, ó 20 bliain d’aois, má ghlaonn do thír ort. Trí chluiche grúpa, ansin ceithre cinn don teideal.
+Conas é a bhaint amach
+Ag 20, 24, 28, 32 agus 36 bliain d’aois
+I gceann {0} {0|séasúr|shéasúr|shéasúr|séasúr|séasúr}
+Trí chluiche, téann an chéad bheirt ar aghaidh.
+Am breise
+Ó 34 bliain d’aois, titeann do scileanna beagán gach séasúr.
+Ag 40, críochnaíonn an ghairm.
+{0}: ardaíonn siad an corn
 ` });

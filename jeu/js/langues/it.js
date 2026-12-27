@@ -289,8 +289,6 @@ in notturna
 in classifica
 voto medio
 Ultime partite
-Da 2 a 7 occasioni a partita per segnare.
-Anche l’avversario segna, ma ti resta sempre un’occasione per rispondere.
 @club3
 Tutte le competizioni
 Torna al club
@@ -323,15 +321,9 @@ Consegna del mister: {0}.
 È giorno di derby.
 Di fronte c’è {0}.
 Porti la fascia.
-Occasioni
 Rigori {0}–{1}
 Rigore {0}
-Occasione {0} su {1}
 Bisogna segnare!
-Ti restano {0} occasioni per rimontare.
-Ti resta un’occasione per rimontare.
-Parità, ancora {0} occasioni per passare in vantaggio.
-Parità, ancora un’occasione per passare in vantaggio.
 Intervallo, {0}–{1}.
 Il mister: «Gestiamo, ma non arretriamo.»
 Il mister sorride: «Ancora uno ed è fatta.»
@@ -1418,8 +1410,19 @@ Cerca una lingua
 La carriera spiegata
 Crea il mio giocatore
 Vittoria: 3 punti, pareggio: 1 punto. Le prime salgono, le ultime retrocedono.
-Una partita per turno, chi perde è fuori. Pareggio: rigori.
+Una partita per turno, chi perde è fuori.
 Per le migliori della prima divisione, la stagione dopo.
-Il tuo paese ti chiama se la tua reputazione basta. Alla fine, il Mondiale.
+Il tuo paese ti chiama se la tua reputazione basta.
 Gioca bene: guadagni punti per migliorare.
+@carriere
+Pareggio: supplementari, poi rigori.
+Ogni quattro anni, dai 20, se il tuo paese ti chiama. Tre partite nel girone, poi quattro per il titolo.
+Come arrivarci
+A 20, 24, 28, 32 e 36 anni
+Tra {0} stagioni
+Tre partite, passano le prime due.
+Supplementari
+Dai 34 anni le tue qualità calano un po’ ogni stagione.
+A 40 anni la carriera finisce.
+{0} alza il trofeo
 ` });

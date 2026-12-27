@@ -289,8 +289,6 @@ sa gabi
 sa standing
 karaniwang marka
 Mga huling laro
-2 hanggang 7 pagkakataong maka-goal bawat laro.
-Naka-goal din ang kalaban, pero lagi kang may isa pang pagkakataong sumagot.
 @club3
 Lahat ng kompetisyon
 Bumalik sa club
@@ -323,15 +321,9 @@ Utos ng coach: {0}.
 Araw ng derby.
 Kaharap natin si {0}.
 Suot mo ang armband ng kapitan.
-Mga pagkakataon
 Penalty shootout {0}–{1}
 Penalty {0}
-Pagkakataon {0} sa {1}
 Kailangang maka-goal!
-May {0} pagkakataon ka pa para tumabla.
-May isa ka pang pagkakataon para tumabla.
-Tabla, {0} pagkakataon pa para lumamang.
-Tabla, isa pang pagkakataon para lumamang.
 Halftime, {0}–{1}.
 Coach: “Hawak natin ang laro, pero huwag umatras.”
 Ngumiti ang coach: “Isa pa at tapos na.”
@@ -1418,8 +1410,19 @@ Maghanap ng wika
 Paano ang karera
 Gawin ang player ko
 Panalo: 3 puntos, tabla: 1 puntos. Umaakyat ang mga nasa taas, bumababa ang mga nasa huli.
-Isang laro bawat round, labas ang talo. Tabla: penalty shootout.
+Isang laro bawat round, labas ang talo.
 Para sa pinakamahuhusay ng unang dibisyon, sa susunod na season.
-Tatawagin ka ng bansa mo kung sapat ang reputasyon mo. Sa dulo: ang World Cup.
+Tatawagin ka ng bansa mo kung sapat ang reputasyon mo.
 Maglaro nang mahusay: may puntos ka para gumaling.
+@carriere
+Tabla: extra time, tapos penalties.
+Tuwing apat na taon, mula edad 20, kung tatawagin ka ng bansa mo. Tatlong laro sa grupo, tapos apat para sa titulo.
+Paano makarating doon
+Sa edad na 20, 24, 28, 32 at 36
+Pagkaraan ng {0} season
+Tatlong laro, lusot ang unang dalawa.
+Extra time
+Mula edad 34, bumababa nang kaunti ang galing mo kada season.
+Sa edad na 40, tapos na ang karera.
+Itinaas ng {0} ang tropeo
 ` });

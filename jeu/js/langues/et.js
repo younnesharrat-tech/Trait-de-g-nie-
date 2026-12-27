@@ -289,8 +289,6 @@ prožektorite valgel
 tabelis
 keskmine
 Viimased mängud
-Igas mängus on 2 kuni 7 väravavõimalust.
-Ka vastane lööb väravaid, aga sulle jääb alati võimalus vastata.
 @club3
 Kõik võistlused
 Tagasi klubisse
@@ -323,15 +321,9 @@ Treeneri ülesanne: {0}.
 Täna on derbi.
 {0} on vastaspoolel.
 Kannad kaptenipaela.
-Võimalused
 Penaltid {0}–{1}
 Penalti {0}
-Võimalus {0} / {1}
 Nüüd on väravat vaja!
-Sul on veel {0} võimalust viigistada.
-Sul on veel üks võimalus viigistada.
-Viik, veel {0} võimalust ette minna.
-Viik, veel üks võimalus ette minna.
 Poolaeg, {0}–{1}.
 Treener: „Kontrollime mängu, aga ei tõmbu tagasi.“
 Treener naeratab: „Veel üks ja asi on otsas.“
@@ -1418,8 +1410,19 @@ Otsi keelt
 Kuidas karjäär käib
 Loo minu mängija
 Võit: 3 punkti, viik: 1 punkt. Esimesed tõusevad, viimased langevad välja.
-Üks mäng ringis, kaotaja langeb välja. Viik: penaltiseeria.
+Üks mäng ringis, kaotaja langeb välja.
 Esimese divisjoni parimatele, järgmisel hooajal.
-Riik kutsub sind, kui su maine on piisav. Lõpuks ootab MM.
+Riik kutsub sind, kui su maine on piisav.
 Mängi hästi: saad punkte, et areneda.
+@carriere
+Viik: lisaaeg, siis penaltid.
+Iga nelja aasta tagant, alates 20. eluaastast, kui riik kutsub. Kolm alagrupimängu, siis neli tiitli nimel.
+Kuidas sinna jõuda
+20-, 24-, 28-, 32- ja 36-aastaselt
+{0} hooaja pärast
+Kolm mängu, kaks esimest pääsevad edasi.
+Lisaaeg
+Alates 34. eluaastast langevad su oskused igal hooajal veidi.
+40-aastaselt karjäär lõpeb.
+{0} tõstab karika
 ` });

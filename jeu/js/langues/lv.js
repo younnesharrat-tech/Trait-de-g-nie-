@@ -289,8 +289,6 @@ prožektoru gaismā
 tabulā
 vidēji
 Pēdējās spēles
-No 2 līdz 7 vārtu iespējām spēlē.
-Arī pretinieks gūst vārtus, bet tev vienmēr paliek iespēja atbildēt.
 @club3
 Visi turnīri
 Atpakaļ uz klubu
@@ -323,15 +321,9 @@ Trenera uzdevums: {0}.
 Šodien ir derbijs.
 {0} ir pretinieku pusē.
 Tu nēsā kapteiņa lenti.
-Iespējas
 Pendeles {0}–{1}
 {0}. pendele
-{0}. iespēja no {1}
 Vajag vārtus!
-Tev ir vēl {0} iespējas izlīdzināt.
-Tev ir vēl viena iespēja izlīdzināt.
-Neizšķirts, vēl {0} iespējas izvirzīties vadībā.
-Neizšķirts, vēl viena iespēja izvirzīties vadībā.
 Puslaiks, {0}–{1}.
 Treneris: “Kontrolējam, bet neatkāpjamies.”
 Treneris smaida: “Vēl vieni, un viss.”
@@ -1418,8 +1410,19 @@ Meklēt valodu
 Kā notiek karjera
 Izveidot manu spēlētāju
 Uzvara: 3 punkti, neizšķirts: 1 punkts. Pirmie iekļūst augstāk, pēdējie izkrīt.
-Viena spēle kārtā, zaudētājs izstājas. Neizšķirts: pendeļu sērija.
+Viena spēle kārtā, zaudētājs izstājas.
 Pirmās divīzijas labākajiem, nākamajā sezonā.
-Valsts tevi sauc, ja pietiek reputācijas. Beigās gaida Pasaules kauss.
+Valsts tevi sauc, ja pietiek reputācijas.
 Spēlē labi: saņem punktus, lai augtu.
+@carriere
+Neizšķirts: papildlaiks, tad pendeles.
+Reizi četros gados, no 20 gadu vecuma, ja valsts sauc. Trīs spēles grupā, tad četras par titulu.
+Kā tur nokļūt
+20, 24, 28, 32 un 36 gadu vecumā
+Pēc {0} sezonām
+Trīs spēles, pirmās divas iet tālāk.
+Papildlaiks
+No 34 gadu vecuma tavas prasmes katru sezonu nedaudz krītas.
+40 gados karjera beidzas.
+{0} paceļ kausu
 ` });

@@ -289,8 +289,6 @@ gecə
 cədvəldə
 orta qiymət
 Son oyunlar
-Hər oyunda 2–7 qol fürsəti.
-Rəqib də qol vurur, amma cavab üçün həmişə bir fürsətin qalır.
 @club3
 Bütün turnirlər
 Kluba qayıt
@@ -323,15 +321,9 @@ Məşqçinin tapşırığı: {0}.
 Bu gün derbi günüdür.
 Qarşımızda {0}.
 Kapitan bandı səndədir.
-Fürsətlər
 Penaltilər {0}–{1}
 Penalti {0}
-Fürsət {0} / {1}
 Qol lazımdır!
-Bərabərləşmək üçün {0} fürsətin qalıb.
-Bərabərləşmək üçün bir fürsətin qalıb.
-Heç-heçə, önə keçmək üçün daha {0} fürsət.
-Heç-heçə, önə keçmək üçün daha bir fürsət.
 Fasilə, {0}–{1}.
 Məşqçi: “Oyun bizdədir, amma geri çəkilmirik.”
 Məşqçi gülümsəyir: “Daha biri, və bitdi.”
@@ -1418,8 +1410,19 @@ Dil axtar
 Karyera necə işləyir
 Oyunçumu yarat
 Qələbə: 3 xal, heç-heçə: 1 xal. Birincilər yüksəlir, sonuncular düşür.
-Hər turda bir oyun, uduzan çıxır. Heç-heçə: penaltilər.
+Hər turda bir oyun, uduzan çıxır.
 Birinci divizionun ən yaxşıları üçün, növbəti mövsümdə.
-Reputasiyan yetərlidirsə, ölkən səni çağırır. Sonda Dünya Kuboku var.
+Reputasiyan yetərlidirsə, ölkən səni çağırır.
 Yaxşı oyna: inkişaf üçün xal qazanırsan.
+@carriere
+Heç-heçə: əlavə vaxt, sonra penaltilər.
+Dörd ildən bir, 20 yaşdan, ölkən səni çağırsa. Üç qrup oyunu, sonra titul üçün dörd oyun.
+Ora necə çatmalı
+20, 24, 28, 32 və 36 yaşda
+{0} mövsümdən sonra
+Üç oyun, ilk ikisi keçir.
+Əlavə vaxt
+34 yaşdan bacarıqların hər mövsüm bir az azalır.
+40 yaşda karyera bitir.
+{0} kuboku qaldırır
 ` });

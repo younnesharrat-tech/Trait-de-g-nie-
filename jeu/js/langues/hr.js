@@ -289,8 +289,6 @@ pod reflektorima
 na ljestvici
 prosj. ocjena
 Posljednje utakmice
-Od 2 do 7 prilika za gol po utakmici.
-I protivnik zabija, ali uvijek ti ostaje prilika za odgovor.
 @club3
 Sva natjecanja
 Nazad u klub
@@ -323,15 +321,9 @@ Zadatak trenera: {0}.
 Danas je derbi.
 Na drugoj strani je {0}.
 Nosiš kapetansku vrpcu.
-Prilike
 Jedanaesterci {0}–{1}
 Jedanaesterac {0}
-Prilika {0} od {1}
 Treba gol!
-Još {0} {0|prilika|prilike|prilika} za povratak.
-Još jedna prilika za povratak.
-Izjednačeno, još {0} {0|prilika|prilike|prilika} za vodstvo.
-Izjednačeno, još jedna prilika za vodstvo.
 Poluvrijeme, {0}–{1}.
 Trener: „Kontroliramo, ali se ne povlačimo.“
 Trener se smiješi: „Još jedan i gotovo je.“
@@ -1418,8 +1410,19 @@ Potraži jezik
 Karijera ukratko
 Napravi mog igrača
 Pobjeda: 3 boda, neriješeno: 1 bod. Prvi idu gore, posljednji ispadaju.
-Jedna utakmica po kolu, poraženi ispada. Neriješeno: jedanaesterci.
+Jedna utakmica po kolu, poraženi ispada.
 Za najbolje iz prve lige, sljedeće sezone.
-Zemlja te zove ako ti je ugled dovoljan. Na kraju: Svjetsko prvenstvo.
+Zemlja te zove ako ti je ugled dovoljan.
 Igraj dobro: dobivaš bodove za napredak.
+@carriere
+Neriješeno: produžeci, pa jedanaesterci.
+Svake četiri godine, od 20. godine, ako te zemlja pozove. Tri utakmice u skupini, pa četiri za naslov.
+Kako stići onamo
+S 20, 24, 28, 32 i 36 godina
+Za {0} sezone
+Tri utakmice, prva dva prolaze.
+Produžeci
+Od 34. godine kvalitete ti svake sezone malo padaju.
+S 40 godina karijera završava.
+{0} podiže trofej
 ` });

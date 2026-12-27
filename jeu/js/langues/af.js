@@ -289,8 +289,6 @@ onder ligte
 op die leer
 gem. punt
 Laaste wedstryde
-2 tot 7 kanse per wedstryd om te skiet.
-Die teenstander kry ook doele, maar jy het altyd nog ’n kans om te antwoord.
 @club3
 Alle toernooie
 Terug na die klub
@@ -323,15 +321,9 @@ Afrigter se opdrag: {0}.
 Dis derbydag.
 Teenoor ons: {0}.
 Jy dra die kapteinsband.
-Kanse
 Strafskopstryd {0}–{1}
 Strafskop {0}
-Kans {0} van {1}
 Ons moet skiet!
-Jy het nog {0} {0|kans|kanse} om gelyk te maak.
-Jy het nog een kans om gelyk te maak.
-Gelykop, nog {0} {0|kans|kanse} om voor te loop.
-Gelykop, nog een kans om voor te loop.
 Rustyd, {0}–{1}.
 Die afrigter: “Ons beheer dit, maar ons val nie terug nie.”
 Die afrigter glimlag: “Nog een en dis verby.”
@@ -1418,8 +1410,19 @@ Soek ’n taal
 Die loopbaan verduidelik
 Skep my speler
 Wen: 3 punte, gelykop: 1 punt. Die boonstes styg, die onderstes sak af.
-Een wedstryd per ronde, die verloorder is uit. Gelykop: strafskoppe.
+Een wedstryd per ronde, die verloorder is uit.
 Vir die beste spanne van die eerste afdeling, die volgende seisoen.
-Jou land roep jou as jou reputasie goed genoeg is. Aan die einde: die Wêreldbeker.
+Jou land roep jou as jou reputasie goed genoeg is.
 Speel goed: jy verdien punte om beter te word.
+@carriere
+Gelykop: verlenging, dan strafskoppe.
+Elke vier jaar, vanaf 20, as jou land jou roep. Drie groepwedstryde, dan vier vir die titel.
+Hoe om daar te kom
+Op 20, 24, 28, 32 en 36
+Oor {0} seisoene
+Drie wedstryde, die top twee gaan deur.
+Verlenging
+Vanaf 34 daal jou vaardighede elke seisoen ’n bietjie.
+Op 40 eindig die loopbaan.
+{0} lig die trofee
 ` });

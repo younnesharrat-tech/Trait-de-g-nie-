@@ -289,8 +289,6 @@ usiku
 kwenye msimamo
 wastani
 Mechi za karibuni
-Nafasi 2 hadi 7 za kufunga kwa kila mechi.
-Mpinzani pia hufunga, lakini daima unabaki na nafasi ya kujibu.
 @club3
 Mashindano yote
 Rudi kwenye klabu
@@ -323,15 +321,9 @@ Agizo la kocha: {0}.
 Leo ni siku ya debi.
 Mbele yetu ni {0}.
 Umevaa kitambaa cha nahodha.
-Nafasi
 Mikwaju ya penalti {0}–{1}
 Penalti ya {0}
-Nafasi ya {0} kati ya {1}
 Lazima kufunga!
-Umebakiwa na nafasi {0} za kusawazisha.
-Umebakiwa na nafasi moja ya kusawazisha.
-Sare, nafasi {0} zaidi za kuongoza.
-Sare, nafasi moja zaidi ya kuongoza.
 Mapumziko, {0}–{1}.
 Kocha: “Tunaumiliki mchezo, lakini haturudi nyuma.”
 Kocha anatabasamu: “Moja zaidi na imekwisha.”
@@ -1418,8 +1410,19 @@ Tafuta lugha
 Maelezo ya taaluma
 Unda mchezaji wangu
 Ushindi: pointi 3, sare: pointi 1. Za kwanza zinapanda, za mwisho zinashuka.
-Mechi moja kwa raundi, anayeshindwa anatoka. Sare: penalti.
+Mechi moja kwa raundi, anayeshindwa anatoka.
 Kwa timu bora za daraja la kwanza, msimu unaofuata.
-Nchi yako inakuita sifa yako ikitosha. Mwishoni: Kombe la Dunia.
+Nchi yako inakuita sifa yako ikitosha.
 Cheza vizuri: unapata pointi za kukua.
+@carriere
+Sare: muda wa ziada, kisha penalti.
+Kila miaka minne, kuanzia umri wa miaka 20, nchi yako ikikuita. Mechi tatu za kundi, kisha nne za ubingwa.
+Jinsi ya kufika
+Ukiwa na miaka 20, 24, 28, 32 na 36
+Baada ya misimu {0}
+Mechi tatu, wawili wa kwanza wanapita.
+Muda wa ziada
+Kuanzia miaka 34, uwezo wako unashuka kidogo kila msimu.
+Ukiwa na miaka 40, safari ya soka inaisha.
+{0} wainua kombe
 ` });

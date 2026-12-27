@@ -289,8 +289,6 @@ Na butú
 Na shampiona
 Katikati
 Bamatch eleki
-Mabaku 2 kino 7 ya kobɛta goli na match.
-Monguna mpe akoki kobɛta goli, kasi ozalaka ntángo nyɔ́nsɔ na libaku ya kozongisa.
 @club3
 Mimekano nyɔ́nsɔ
 Zongá na ekipe
@@ -323,15 +321,9 @@ Toli ya coach: {0}.
 Lɛlɔ́ ezali derby.
 Liboso na bísó {0}.
 Olati brassard ya kapiteni.
-Libaku
 Bapenalti {0}–{1}
 Bapenalti {0}
-Libaku {0}/{1}
 Osɛngɛli goli!
-Etikali mabaku {0} mpo na kokokana.
-Etikali libaku mɔ́kɔ́ mpo na kokokana.
-Bokokani, etikali mabaku {0} mpo na koleka.
-Bokokani, etikali libaku mɔ́kɔ́ mpo na koleka.
 Mi-temps, {0}–{1}.
 Coach: “Tozali koyangela, kasi tózonga sima te.”
 Coach asɛki: “Mosusu mɔ́kɔ́, mpe esili.”
@@ -1418,8 +1410,19 @@ Luká lokótá
 Ndimbola ya mosala
 Salá mobɛti na ngáí
 Bolóngi: 3 pwɛ́, bokokáni: 1 pwɛ́. Ya liboso bamati, ya nsúka bakiti.
-Match mɔ̌kɔ́ na etápe, oyo akweí abimí. Bokokáni: penaltí.
+Match mɔ̌kɔ́ na etápe, oyo akweí abimí.
 Mpɔ na bato ya malámu ya divizyɔ́ ya liboso, na sezɔ́ elandí.
-Ekólo na yɔ̌ ebengi yɔ̌ sókí lokúmu ekokí. Na nsúka: Kopo ya Mokili.
+Ekólo na yɔ̌ ebengi yɔ̌ sókí lokúmu ekokí.
 Bɛ́tá malámu: ozwi pwɛ́ mpɔ na kokóla.
+@carriere
+Bokokáni: ntángo ya kobakisa, na nsima penaltí.
+Bambúla mínei nyɔ́nsɔ, banda mbúla 20, sókí ekólo ebengi yɔ̌. Match mísáto na etúluku, na nsima mínei mpɔ̂ na kopo.
+Ndenge ya kokóma
+Na mbúla 20, 24, 28, 32 mpé 36
+Nsima ya bileko {0}
+Match mísáto, míbalé ya libosó baleki.
+Ntángo ya kobakisa
+Banda mbúla 34, mayéle na yɔ̌ ekokita moké eleko nyɔ́nsɔ.
+Na mbúla 40, mosálá esíli.
+{0} etómboli kopo
 ` });

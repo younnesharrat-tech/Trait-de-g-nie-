@@ -289,8 +289,6 @@ i flomlys
 på tabellen
 snitt
 Siste kamper
-2 til 7 målsjanser per kamp.
-Motstanderen scorer også, men du har alltid en sjanse igjen til å svare.
 @club3
 Alle turneringer
 Tilbake til klubben
@@ -323,15 +321,9 @@ Trenerens oppdrag: {0}.
 Det er derbydag.
 {0} står på den andre siden.
 Du bærer bindet.
-Sjanser
 Straffer {0}–{1}
 Straffe {0}
-Sjanse {0} av {1}
 Nå må det bli mål!
-Du har {0} sjanser igjen til å utligne.
-Du har én sjanse igjen til å utligne.
-Uavgjort, {0} sjanser igjen til å ta ledelsen.
-Uavgjort, én sjanse igjen til å ta ledelsen.
 Pause, {0}–{1}.
 Treneren: «Vi styrer, men vi rygger ikke.»
 Treneren smiler: «Ett til, så er det gjort.»
@@ -1418,8 +1410,19 @@ Søk etter et språk
 Slik fungerer karrieren
 Lag spilleren min
 Seier: 3 poeng, uavgjort: 1 poeng. De øverste rykker opp, de nederste rykker ned.
-Én kamp per runde, taperen er ute. Uavgjort: straffesparkkonkurranse.
+Én kamp per runde, taperen er ute.
 For de beste i første divisjon, neste sesong.
-Landet ditt tar deg ut hvis omdømmet er godt nok. Målet: VM.
+Landet ditt tar deg ut hvis omdømmet er godt nok.
 Spill bra: du får poeng til å bli bedre.
+@carriere
+Uavgjort: ekstraomganger, så straffespark.
+Hvert fjerde år, fra du er 20, hvis landet tar deg ut. Tre gruppekamper, så fire om tittelen.
+Slik kommer du dit
+Som 20-, 24-, 28-, 32- og 36-åring
+Om {0} sesonger
+Tre kamper, de to beste går videre.
+Ekstraomganger
+Fra du er 34, faller ferdighetene litt hver sesong.
+Som 40-åring er karrieren over.
+{0} løfter trofeet
 ` });

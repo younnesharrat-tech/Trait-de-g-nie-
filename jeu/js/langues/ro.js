@@ -289,8 +289,6 @@ pe ploaie
 în clasament
 notă medie
 Ultimele meciuri
-Între 2 și 7 ocazii de gol pe meci.
-Și adversarul marchează, dar îți rămâne mereu o ocazie de răspuns.
 @club3
 Toate competițiile
 Înapoi la club
@@ -323,15 +321,9 @@ Sarcina antrenorului: {0}.
 E zi de derby.
 {0} e în fața ta.
 Porți banderola.
-Ocazii
 Penaltyuri {0}–{1}
 Penalty {0}
-Ocazia {0} din {1}
 Trebuie să marchezi!
-Mai ai {0} {0|ocazie|ocazii|de ocazii} ca să revii.
-Mai ai o ocazie ca să revii.
-Egalitate, încă {0} {0|ocazie|ocazii|de ocazii} ca să treci în față.
-Egalitate, încă o ocazie ca să treci în față.
 Pauză, {0}–{1}.
 Antrenorul: „Controlăm, dar nu dăm înapoi.”
 Antrenorul zâmbește: „Încă unul și e gata.”
@@ -1418,8 +1410,19 @@ Caută o limbă
 Cariera pe scurt
 Creează jucătorul meu
 Victorie: 3 puncte, egal: 1 punct. Primii promovează, ultimii retrogradează.
-Un meci pe tur, cine pierde iese. Egal: lovituri de departajare.
+Un meci pe tur, cine pierde iese.
 Pentru cei mai buni din prima divizie, sezonul următor.
-Țara te cheamă dacă ai destulă reputație. La final: Cupa Mondială.
+Țara te cheamă dacă ai destulă reputație.
 Joacă bine: câștigi puncte ca să crești.
+@carriere
+Egal: prelungiri, apoi penaltyuri.
+O dată la patru ani, de la 20 de ani, dacă te cheamă țara. Trei meciuri în grupă, apoi patru pentru titlu.
+Cum ajungi acolo
+La 20, 24, 28, 32 și 36 de ani
+Peste {0} sezoane
+Trei meciuri, primele două merg mai departe.
+Prelungiri
+De la 34 de ani, calitățile tale scad puțin în fiecare sezon.
+La 40 de ani, cariera se încheie.
+{0} ridică trofeul
 ` });

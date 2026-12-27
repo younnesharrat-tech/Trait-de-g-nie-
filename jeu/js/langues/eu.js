@@ -289,8 +289,6 @@ gauez
 sailkapenean
 batez besteko nota
 Azken partidak
-2tik 7ra gol-aukera partidako.
-Aurkariak ere golak sartzen ditu, baina beti geratzen zaizu aukera bat erantzuteko.
 @club3
 Txapelketa guztiak
 Itzuli klubera
@@ -323,15 +321,9 @@ Entrenatzailearen agindua: {0}.
 Derbi eguna da.
 Gure aurrean {0}.
 Kapitain besokoa daramazu.
-Aukerak
 Penaltiak {0}–{1}
 {0}. penaltia
-Aukera {0} / {1}
 Gola behar da!
-{0} aukera geratzen zaizkizu berdintzeko.
-Aukera bat geratzen zaizu berdintzeko.
-Berdinketa, beste {0} aukera aurretik jartzeko.
-Berdinketa, beste aukera bat aurretik jartzeko.
 Atsedenaldia, {0}–{1}.
 Entrenatzailea: «Gurea da, baina ez goaz atzera.»
 Entrenatzailea irribarrez: «Beste bat eta kito.»
@@ -1418,8 +1410,19 @@ Bilatu hizkuntza
 Karrera nola dabilen
 Sortu nire jokalaria
 Garaipena: 3 puntu, berdinketa: puntu 1. Lehenak igo, azkenak jaitsi.
-Partida bat txandako, galtzailea kanpora. Berdinketa: penaltiak.
+Partida bat txandako, galtzailea kanpora.
 Lehen mailako onenentzat, hurrengo denboraldian.
-Zure herrialdeak deituko dizu ospea nahikoa bada. Amaieran, Munduko Kopa.
+Zure herrialdeak deituko dizu ospea nahikoa bada.
 Ondo jokatu: puntuak irabazten dituzu hobetzeko.
+@carriere
+Berdinketa: luzapena, eta gero penaltiak.
+Lau urtean behin, 20 urtetik aurrera, zure herrialdeak deitzen badizu. Hiru partida taldean, gero lau tituluagatik.
+Nola iritsi
+20, 24, 28, 32 eta 36 urterekin
+{0} denboraldi barru
+Hiru partida, lehen biak aurrera.
+Luzapena
+34 urtetik aurrera, zure gaitasunak pixka bat jaisten dira denboraldiro.
+40 urterekin karrera amaitzen da.
+{0} taldeak garaikurra altxatu du
 ` });

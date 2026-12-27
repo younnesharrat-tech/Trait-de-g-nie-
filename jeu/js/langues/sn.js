@@ -289,8 +289,6 @@ Usiku
 Muligi
 Avhareji
 Mitambo yapfuura
-Mikana 2 kusvika 7 yekupinza pamutambo.
-Mumwe wacho anogona kupinzawo, asi unogara uine mukana wekupindura.
 @club3
 Makwikwi ese
 Dzokera kukirabhu
@@ -323,15 +321,9 @@ Mazano emurairidzi: {0}.
 Nhasi izuva rederby.
 Pamberi pedu {0}.
 Wakapfeka bhandi remukuru.
-Mukana
 Mapenariti {0}–{1}
 Mapenariti {0}
-Mukana {0}/{1}
 Pinza chibodzwa!
-Wasara nemikana {0} yekuenzanisa.
-Wasara nemukana mumwe wekuenzanisa.
-Zvaenzana, kwasara mikana {0} yekutungamira.
-Zvaenzana, kwasara mukana mumwe wekutungamira.
 Hafu yekutanga yapera, {0}–{1}.
 Murairidzi: “Tiri kutonga, asi musadzokere kumashure.”
 Murairidzi anonyemwerera: “Chimwe chete, zvapera.”
@@ -1418,8 +1410,19 @@ Tsvaga mutauro
 Basa rinotsanangurwa
 Gadzira mutambi wangu
 Kukunda: mapoinzi 3, dhirowa: poindi 1. Vekutanga vanokwira, vekupedzisira vanodzika.
-Mutambo mumwe pachikamu, anokundwa anobuda. Dhirowa: mapenariti.
+Mutambo mumwe pachikamu, anokundwa anobuda.
 Kumatimu akanakisa edhivhizheni yekutanga, mwaka unotevera.
-Nyika yako inokudana kana mukurumbira wako wakwana. Pakupedzisira: Mukombe weNyika.
+Nyika yako inokudana kana mukurumbira wako wakwana.
 Tamba zvakanaka: unowana mapoinzi ekukura.
+@carriere
+Dhirowa: nguva yekuwedzera, wozoita mapenariti.
+Makore mana ega ega, kubva pamakore 20, kana nyika yako ikakudana. Mitambo mitatu yeboka, wozoita mina yemukombe.
+Kusvika ikoko
+Pamakore 20, 24, 28, 32 ne36
+Mumwaka {0} inotevera
+Mitambo mitatu, vaviri vekutanga vanopfuura.
+Nguva yekuwedzera
+Kubva pamakore 34, unyanzvi hwako hunoderera zvishoma mwaka wega wega.
+Pamakore 40, basa rinopera.
+{0} yasimudza mukombe
 ` });

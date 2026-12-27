@@ -289,8 +289,6 @@ po prožektoriais
 lentelėje
 vid. įvert.
 Paskutinės rungtynės
-Nuo 2 iki 7 progų įmušti per rungtynes.
-Varžovas irgi muša, bet tau visada lieka proga atsakyti.
 @club3
 Visi turnyrai
 Atgal į klubą
@@ -323,15 +321,9 @@ Trenerio nurodymas: {0}.
 Derbio diena.
 Priešais stovi {0}.
 Dėvi kapitono raištį.
-Progos
 Baudinių serija {0}–{1}
 Baudinys {0}
-Proga {0} iš {1}
 Reikia įmušti!
-Liko {0} {0|proga|progos|progų} išlyginti.
-Liko viena proga išlyginti.
-Lygu, dar {0} {0|proga|progos|progų} pirmauti.
-Lygu, dar viena proga pirmauti.
 Pertrauka, {0}–{1}.
 Treneris: „Valdome, bet nesitraukiame.“
 Treneris šypsosi: „Dar vienas, ir viskas.“
@@ -1418,8 +1410,19 @@ Ieškoti kalbos
 Kaip vyksta karjera
 Sukurti mano žaidėją
 Pergalė: 3 taškai, lygiosios: 1 taškas. Pirmieji kyla, paskutiniai iškrinta.
-Vienos rungtynės per etapą, pralaimėjęs iškrinta. Lygiosios: baudinių serija.
+Vienos rungtynės per etapą, pralaimėjęs iškrinta.
 Geriausiems pirmojo diviziono klubams, kitą sezoną.
-Šalis kviečia, jei tavo reputacijos pakanka. Pabaigoje laukia pasaulio čempionatas.
+Šalis kviečia, jei tavo reputacijos pakanka.
 Žaisk gerai: gausi taškų tobulėti.
+@carriere
+Lygiosios: pratęsimas, paskui baudiniai.
+Kas ketverius metus, nuo 20 metų, jei kviečia šalis. Trys grupės rungtynės, paskui ketverios dėl titulo.
+Kaip ten patekti
+Sulaukus 20, 24, 28, 32 ir 36 metų
+Po {0} sezonų
+Trys rungtynės, pirmos dvi eina toliau.
+Pratęsimas
+Nuo 34 metų tavo gebėjimai kas sezoną truputį krenta.
+Sulaukus 40 metų karjera baigiasi.
+{0} kelia taurę
 ` });
