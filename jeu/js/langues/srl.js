@@ -776,9 +776,9 @@ Sa strane: nacrtaj luk do gola.
 Napravi luk: kreni pored njega, vrati se u gol.
 Igrač odbrane zatvara direktan put
 Nacrtaj krivinu: kreni sa strane, vrati se u gol
-Kamera
+Zum i kamera
 Dodirni ikonu kamere, gore desno.
-Pogled se menja. Za zum: dva prsta.
+Raširi dva prsta da se približiš
 Pozicioni napad
 Visoka odbrana
 Nizak blok
@@ -1582,4 +1582,15 @@ Glavom: crtaj ka golu
 Gol glavom
 @tete
 Upiši mu ime
+@femmes
+Skupi ih da se udaljiš
+Muškarac
+Žena
+Muškarac ili žena?
+Sve ekipe su ženske.
+Građa
+Vitka
+Sportska
+Snažna
+Konjski rep
 ` });

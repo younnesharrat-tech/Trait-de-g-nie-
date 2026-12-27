@@ -776,9 +776,9 @@ Po fwyaf y plyg, mwyaf y cyrl.
 Gwna fwa: allan i’r ochr, yn ôl at y gôl.
 Mae amddiffynnwr yn cau’r ffordd syth
 Tynna fwa: allan, yna’n ôl at y gôl
-Y camera
+Chwyddo a chamera
 Tapia’r camera, uchod ar y dde.
-Mae’r olygfa’n newid. Chwyddo: dau fys.
+Agor ddau fys i ddod yn nes
 Ymosodiad trefnus
 Amddiffyn uchel
 Bloc isel
@@ -1582,4 +1582,15 @@ Mae dan bwysau!
 Gôl â’r pen
 @tete
 Ysgrifenna ei enw
+@femmes
+Cau i bellhau
+Dyn
+Menyw
+Dyn neu fenyw?
+Timau menywod yw pob tîm.
+Corff
+Main
+Athletaidd
+Cryf
+Cynffon ceffyl
 ` });

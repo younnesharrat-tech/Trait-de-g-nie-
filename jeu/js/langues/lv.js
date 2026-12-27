@@ -776,9 +776,9 @@ Jo līkāka līnija, jo vairāk bumba griežas.
 Zīmē loku: ej viņam garām, atgriezies vārtos.
 Aizsargs aizver taisno ceļu
 Zīmē loku: ej sānis, atgriezies vārtos
-Kamera
+Tālummaiņa un kamera
 Pieskaries kamerai augšā pa labi.
-Skats mainās. Tuvini ar diviem pirkstiem.
+Izplet divus pirkstus, lai tuvinātu
 Pozīcijas uzbrukums
 Augsta aizsardzība
 Zema aizsardzība
@@ -1582,4 +1582,15 @@ Ar galvu: zīmē uz vārtiem
 Vārti ar galvu
 @tete
 Ieraksti viņa vārdu
+@femmes
+Savelc tos, lai attālinātu
+Vīrietis
+Sieviete
+Vīrietis vai sieviete?
+Visas komandas ir sieviešu.
+Augums
+Slaids
+Sportisks
+Spēcīgs
+Zirgaste
 ` });

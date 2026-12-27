@@ -776,9 +776,9 @@ Wat d’Linn méi krommt, wat e méi dréit.
 Maach e Bou: op d’Säit, zréck an de Gol.
 E Verdeedeger mécht de riichte Wee zou
 Zéi e Bou: eraus, dann zréck an de Gol
-D’Kamera
+Zoom a Kamera
 Tipp op d’Kamera, uewe riets.
-D’Siicht wiesselt. Zoom: zwee Fanger.
+Zwee Fanger ausernee fir méi no
 Placéierten Ugrëff
 Héich Verdeedegung
 Déiwe Block
@@ -1582,4 +1582,15 @@ Mam Kapp: zéi Richtung Gol
 Kappballgol
 @tete
 Schreif säin Numm
+@femmes
+Zesummen fir méi wäit
+Mann
+Fra
+Mann oder Fra?
+All Ekippe si Fraenekippen.
+Kierperbau
+Schlank
+Sportlech
+Kräfteg
+Päerdsschwanz
 ` });

@@ -776,9 +776,9 @@ Ju böjdare linje, desto mer svänger bollen.
 Gör en båge: gå ut förbi honom, tillbaka i mål.
 Försvararen stänger raka vägen
 Rita en båge: ut åt sidan, tillbaka i mål
-Kameran
+Zoom och kamera
 Tryck på kameran, uppe till höger.
-Vyn byts. Zooma med två fingrar.
+Sära på två fingrar för närmare
 Uppbyggt anfall
 Högt försvar
 Lågt försvar
@@ -1582,4 +1582,15 @@ Med huvudet: rita mot målet
 Nickmål
 @tete
 Skriv hans namn
+@femmes
+Nyp för längre bort
+Man
+Kvinna
+Man eller kvinna?
+Alla lag är damlag.
+Kroppsbyggnad
+Smal
+Atletisk
+Stark
+Hästsvans
 ` });

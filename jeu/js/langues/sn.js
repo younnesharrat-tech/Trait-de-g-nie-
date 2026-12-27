@@ -776,9 +776,9 @@ Mutsetse ukakombama, bhora rinotendeuka.
 Seuta: kurutivi, wozoti kugedhi.
 Mudziviriri akavhara nzira yakatwasuka
 Dhirowa uta: kunze, wozoti kugedhi
-Kamera
+Zoom nekamera
 Bata kamera, pamusoro kurudyi.
-Maonero anochinja. Zoom: zvigunwe zviviri.
+Paradzanisa zvigunwe zviviri uswedere
 Kurwisa kwakavakwa
 Kudzivirira kwepamusoro
 Kudzivirira kwepasi
@@ -1582,4 +1582,15 @@ Musoro: dhirowa wakananga gedhi
 Chibodzwa chemusoro
 @tete
 Nyora zita rake
+@femmes
+Zvibatanidze uende kure
+Murume
+Mukadzi
+Murume kana mukadzi?
+Zvikwata zvese ndezvevakadzi.
+Chimiro chemuviri
+Mutete
+Wemitambo
+Akasimba
+Bvudzi rakasungwa
 ` });

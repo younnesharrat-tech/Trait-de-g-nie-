@@ -776,9 +776,9 @@ Layi ya ƙara lanƙwasa, ƙwallo ta ƙara karkata.
 Yi baka: fita ta gefe, dawo raga.
 Ɗan baya yana rufe hanya madaidaiciya
 Zana baka: fita ta gefe, dawo raga
-Kyamara
+Zuƙowa da kyamara
 Taɓa kyamara, a sama a dama.
-Kallo yana canjawa. Zuƙowa: yatsu biyu.
+Buɗe yatsu biyu don matsowa
 Harin da aka shirya
 Tsaro na gaba
 Tsaro na baya
@@ -1582,4 +1582,15 @@ Da kai: zana zuwa raga
 Ƙwallon kai
 @tete
 Rubuta sunansa
+@femmes
+Tsuke don nisa
+Namiji
+Mace
+Namiji ko mace?
+Duk ƙungiyoyin na mata ne.
+Siffar jiki
+Siririya
+Ta ’yan wasa
+Mai ƙarfi
+Jelar doki
 ` });

@@ -776,9 +776,9 @@ Rëdd wi lëmu, bal bi wëlbatiku.
 Ni fitt: ci wet, topp kaa bi.
 Aarkat bi tëj na yoon wi jub
 Rëddal ni fitt: biti, topp kaa bi
-Kamera
+Zoom ak kamera
 Laalal kamera bi, ci kaw ndeyjoor.
-Gis-gis bi soppeeku. Zoom: ñaari baaraam.
+Tàqalel ñaari baaraam yi ngir jege
 Song bu tabaxu
 Aar bu kawe
 Aar bu suufe
@@ -1582,4 +1582,15 @@ Bopp: rëddal jëm ci kaa bi
 Bii ak bopp
 @tete
 Bindal turam
+@femmes
+Booleel leen ngir sori
+Góor
+Jigéen
+Góor walla jigéen?
+Ekip yépp ay ekipu jigéen lañu.
+Taxawaayu yaram
+Woyof
+Sportif
+Dëgër
+Geenu fas
 ` });

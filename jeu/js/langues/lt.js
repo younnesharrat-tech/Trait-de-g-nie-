@@ -776,9 +776,9 @@ Kuo labiau lenkta linija, tuo labiau sukasi.
 Brėžk lanką: pradėk pro šoną, grįžk į vartus.
 Gynėjas uždaro tiesų kelią
 Brėžk kreivę: pradėk pro šoną, grįžk į vartus
-Kamera
+Mastelis ir kamera
 Paliesk fotoaparatą viršuje dešinėje.
-Vaizdas pasikeičia. Artinti: du pirštai.
+Išskėsk du pirštus priartinti
 Pozicinė ataka
 Aukšta gynyba
 Žemas blokas
@@ -1582,4 +1582,15 @@ Galva: brėžk į vartus
 Įvartis galva
 @tete
 Įrašyk jo vardą
+@femmes
+Suglausk atitolinti
+Vyras
+Moteris
+Vyras ar moteris?
+Visos komandos yra moterų.
+Kūno sudėjimas
+Lieknas
+Sportiškas
+Tvirtas
+Arklio uodega
 ` });

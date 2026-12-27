@@ -112,7 +112,7 @@ const TUTO = [
     ex: [{ t: ['Le gardien va choisir un côté', 'Trace jusqu’au ras du poteau', 'Trop loin pour le gardien'] }], ok: (S, f) => f === 'goal' },
   { b: 3, dq: 'courbe', mk: () => LE([[-9.5, 16.5, 0, { l: 3, u: 0 }]], [[-4.9, 9, 's']], { off: 0, k: PM }), n: 'Effet', tip: 'De côté : trace un arc jusque dans la cage.', pq: 'Plus ton trait est courbe, plus le ballon tourne.', no: 'Fais un arc : pars à côté de lui, reviens dans la cage.',
     ex: [{ t: ['Le défenseur ferme le chemin direct', 'Trace une courbe : pars à côté, reviens dans la cage', 'Le ballon tourne comme ton trait'] }], ok: (S, f, P) => !!P && P.shot && Math.abs(P.curve) > .9 && (f === 'goal' || f === 'arret') },
-  { b: 8, cam: 1, mk: () => LE([[1, 18, 0, { l: 3, u: 0 }], [9, 16, 0, { l: 3, u: 1 }], [-9, 17, 0, { l: 3, u: -1 }]], [[-6.5, 13, 's'], [6.5, 12, 's']], { hero: 1, off: 0, k: PM }), n: 'La caméra', tip: 'Touche l’appareil photo, en haut à droite.', pq: 'La vue change. Pour zoomer : deux doigts.', no: '', ok: (S, f) => f === 'vue' },
+  { b: 9, cam: 1, mk: () => LE([[1, 18, 0, { l: 3, u: 0 }], [9, 16, 0, { l: 3, u: 1 }], [-9, 17, 0, { l: 3, u: -1 }]], [[-6.5, 13, 's'], [6.5, 12, 's']], { hero: 1, off: 0, k: PM }), n: 'Zoom et caméra', tip: 'Écarte deux doigts pour te rapprocher', pq: 'Resserre-les pour reculer', no: '', et: ['', 'Touche l’appareil photo, en haut à droite.'], ex: [{ zoom: 1, a: 1.9, t: ['Deux doigts pour zoomer', 'Écarte deux doigts pour te rapprocher', 'Resserre-les pour reculer'] }], ok: (S, f) => f === 'vue' },
 ].map(L => Object.assign({ slow: 0, o: 'side' }, L));
 
 // Les vingt-deux joueurs à leur poste, pour les images entre deux occasions (Sim.vie) : aucun calcul, rien à gagner

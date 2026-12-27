@@ -776,9 +776,9 @@ Frá hlið: teiknaðu boga í markið.
 Gerðu boga: út til hliðar, aftur í markið.
 Varnarmaðurinn lokar beinu leiðinni
 Teiknaðu boga: út til hliðar, aftur í markið
-Myndavélin
+Aðdráttur og myndavél
 Snertu myndavélina, uppi til hægri.
-Sjónarhornið breytist. Þysjun: tveir fingur.
+Glenntu tvo fingur til að nálgast
 Uppbyggð sókn
 Há vörn
 Lág vörn
@@ -1582,4 +1582,15 @@ Skalli: teiknaðu að markinu
 Skallamark
 @tete
 Skrifaðu nafnið hans
+@femmes
+Klemmdu til að fjarlægjast
+Karl
+Kona
+Karl eða kona?
+Öll liðin eru kvennalið.
+Líkamsbygging
+Grönn
+Íþróttaleg
+Sterk
+Tagl
 ` });

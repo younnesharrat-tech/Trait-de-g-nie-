@@ -776,9 +776,9 @@ Minél íveltebb a vonal, annál jobban fordul.
 Rajzolj ívet: mellette indulj, a kapuba térj vissza.
 A védő elzárja az egyenes utat
 Rajzolj ívet: indulj mellé, térj vissza a kapuba
-A kamera
+Zoom és kamera
 Érintsd meg a fényképezőt, jobbra fent.
-Vált a nézet. Nagyítás: két ujj.
+Húzd szét két ujjad a közelítéshez
 Felépített támadás
 Magas védelem
 Mély védelem
@@ -1582,4 +1582,15 @@ Fejjel: rajzolj a kapu felé
 Fejes gól
 @tete
 Írd be a nevét
+@femmes
+Csípd össze a távolításhoz
+Férfi
+Nő
+Férfi vagy nő?
+Minden csapat női csapat.
+Testalkat
+Karcsú
+Sportos
+Erős
+Lófarok
 ` });

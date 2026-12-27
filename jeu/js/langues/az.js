@@ -776,9 +776,9 @@ Xətt nə qədər əyri, top o qədər dönür.
 Qövs çək: yandan başla, qapıya qayıt.
 Müdafiəçi düz yolu bağlayır
 Qövs çək: yandan başla, qapıya qayıt
-Kamera
+Zum və kamera
 Kameraya toxun, yuxarı sağda.
-Görünüş dəyişir. Yaxınlıq: iki barmaq.
+Yaxınlaşmaq üçün iki barmağı aç
 Qurulmuş hücum
 Yuxarı müdafiə
 Aşağı blok
@@ -1582,4 +1582,15 @@ Başla: qapıya doğru çək
 Başla qol
 @tete
 Adını yaz
+@femmes
+Uzaqlaşmaq üçün yığ
+Kişi
+Qadın
+Kişi, yoxsa qadın?
+Bütün komandalar qadın komandalarıdır.
+Bədən quruluşu
+İncə
+İdmançı
+Güclü
+Quyruq saç
 ` });

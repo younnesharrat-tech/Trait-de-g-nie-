@@ -16,6 +16,7 @@ def reelle(u): # police sans copie locale (bengali, géorgien, arménien…) : l
         b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'}),timeout=20).read()
         t=f+str(os.getpid()); open(t,'wb').write(b); os.replace(t,f)
     return open(f,'rb').read()
+FEMME=dict(f=1,sil=1,hair=12,beard=0,brow=0,hc=3) if os.environ.get('FEMME') else {} # FEMME=1 python3 match.py : le même test avec une joueuse
 LANGUE=os.environ.get('LANGUE','fr') # LANGUE=ar python3 menus.py : le même test dans une autre langue
 PORT=8123
 def servir(): # le jeu est servi par le test lui-même si serve.py ne tourne pas
@@ -30,7 +31,7 @@ def servir(): # le jeu est servi par le test lui-même si serve.py ne tourne pas
     threading.Thread(target=h.serve_forever,daemon=True).start()
 servir()
 async def boot(p,w=390,h=780,dpr=1,storage=None):
-    if storage is not False: storage=dict({'lang':LANGUE},**(storage or {})); storage['av']=storage.get('av') or {'name':'Samir'}; storage['seen']=dict({'tuto':1,'nom':1},**storage.get('seen',{})) # pas de proposition de tutoriel pendant les tests ; storage=False : téléphone où le jeu n'a jamais été ouvert
+    if storage is not False: storage=dict({'lang':LANGUE},**(storage or {})); storage['av']={'f':0,**(storage.get('av') or {'name':'Samir'}),**FEMME}; storage['seen']=dict({'tuto':1,'nom':1},**storage.get('seen',{})) # pas de proposition de tutoriel pendant les tests ; storage=False : téléphone où le jeu n'a jamais été ouvert
     b=await p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
     c=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=dpr,has_touch=True,locale='fr-FR',timezone_id='Europe/Paris')
     pg=await c.new_page()

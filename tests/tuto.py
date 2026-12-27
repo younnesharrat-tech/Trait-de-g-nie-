@@ -24,7 +24,7 @@ async def essentiel(pg,w,h,tag):
         if s['scr']=='sheet': R.append((cle+1,round(t-deb,1))); break
         pret=not s['ex'] and not s['tw'] and not trait and s['t']>1.2
         if trait: trait=not await ev(TRAIT); t+=.08
-        elif pret and c==9: await photo(); await pg.click('#bCam',force=True); await ev(T_,30); await photo(); print('caméra',await ev("()=>document.getElementById('tip').textContent")); t+=.6; await pg.wait_for_timeout(300)
+        elif pret and c==9: await photo(); await ev(PINCE); await ev(T_,10); await photo(); assert await ev("()=>TG.G.ek===1&&TG.G.zt>1.3"),'zoom pas compris'; t+=1.5; await pg.click('#bCam',force=True); await ev(T_,30); await photo(); print('caméra',await ev("()=>document.getElementById('tip').textContent")); t+=.6; await pg.wait_for_timeout(300)
         elif pret and c==0 and s['ph']=='aim' and not s['acted']: await photo(); r=await ev(DRIB,.4); print('dribble',r); t+=3; await photo()
         elif pret and s['ph']=='aim' and not s['acted'] and s['dem']:
             f=rate and c==5; rate=rate and not f; r=await ev(SUIS,[f]); assert r[0],'trait refusé'; trait=True
@@ -35,6 +35,8 @@ async def essentiel(pg,w,h,tag):
     print('secondes par essai, exemples compris :',R,'total',round(t),'s, exemples vus',exs); tw=150 if w<h else 300; th=tw*h//w; n=14 if w<h else 7; I=I[:n*11]; S=Image.new('RGB',(n*(tw+3),((len(I)+n-1)//n)*(th+3)))
     for i,m in enumerate(I): S.paste(m.resize((tw,th)),(i%n*(tw+3),i//n*(th+3)))
     S.save(tag+'essentiel.png'); assert (await ev("()=>TG.G.scr"))=='sheet','le parcours ne finit pas'
+# Deux vrais doigts s'écartent sur l'écran, puis se lèvent
+PINCE="""()=>{const c=document.getElementById('cv'),E=(t,i,x,y)=>c.dispatchEvent(new PointerEvent(t,{pointerId:i,clientX:x,clientY:y,bubbles:true})),X=innerWidth/2,Y=innerHeight/2;E('pointerdown',21,X-45,Y+20);TG.api.tick(1/60);E('pointerdown',22,X+45,Y-20);for(let k=1;k<=12;k++){const u=45+k*4;E('pointermove',21,X-u,Y+20);E('pointermove',22,X+u,Y-20);TG.api.tick(1/60)}E('pointerup',21,X-93,Y+20);E('pointerup',22,X+93,Y-20)}"""
 async def main():
     async with async_playwright() as p:
         w,h=(int(sys.argv[1]),int(sys.argv[2])) if len(sys.argv)>2 else (360,740)
@@ -45,7 +47,7 @@ async def main():
         r=await ev("()=>{const c=TG.api.save.car,a=c.at.tir;document.querySelector('[data-q=tir]').click();return [a,c.at.tir,c.pts,document.querySelector('#edn [data-t] u').textContent]}"); print('point placé',r); assert r[1]==r[0]+1 and r[2]==2 and r[3]=='2'
         await ev("()=>document.getElementById('edb').click()"); await ev("()=>document.getElementById('bTr').click()"); await shot('entrainement')
         await ev("()=>{TG.UI.hub('Match');document.getElementById('cPl').click()}"); await shot('proposition'); await ev("()=>document.getElementById('aT').click()"); await pg.wait_for_timeout(700)
-        await essentiel(pg,w,h,tag); r=await ev("()=>TG.api.save.seen.tl"); E=sum(1<<b for b in (17,0,5,20,6,1,12,16,3,8)); assert r==E,('actions pas validées',r)
+        await essentiel(pg,w,h,tag); r=await ev("()=>TG.api.save.seen.tl"); E=sum(1<<b for b in (17,0,5,20,6,1,12,16,3,9)); assert r==E,('actions pas validées',r)
         await shot('fin'); await ev("()=>document.getElementById('aA').click()"); await shot('liste'); r=await ev("()=>[document.querySelectorAll('.lec button').length,document.querySelectorAll('.lec .ok').length,Math.min(...[...document.querySelectorAll('.lec button')].map(b=>b.offsetHeight)),document.getElementById('card').scrollHeight-document.getElementById('card').clientHeight,document.getElementById('aO').textContent]"); print('liste',r); assert r[0]==r[1]==10 and r[2]>=44,'liste'
         # une seule action revue depuis la liste : la relance, puis retour à la liste
         await ev("()=>[...document.querySelectorAll('.lec button')].find(b=>b.textContent.includes('Relance')).click()"); await pg.wait_for_timeout(700); r=await ev("()=>[TG.G.L.n,!!TG.G.ex,TG.G.seul]"); print('revue',r); assert r==['Relance',True,1]

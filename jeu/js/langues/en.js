@@ -776,9 +776,9 @@ The more your line bends, the more the ball turns.
 Make an arc: start beside him, come back to the goal.
 The defender closes the direct way
 Draw a curve: start beside, come back to the goal
-The camera
+Zoom and camera
 Tap the camera button, top right.
-The view changes. To zoom: two fingers.
+Spread two fingers to get closer
 Set attack
 High defense
 Low block
@@ -1582,4 +1582,15 @@ Header: draw towards the goal
 Headed goal
 @tete
 Type his name
+@femmes
+Pinch to move back
+Man
+Woman
+Man or woman?
+All teams are women’s teams.
+Body shape
+Slim
+Athletic
+Strong
+Ponytail
 ` });

@@ -44,21 +44,21 @@ const DOT = {}; 'en hi zh ar zt ja ko th ms mn fa ur bn ta te mr gu kn ml pa si 
 const LARGE = { '.': '。', '!': '！', ':': '：' }, DANDA = { '.': '।' }, PONCT = { zh: LARGE, zt: LARGE, ja: LARGE, hi: DANDA, bn: DANDA, ne: DANDA, pa: DANDA, km: { '.': '។', ':': '៖' }, my: { '.': '။' }, ur: { '.': '۔' }, th: { '.': '' }, lo: { '.': '' }, am: { '.': '።' }, hy: { '.': '։', ':': '՝' } };
 const VIRG = { zh: '，', zt: '，', ja: '、', ar: '، ', fa: '، ', ur: '، ', ps: '، ', am: '፣ ', my: '၊ ', km: ' ' }, COLLE = { zh: 1, zt: 1, ja: 1 }; // virgule ; langues sans espaces
 const RE = { n: '([+−-]?\\d+(?:[.,]\\d+)?)', o: '(\\d+)(?:er|re|e)', x: '((?:(?![.!?]»? [A-ZÀ-Ý«]).)+?)', g: '(gauche|droite?)', l: '([A-H])', s: '([s\u200b]?)' };
-let lang = 'fr', map = null, low, pat, cache = new Map(), rules = null; const miss = new Set();
+let lang = 'fr', fem = 0, map = null, low, pat, cache = new Map(), rules = null; const miss = new Set();
 
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 function lignes(t) { return t.split('\n').map(l => l.trim()).filter(l => l && l[0] !== '@'); }
 const fichier = l => (LIST.find(q => q[0] === l) || [])[3] || l;
 // Prépare le dictionnaire d'une langue. Une ligne « = » veut dire : identique au français.
 function prepare(l) {
-  lang = l; const fi = fichier(l); cache = new Map(); miss.clear(); if (l === 'fr' || !T.LX || !T.LX[fi]) { map = null; return; }
-  const K = lignes(T.LX.cles), V = lignes(T.LX[fi]); map = new Map(); low = new Map(); pat = []; rules = { select: n => n === 1 ? 'one' : 'other' }; try { const c = l === 'bs' ? 'sr' : HL[l] || l; if (Intl.PluralRules.supportedLocalesOf(c).length) rules = new Intl.PluralRules(c); } catch (e) { /* téléphone ancien : un ou plusieurs */ }
+  lang = l; const fi = fichier(l); cache = new Map(); miss.clear(); const ff = l === 'fr' && fem && T.LX && T.LX.frf; if (l === 'fr' && !ff || !T.LX || !ff && !T.LX[fi]) { map = null; return; }
+  const F2 = ff && lignes(ff).map(x => x.split('|')), K = ff ? F2.map(x => x[0]) : lignes(T.LX.cles), V = ff ? F2.map(x => { let i = 0; return x[1].replace(/\{([noxgls])\}/g, (_, t) => t === 's' ? '{s||s}' : t === 'o' ? `{${i++}o}` : `{${i++}}`); }) : lignes(T.LX[fi]); /* ff : français au féminin, quand on joue une femme */ map = new Map(); low = new Map(); pat = []; rules = { select: n => n === 1 ? 'one' : 'other' }; try { const c = l === 'bs' ? 'sr' : HL[l] || l; if (Intl.PluralRules.supportedLocalesOf(c).length) rules = new Intl.PluralRules(c); } catch (e) { /* téléphone ancien : un ou plusieurs */ }
   K.forEach((k, i) => {
     const v = V[i] === undefined || V[i] === '=' ? k : V[i]; if (!/\{[noxgls]\}/.test(k)) { map.set(k, v); if (!low.has(k.toLowerCase())) low.set(k.toLowerCase(), v); return; }
     const tk = []; let lit = ''; const re = '^' + k.split(/(\{[noxgls]\})/).map(p => { const m = /^\{([noxgls])\}$/.exec(p); if (m) { tk.push(m[1]); return RE[m[1]]; } if (p.length > lit.length) lit = p; return esc(p); }).join('') + '$';
     pat.push({ re: new RegExp(re), lit, tk, v, w: k.replace(/\{.\}/g, '').length });
   });
-  pat.sort((a, b) => b.w - a.w); for (const k in T.LX.noms || {}) if (!map.has(k)) map.set(k, T.LX.noms[k]);
+  pat.sort((a, b) => b.w - a.w); if (!ff) for (const k in T.LX.noms || {}) if (!map.has(k)) map.set(k, T.LX.noms[k]);
 }
 const OFO = ['one', 'few', 'other'], FORMS = { ru: OFO, sr: OFO, srl: OFO, bs: OFO, cnr: OFO, hr: OFO, uk: OFO, be: OFO, pl: OFO, cs: OFO, sk: OFO, lt: OFO, ro: OFO, mo: OFO, sl: ['one', 'two', 'few', 'other'], ar: ['one', 'two', 'few', 'other'], ga: ['one', 'two', 'few', 'many', 'other'], mt: ['one', 'two', 'few', 'many', 'other'], cy: ['one', 'two', 'few', 'many', 'other'] }; for (const l of 'zh zt ja ko th vi id ms km lo my'.split(' ')) FORMS[l] = ['other'];
 function forme(n, L) { const F = FORMS[lang] || ['one', 'other'], c = lang === 'hi' && !n ? 'other' : rules.select(Math.abs(n)); let i = F.indexOf(c); if (i < 0) i = F.length - 1; return L[Math.min(i, L.length - 1)]; }
@@ -91,7 +91,7 @@ function tr(s) {
   const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(s), k = m[2].replace(/[\u00a0\u202f]/g, ' ').replace(/(^|[ (])([A-ZÀ-Ý])\. /g, '$1$2.\u2007'); let t = null; // « D. Benali » : le point d'une initiale ne finit pas la phrase
   if (/[A-Za-zÀ-ÿ]/.test(k)) { t = va(k); if (t === null) { miss.add(k); t = nombre(m[2]); } } else t = nombre(m[2]);
   if (RTL[lang]) t = t.replace(/[+−-]\d[\d.,]*%?|\d[\d.,]*(?:\s?[kM]€|%|’)/g, '\u2066$&\u2069'); // de droite à gauche, le signe, l'unité et la minute restent du bon côté du nombre
-  if (/^[:,،，：、]/.test(t)) m[1] = ''; else if (/^[:,]/.test(k) && !COLLE[lang]) t = ' ' + t; // pas d'espace avant « : », sauf en français
+  if (lang === 'fr') t = t.replace(/ ([:;!?»])/g, '\u00a0$1').replace(/« /g, '«\u00a0'); else if (/^[:,،，：、]/.test(t)) m[1] = ''; else if (/^[:,]/.test(k) && !COLLE[lang]) t = ' ' + t; // pas d'espace avant « : », sauf en français
   r = m[1] + t.replace(/\u2007/g, '\u00a0') + m[3]; if (cache.size > 5000) cache.clear(); cache.set(s, r); return r;
 }
 
@@ -109,20 +109,22 @@ function veille() {
   mo.observe(doc.body, OPT);
 }
 const charge = f => new Promise((ok, ko) => { const s = doc.createElement('script'); s.src = 'js/langues/' + f + '.js'; s.onload = ok; s.onerror = ko; doc.head.appendChild(s); });
-async function mettre(l) { // change la langue de toute la page, sans la recharger
-  if (!LIST.some(q => q[0] === l)) l = 'en'; T.LX = T.LX || {};
+async function mettre(l, f1) { // f1 : au féminin (français). Change la langue de toute la page, sans la recharger
+  if (!LIST.some(q => q[0] === l)) l = 'en'; T.LX = T.LX || {}; if (f1 !== undefined) fem = f1 ? 1 : 0; if (l === 'fr' && fem && !T.LX.frf) try { await charge('frf'); } catch (e) { /* le masculin reste */ }
   const f = fichier(l); if (l !== 'fr') { try { await Promise.all([T.LX.cles ? 0 : charge('cles'), T.LX.noms ? 0 : charge('noms'), T.LX[f] ? 0 : charge(f)]); } catch (e) { l = 'fr'; } }
   const a = ALPHA[l], P = POL[a], H = doc.documentElement; if (P && P[0] && !doc.getElementById('f-' + a)) { const k = doc.createElement('link'); k.id = 'f-' + a; k.rel = 'stylesheet'; k.href = 'https://fonts.googleapis.com/css2?family=' + P[0] + '&display=swap'; doc.head.appendChild(k); }
   [['--disp', 'Kanit,'], ['--cond', '"Barlow Condensed",'], ['--ui', 'Barlow,']].forEach(([v, o], i) => { if (P) H.style.setProperty(v, (P[4] ? '' : o) + P[i + 1] + ',system-ui,sans-serif'); else H.style.removeProperty(v); }); H.classList.toggle('droit', DROIT(l)); H.classList.toggle('haut', !!P && P[4] === 2);
   if (mo) mo.disconnect(); rend(doc.body); prepare(l); const h = H; h.lang = HL[l] || l; h.dir = RTL[l] ? 'rtl' : 'ltr'; h.style.setProperty('--passe', JSON.stringify(tr('Touche l’écran pour passer')));
-  if (l !== 'fr') { noeud(doc.body); veille(); } h.classList.remove('tr0'); return l;
+  if (map) { noeud(doc.body); veille(); } h.classList.remove('tr0'); return l;
 }
+// On passe d'un joueur à une joueuse, ou l'inverse : seul le français s'accorde.
+const genre = f => { f = f ? 1 : 0; if (f === fem) return; if (lang === 'fr') return mettre('fr', f); fem = f; };
 // Langue de départ : celle choisie dans le jeu, sinon celle du téléphone, sinon l'anglais.
 function depart() {
   try { const s = JSON.parse(root.localStorage.getItem('trait-de-genie-1')); if (s && s.lang) return s.lang; } catch (e) { /* pas de sauvegarde */ }
   const P = { hr: 'bs', sh: 'srl', me: 'cnr', cnr: 'srl', be: 'ru', uk: 'ru', kk: 'ru', ky: 'ru', tg: 'ru', ur: 'hi', ca: 'es', gl: 'es', eu: 'es', nb: 'no', nn: 'no', in: 'id', fil: 'tl', mo: 'ro', yue: 'zt' }, a = c => LIST.some(z => z[0] === c);
   for (const q of root.navigator.languages || [root.navigator.language || 'en']) { const c = q.toLowerCase(), b = c.split('-')[0]; if (/^zh.*(tw|hk|mo|hant)/.test(c) && a('zt')) return 'zt'; if (/^sr.*-me/.test(c) && a('cnr')) return 'cnr'; if (/^sr-latn/.test(c)) return 'srl'; if (c === 'ro-md' && a('mo')) return 'mo'; if (a(b)) return b; if (a(P[b])) return P[b]; } return 'en';
 }
-T.Langue = { LIST, tr, mettre, depart, prepare, miss, HL, fichier, ALPHA, get code() { return lang; } }; T.tr = tr;
-if (doc) { const l = depart(); if (l !== 'fr') { doc.documentElement.classList.add('tr0'); mettre(l); } }
+T.Langue = { LIST, tr, mettre, genre, depart, prepare, miss, HL, fichier, ALPHA, get code() { return lang; } }; T.tr = tr;
+if (doc) { const l = depart(); try { fem = JSON.parse(root.localStorage.getItem('trait-de-genie-1')).av.f ? 1 : 0; } catch (e) { /* pas de sauvegarde */ } if (l !== 'fr' || fem) { doc.documentElement.classList.add('tr0'); mettre(l); } }
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -40,10 +40,11 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 1. **Fluidité** : environ 50 images par seconde sur la vidéo d'une vraie partie (36 sur un corner) ; pas encore mesurée sur un téléphone plus modeste. Les Réglages du jeu affichent les images par seconde.
 2. **Prise en main** : corrigée d'après cette vidéo (voir « Au doigt ») ; à revoir sur une nouvelle partie filmée, avec les vues automatiques près du but, les nouveaux lobs et les nouveaux duels.
 
-3. **Langues** : 91 faites. Traductions jamais relues par des personnes dont c’est la langue. Pas de kurde ni d'hébreu. Méthode : `outils/langues/LISEZ-MOI.md`.
+3. **Langues** : 91 faites. Le féminin n'est accordé qu'en français. Traductions jamais relues par des personnes dont c’est la langue. Pas de kurde ni d'hébreu. Méthode : `outils/langues/LISEZ-MOI.md`.
 
 ## Fait
 
+- **Femmes** : on choisit homme ou femme au tout début ; avec une joueuse, toutes les équipes sont féminines, trois silhouettes, textes français accordés. Une petite étoile suit ton joueur. Le zoom à deux doigts s'apprend dans le tutoriel.
 - **Langues** : tout le jeu (menus, tutoriel, commentaires, carrière) en 91 langues, choisies directement dans une liste alphabétique, sans lien avec la nation du joueur ; arabe de droite à gauche. Drapeaux : `flag-icons` de Panayiotis Lipiridis, licence MIT.
 - **Gardiens et équipes** : six styles de gardien annoncés avant le match, écarts nets entre divisions, poteaux et barre qui rebondissent selon l'endroit touché, aide à la visée qui baisse contre les gros.
 - **Progression** : un nombre maximum de points par saison, des niveaux de plus en plus chers, une réputation limitée par le niveau du club.

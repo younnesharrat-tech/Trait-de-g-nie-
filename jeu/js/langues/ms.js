@@ -776,9 +776,9 @@ Lagi melengkung garisan, lagi membelok bola.
 Lengkungkan: lalu di sisinya, kembali ke gol.
 Pertahanan menutup laluan terus
 Lukis lengkungan: keluar ke sisi, kembali ke gol
-Kamera
+Zum dan kamera
 Sentuh kamera, di atas sebelah kanan.
-Pandangan bertukar. Zum dengan dua jari.
+Renggangkan dua jari untuk dekat
 Serangan tersusun
 Pertahanan tinggi
 Pertahanan rendah
@@ -1582,4 +1582,15 @@ Tandukan: lukis ke arah gol
 Gol tandukan
 @tete
 Tulis namanya
+@femmes
+Cubit untuk jauh
+Lelaki
+Wanita
+Lelaki atau wanita?
+Semua pasukan ialah pasukan wanita.
+Bentuk badan
+Langsing
+Atletik
+Kuat
+Ekor kuda
 ` });

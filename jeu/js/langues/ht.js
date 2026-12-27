@@ -776,9 +776,9 @@ Plis trè a koube, plis boul la vire.
 Fè yon koub: sou kote, epi retounen nan kan an.
 Yon defansè fèmen wout dwat la
 Trase yon koub: deyò, epi retounen nan kan an
-Kamera a
+Zoum ak kamera
 Touche kamera a, anwo adwat.
-Vi a chanje. Zoum: de dwèt.
+Louvri de dwèt pou pwoche
 Atak plase
 Defans wo
 Blòk ba
@@ -1582,4 +1582,15 @@ Tèt: trase nan direksyon kan an
 Gòl ak tèt
 @tete
 Ekri non li
+@femmes
+Fèmen yo pou elwaye
+Gason
+Fi
+Gason oswa fi?
+Tout ekip yo se ekip fanm.
+Fòm kò
+Mens
+Espòtif
+Solid
+Ke chwal
 ` });

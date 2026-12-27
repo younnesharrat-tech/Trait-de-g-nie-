@@ -776,9 +776,9 @@ Zo strany: nakresli oblúk do bránky.
 Urob oblúk: začni vedľa, vráť sa do bránky.
 Obranca zatvára priamu cestu
 Nakresli oblúk: začni zo strany, vráť sa do bránky
-Kamera
+Zoom a kamera
 Ťukni na foťák vpravo hore.
-Pohľad sa zmení. Priblíženie: dva prsty.
+Roztiahni dva prsty a priblížiš
 Postupný útok
 Vysoká obrana
 Hlboký blok
@@ -1582,4 +1582,15 @@ Hlavou: kresli k bránke
 Gól hlavou
 @tete
 Napíš jeho meno
+@femmes
+Stiahni a oddiališ
+Muž
+Žena
+Muž alebo žena?
+Všetky tímy sú ženské.
+Postava
+Štíhla
+Športová
+Silná
+Konský chvost
 ` });

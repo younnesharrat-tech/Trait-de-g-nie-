@@ -776,9 +776,9 @@ Cu cât linia e mai curbată, cu atât mingea se întoarce mai mult.
 Fă un arc: pleacă pe lângă el, revino în poartă.
 Fundașul închide drumul direct
 Trasează o curbă: pleacă lateral, revino în poartă
-Camera
+Zoom și cameră
 Atinge aparatul foto, sus în dreapta.
-Vederea se schimbă. Pentru zoom: două degete.
+Depărtează două degete ca să te apropii
 Atac construit
 Apărare avansată
 Apărare joasă
@@ -1582,4 +1582,15 @@ Cu capul: trasează spre poartă
 Gol cu capul
 @tete
 Scrie numele lui
+@femmes
+Strânge-le ca să te îndepărtezi
+Bărbat
+Femeie
+Bărbat sau femeie?
+Toate echipele sunt feminine.
+Siluetă
+Subțire
+Atletică
+Robustă
+Coadă de cal
 ` });

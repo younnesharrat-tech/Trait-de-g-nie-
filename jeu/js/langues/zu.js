@@ -776,9 +776,9 @@ Umugqa ogobe kakhulu, ibhola liyagoba.
 Yenza umnsalo: phuma eceleni, ubuyele egolini.
 Umvikeli uvimbe indlela eqondile
 Dweba umnsalo: phuma eceleni, ubuyele egolini
-Ikhamera
+Ukusondeza nekhamera
 Thinta ikhamera, phezulu kwesokudla.
-Ukubuka kuyashintsha. Sondeza: iminwe emibili.
+Vula iminwe emibili ukuze usondele
 Ukuhlasela okuhleliwe
 Ukuvikela phezulu
 Ukuvikela phansi
@@ -1582,4 +1582,15 @@ Ngekhanda: dweba uye egolini
 Igoli ngekhanda
 @tete
 Bhala igama lakhe
+@femmes
+Yivale ukuze uqhele
+Indoda
+Owesifazane
+Indoda noma owesifazane?
+Onke amaqembu ngawabesifazane.
+Isimo somzimba
+Mncane
+Wezemidlalo
+Uqinile
+Umsila wehhashi
 ` });

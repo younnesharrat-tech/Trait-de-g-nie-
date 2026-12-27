@@ -776,9 +776,9 @@ Bolj ko je črta ukrivljena, bolj žoga zavije.
 Nariši lok: začni mimo njega, vrni se v gol.
 Branilec zapira neposredno pot
 Nariši krivuljo: začni mimo, vrni se v gol
-Kamera
+Povečava in kamera
 Dotakni se fotoaparata zgoraj desno.
-Pogled se zamenja. Za povečavo: dva prsta.
+Razširi prsta za približanje
 Postavljen napad
 Visoka obramba
 Nizek blok
@@ -1582,4 +1582,15 @@ Z glavo: nariši proti golu
 Gol z glavo
 @tete
 Vpiši njegovo ime
+@femmes
+Stisni ju za oddaljitev
+Moški
+Ženska
+Moški ali ženska?
+Vse ekipe so ženske.
+Postava
+Vitka
+Športna
+Močna
+Konjski rep
 ` });

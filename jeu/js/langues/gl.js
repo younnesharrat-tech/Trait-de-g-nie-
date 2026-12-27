@@ -776,9 +776,9 @@ Canto máis curvo, máis vira o balón.
 Fai un arco: sae de lado e volve á portería.
 O defensa pecha o camiño recto
 Traza un arco: sae de lado e volve á portería
-A cámara
+Zoom e cámara
 Toca a cámara, arriba á dereita.
-A vista cambia. Zoom: dous dedos.
+Separa dous dedos para achegarte
 Ataque posicional
 Defensa alta
 Bloque baixo
@@ -1582,4 +1582,15 @@ De cabeza: traza cara á portería
 Gol de cabeza
 @tete
 Escribe o seu nome
+@femmes
+Xúntaos para afastarte
+Home
+Muller
+Home ou muller?
+Todos os equipos son femininos.
+Silueta
+Delgada
+Atlética
+Forte
+Cola de cabalo
 ` });

@@ -776,9 +776,9 @@ Mas kurba ang guhit, mas liliko ang bola.
 Kurbahan: sa gilid muna, saka sa goal.
 Sarado ng defender ang tuwid na daan
 Gumuhit ng kurba: sa gilid, saka sa goal
-Ang camera
+Zoom at camera
 Pindutin ang camera, itaas na kanan.
-Mag-iiba ang view. Zoom: dalawang daliri.
+Ibuka ang dalawang daliri para lumapit
 Planadong atake
 Mataas na depensa
 Mababang depensa
@@ -1582,4 +1582,15 @@ Ulo: gumuhit papunta sa goal
 Goal sa ulo
 @tete
 I-type ang pangalan niya
+@femmes
+Pagsamahin para lumayo
+Lalaki
+Babae
+Lalaki o babae?
+Pambabae ang lahat ng koponan.
+Hubog ng katawan
+Payat
+Atletiko
+Malakas
+Ponytail
 ` });

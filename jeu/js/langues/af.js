@@ -776,9 +776,9 @@ Hoe krommer die lyn, hoe meer draai die bal.
 Maak ’n boog: begin langsaan, kom terug in die doel.
 Die verdediger maak die reguit pad toe
 Trek ’n boog: begin langsaan, kom terug in die doel
-Die kamera
+Zoem en kamera
 Raak aan die kamera, regs bo.
-Die beeld verander. Zoem: twee vingers.
+Maak twee vingers oop om nader te kom
 Geduldige aanval
 Hoë verdediging
 Lae blok
@@ -1582,4 +1582,15 @@ Kopskoot: trek na die doel
 Kopdoel
 @tete
 Tik sy naam
+@femmes
+Toe om weg te gaan
+Man
+Vrou
+Man of vrou?
+Al die spanne is vrouespanne.
+Liggaamsbou
+Slank
+Atleties
+Sterk
+Poniestert
 ` });

@@ -776,9 +776,9 @@ Più il tratto è curvo, più la palla gira.
 Fai un arco: parti accanto a lui, torna in porta.
 Il difensore chiude la strada diretta
 Traccia una curva: parti di lato, torna in porta
-La telecamera
+Zoom e telecamera
 Tocca la fotocamera, in alto a destra.
-La vista cambia. Per zoomare: due dita.
+Allarga due dita per avvicinarti
 Attacco manovrato
 Difesa alta
 Blocco basso
@@ -1582,4 +1582,15 @@ Di testa: traccia verso la porta
 Gol di testa
 @tete
 Scrivi il suo nome
+@femmes
+Stringile per allontanarti
+Uomo
+Donna
+Uomo o donna?
+Tutte le squadre sono femminili.
+Corporatura
+Snella
+Atletica
+Robusta
+Coda di cavallo
 ` });

@@ -776,9 +776,9 @@ Makin melengkung garis, makin berbelok bola.
 Lengkungkan: lewat sampingnya, lalu ke gawang.
 Bek menutup jalan lurus
 Gambar lengkungan: keluar ke samping, kembali ke gawang
-Kamera
+Zoom dan kamera
 Sentuh kamera di kanan atas.
-Pandangan berubah. Zoom dengan dua jari.
+Renggangkan dua jari untuk mendekat
 Serangan terbangun
 Pertahanan tinggi
 Blok rendah
@@ -1582,4 +1582,15 @@ Sundulan: gambar ke arah gawang
 Gol sundulan
 @tete
 Tulis namanya
+@femmes
+Cubit untuk menjauh
+Pria
+Wanita
+Pria atau wanita?
+Semua tim adalah tim wanita.
+Bentuk tubuh
+Ramping
+Atletis
+Kuat
+Kuncir kuda
 ` });

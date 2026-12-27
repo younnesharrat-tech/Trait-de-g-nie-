@@ -1,5 +1,5 @@
 # Coiffures en vraies mèches : chaque mèche part d'une racine, suit le crâne, puis retombe. À lancer après build.py et tete.py.
-# Écrit les maillages hair2, 5, 6, 7, 8, 9, 10 (hi et lo) de joueur.json, avec un attribut « lk » par sommet : cos et sin de l'angle autour de la mèche, avancée (racine → pointe), numéro.
+# Écrit les maillages hair2, 5, 6, 7, 8, 9, 10, 11 (hi et lo) de joueur.json, avec un attribut « lk » par sommet : cos et sin de l'angle autour de la mèche, avancée (racine → pointe), numéro.
 import numpy as np,json,os,sys
 ICI=os.path.dirname(os.path.abspath(__file__));sys.path.insert(0,ICI)
 import build as K
@@ -151,6 +151,20 @@ def coupes():
         Q=np.array(P);z=np.arange(len(Q));Q=Q+np.outer(np.sin(z*np.pi)*.0008,[1,0,0]);c.add(Q,.0125,e=.78,tip=.9,root=.8,bump=.20,bn=min(46,len(Q)-1))
         e=Q[-1];c.tombe(e,(k*.35,-1,-.45),.085+U(0,.02),.0085,1.545,n=12,g=.35,vis=.058,w=.0118,e=.9,tip=.55,bump=.20,bn=14)
     D[10]=(c,5,(5,40),None,(3,7,1,1.0,0))
+    # 11 queue de cheval : tout est tiré vers l'arrière, noué haut, puis la queue tombe dans la nuque en s'ouvrant un peu
+    c=Coupe(11);B=np.array([0,1.762,-.122])
+    for a in range(46):
+        th=2*np.pi*(a+.5)/46;q=np.array([np.sin(th)*.085,1.70,-.018+np.cos(th)*.10]);y=np.linspace(1.60,1.80,60);Q=np.stack([np.full(60,q[0]),y,np.full(60,q[2])],1);Q=np.array([sur(x) for x in Q]);h=hln(Q);k=np.where(h>.001)[0];p=Q[k[0]] if len(k) else Q[-1]
+        c.couche(p,lambda q,u:B-q,np.linalg.norm(B-p)*1.08,lambda u:.0022+.0070*np.sin(min(1,u*1.2)*np.pi/2),n=9,w=.0165,e=.40,tip=.75,root=.7)
+    for a in range(12): # l'attache
+        s=a/12*2*np.pi;c.add([B+np.array([np.cos(s+t)*.0165,np.sin(s+t)*.0165,-.004+.006*np.sin(3*s)*.4]) for t in np.linspace(0,.9,5)],.011,e=.8,tip=.9,root=.9,up=lambda q,u:q-B)
+    for a in range(26):
+        s=a*2.39996;rr=np.sqrt((a+.5)/26);o=np.array([np.cos(s)*rr,np.sin(s)*rr,0]);L=.225+U(-.030,.016);P=[]
+        for t in np.linspace(0,1,13):
+            ou=.011+.021*np.sin(min(1,t*1.5)*np.pi/2)*(1-.55*t*t);an=min(1,t/.30);z=-.004-.044*np.sin(an*np.pi/2)+.022*max(0,t-.3)*1.1;yy=.013*np.sin(an*np.pi)-L*max(0,t-.10)**1.12
+            P.append(B+np.array([o[0]*ou+.004*np.sin(t*5+a),yy+o[1]*ou*(1-.7*an),z-o[1]*ou*.75*an]))
+        c.add(P,.0150,e=.55,tip=.10,root=.75,up=lambda q,u:q-np.array([0,q[1],-.165]))
+    D[11]=(c,30,(4,9),(0,480),(3,5,2,1.55,110))
     return D
 if __name__=='__main__':
     j=json.load(open(R+'jeu/js/joueur.json'));K.out['mesh']={};j['mesh'].pop('hair1_fu',None)

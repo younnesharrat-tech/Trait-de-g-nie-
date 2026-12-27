@@ -776,9 +776,9 @@ Je krummer deine Linie, desto mehr dreht der Ball.
 Mach einen Bogen: an ihm vorbei, zurück ins Tor.
 Der Verteidiger versperrt den direkten Weg
 Zeichne eine Kurve: vorbei, dann zurück ins Tor
-Die Kamera
+Zoom und Kamera
 Tippe auf das Kamerasymbol oben rechts.
-Die Ansicht wechselt. Zoomen: zwei Finger.
+Zwei Finger auseinander: näher ran
 Positionsangriff
 Hohe Abwehr
 Tiefer Block
@@ -1582,4 +1582,15 @@ Mit dem Kopf: zeichne zum Tor
 Kopfballtor
 @tete
 Gib seinen Namen ein
+@femmes
+Finger zusammen: weiter weg
+Mann
+Frau
+Mann oder Frau?
+Alle Teams sind Frauenteams.
+Körperbau
+Schlank
+Sportlich
+Kräftig
+Pferdeschwanz
 ` });

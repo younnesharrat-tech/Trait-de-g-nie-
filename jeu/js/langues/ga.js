@@ -776,9 +776,9 @@ Líne níos cuaire, cuar níos mó.
 Déan stua: amach i leataobh, ar ais go dtí an cúl.
 Tá cosantóir ar an mbealach díreach
 Tarraing stua: amach, ansin ar ais go dtí an cúl
-An ceamara
+Zúmáil agus ceamara
 Tapáil an ceamara, thuas ar dheis.
-Athraíonn an radharc. Zúmáil: dhá mhéar.
+Oscail dhá mhéar le teacht gar
 Ionsaí eagraithe
 Cosaint ard
 Bloc íseal
@@ -1582,4 +1582,15 @@ Leis an gceann: tarraing chuig an gcúl
 Cúl leis an gceann
 @tete
 Scríobh a ainm
+@femmes
+Dún iad le dul siar
+Fear
+Bean
+Fear nó bean?
+Foirne ban iad na foirne go léir.
+Cruth
+Caol
+Lúthchleasach
+Láidir
+Pónaí
 ` });

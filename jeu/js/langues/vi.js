@@ -776,9 +776,9 @@ Nét càng cong, bóng càng xoáy.
 Vẽ cong: đi bên cạnh anh ta rồi vòng về.
 Hậu vệ chặn đường thẳng
 Vẽ cong: đi ra bên, vòng về khung thành
-Máy quay
+Thu phóng và máy quay
 Chạm biểu tượng máy ảnh, trên bên phải.
-Góc nhìn đổi. Phóng to: hai ngón.
+Tách hai ngón để lại gần
 Tấn công bài bản
 Hàng thủ dâng cao
 Hàng thủ lùi sâu
@@ -1582,4 +1582,15 @@ Anh ấy bị kèm sát!
 Bàn thắng bằng đầu
 @tete
 Nhập tên anh ấy
+@femmes
+Chụm lại để lùi ra
+Nam
+Nữ
+Nam hay nữ?
+Tất cả các đội đều là đội nữ.
+Vóc dáng
+Mảnh mai
+Thể thao
+Khỏe khoắn
+Tóc đuôi ngựa
 ` });

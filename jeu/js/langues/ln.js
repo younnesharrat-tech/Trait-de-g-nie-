@@ -776,9 +776,9 @@ Soki molɔngɔ egumbami, ndembó ebaluki.
 Lokóla likonga: pembeni, na sima goli.
 Mobateli akangi nzelá ya semba
 Yemá lokóla likonga: libándá, na sima goli
-Kamera
+Zoom mpe kamera
 Simbá kamera, likoló na mobali.
-Kotala ebongwani. Zoom: misapi míbalé.
+Kabolá misapi míbalé mpo na kopusana
 Etúmba ya kotónga
 Bobateli ya likoló
 Bobateli ya nsé
@@ -1582,4 +1582,15 @@ Motó: yemá na goli
 Goli ya motó
 @tete
 Komá nkombo na ye
+@femmes
+Sangisá yangó mpo na kokende mosíká
+Mobáli
+Mwásí
+Mobáli to mwásí?
+Baekipe nyɔ́nsɔ ezalí ya básí.
+Lolenge ya nzóto
+Moke
+Ya masano
+Makási
+Mokila ya mpúnda
 ` });

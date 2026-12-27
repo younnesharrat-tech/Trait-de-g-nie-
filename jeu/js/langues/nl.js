@@ -776,9 +776,9 @@ Hoe krommer de lijn, hoe meer de bal draait.
 Maak een boog: begin ernaast, kom terug in het doel.
 De verdediger sluit de rechte weg af
 Teken een bocht: begin opzij, kom terug in het doel
-De camera
+Zoom en camera
 Tik op de camera, rechtsboven.
-Het beeld wisselt. Zoomen: twee vingers.
+Spreid twee vingers om dichterbij te komen
 Positieaanval
 Hoge verdediging
 Laag blok
@@ -1582,4 +1582,15 @@ Kopbal: teken naar het doel
 Kopdoelpunt
 @tete
 Typ zijn naam
+@femmes
+Knijp om afstand te nemen
+Man
+Vrouw
+Man of vrouw?
+Alle teams zijn vrouwenteams.
+Lichaamsbouw
+Slank
+Atletisch
+Sterk
+Paardenstaart
 ` });

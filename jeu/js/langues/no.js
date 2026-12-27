@@ -776,9 +776,9 @@ Jo rundere strek, desto mer svinger ballen.
 Tegn en bue: gå ut forbi ham, tilbake i mål.
 Forsvareren stenger den rette veien
 Tegn en bue: ut til siden, tilbake i mål
-Kameraet
+Zoom og kamera
 Trykk på kameraet øverst til høyre.
-Visningen skifter. Zoom med to fingre.
+Spre to fingre for å komme nærmere
 Oppbygd angrep
 Høyt forsvar
 Lavt forsvar
@@ -1582,4 +1582,15 @@ Med hodet: tegn mot målet
 Hodemål
 @tete
 Skriv navnet hans
+@femmes
+Klyp for å gå lenger unna
+Mann
+Kvinne
+Mann eller kvinne?
+Alle lag er kvinnelag.
+Kroppsbygning
+Slank
+Atletisk
+Sterk
+Hestehale
 ` });

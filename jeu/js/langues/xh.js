@@ -776,9 +776,9 @@ Umgca ogobe kakhulu, ibhola iyagoba.
 Yenza isaphetha: phuma ecaleni, ubuyele egolini.
 Umkhuseli uvale indlela ethe nkqo
 Zoba isaphetha: phuma ecaleni, ubuyele egolini
-Ikhamera
+Ukusondeza nekhamera
 Chukumisa ikhamera, phezulu ekunene.
-Imbonakalo iyatshintsha. Sondeza: iminwe emibini.
+Vula iminwe emibini ukuze usondele
 Uhlaselo olucwangcisiweyo
 Ukhuselo oluphezulu
 Ukhuselo olusezantsi
@@ -1582,4 +1582,15 @@ Ngentloko: zoba usiya egolini
 Igoli ngentloko
 @tete
 Bhala igama lakhe
+@femmes
+Yivale ukuze ube kude
+Indoda
+Ibhinqa
+Indoda okanye ibhinqa?
+Onke amaqela ngawamabhinqa.
+Isimo somzimba
+Mncinci
+Wezemidlalo
+Womelele
+Umsila wehashe
 ` });

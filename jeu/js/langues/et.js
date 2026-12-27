@@ -776,9 +776,9 @@ Mida kõveram joon, seda rohkem pall pöörab.
 Joonista kaar: välja tema kõrvalt, tagasi väravasse.
 Kaitsja sulgeb otsetee
 Joonista kaar: välja küljele, tagasi väravasse
-Kaamera
+Suum ja kaamera
 Puuduta kaamerat üleval paremal.
-Vaade vahetub. Suumi kahe sõrmega.
+Lükka kaks sõrme laiali, et läheneda
 Üles ehitatud rünnak
 Kõrge kaitse
 Madal kaitse
@@ -1582,4 +1582,15 @@ Peaga: joonista värava poole
 Peavärav
 @tete
 Kirjuta tema nimi
+@femmes
+Too sõrmed kokku, et kaugeneda
+Mees
+Naine
+Mees või naine?
+Kõik võistkonnad on naiskonnad.
+Kehakuju
+Sale
+Sportlik
+Tugev
+Hobusesaba
 ` });

@@ -776,9 +776,9 @@ Quanto mais curvo o traço, mais a bola gira.
 Faça um arco: comece ao lado dele, volte para o gol.
 O defensor fecha o caminho direto
 Trace uma curva: comece ao lado, volte para o gol
-A câmera
+Zoom e câmera
 Toque na câmera, no alto à direita.
-A visão muda. Para o zoom: dois dedos.
+Afaste dois dedos para se aproximar
 Ataque posicional
 Defesa alta
 Bloco baixo
@@ -1582,4 +1582,15 @@ De cabeça: trace em direção ao gol
 Gol de cabeça
 @tete
 Digite o nome dele
+@femmes
+Junte-os para recuar
+Homem
+Mulher
+Homem ou mulher?
+Todas as equipes são femininas.
+Silhueta
+Magra
+Atlética
+Forte
+Rabo de cavalo
 ` });

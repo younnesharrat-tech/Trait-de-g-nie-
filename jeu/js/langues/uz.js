@@ -776,9 +776,9 @@ Chiziq qancha egri bo‘lsa, to‘p shuncha buriladi.
 Yoy chiz: yonidan boshlab, darvozaga qayt.
 Himoyachi to‘g‘ri yo‘lni to‘sib turibdi
 Egri chiz: yonidan boshlab, darvozaga qayt
-Kamera
+Masshtab va kamera
 Yuqori o‘ngdagi kameraga teg.
-Ko‘rinish almashadi. Yaqinlashtirish: ikki barmoq.
+Ikki barmoqni ochsang yaqinlashadi
 Pozitsion hujum
 Baland himoya
 Past himoya
@@ -1582,4 +1582,15 @@ Bosh bilan: darvoza tomon chiz
 Bosh bilan gol
 @tete
 Ismini yoz
+@femmes
+Yig‘sang uzoqlashadi
+Erkak
+Ayol
+Erkakmi yoki ayolmi?
+Barcha jamoalar ayollar jamoasi.
+Qomat
+Nozik
+Sportcha
+Kuchli
+Ot dumi
 ` });

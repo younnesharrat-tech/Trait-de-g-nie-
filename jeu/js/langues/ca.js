@@ -776,9 +776,9 @@ Com més corbat, més gira la pilota.
 Fes un arc: surt de costat i torna a porteria.
 El defensa tanca el camí recte
 Traça un arc: surt de costat i torna a porteria
-La càmera
+Zoom i càmera
 Toca la càmera, a dalt a la dreta.
-La vista canvia. Zoom: dos dits.
+Separa dos dits per acostar-te
 Atac posicional
 Defensa alta
 Bloc baix
@@ -1582,4 +1582,15 @@ De cap: traça cap a la porteria
 Gol de cap
 @tete
 Escriu el seu nom
+@femmes
+Ajunta’ls per allunyar-te
+Home
+Dona
+Home o dona?
+Tots els equips són femenins.
+Silueta
+Prima
+Atlètica
+Forta
+Cua de cavall
 ` });

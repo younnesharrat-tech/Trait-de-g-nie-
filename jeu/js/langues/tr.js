@@ -776,9 +776,9 @@ Yandan: kaleye kadar bir kavis çiz.
 Kavis çiz: yanından çık, kaleye dön.
 Defans doğrudan yolu kapatıyor
 Eğri çiz: yandan çık, kaleye dön
-Kamera
+Yakınlaştırma ve kamera
 Sağ üstteki kamera simgesine dokun.
-Görünüm değişir. Yakınlaştırma: iki parmak.
+Yaklaşmak için iki parmağını aç
 Yerleşik atak
 Önde savunma
 Geride savunma
@@ -1582,4 +1582,15 @@ Kafa: kaleye doğru çiz
 Kafa golü
 @tete
 Adını yaz
+@femmes
+Uzaklaşmak için birleştir
+Erkek
+Kadın
+Erkek mi, kadın mı?
+Bütün takımlar kadın takımı.
+Vücut tipi
+İnce
+Atletik
+Güçlü
+At kuyruğu
 ` });

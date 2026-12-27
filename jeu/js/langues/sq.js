@@ -776,9 +776,9 @@ Sa më e përkulur vija, aq më shumë kthehet topi.
 Bëj hark: nis pranë tij, kthehu në portë.
 Mbrojtësi mbyll rrugën e drejtë
 Vizato hark: nis anash, kthehu në portë
-Kamera
+Zmadhim dhe kamera
 Prek kamerën, lart djathtas.
-Pamja ndryshon. Për zmadhim: dy gishta.
+Hap dy gishta për t’u afruar
 Sulm i organizuar
 Mbrojtje e lartë
 Bllok i ulët
@@ -1582,4 +1582,15 @@ Me kokë: vizato drejt portës
 Gol me kokë
 @tete
 Shkruaj emrin e tij
+@femmes
+Mblidhi për t’u larguar
+Burrë
+Grua
+Burrë apo grua?
+Të gjitha skuadrat janë të femrave.
+Trupi
+I hollë
+Atletik
+I fortë
+Bisht kali
 ` });

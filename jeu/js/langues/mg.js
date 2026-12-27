@@ -776,9 +776,9 @@ Arakaraka ny fiolahan’ny tsipika ny baolina.
 Manaova fiolahana: mivoaka, dia miverina.
 Manakana ny lalana mahitsy ny mpiaro
 Soriteo miolaka: mivoaka, dia miverina any anatiny
-Ny fakan-tsary
+Zoom sy fakan-tsary
 Kitiho ny fakan-tsary, ambony havanana.
-Miova ny fijery. Zoom: rantsana roa.
+Sokafy ny rantsana roa raha hanatona
 Fanafihana voalamina
 Fiarovana ambony
 Fiarovana ambany
@@ -1582,4 +1582,15 @@ Amin’ny loha: soriteo mankany amin’ny tsatokazo
 Baolina amin’ny loha
 @tete
 Soraty ny anarany
+@femmes
+Akatony raha hanalavitra
+Lehilahy
+Vehivavy
+Lehilahy sa vehivavy?
+Ekipa vehivavy avokoa ny ekipa rehetra.
+Bika
+Mahia
+Mpanao fanatanjahantena
+Matanjaka
+Volo rambon-tsoavaly
 ` });

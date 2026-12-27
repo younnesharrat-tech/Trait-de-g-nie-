@@ -776,9 +776,9 @@ Bí ìlà bá ṣe tẹ̀, bẹ́ẹ̀ ni bọ́ọ̀lù ń yà.
 Ya ọrun: jáde lẹ́gbẹ̀ẹ́, padà sí gòólù.
 Olùgbèjà dí ọ̀nà tààrà
 Ya ọrun: jáde lẹ́gbẹ̀ẹ́, padà sí gòólù
-Kámẹ́rà
+Sísún mọ́ àti kámẹ́rà
 Fọwọ́ kan kámẹ́rà, lókè lọ́tùn-ún.
-Ìwò yí padà. Ìsúnmọ́: ìka méjì.
+Ṣí ìka méjì láti sún mọ́
 Ìkọlù ètò
 Ìgbèjà òkè
 Ìgbèjà ìsàlẹ̀
@@ -1582,4 +1582,15 @@ Orí: yà á sí gòólù
 Gòólù orí
 @tete
 Kọ orúkọ rẹ̀
+@femmes
+Pa wọ́n pọ̀ láti jìnnà
+Ọkùnrin
+Obìnrin
+Ọkùnrin tàbí obìnrin?
+Ẹgbẹ́ obìnrin ni gbogbo ẹgbẹ́.
+Ìrísí ara
+Tẹ́ẹ́rẹ́
+Ti eléré
+Alágbára
+Ìrù ẹṣin
 ` });

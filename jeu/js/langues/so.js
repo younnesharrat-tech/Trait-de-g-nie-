@@ -776,9 +776,9 @@ Markay xariiqdu qalloocato, kubaddu way leexataa.
 Qaanso samee: dhinaca ka bax, goolka ku noqo.
 Daafac baa jidka toosan xidhay
 Qaanso sawir: dhinaca ka bax, goolka ku noqo
-Kaamirada
+Soo dhowayn iyo kaamiro
 Taabo kaamirada, sare ee midig.
-Muuqaalku wuu beddelmaa. Soo dhowayn: laba farood.
+Laba farood kala fur si aad u dhowaato
 Weerar habaysan
 Daafac sare
 Daafac hoose
@@ -1582,4 +1582,15 @@ Madax: u sawir xagga goolka
 Gool madax ah
 @tete
 Qor magaciisa
+@femmes
+Isu keen si aad u fogaato
+Nin
+Naag
+Nin mise naag?
+Kooxaha oo dhan waa haween.
+Qaabka jirka
+Caato
+Ciyaartooy
+Xoog leh
+Timo guntan
 ` });

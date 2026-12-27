@@ -776,9 +776,9 @@ Plus ton trait est courbe, plus le ballon tourne.
 Fais un arc : pars à côté de lui, reviens dans la cage.
 Le défenseur ferme le chemin direct
 Trace une courbe : pars à côté, reviens dans la cage
-La caméra
+Zoom et caméra
 Touche l’appareil photo, en haut à droite.
-La vue change. Pour zoomer : deux doigts.
+Écarte deux doigts pour te rapprocher
 Attaque placée
 Défense haute
 Bloc bas
@@ -1582,4 +1582,15 @@ De la tête : trace vers la cage
 But de la tête
 @tete
 Écris son nom
+@femmes
+Resserre-les pour reculer
+Homme
+Femme
+Homme ou femme ?
+Toutes les équipes sont féminines.
+Silhouette
+Fine
+Sportive
+Solide
+Queue de cheval
 ` });

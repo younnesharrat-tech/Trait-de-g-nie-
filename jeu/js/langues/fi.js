@@ -776,9 +776,9 @@ Mitä kaarevampi viiva, sitä enemmän pallo kääntyy.
 Piirrä kaari: lähde ohi, palaa maaliin.
 Puolustaja sulkee suoran tien
 Piirrä kaari: lähde sivulle, palaa maaliin
-Kamera
+Zoomaus ja kamera
 Kosketa kamerakuvaketta oikealla ylhäällä.
-Kuva vaihtuu. Zoomaa kahdella sormella.
+Levitä kahta sormea lähentääksesi
 Rakennettu hyökkäys
 Korkea puolustus
 Matala puolustus
@@ -1582,4 +1582,15 @@ Päällä: piirrä maalia kohti
 Pääpallomaali
 @tete
 Kirjoita hänen nimensä
+@femmes
+Nipistä loitontaaksesi
+Mies
+Nainen
+Mies vai nainen?
+Kaikki joukkueet ovat naisjoukkueita.
+Vartalo
+Hoikka
+Urheilullinen
+Vahva
+Poninhäntä
 ` });

@@ -776,9 +776,9 @@ Cuanto más curvo es tu trazo, más gira el balón.
 Haz un arco: sal por su lado y vuelve a la portería.
 El defensa cierra el camino directo
 Traza una curva: sal por un lado y vuelve a la portería
-La cámara
+Zoom y cámara
 Toca la cámara de fotos, arriba a la derecha.
-La vista cambia. Para el zoom: dos dedos.
+Separa dos dedos para acercarte
 Ataque posicional
 Defensa adelantada
 Bloque bajo
@@ -1582,4 +1582,15 @@ De cabeza: traza hacia la portería
 Gol de cabeza
 @tete
 Escribe su nombre
+@femmes
+Júntalos para alejarte
+Hombre
+Mujer
+¿Hombre o mujer?
+Todos los equipos son femeninos.
+Silueta
+Delgada
+Atlética
+Fuerte
+Coleta
 ` });

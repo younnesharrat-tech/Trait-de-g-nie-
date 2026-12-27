@@ -776,9 +776,9 @@ Im bardziej krzywa linia, tym mocniej skręca piłka.
 Zrób łuk: zacznij obok, wróć w bramkę.
 Obrońca zamyka prostą drogę
 Narysuj łuk: zacznij z boku, wróć w bramkę
-Kamera
+Zoom i kamera
 Dotknij aparatu w prawym górnym rogu.
-Widok się zmienia. Zbliżenie: dwa palce.
+Rozsuń dwa palce, aby przybliżyć
 Atak pozycyjny
 Wysoka obrona
 Niski blok
@@ -1582,4 +1582,15 @@ Głową: rysuj w stronę bramki
 Gol głową
 @tete
 Wpisz jego imię
+@femmes
+Zsuń je, aby oddalić
+Mężczyzna
+Kobieta
+Mężczyzna czy kobieta?
+Wszystkie drużyny są kobiece.
+Sylwetka
+Smukła
+Sportowa
+Silna
+Kucyk
 ` });

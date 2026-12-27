@@ -776,9 +776,9 @@ Ka ahịrị na-agbagọ, ka bọọlụ na-agbagọ.
 See ụta: pụọ n’akụkụ, laghachi na goolu.
 Onye nchekwa na-egbochi ụzọ ọtọ
 See ụta: pụọ n’akụkụ, laghachi na goolu
-Igwefoto
+Mbugharị na igwefoto
 Metụ igwefoto, elu n’aka nri.
-Nlele na-agbanwe. Ịbịa nso: mkpịsị aka abụọ.
+Meghee mkpịsị aka abụọ ka ị bịa nso
 Ọgụ ahaziri
 Nchekwa elu
 Nchekwa ala
@@ -1582,4 +1582,15 @@ Isi: see gaa na goolu
 Goolu isi
 @tete
 Dee aha ya
+@femmes
+Mechie ka ị pụọ
+Nwoke
+Nwanyị
+Nwoke ka ọ bụ nwanyị?
+Ìgwè niile bụ nke ụmụnwanyị.
+Ọdịdị ahụ
+Gịrịgịrị
+Nke egwuregwu
+Siri ike
+Ntutu ọdụ ịnyịnya
 ` });

@@ -776,9 +776,9 @@ Mstari ukipinda zaidi, mpira unageuka zaidi.
 Fanya mkunjo: anza pembeni, rudi golini.
 Beki anafunga njia ya moja kwa moja
 Chora mkunjo: anza pembeni, rudi golini
-Kamera
+Kukuza na kamera
 Gusa kamera, juu kulia.
-Mwonekano unabadilika. Kukuza: vidole viwili.
+Tanua vidole viwili kusogea karibu
 Shambulizi la mpangilio
 Ulinzi wa juu
 Ulinzi wa chini
@@ -1582,4 +1582,15 @@ Kichwa: chora kuelekea golini
 Goli la kichwa
 @tete
 Andika jina lake
+@femmes
+Vibane kwenda mbali
+Mwanaume
+Mwanamke
+Mwanaume au mwanamke?
+Timu zote ni za wanawake.
+Umbo la mwili
+Mwembamba
+Wa kimichezo
+Mwenye nguvu
+Mkia wa farasi
 ` });

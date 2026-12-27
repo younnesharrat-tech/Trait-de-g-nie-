@@ -776,9 +776,9 @@ Zenbat eta okerrago, baloiak gehiago biratzen du.
 Egin arkua: irten albotik, itzuli atera.
 Atzelariak bide zuzena ixten du
 Marraztu arkua: irten albotik, itzuli atera
-Kamera
+Zooma eta kamera
 Ukitu kamera, goian eskuinean.
-Ikuspegia aldatzen da. Zooma: bi hatz.
+Ireki bi hatz hurbiltzeko
 Eraso antolatua
 Defentsa altua
 Bloke baxua
@@ -1582,4 +1582,15 @@ Buruz: marraztu aterantz
 Buruzko gola
 @tete
 Idatzi bere izena
+@femmes
+Itxi urruntzeko
+Gizona
+Emakumea
+Gizona ala emakumea?
+Talde guztiak emakumeenak dira.
+Gorputza
+Mehea
+Atletikoa
+Sendoa
+Zaldi-buztana
 ` });

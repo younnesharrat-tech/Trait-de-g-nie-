@@ -776,9 +776,9 @@ Jo rundere streg, jo mere drejer bolden.
 Tegn en bue: gå ud forbi ham, tilbage i mål.
 Forsvareren lukker den lige vej
 Tegn en bue: ud til siden, tilbage i mål
-Kameraet
+Zoom og kamera
 Tryk på kameraet øverst til højre.
-Visningen skifter. Zoom med to fingre.
+Spred to fingre for at komme tættere på
 Opbygget angreb
 Højt forsvar
 Lavt forsvar
@@ -1582,4 +1582,15 @@ Med hovedet: tegn mod målet
 Hovedstødsmål
 @tete
 Skriv hans navn
+@femmes
+Knib for at gå væk
+Mand
+Kvinde
+Mand eller kvinde?
+Alle hold er kvindehold.
+Kropsbygning
+Slank
+Atletisk
+Stærk
+Hestehale
 ` });

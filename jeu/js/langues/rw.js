@@ -776,9 +776,9 @@ Uko umurongo ugonda, umupira urahindukira.
 Nk’umuheto: ku ruhande, hanyuma izamu.
 Myugariro afunze inzira igororotse
 Shushanya umuheto: hanze, hanyuma izamu
-Kamera
+Kwegereza na kamera
 Kora kuri kamera, hejuru iburyo.
-Uko ureba birahinduka. Zoom: intoki ebyiri.
+Tandukanya intoki ebyiri wegereze
 Igitero cyubatse
 Ubwugarizi buri hejuru
 Ubwugarizi buri hasi
@@ -1582,4 +1582,15 @@ Umutwe: shushanya ugana ku izamu
 Igitego cy’umutwe
 @tete
 Andika izina rye
+@femmes
+Uzihuze witarure
+Umugabo
+Umugore
+Umugabo cyangwa umugore?
+Amakipe yose ni ay’abagore.
+Imiterere y’umubiri
+Unanutse
+Wa siporo
+Ukomeye
+Umusatsi nk’umurizo
 ` });

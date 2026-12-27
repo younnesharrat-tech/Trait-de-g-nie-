@@ -776,9 +776,9 @@ Iktar ma tgħawweġ, iktar idur il-ballun.
 Agħmel ark: ’il barra, imbagħad lura fil-gowl.
 Difensur jagħlaq it-triq dritta
 Pinġi ark: ’il barra, imbagħad lura fil-gowl
-Il-kamera
+Żum u kamera
 Miss il-kamera, fuq il-lemin.
-Il-veduta tinbidel. Żoom: żewġt iswaba’.
+Iftaħ żewġt iswaba’ biex tersaq
 Attakk organizzat
 Difiża għolja
 Blokk baxx
@@ -1582,4 +1582,15 @@ Bir-ras: pinġi lejn il-gowl
 Gowl bir-ras
 @tete
 Ikteb ismu
+@femmes
+Agħlaqhom biex titbiegħed
+Raġel
+Mara
+Raġel jew mara?
+It-timijiet kollha huma tan-nisa.
+Għamla tal-ġisem
+Irqiqa
+Atletika
+B’saħħitha
+Denb ta’ żiemel
 ` });
