@@ -9,6 +9,13 @@ FC=lambda f,ws,al,st='normal':''.join("@font-face{font-family:'%s';font-style:%s
 LA=['latin','latin-ext','vietnamese']; CY=['cyrillic','cyrillic-ext']
 CSS=FC('Barlow',[500,600,700],LA)+FC('Barlow Condensed',[600,700],LA)+FC('Kanit',[800],LA+['thai'],'italic')
 CSSL={'Exo+2':FC('Exo 2',[800],CY,'italic')+FC('Roboto Condensed',[600,700],CY)+FC('Roboto',[500,700],CY),'Roboto+Condensed:ital':FC('Roboto Condensed',[600,700],['greek'])+FC('Roboto Condensed',[800],['greek'],'italic')+FC('Roboto',[500,700],['greek']),'Sarabun':FC('Sarabun',[500,600,700,800],['thai','latin']),'Vazirmatn':FC('Vazirmatn',[500,600,700,800],['arabic','latin']),'Khand':FC('Khand',[600,700],['devanagari'])+FC('Mukta',[500,600,700,800],['devanagari']),'Cairo':FC('Cairo',[500,600,700,800],['arabic','latin'])}
+def reelle(u): # police sans copie locale (bengali, géorgien, arménien…) : la vraie, gardée d'un test à l'autre
+    import hashlib,urllib.request
+    d=ICI+'/node_modules/.polices'; os.makedirs(d,exist_ok=True); f=d+'/'+hashlib.md5(u.encode()).hexdigest()
+    if not os.path.exists(f):
+        b=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36'}),timeout=20).read()
+        t=f+str(os.getpid()); open(t,'wb').write(b); os.replace(t,f)
+    return open(f,'rb').read()
 LANGUE=os.environ.get('LANGUE','fr') # LANGUE=ar python3 menus.py : le même test dans une autre langue
 PORT=8123
 def servir(): # le jeu est servi par le test lui-même si serve.py ne tourne pas
@@ -31,7 +38,9 @@ async def boot(p,w=390,h=780,dpr=1,storage=None):
         u=route.request.url
         if 'three' in u: await route.fulfill(body=three,content_type='application/javascript')
         elif '127.0.0.1' in u: await route.continue_()
-        elif 'fonts.googleapis' in u: await route.fulfill(body=next((CSSL[k] for k in CSSL if k in u),CSS),content_type='text/css')
+        elif 'fonts.googleapis' in u:
+            k=next((CSSL[k] for k in CSSL if k in u),CSS if 'Barlow' in u else None); await route.fulfill(body=k or await asyncio.to_thread(reelle,u),content_type='text/css')
+        elif 'fonts.gstatic.com/s/' in u: await route.fulfill(body=await asyncio.to_thread(reelle,u),content_type='font/woff2',headers={'access-control-allow-origin':'*'})
         elif 'fonts.gstatic' in u:
             n=u.split('/')[-1]; f=glob.glob(ICI+'/node_modules/@fontsource/*/files/'+n)[0]; await route.fulfill(body=open(f,'rb').read(),content_type='font/woff2',headers={'access-control-allow-origin':'*'})
         else: await route.abort()
