@@ -170,8 +170,8 @@ Rownd gynderfynol
 Rowndiau cynderfynol
 Rownd derfynol
 Tabl
-E
-Cyf
+Ch
+Ch
 Gwah.
 Pt
 Sgorwyr

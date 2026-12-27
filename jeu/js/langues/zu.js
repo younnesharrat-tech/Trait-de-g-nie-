@@ -170,8 +170,8 @@ Isemi-final
 Amasemi-final
 Ifayinali
 Ithebula
-W
-D
+Um
+Um
 Umeh
 Phz
 Abashayi magoli

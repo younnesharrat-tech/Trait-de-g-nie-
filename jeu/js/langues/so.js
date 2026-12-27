@@ -170,8 +170,8 @@ Nus-dhammaad
 Nus-dhammaad
 Finalka
 Shaxda
-G
-B
+C
+C
 Far
 Dh
 Gooldhaliyeyaal

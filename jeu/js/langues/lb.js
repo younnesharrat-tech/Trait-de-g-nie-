@@ -170,8 +170,8 @@ Hallefinall
 Hallefinallen
 Finall
 Tabell
-U
-N
+Sp
+Sp
 Diff.
 Pkt
 Golschützen

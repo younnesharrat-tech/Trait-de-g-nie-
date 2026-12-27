@@ -170,8 +170,8 @@ Isemi-fayinali
 Iisemi-fayinali
 Ifayinali
 Itheyibhile
-W
-D
+Um
+Um
 Uml
 Mnq
 Abafaki-magoli

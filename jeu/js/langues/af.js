@@ -170,8 +170,8 @@ Halfeindstryd
 Halfeindstryde
 Eindstryd
 Punteleer
-W
-O
+Gs
+Gs
 Versk.
 Pte
 Doelskieters

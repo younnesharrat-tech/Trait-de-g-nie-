@@ -170,8 +170,8 @@ Semi-faịnal
 Semi-faịnal
 Faịnal
 Tebụl
-M
-H
+As
+As
 Ọdị
 Ak
 Ndị kacha gbaa goolu

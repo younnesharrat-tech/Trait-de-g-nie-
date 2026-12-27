@@ -170,8 +170,8 @@ Demi final
 Demi final
 Final
 Klasman
-N
-P
+M
+M
 Dif.
 Pwen
 Bitè

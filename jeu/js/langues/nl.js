@@ -170,8 +170,8 @@ Halve finale
 Halve finales
 Finale
 Stand
-G
-V
+Gs
+Gs
 Saldo
 Ptn
 Topscorers

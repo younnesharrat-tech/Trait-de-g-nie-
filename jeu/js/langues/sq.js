@@ -170,8 +170,8 @@ Gjysmëfinale
 Gjysmëfinalet
 Finalja
 Renditja
-P
-N
+Nd
+Nd
 Dif.
 Pikë
 Golashënuesit

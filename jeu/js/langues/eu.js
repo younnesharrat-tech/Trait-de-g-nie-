@@ -170,8 +170,8 @@ Finalerdia
 Finalerdiak
 Finala
 Sailkapena
-I
-B
+PJ
+PJ
 Aldea
 Pt
 Golegileak

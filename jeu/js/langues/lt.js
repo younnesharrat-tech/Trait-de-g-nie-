@@ -171,7 +171,7 @@ Pusfinaliai
 Finalas
 Lentelė
 R
-Ž
+R
 Sk.
 Tšk.
 Snaiperiai

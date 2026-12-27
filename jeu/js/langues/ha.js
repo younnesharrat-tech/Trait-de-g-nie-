@@ -170,8 +170,8 @@ Wasan kusa da ƙarshe
 Wasannin kusa da ƙarshe
 Wasan ƙarshe
 Teburi
-N
-C
+W
+W
 Bam.
 Mk
 Masu cin ƙwallo

@@ -170,8 +170,8 @@ Semifinal
 Semifinals
 Final
 Standing
-P
-T
+L
+L
 Diff.
 Pts
 Mga scorer

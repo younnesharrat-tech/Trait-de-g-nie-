@@ -170,8 +170,8 @@ Semifinal
 Semifinais
 Final
 Clasificación
-G
-E
+PX
+PX
 Dif.
 Pts
 Goleadores

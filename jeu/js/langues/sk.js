@@ -171,7 +171,7 @@ Semifinále
 Finále
 Tabuľka
 Z
-P
+Z
 Skóre
 Body
 Strelci

@@ -171,7 +171,7 @@ Nusu fainali
 Fainali
 Msimamo
 M
-S
+M
 Tof.
 Pt
 Wafungaji

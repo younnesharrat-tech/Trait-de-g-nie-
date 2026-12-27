@@ -170,8 +170,8 @@ Semifinal
 Semifinals
 Final
 Classificació
-G
-E
+PJ
+PJ
 Dif.
 Pts
 Golejadors

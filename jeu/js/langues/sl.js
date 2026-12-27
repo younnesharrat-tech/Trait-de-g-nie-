@@ -171,7 +171,7 @@ Polfinale
 Finale
 Lestvica
 T
-O
+T
 GR
 Tč
 Strelci

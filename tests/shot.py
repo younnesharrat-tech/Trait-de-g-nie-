@@ -40,7 +40,7 @@ async def boot(p,w=390,h=780,dpr=1,storage=None):
         elif '127.0.0.1' in u: await route.continue_()
         elif 'fonts.googleapis' in u:
             k=next((CSSL[k] for k in CSSL if k in u),CSS if 'Barlow' in u else None); await route.fulfill(body=k or await asyncio.to_thread(reelle,u),content_type='text/css')
-        elif 'fonts.gstatic.com/s/' in u: await route.fulfill(body=await asyncio.to_thread(reelle,u),content_type='font/woff2',headers={'access-control-allow-origin':'*'})
+        elif 'fonts.gstatic.com/s/' in u or 'fonts.gstatic.com/l/' in u: await route.fulfill(body=await asyncio.to_thread(reelle,u),content_type='font/woff2',headers={'access-control-allow-origin':'*'})
         elif 'fonts.gstatic' in u:
             n=u.split('/')[-1]; f=glob.glob(ICI+'/node_modules/@fontsource/*/files/'+n)[0]; await route.fulfill(body=open(f,'rb').read(),content_type='font/woff2',headers={'access-control-allow-origin':'*'})
         else: await route.abort()

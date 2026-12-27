@@ -170,8 +170,8 @@ Semifinale
 Semifinali
 Finale
 Classifica
-G
-P
+PG
+PG
 Diff
 Pti
 Marcatori

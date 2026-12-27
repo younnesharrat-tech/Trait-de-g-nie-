@@ -171,7 +171,7 @@ Polufinale
 Finale
 Ljestvica
 U
-M
+U
 Raz
 Bod
 Strijelci

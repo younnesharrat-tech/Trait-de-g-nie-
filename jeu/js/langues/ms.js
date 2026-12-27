@@ -170,7 +170,7 @@ Separuh akhir
 Separuh akhir
 Akhir
 Kedudukan
-M
+Main
 Main
 BG
 Mata

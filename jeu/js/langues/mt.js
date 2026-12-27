@@ -170,8 +170,8 @@ Semifinali
 Semifinali
 Finali
 Klassifika
-D
-T
+L
+L
 Diff.
 Pti
 Skorers

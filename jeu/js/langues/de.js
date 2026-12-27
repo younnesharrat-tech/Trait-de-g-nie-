@@ -171,7 +171,7 @@ Halbfinale
 Finale
 Tabelle
 Sp
-S
+Sp
 Diff
 Pkt
 Torjäger

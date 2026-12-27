@@ -170,7 +170,7 @@ Semifinal
 Semifinal
 Final
 Klasemen
-M
+Main
 Main
 SG
 Poin

@@ -170,8 +170,8 @@ Yarımfinal
 Yarımfinal
 Final
 Cədvəl
-Q
-H
+O
+O
 Fərq
 Xal
 Bombardirlər

@@ -170,8 +170,8 @@ Yarim final
 Yarim final
 Final
 Jadval
-G‘
-M
+O‘
+O‘
 Farq
 Ball
 To‘purarlar

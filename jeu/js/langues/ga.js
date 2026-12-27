@@ -170,8 +170,8 @@ Leathcheannas
 Leathcheannais
 Craobh
 Tábla
-B
-C
+Im
+Im
 Dif.
 Pt
 Scórálaithe

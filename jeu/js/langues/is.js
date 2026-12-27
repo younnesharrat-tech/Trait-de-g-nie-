@@ -170,8 +170,8 @@ Undanúrslit
 Undanúrslit
 Úrslit
 Staðan
-S
-J
+L
+L
 Mism.
 Stig
 Markaskorarar

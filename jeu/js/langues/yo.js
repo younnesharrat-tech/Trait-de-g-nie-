@@ -170,8 +170,8 @@ Sẹmi-fáínà
 Sẹmi-fáínà
 Fáínà
 Àtẹ
-B
-Ọ
+Er
+Er
 Ìyàtọ̀
 Ojú
 Olùjẹ gòólù

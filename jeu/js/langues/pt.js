@@ -171,7 +171,7 @@ Semifinais
 Final
 Classificação
 J
-P
+J
 Saldo
 Pts
 Artilheiros

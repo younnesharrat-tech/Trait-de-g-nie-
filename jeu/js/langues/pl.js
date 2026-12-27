@@ -171,7 +171,7 @@ Półfinały
 Finał
 Tabela
 M
-P
+M
 Bil.
 Pkt
 Strzelcy

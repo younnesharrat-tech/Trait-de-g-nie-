@@ -170,8 +170,8 @@ Manasa-dalana
 Manasa-dalana
 Famaranana
 Fandaharana
-N
-S
+L
+L
 Elan.
 Isa
 Mpampiditra baolina
