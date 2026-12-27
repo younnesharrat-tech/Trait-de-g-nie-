@@ -29,7 +29,7 @@ async def main():
         await ev("()=>{TG.G.match=null;TG.G.fly=0;TG.G.flow=0;TG.UI.hub('Compétitions')}"); await shot('tournois_eu'); await ev("()=>document.querySelector('.cp[data-k=E1]').click()"); await shot('eu_vue')
         # Départs imposés
         for n,cl,age in (('eur',"TG.LG.ma.D[0].ids[2]",20),('ret','30',32),('stop',"TG.LG.sa.D[0].ids[0]",36)):
-            await ev("([cl,age])=>{const c=TG.api.save.car,K=TG.Car;delete c.fin;c.club=eval(cl);c.season=age-16;c.age=age;K.start(c);let m;while(m=K.next(c))K.played(c,m,%s);TG.UI.hub('Match')}"%OK,[cl,age]); await shot('fin_'+n)
+            await ev("([cl,age])=>{const c=TG.api.save.car,K=TG.Car;delete c.fin;c.club=eval(cl);c.season=age-16;c.age=age;K.start(c);let m;while(m=K.next(c))K.played(c,m,%s);{const f=c.fin=K.finish(c,'Samir');f.vs=1;if(f.to)f.to.vu=1;TG.UI.season()}}"%OK,[cl,age]); await shot('fin_'+n)
         await ev("()=>document.getElementById('cEnd').click()"); await shot('retraite',600)
         print([x[:400] for x in logs if 'GPU' not in x and 'deprec' not in x]); await b.close()
         # ancienne partie v1 chargée depuis le stockage

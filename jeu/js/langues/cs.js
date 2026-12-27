@@ -418,8 +418,8 @@ Končíš před ním
 On končí před tebou
 Nerozhodně
 Jsi nejlepší hráč světa
-Patříš mezi deset nejlepších hráčů světa
-Podívat se na vyhlášení
+Mistři!
+Úroveň stoupá: lépe brání a dávají víc gólů.
 Trofeje
 Směr Evropa
 Konec kariéry
@@ -1593,4 +1593,7 @@ Postava
 Sportovní
 Silná
 Culík
+@clubs
+Klub si tě nenechá. Vyber si, kde začneš znovu.
+Stoupá se po jednom stupni: pětihvězdičkové kluby volají jen hráče, kteří už září.
 ` });

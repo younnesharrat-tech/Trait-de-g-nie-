@@ -418,8 +418,8 @@ Onun önünde bitirdin
 O senin önünde bitirdi
 Berabere
 Dünyanın en iyi oyuncususun
-Dünyanın en iyi on oyuncusu arasındasın
-Töreni izle
+Şampiyonlar!
+Seviye yükseliyor: daha iyi savunuyor ve daha çok gol atıyorlar.
 Kupalar
 Yönün Avrupa
 Kariyer sonu
@@ -1593,4 +1593,7 @@ Vücut tipi
 Atletik
 Güçlü
 At kuyruğu
+@clubs
+Kulübün seni tutmuyor. Nerede yeniden başlayacağını seç.
+Her seferinde bir basamak çıkılır: beş yıldızlı kulüpler yalnızca zaten parlayan oyuncuları arar.
 ` });

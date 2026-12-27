@@ -418,8 +418,8 @@ Bạn về trước
 Đối thủ về trước bạn
 Bằng nhau
 Bạn là cầu thủ hay nhất thế giới
-Bạn nằm trong mười cầu thủ hay nhất thế giới
-Xem lễ trao giải
+Vô địch!
+Trình độ tăng lên: họ phòng ngự tốt hơn và ghi bàn nhiều hơn.
 Danh hiệu
 Thẳng tiến châu Âu
 Kết thúc sự nghiệp
@@ -1593,4 +1593,7 @@ Mảnh mai
 Thể thao
 Khỏe khoắn
 Tóc đuôi ngựa
+@clubs
+Câu lạc bộ không giữ bạn lại. Hãy chọn nơi bắt đầu lại.
+Mỗi lần chỉ leo một bậc: các câu lạc bộ năm sao chỉ gọi những cầu thủ đã tỏa sáng.
 ` });

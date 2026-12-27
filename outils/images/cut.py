@@ -35,12 +35,7 @@ C={0:(778,14,892,150),1:(908,14,1022,150),2:(1038,14,1152,150),3:(1173,14,1289,1
  30:(1085,300,1168,412),31:(1176,300,1256,412),38:(1260,300,1337,410),32:(1340,300,1420,410),33:(1424,300,1508,410)}
 os.makedirs(f'{O}/blasons',exist_ok=True)
 for k,b in C.items():fit(sprite(b,.6,7),260,300).save(f'{O}/blasons/{k:02d}.webp',quality=88,method=6)
-# trophées
-for i,b in enumerate([(20,828,121,996),(136,834,223,996),(238,834,327,996),(340,834,431,996),(443,816,531,992)]):
-    t=sprite(b,.6)
-    if i in(2,4): # anse abîmée : on reprend le côté gauche en miroir
-        w=t.width if i==4 else round(t.width*.985);t=t.crop((0,0,w,t.height));h=t.crop((0,0,w//2,t.height));t.paste(h.transpose(Image.FLIP_LEFT_RIGHT),(w-w//2,0))
-    fit(t,300,420,1).save(f'{O}/trophee-{i}.webp',quality=88,method=6)
+# trophées : photographiés dans le jeu, voir trophees.py
 # icônes : feuille 4 x 4
 S=Image.new('RGBA',(4*112,4*112));xs=[(576,634),(646,704),(716,772),(788,844)];ys=[(820,876),(876,924),(924,970),(968,1018)]
 for r,(y0,y1) in enumerate(ys):
@@ -86,6 +81,5 @@ for k in sorted(C):
     im=Image.open(f'{O}/blasons/{k:02d}.webp').convert('RGBA').resize((130,150));bg.alpha_composite(im,(x*130,y*150));x+=1
     if x==12:x=0;y+=1
 bg.alpha_composite(T.resize((600,495)),(0,310));bg.alpha_composite(S.resize((448,448)),(620,310))
-for i in range(5):bg.alpha_composite(Image.open(f'{O}/trophee-{i}.webp').convert('RGBA').resize((180,252)),(i*190,830))
 for i in range(5):bg.paste(Image.open(f'{O}/decor-{i}.webp').resize((520,195)),((i%3)*520,1100+(i//3)*200))
 bg.convert('RGB').save('cut.png')

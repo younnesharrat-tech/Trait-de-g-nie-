@@ -418,8 +418,8 @@ Unamaliza mbele yake
 Anamaliza mbele yako
 Mko sawa
 Wewe ni mchezaji bora wa dunia
-Uko kati ya wachezaji kumi bora wa dunia
-Tazama sherehe
+Mabingwa!
+Kiwango kinapanda: wanalinda vizuri zaidi na wanafunga zaidi.
 Makombe
 Kuelekea Ulaya
 Mwisho wa safari ya soka
@@ -1593,4 +1593,7 @@ Mwembamba
 Wa kimichezo
 Mwenye nguvu
 Mkia wa farasi
+@clubs
+Klabu yako haikubakishi. Chagua pa kuanzia tena.
+Unapanda ngazi moja kwa wakati: klabu za nyota tano huwaita tu wachezaji wanaong’ara tayari.
 ` });

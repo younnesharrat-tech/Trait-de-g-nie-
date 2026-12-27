@@ -418,8 +418,8 @@ Markaeinvígi við keppinautinn: {0}
 Hann endar fyrir ofan þig
 Jafnt
 Þú ert besti leikmaður heims
-Þú ert meðal tíu bestu leikmanna heims
-Sjá athöfnina
+Meistarar!
+Getustigið hækkar: þeir verjast betur og skora meira.
 Titlar
 Til Evrópu
 Ferlinum lýkur
@@ -1593,4 +1593,7 @@ Grönn
 Íþróttaleg
 Sterk
 Tagl
+@clubs
+Félagið heldur þér ekki. Veldu hvar þú byrjar aftur.
+Maður klifrar eitt þrep í einu: fimm stjörnu félög hringja aðeins í leikmenn sem skína nú þegar.
 ` });

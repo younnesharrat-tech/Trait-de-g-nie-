@@ -418,8 +418,8 @@ Chríochnaigh tú chun tosaigh air
 Chríochnaigh sé chun tosaigh ort
 Cothrom
 Is tú an t-imreoir is fearr ar domhan
-Tá tú i ndeichniúr is fearr an domhain
-Féach an searmanas
+Curaidh!
+Tá an caighdeán ag ardú: cosnaíonn siad níos fearr agus scórálann siad níos mó.
 Coirn
 Chun na hEorpa
 Deireadh gairme
@@ -1593,4 +1593,7 @@ Caol
 Lúthchleasach
 Láidir
 Pónaí
+@clubs
+Níl do chlub do do choinneáil. Roghnaigh cá dtosóidh tú arís.
+Céim ar chéim a théitear suas: ní ghlaonn clubanna cúig réalta ach ar imreoirí atá ag lonrú cheana.
 ` });

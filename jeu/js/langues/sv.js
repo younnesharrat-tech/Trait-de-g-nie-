@@ -418,8 +418,8 @@ Du slutar före
 Han slutar före dig
 Lika
 Du är världens bästa spelare
-Du är en av världens tio bästa spelare
-Se galan
+Mästare!
+Nivån höjs: de försvarar bättre och gör fler mål.
 Troféer
 Mot Europa
 Karriärens slut
@@ -1593,4 +1593,7 @@ Smal
 Atletisk
 Stark
 Hästsvans
+@clubs
+Klubben behåller dig inte. Välj var du börjar om.
+Man klättrar ett steg i taget: femstjärniga klubbar ringer bara spelare som redan glänser.
 ` });

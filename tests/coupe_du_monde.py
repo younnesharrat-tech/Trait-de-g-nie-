@@ -20,7 +20,7 @@ async def main():
             if sa in (1,2,4): await s()
         # fin de saison à 34, 38 puis 40 ans
         for sa,at in ((17,34),(21,38),(23,40)):
-            await ev("""sa=>{const K=TG.Car,c=K.create(TG.LG.ma.D[0].ids[7],null,'ma');c.seed=99;c.season=sa;c.age=16+sa;K.start(c);c.rep=70;for(const k in c.at)c.at[k]=8;TG.api.save.car=c;let m;while(m=K.next(c))K.played(c,m,{us:2,them:1,g:1,a:1,style:3,miss:1,pen:0});TG.UI.hub('Match')}""",sa)
+            await ev("""sa=>{const K=TG.Car,c=K.create(TG.LG.ma.D[0].ids[7],null,'ma');c.seed=99;c.season=sa;c.age=16+sa;K.start(c);c.rep=70;for(const k in c.at)c.at[k]=8;TG.api.save.car=c;let m;while(m=K.next(c))K.played(c,m,{us:2,them:1,g:1,a:1,style:3,miss:1,pen:0});{const f=c.fin=K.finish(c,'Samir');f.vs=1;if(f.to)f.to.vu=1;TG.UI.season()}}""",sa)
             t=await txt('#cbody'); r=await ev("()=>{const c=TG.api.save.car;return [c.fin.age,c.fin.us,c.fin.off.length,!!c.fin.fini,document.querySelectorAll('#cbody .cl button').length,c.at]}"); print(r); assert r[0]==at
             assert ('baissent' in t)==(at<40) and r[3]==(at==40) and (r[4]==0)==(at==40)
             await ev("()=>{const e=document.getElementById('cbody');e.scrollTop=e.scrollHeight}"); await s()

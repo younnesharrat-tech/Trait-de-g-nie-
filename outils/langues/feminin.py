@@ -17,6 +17,7 @@ Tu es son capitaine|Tu es sa capitaine
 Le coach : « Jouez dans leur dos, ils fatiguent. »|Le coach : « Jouez dans leur dos, elles fatiguent. »
 But de {x} ({x}) : il prend le ballon à {x}, notre gardien, et marque dans la cage vide.|But de {x} ({x}) : elle prend le ballon à {x}, notre gardienne, et marque dans la cage vide.
 Champions du monde !|Championnes du monde !
+Champions !|Championnes !
 homme du match|joueuse du match
 Sélectionné, en fin de saison|Sélectionnée, en fin de saison
 Il finit devant toi|Elle finit devant toi

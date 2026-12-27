@@ -418,8 +418,8 @@ Sinä voitit
 Hän voitti
 Tasan
 Olet maailman paras pelaaja
-Olet maailman kymmenen parhaan joukossa
-Katso gaala
+Mestarit!
+Taso nousee: he puolustavat paremmin ja tekevät enemmän maaleja.
 Pokaalit
 Suuntana Eurooppa
 Uran loppu
@@ -1593,4 +1593,7 @@ Hoikka
 Urheilullinen
 Vahva
 Poninhäntä
+@clubs
+Seurasi ei pidä sinua. Valitse, mistä aloitat uudelleen.
+Noustaan askel kerrallaan: viiden tähden seurat soittavat vain pelaajille, jotka jo loistavat.
 ` });

@@ -418,8 +418,8 @@ Uqede phambi kwakhe
 Uqede phambi kwakho
 Kuyalingana
 Ungumdlali ohamba phambili emhlabeni
-Uphakathi kwabayishumi abahamba phambili emhlabeni
-Buka umcimbi
+Ompetha!
+Izinga liyakhuphuka: bavikela kangcono futhi bashaya amagoli amaningi.
 Izindebe
 Siya e-Yurophu
 Ukuphela komsebenzi
@@ -1593,4 +1593,7 @@ Mncane
 Wezemidlalo
 Uqinile
 Umsila wehhashi
+@clubs
+Iqembu lakho alikugcini. Khetha lapho uqala khona kabusha.
+Ukhuphuka isinyathelo ngesikhathi: amaqembu anezinkanyezi ezinhlanu abiza kuphela abadlali asebevele bekhanya.
 ` });

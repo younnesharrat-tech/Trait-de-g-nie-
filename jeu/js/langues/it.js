@@ -418,8 +418,8 @@ Finisci davanti
 Finisce davanti a te
 Parità
 Sei il miglior giocatore del mondo
-Sei tra i dieci migliori giocatori del mondo
-Guarda la cerimonia
+Campioni!
+Il livello sale: difendono meglio e segnano di più.
 Trofei
 Rotta verso l’Europa
 Fine carriera
@@ -1593,4 +1593,7 @@ Snella
 Atletica
 Robusta
 Coda di cavallo
+@clubs
+Il tuo club non ti tiene. Scegli da dove ripartire.
+Si sale un gradino alla volta: i club a cinque stelle chiamano solo i giocatori che già brillano.
 ` });

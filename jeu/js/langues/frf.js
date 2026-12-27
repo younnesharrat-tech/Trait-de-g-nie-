@@ -30,7 +30,7 @@ homme du match|joueuse du match
 Duel de buteurs contre {x}|Duel de buteuses contre {x}
 Il finit devant toi|Elle finit devant toi
 Tu es le meilleur joueur du monde|Tu es la meilleure joueuse du monde
-Tu es parmi les dix meilleurs joueurs du monde|Tu es parmi les dix meilleures joueuses du monde
+Champions !|Championnes !
 Le meilleur joueur de la saison|La meilleure joueuse de la saison
 juste derrière ton joueur|juste derrière ta joueuse
 Le gardien l’a eue|La gardienne l’a eue
@@ -199,4 +199,5 @@ Promesse : être champion|Promesse : être championne
 Promesse : finir meilleur buteur|Promesse : finir meilleure buteuse
 Créer mon joueur|Créer ma joueuse
 Il est gêné !|Elle est gênée !
+On monte d’une marche à la fois : les clubs cinq étoiles n’appellent que les joueurs qui brillent déjà.|On monte d’une marche à la fois : les clubs cinq étoiles n’appellent que les joueuses qui brillent déjà.
 ` });

@@ -418,8 +418,8 @@ Você termina à frente
 Ele termina à sua frente
 Empate
 Você é o melhor jogador do mundo
-Você está entre os dez melhores jogadores do mundo
-Ver a cerimônia
+Campeões!
+O nível sobe: eles defendem melhor e marcam mais.
 Troféus
 Rumo à Europa
 Fim de carreira
@@ -1593,4 +1593,7 @@ Magra
 Atlética
 Forte
 Rabo de cavalo
+@clubs
+O teu clube não fica contigo. Escolhe onde recomeçar.
+Sobe-se um degrau de cada vez: os clubes de cinco estrelas só chamam jogadores que já brilham.
 ` });

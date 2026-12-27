@@ -418,8 +418,8 @@ Kamu finis di depan
 Ia finis di depanmu
 Seri
 Kamu pemain terbaik dunia
-Kamu masuk sepuluh pemain terbaik dunia
-Lihat malam penghargaan
+Juara!
+Levelnya naik: mereka bertahan lebih baik dan mencetak lebih banyak gol.
 Trofi
 Menuju Eropa
 Akhir karier
@@ -1593,4 +1593,7 @@ Ramping
 Atletis
 Kuat
 Kuncir kuda
+@clubs
+Klubmu tidak mempertahankanmu. Pilih tempat untuk memulai lagi.
+Naik satu tingkat demi satu tingkat: klub bintang lima hanya memanggil pemain yang sudah bersinar.
 ` });

@@ -418,8 +418,8 @@ Mpi goolu gị na {0}
 Ọ nọ n’ihu gị
 Ha nhata
 Ị bụ onye egwuregwu kacha mma n’ụwa
-Ị so na mmadụ iri kacha mma n’ụwa
-Hụ emume ahụ
+Ndị mmeri!
+Ọkwa na-arị elu: ha na-agbachitere nke ọma ma na-atụba karịa.
 Iko
 Gawa Yurop
 Njedebe ọrụ
@@ -1593,4 +1593,7 @@ Gịrịgịrị
 Nke egwuregwu
 Siri ike
 Ntutu ọdụ ịnyịnya
+@clubs
+Klọb gị agaghị edebe gị. Họrọ ebe ị ga-amalitegharị.
+A na-arị otu nzọụkwụ n’otu oge: klọb kpakpando ise na-akpọ naanị ndị egwuregwu na-enwuworị.
 ` });

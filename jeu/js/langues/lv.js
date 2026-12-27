@@ -418,8 +418,8 @@ Tu finišē priekšā
 Viņš finišē priekšā tev
 Vienādi
 Tu esi labākais spēlētājs pasaulē
-Tu esi starp desmit labākajiem spēlētājiem pasaulē
-Skatīt ceremoniju
+Čempioni!
+Līmenis aug: viņi labāk aizsargājas un vairāk gūst vārtus.
 Trofejas
 Kurss uz Eiropu
 Karjeras beigas
@@ -1593,4 +1593,7 @@ Slaids
 Sportisks
 Spēcīgs
 Zirgaste
+@clubs
+Klubs tevi nepatur. Izvēlies, kur sākt no jauna.
+Augšup kāpj pa vienam pakāpienam: piecu zvaigžņu klubi zvana tikai spēlētājiem, kuri jau mirdz.
 ` });

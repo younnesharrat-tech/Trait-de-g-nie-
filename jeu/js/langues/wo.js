@@ -418,8 +418,8 @@ Raw nga ko
 Raw na la
 Yem ngeen
 Yaa di futbalkat bi gëna mag ci àdduna
-Yaa ngi ci fukk yi njëkk ci àdduna
-Xool xew mi
+Champions!
+Niveau baa ngi yéeg: ñoo gën a défendre, ñoo gën a dugal ay but.
 Kub yi
 Nanu dem Tugal
 Njeexteelu liggéey bi
@@ -1593,4 +1593,7 @@ Woyof
 Sportif
 Dëgër
 Geenu fas
+@clubs
+Sa klub du la bàyyi fa. Tànnal fan ngay tàmbaliwaat.
+Benn step rekk ngay yéeg saa su nekk: klub yi am juróomi biddiiw joueur yi leer ba noppi rekk lañuy woo.
 ` });

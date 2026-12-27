@@ -418,8 +418,8 @@ Hortiisa ayaad ku dhammaysay
 Hortaada ayuu ku dhammeeyay
 Isku mid
 Waxaad tahay ciyaartoyga ugu fiican adduunka
-Waxaad ka mid tahay tobanka ugu fiican adduunka
-Arag xafladda
+Horyaallo!
+Heerku kor buu u kacayaa: si fiican ayay u difaacaan, goolal badanna way dhaliyaan.
 Koobab
 U soco Yurub
 Dhammaadka xirfadda
@@ -1593,4 +1593,7 @@ Caato
 Ciyaartooy
 Xoog leh
 Timo guntan
+@clubs
+Kooxdaadu kuma haynayso. Dooro halka aad mar kale ka bilaabayso.
+Hal tallaabo markiiba waa la koraa: kooxaha shanta xiddigood waxay u yeeraan oo keliya ciyaartoyda hore u ifaya.
 ` });

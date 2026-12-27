@@ -418,8 +418,8 @@ You finish ahead
 He finishes ahead of you
 Level
 You are the best player in the world
-You are among the ten best players in the world
-Watch the ceremony
+Champions!
+The level goes up: they defend better and score more.
 Trophies
 Off to Europe
 End of career
@@ -1593,4 +1593,7 @@ Slim
 Athletic
 Strong
 Ponytail
+@clubs
+Your club isn’t keeping you. Choose where to start again.
+You climb one step at a time: five-star clubs only call players who already shine.
 ` });

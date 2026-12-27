@@ -418,8 +418,8 @@ Kończysz przed nim
 On kończy przed tobą
 Po równo
 Jesteś najlepszym piłkarzem świata
-Jesteś wśród dziesięciu najlepszych piłkarzy świata
-Obejrzyj galę
+Mistrzowie!
+Poziom rośnie: lepiej bronią i strzelają więcej goli.
 Trofea
 Kierunek Europa
 Koniec kariery
@@ -1593,4 +1593,7 @@ Smukła
 Sportowa
 Silna
 Kucyk
+@clubs
+Klub cię nie zatrzymuje. Wybierz, gdzie zaczniesz od nowa.
+Wspinasz się po jednym stopniu: pięciogwiazdkowe kluby dzwonią tylko do graczy, którzy już błyszczą.
 ` });

@@ -418,8 +418,8 @@ Përfundon përpara
 Ai përfundon para teje
 Barazim
 Je lojtari më i mirë në botë
-Je ndër dhjetë lojtarët më të mirë në botë
-Shiko ceremoninë
+Kampionë!
+Niveli ngrihet: mbrohen më mirë dhe shënojnë më shumë.
 Trofetë
 Drejt Evropës
 Fundi i karrierës
@@ -1593,4 +1593,7 @@ I hollë
 Atletik
 I fortë
 Bisht kali
+@clubs
+Klubi nuk të mban. Zgjidh ku do të rinisësh.
+Ngjitesh një shkallë në herë: klubet me pesë yje thërrasin vetëm lojtarët që tashmë shkëlqejnë.
 ` });

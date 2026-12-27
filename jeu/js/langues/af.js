@@ -418,8 +418,8 @@ Jy eindig voor hom
 Hy eindig voor jou
 Gelyk
 Jy is die beste speler in die wêreld
-Jy is een van die wêreld se tien beste spelers
-Kyk na die seremonie
+Kampioene!
+Die vlak styg: hulle verdedig beter en teken meer doele aan.
 Trofeë
 Op pad na Europa
 Einde van die loopbaan
@@ -1593,4 +1593,7 @@ Slank
 Atleties
 Sterk
 Poniestert
+@clubs
+Jou klub hou jou nie. Kies waar jy weer begin.
+Jy klim een trap op ’n slag: vyfsterklubs bel net spelers wat reeds skitter.
 ` });

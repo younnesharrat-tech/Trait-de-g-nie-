@@ -418,8 +418,8 @@ Wamurushije
 Yakurushije
 Muranganya
 Uri umukinnyi wa mbere ku isi
-Uri mu icumi ba mbere ku isi
-Reba umuhango
+Aba championi!
+Urwego rurazamuka: barinda neza kandi batsinda ibitego byinshi.
 Ibikombe
 Tujye i Burayi
 Iherezo ry’umwuga
@@ -1593,4 +1593,7 @@ Unanutse
 Wa siporo
 Ukomeye
 Umusatsi nk’umurizo
+@clubs
+Ikipe yawe ntikugumana. Hitamo aho wongera gutangirira.
+Uzamuka intambwe imwe imwe: amakipe y’inyenyeri eshanu ahamagara gusa abakinnyi basanzwe barabagirana.
 ` });

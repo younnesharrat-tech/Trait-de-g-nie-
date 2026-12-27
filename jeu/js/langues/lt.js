@@ -418,8 +418,8 @@ Lenki jį
 Jis lenkia tave
 Lygu
 Esi geriausias pasaulio žaidėjas
-Esi tarp dešimties geriausių pasaulio žaidėjų
-Žiūrėti ceremoniją
+Čempionai!
+Lygis kyla: jie geriau ginasi ir daugiau įmuša.
 Trofėjai
 Kursas į Europą
 Karjeros pabaiga
@@ -1593,4 +1593,7 @@ Lieknas
 Sportiškas
 Tvirtas
 Arklio uodega
+@clubs
+Klubas tavęs nepasilieka. Pasirink, kur pradėsi iš naujo.
+Kylama po vieną laiptelį: penkių žvaigždučių klubai kviečia tik jau spindinčius žaidėjus.
 ` });

@@ -418,8 +418,8 @@ Te végzel előrébb
 Ő végez előrébb
 Egyenlő
 Te vagy a világ legjobbja
-A világ tíz legjobbja között vagy
-Díjátadó megnézése
+Bajnokok!
+Emelkedik a szint: jobban védekeznek és több gólt lőnek.
 Trófeák
 Irány Európa
 Karrier vége
@@ -1593,4 +1593,7 @@ Karcsú
 Sportos
 Erős
 Lófarok
+@clubs
+A klubod nem tart meg. Válaszd ki, hol kezded újra.
+Lépésről lépésre lehet feljutni: az ötcsillagos klubok csak azokat hívják, akik már ragyognak.
 ` });

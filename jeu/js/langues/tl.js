@@ -418,8 +418,8 @@ Nauna ka sa kanya
 Nauna siya sa iyo
 Patas
 Ikaw ang pinakamagaling sa mundo
-Kabilang ka sa sampung pinakamagaling sa mundo
-Panoorin ang seremonya
+Mga kampeon!
+Tumataas ang antas: mas mahusay silang dumepensa at mas marami silang naiiskor.
 Mga tropeo
 Patungong Europa
 Wakas ng karera
@@ -1593,4 +1593,7 @@ Payat
 Atletiko
 Malakas
 Ponytail
+@clubs
+Hindi ka pananatilihin ng club mo. Pumili kung saan magsisimula muli.
+Isang baitang sa bawat pagkakataon: ang mga five-star club ay tumatawag lang sa mga manlalarong nagniningning na.
 ` });

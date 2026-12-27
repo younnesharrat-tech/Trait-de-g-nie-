@@ -418,8 +418,8 @@ Ondan öndə bitirdin
 O səndən öndə bitirdi
 Bərabər
 Dünyanın ən yaxşı oyunçususan
-Dünyanın ən yaxşı on oyunçusundan birisən
-Mərasimə bax
+Çempionlar!
+Səviyyə yüksəlir: daha yaxşı müdafiə olunur və daha çox qol vururlar.
 Kuboklar
 Avropaya doğru
 Karyeranın sonu
@@ -1593,4 +1593,7 @@ Bədən quruluşu
 İdmançı
 Güclü
 Quyruq saç
+@clubs
+Klubun səni saxlamır. Haradan yenidən başlayacağını seç.
+Hər dəfə bir pillə qalxırsan: beşulduzlu klublar yalnız artıq parlayan oyunçuları çağırır.
 ` });

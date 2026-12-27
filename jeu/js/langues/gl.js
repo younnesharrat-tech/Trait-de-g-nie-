@@ -418,8 +418,8 @@ Remataches por diante del
 Rematou por diante de ti
 Empate
 Es o mellor xogador do mundo
-Estás entre os dez mellores xogadores do mundo
-Ver a cerimonia
+Campións!
+Sobe o nivel: defenden mellor e marcan máis.
 Trofeos
 Rumbo a Europa
 Fin da carreira
@@ -1593,4 +1593,7 @@ Delgada
 Atlética
 Forte
 Cola de cabalo
+@clubs
+O teu club non te renova. Elixe onde volver empezar.
+Súbese un chanzo cada vez: os clubs de cinco estrelas só chaman aos xogadores que xa brillan.
 ` });

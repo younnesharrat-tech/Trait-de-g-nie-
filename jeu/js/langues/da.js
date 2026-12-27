@@ -418,8 +418,8 @@ Du slutter foran
 Han slutter foran dig
 Lige
 Du er verdens bedste spiller
-Du er blandt verdens ti bedste spillere
-Se gallaen
+Mestre!
+Niveauet stiger: de forsvarer bedre og scorer mere.
 Trofæer
 Kurs mod Europa
 Karrierens afslutning
@@ -1593,4 +1593,7 @@ Slank
 Atletisk
 Stærk
 Hestehale
+@clubs
+Din klub beholder dig ikke. Vælg, hvor du starter igen.
+Man stiger ét trin ad gangen: femstjernede klubber ringer kun til spillere, der allerede stråler.
 ` });

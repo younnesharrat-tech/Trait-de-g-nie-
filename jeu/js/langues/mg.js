@@ -418,8 +418,8 @@ Teo alohany ianao
 Teo alohanao izy
 Mitovy
 Ianao no mpilalao tsara indrindra eran-tany
-Anisan’ny folo tsara indrindra eran-tany ianao
-Jereo ny lanonana
+Tompondaka!
+Miakatra ny lenta: miaro tsara kokoa izy ireo ary mampiditra baolina bebe kokoa.
 Amboara
 Ho any Eoropa
 Faran’ny asa
@@ -1593,4 +1593,7 @@ Mahia
 Mpanao fanatanjahantena
 Matanjaka
 Volo rambon-tsoavaly
+@clubs
+Tsy mitazona anao ny klioba. Safidio izay hanombohanao indray.
+Miakatra tsikelikely: ny klioba kintana dimy dia tsy miantso afa-tsy ireo mpilalao efa mamirapiratra.
 ` });

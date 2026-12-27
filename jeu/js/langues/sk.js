@@ -418,8 +418,8 @@ Končíš pred ním
 On končí pred tebou
 Nerozhodne
 Si najlepší hráč sveta
-Patríš medzi desať najlepších hráčov sveta
-Pozrieť vyhlásenie
+Majstri!
+Úroveň stúpa: lepšie bránia a dávajú viac gólov.
 Trofeje
 Smer Európa
 Koniec kariéry
@@ -1593,4 +1593,7 @@ Postava
 Športová
 Silná
 Konský chvost
+@clubs
+Klub si ťa nenechá. Vyber si, kde začneš znova.
+Stúpa sa po jednom stupni: päťhviezdičkové kluby volajú len hráčov, ktorí už žiaria.
 ` });

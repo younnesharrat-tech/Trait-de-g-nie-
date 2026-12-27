@@ -418,8 +418,8 @@ Haren aurretik amaitu duzu
 Zure aurretik amaitu du
 Berdinduta
 Munduko jokalaririk onena zara
-Munduko hamar onenen artean zaude
-Ikusi zeremonia
+Txapeldunak!
+Maila igo da: hobeto defendatzen dute eta gol gehiago sartzen dituzte.
 Garaikurrak
 Europarantz
 Karreraren amaiera
@@ -1593,4 +1593,7 @@ Mehea
 Atletikoa
 Sendoa
 Zaldi-buztana
+@clubs
+Zure klubak ez zaitu mantenduko. Aukeratu non hasi berriro.
+Maila bat igotzen da aldiko: bost izarreko klubek jada distira egiten duten jokalariei bakarrik deitzen diete.
 ` });

@@ -418,8 +418,8 @@ Končaš pred njim
 Konča pred tabo
 Izenačeno
 Si najboljši igralec na svetu
-Si med desetimi najboljšimi igralci na svetu
-Poglej podelitev
+Prvaki!
+Raven se dviguje: bolje branijo in več zadevajo.
 Lovorike
 Smer Evropa
 Konec kariere
@@ -1593,4 +1593,7 @@ Vitka
 Športna
 Močna
 Konjski rep
+@clubs
+Klub te ne zadrži. Izberi, kje boš začel znova.
+Vzpenjaš se po eno stopnico: klubi s petimi zvezdicami pokličejo le igralce, ki že blestijo.
 ` });

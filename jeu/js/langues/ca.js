@@ -418,8 +418,8 @@ Acabes davant seu
 Acaba davant teu
 Empat
 Ets el millor jugador del món
-Ets entre els deu millors jugadors del món
-Veure la cerimònia
+Campions!
+El nivell puja: defensen millor i marquen més.
 Trofeus
 Cap a Europa
 Final de carrera
@@ -1593,4 +1593,7 @@ Prima
 Atlètica
 Forta
 Cua de cavall
+@clubs
+El teu club no et renova. Tria on tornar a començar.
+Es puja un esglaó cada vegada: els clubs de cinc estrelles només truquen als jugadors que ja brillen.
 ` });

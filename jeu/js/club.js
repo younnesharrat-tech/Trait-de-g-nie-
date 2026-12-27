@@ -150,6 +150,12 @@ const top = (C, k) => C.lgs[k][C.lgs[k].length - 1], ranked = (C, k) => top(C, k
 const PMAX = a => a <= 20 ? 16 : a <= 24 ? 15 : a <= 28 ? 12 : a <= 31 ? 9 : 5, COUT = [0, 1, 1, 2, 2, 3, 4, 5, 7, 9, 12];
 const cout = (C, k) => C.at[k] < 10 ? COUT[C.at[k] + 1] : 0, peut = C => ATTR.some(k => C.at[k[0]] < 10 && C.pts >= cout(C, k[0])), pmax = C => PMAX(age(C));
 function gagne(C, n) { const v = clamp(n, 0, Math.max(0, pmax(C) - (C.pg || 0))); C.pg = (C.pg || 0) + v; C.pts += v; return v; }
+/* Hiérarchie des clubs, demandée par l'utilisateur (« faut qu'il y ait une hiérarchie dans les clubs, un peu réaliste en termes de progression de carrière »).
+   etoiles : 1 à 5 par demi-étoile, selon la force du club (42 = 1, 67 = 3, 80 = 4, 93 = 5). GEANT = les plus grands clubs du monde.
+   attendu : ce qu'on demande au joueur, plus dur dans un grand club ; en dessous, sa réputation baisse. C'est elle, avec marche(), qui décide des offres : on monte d'une marche à la fois. */
+const etoiles = s => clamp(Math.round((1 + (s - 42) / 12.75) * 2) / 2, 1, 5), GEANT = 88, attendu = s => 6.35 + clamp((s - 58) / 37, 0, 1) * 1.15;
+// Le plus grand club qui peut appeler : la force de son club, plus une marche, plus haute après une grande saison. Les géants ne regardent que ceux qui brillent déjà dans un grand club, ou parmi les dix meilleurs du monde.
+function marche(C, f) { const cur = str(C, C.club), top = f.to && f.to.pos < 11; return Math.min(cur + (f.avg >= 7.6 ? 7 : f.avg >= 6.9 ? 5 : 3) + (f.pos === 1 || f.but ? 2 : 0) + (top ? 2 : 0), (cur >= 78 && f.avg >= 7 || top) && f.age >= 19 ? 99 : GEANT - 1); }
 function renom(C, d, haut) { const P = clamp(15 + (str(C, C.club) - 42) * 1.75 + (haut || 0), 28, 104), a = C.rep; C.rep = clamp(C.rep + (d > 0 ? d * clamp((P - C.rep) / 24, .04, 1) : d), 0, 100); return C.rep - a; }
 // L'âge : à chaque bilan dès 34 ans, deux à quatre niveaux en moins. La vitesse part la première, la vision reste. Jamais sous 2, le niveau d'un débutant. Rend [[qualité, niveaux perdus]].
 const USE = ['vit', 'tir', 'vit', 'enc', 'tir', 'eff', 'vit', 'vis'];
@@ -159,7 +165,7 @@ function vieillit(C, a) {
 }
 function create(clubId, own, nat) {
   const C = { v: 2, club: own ? 99 : clubId, own: own ? Object.assign({ id: 99, str: 45, v: 0, sp: 'CRAIE' }, own) : null, lgs: world(), season: 1, age: AGE0, nat: nat || null, caps: 0, ng: 0, ec: 0, rep: 14, pts: 2, at: { tir: 2, eff: 2, vis: 2, vit: 2, enc: 2 }, tot: { m: 0, g: 0, a: 0 }, pal: [], form: {}, seed: Math.floor(Math.random() * 1e9) };
-  if (own) C.lgs.fr[0][9] = 99; C.rep = clamp(Math.round((str(C, C.club) - 48) * 2.1), 14, 72); start(C); if (T.Vie) T.Vie.vie(C); return C;
+  if (own) C.lgs.fr[0][9] = 99; C.rep = clamp(Math.round((str(C, C.club) - 48) * 2.1), 14, 72); start(C); C.nx = palier(C); if (T.Vie) T.Vie.vie(C); return C;
 }
 // Anciennes parties (v1, quatre divisions mélangées) : club, qualités, réputation et palmarès sont gardés, la saison en cours repart de zéro.
 function migrate(C) {
@@ -243,35 +249,63 @@ function leurGardien(C, m) {
 }
 const peno = m => !!m.ko && m.t !== 'L'; // penalties : seulement en match à élimination directe, jamais en championnat ni en phase de groupes
 const dayKey = C => C.day + (C.nt && C.nt.g ? C.nt.j * 40 : 0);
+/* ---------- Difficulté ----------
+   Demandé par l'utilisateur : le niveau monte par étapes (deuxième division, première, puis les cinq grands championnats), les matchs sont serrés, on peut toujours gagner, mais une occasion ratée peut coûter cher.
+   exig : 0 = la première étape du jeu (deuxième division), 1 = les meilleurs. Moitié l'adversaire, moitié la compétition : le même adversaire est plus dur dans un grand championnat.
+   C.dz : les adversaires s'adaptent à toi, de -.8 (tu perds beaucoup) à 1 (tu gagnes tout) ; moitié moins à la première étape. */
+/* L'adversaire compte, pas ton club : « le club peut être bon, mais c'est les adversaires que j'affronte ; selon leur place dans le classement, ils doivent être plus ou moins forts » (l'utilisateur).
+   place : rang de l'équipe dans son championnat, de 1 à 10 ; en début de saison d'après sa force, puis de plus en plus d'après le classement du moment.
+   fort : sa force ce jour-là, jusqu'à 5 de plus pour les premiers, 8 de moins pour le dernier. repere : l'équipe moyenne de la compétition ; tout se mesure par rapport à elle, jamais par rapport au club du joueur. */
+const place = (C, id) => { const q = loc(C, id); if (!q) return 5.5; const d = C.lgs[q.k][q.t], s = d.reduce((n, i) => n + (str(C, i) > str(C, id)), 1); if (!C.tab || !C.tab[id]) return s; const p = C.tab[id].p, w = clamp(p / 6, 0, .85), t = p ? table(C).findIndex(z => z.id === id) + 1 : s; return s * (1 - w) + t * w; };
+const fort = (C, m) => str(C, m.opp) + (m.t === 'L' || m.t === 'C' ? clamp((5.5 - place(C, m.opp)) / 4.5 * 8, -8, 5) : 0);
+const moyen = C => { const d = C.lgs[C.lk][C.div]; return d.reduce((q, i) => q + str(C, i), 0) / d.length; }, repere = (C, m) => m.t === 'E' ? [87, 81, 76][C.eu.lv - 1] - (C.eu.co === 'eu' ? 0 : 8) : m.t === 'N' ? m.k === 'esp' ? 64 : 80 : moyen(C);
+const exig = (C, m) => {
+  const op = fort(C, m); let v = op; if (m.t === 'L') v = moyen(C) + (LG[C.lk].lv === 2 && C.div === C.lgs[C.lk].length - 1 ? 4 : 0); else if (m.t === 'E') v = [87, 81, 76][C.eu.lv - 1] - (C.eu.co === 'eu' ? 0 : 8); else if (m.t === 'N') v = m.k === 'esp' ? op - 10 : op + 2; if (m.fin) v += 2;
+  return clamp((.5 * (op + v) - 61.5) / 23.5, 0, 1);
+};
+// Étape de la carrière : 0 la première, 1 un championnat de première division, 2 un des cinq grands championnats. Annoncée une fois (C.nx).
+const palier = C => { const v = (moyen(C) + (LG[C.lk].lv === 2 && C.div === C.lgs[C.lk].length - 1 ? 4 : 0) - 61.5) / 23.5; return v > .8 ? 2 : v > .2 ? 1 : 0; };
+const dose = (C, x, win, ecart) => { const s = win ? x.us - x.them > 1 ? 1.12 : 1 : x.us === x.them && !x.pen ? .4 : x.pen ? .3 : 0; C.dz = clamp((C.dz || 0) + .22 * (s - clamp(.6 + ecart / 45, .4, .8)), -.8, 1); }; // ecart = le repère moins leur force : battre le dernier est normal, perdre chez le premier aussi
+// Leur moment fort (k: 'them') devient-il un but ? P = plan, e = le moment, M = { us, them, mi : la dernière occasion est ratée }. Total limité à une de moins que nos occasions : tout réussir, c'est toujours gagner.
+function marque(P, e, M) {
+  if (e.x === undefined) return 1; if (M.them >= Math.min(P.n - 1, 4)) return 0; const E = P.E || 0, d = M.us - M.them; let p = e.pc;
+  if (e.der) { if (!M.mi || E < .15 || d < 0 || d > 1) return 0; p *= .8; } // tout à la fin : seulement si tu viens de rater la balle de match
+  if (M.mi) p *= 1 + .5 * E; /* ils repartent en contre */ if (d > 1) p *= 1 + .5 * E; /* menés de deux buts, ils se jettent à l'attaque */ else if (d < -1) p *= 1 - .45 * E; /* devant de deux buts, ils gèrent */
+  return e.x < Math.min(p, .68) ? 1 : e.x < p + .2 ? -1 : 0; // -1 : tout près
+}
+// Force des défenseurs et du gardien, de 0 à 1.
+const niv = (op, E, dz) => { const b = clamp((op - 38) / 62, .04, .96); return clamp(b + (.2 * E + ((dz || 0) < 0 ? .3 : .16) * (dz || 0)) * (1 - b), .04, .86); }; // jamais au-dessus : même contre le premier, une occasion bien jouée doit rentrer une fois sur trois
 function plan(C, m) { // déroulé d'un match : occasions du joueur, buts adverses, vie du match
-  const r = rng(C.seed + C.season * 1009 + dayKey(C) * 53 + 5), us = str(C, side(C, m)), op = str(C, m.opp), n = [2, 3, 3, 4, 4, 4, 5, 5, 6, 7][Math.floor(clamp(r() + (us - op) / 110, 0, .99) * 10)] /* le plus fort a un peu plus d'occasions */, mins = []; for (let i = 0; i < n; i++) mins.push(Math.round(6 + (i + .15 + r() * .7) * 82 / n));
-  const ev = [], free = () => { let q; do q = 3 + Math.floor(r() * 86); while (mins.some(z => Math.abs(z - q) < 2) || ev.some(z => z.m === q)); return q; };
+  const r = rng(C.seed + C.season * 1009 + dayKey(C) * 53 + 5), us = repere(C, m), op = fort(C, m), E = exig(C, m), dz = (C.dz || 0) * (.6 + .4 * E), n = (rng(C.seed + C.season * 811 + dayKey(C) * 37 + 2)() < E ? [2, 3, 3, 3, 4, 4, 4, 4, 5, 5] : [2, 3, 3, 4, 4, 4, 5, 5, 6, 7])[Math.floor(clamp(r() + (us - op) / (110 + 90 * E), 0, .99) * 10)] /* contre une équipe mal classée, un peu plus d'occasions ; chez les grands, moins de cadeaux */, mins = []; for (let i = 0; i < n; i++) mins.push(Math.round(6 + (i + .15 + r() * .7) * 82 / n));
+  const ev = [], free = () => { let q; do q = 3 + Math.floor(r() * 86); while (mins.some(z => Math.abs(z - q) < 2) || ev.some(z => z.m === q && z.k !== 'them')); return q; };
   const { them: so, us: su } = duo(club(C, side(C, m)), club(C, m.opp));
-  // Leurs buts sont écrits d'avance (k: 'them') : un au plus avant chacune de nos occasions, et toujours moins que d'occasions, donc on peut toujours revenir. Les nôtres se jouent tous dans les occasions.
-  const pc = clamp(.25 * Math.exp((op - us) / 24) + (m.home ? -.03 : .03), .08, .6), how = ['de la tête sur corner', 'd’une frappe de loin', 'en contre', 'au bout d’une belle action', 'd’un tir croisé', 'sur un ballon relâché', 'à bout portant'], but = c => peno(m) && c > .95 ? 'sur penalty' : how[Math.floor(c / .95 * how.length) % how.length]; let nb = 0; // jamais de penalty en championnat ni en groupes
-  mins.forEach((q, i) => { const a = i ? mins[i - 1] + 1 : 2, x = r(), z = r(), w = r(), c = r(); if (x < pc && nb < Math.min(n - 1, 4)) { nb++; ev.push({ m: a + Math.floor(z * (q - a)), k: 'them', n: so[1 + Math.floor(w * w * 9)].n, c: but(c) }); } });
+  // Leurs moments forts (k: 'them') : un avant chacune de nos occasions, et un tout à la fin ; marque() dit s'ils donnent un but. Les nôtres se jouent tous dans les occasions.
+  const pc = clamp((.25 + .17 * E) * Math.exp((op - us) / (24 + 16 * E) + dz * .4) + (m.home ? -.03 : .03), .08 + .1 * E, .62) * (1 + .3 * Math.min(2, C.cz || 0) * Math.min(1, E * 1.6)) /* deux matchs sans encaisser : le suivant attaque plus fort */, how = ['de la tête sur corner', 'd’une frappe de loin', 'en contre', 'au bout d’une belle action', 'd’un tir croisé', 'sur un ballon relâché', 'à bout portant'], but = c => peno(m) && c > .95 ? 'sur penalty' : how[Math.floor(c / .95 * how.length) % how.length]; // jamais de penalty en championnat ni en groupes
+  mins.forEach((q, i) => { const a = i ? mins[i - 1] + 1 : 2, x = r(), z = r(), w = r(), c = r(); ev.push({ m: a + Math.floor(z * (q - a)), k: 'them', x, pc, n: so[1 + Math.floor(w * w * 9)].n, c: but(c) }); });
+  { const q = rng(C.seed + C.season * 457 + dayKey(C) * 29 + 11), a = mins[n - 1] + 1, x = q(), z = q(), w = q(); if (a < 91) ev.push({ m: a + Math.floor(z * (91 - a)), k: 'them', der: 1, x, pc, n: so[1 + Math.floor(w * w * 9)].n, c: how[Math.floor(q() * 3)] }); }
   // Vie du match : {} = un joueur, [1] eux, [0] nous. Jamais deux fois la même phrase, ni la même que les derniers buts racontés.
   const tx = VIE.slice(); for (let i = 0; i < 4; i++) { const m0 = free(), [k, t] = tx.splice(Math.floor(r() * tx.length), 1)[0], z = r(), q = (k ? so : su)[1 + Math.floor(z * 8)].n; ev.push({ m: m0, k: 'txt', n: t.replace('{}', q).replace('<g>', (k ? su : so)[0].n).replace('<e>', club(C, k ? m.opp : side(C, m)).s) }); }
+  { const q = rng(C.seed + C.season * 653 + dayKey(C) * 17 + 3), L = tx.filter(z => z[0] && !/Carton|hors-jeu|mur/.test(z[1])); for (const e of ev) if (e.k === 'them' && L.length) e.v = L.splice(Math.floor(q() * L.length), 1)[0][1].replace('{}', e.n).replace('<g>', su[0].n).replace('<e>', club(C, m.opp).s); } // la phrase quand ils passent tout près
   mins.forEach((q, i) => ev.push({ m: q, k: 'act', i }));
-  ev.sort((a, b) => a.m - b.m); const base = clamp((op - 38) / 62, .04, .96), rk = rng(C.seed + C.season * 313 + dayKey(C) * 71 + 9); const P = { ev, n, k: T.tirer(rk, n, C.km, peno(m)) /* situation de chaque occasion : toutes différentes, et pas celles du match d'avant */, h: mins.map((_, i) => clamp(base + (i / (n - 1) - .5) * .09 + (r() - .5) * .1, .03, .97)), seed: Math.floor(r() * 1e8) }; return T.Vie ? T.Vie.dresse(C, m, P) : P;
+  ev.sort((a, b) => a.m - b.m || (a.k === 'act') - (b.k === 'act')); const base = niv(op, E, dz), rk = rng(C.seed + C.season * 313 + dayKey(C) * 71 + 9); const P = { ev, n, E, k: T.tirer(rk, n, C.km, peno(m)) /* situation de chaque occasion : toutes différentes, et pas celles du match d'avant */, h: mins.map((_, i) => clamp(base + (i / (n - 1) - .5) * .09 + (r() - .5) * .1, .03, .95)), seed: Math.floor(r() * 1e8) }; return T.Vie ? T.Vie.dresse(C, m, P) : P;
 }
 // Prolongation, quand un match à élimination directe finit à égalité : une ou deux occasions de plus, et au plus un but adverse avant chacune. Mêmes règles que dans plan(). Rien ne change dans P : à ajouter par l'appelant.
 function prolonge(C, m, P) {
-  const r = rng(C.seed + C.season * 1423 + dayKey(C) * 91 + 41), us = str(C, side(C, m)), op = str(C, m.opp), n = r() < clamp(.5 + (us - op) / 80, .25, .8) ? 2 : 1, so = duo(club(C, side(C, m)), club(C, m.opp)).them, ev = [], pc = clamp(.24 * Math.exp((op - us) / 24), .08, .5), how = ['de la tête sur corner', 'd’une frappe de loin', 'en contre', 'd’un tir croisé', 'sur un ballon relâché'];
+  const r = rng(C.seed + C.season * 1423 + dayKey(C) * 91 + 41), us = repere(C, m), op = fort(C, m), n = r() < clamp(.5 + (us - op) / 80, .25, .8) ? 2 : 1, so = duo(club(C, side(C, m)), club(C, m.opp)).them, ev = [], E = exig(C, m), pc = clamp((.24 + .1 * E) * Math.exp((op - us) / (24 + 16 * E) + (C.dz || 0) * .3), .08, .5), how = ['de la tête sur corner', 'd’une frappe de loin', 'en contre', 'd’un tir croisé', 'sur un ballon relâché'];
   for (let i = 0; i < n; i++) { const q = Math.round(92 + (i + .35 + r() * .55) * 27 / n), a = i ? ev[ev.length - 1].m + 1 : 91, x = r(), z = r(), w = r(), c = r(); if (x < pc) ev.push({ m: a + Math.floor(z * (q - a)), k: 'them', n: so[1 + Math.floor(w * w * 9)].n, c: how[Math.floor(c * how.length)] }); ev.push({ m: q, k: 'act', i: P.h.length + i }); }
-  return { ev, k: T.tirer(r, n, P.k, false), h: Array.from({ length: n }, () => clamp(clamp((op - 38) / 62, .04, .96) + (r() - .5) * .1, .03, .97)) };
+  return { ev, k: T.tirer(r, n, P.k, false), h: Array.from({ length: n }, () => clamp(niv(op, E, C.dz) + (r() - .5) * .1, .03, .95)) };
 }
 function rate(x) { return clamp(5.4 + x.g * 1.05 + x.a * .75 + (x.o || 0) * .5 + Math.min(1.2, x.style * .16) - x.miss * .32 + (x.us > x.them ? .5 : x.us < x.them ? -.35 : 0), 3, 10); }
 function add(t, a, b) { t.p++; t.gf += a; t.ga += b; if (a > b) { t.w++; t.pts += 3; } else if (a === b) { t.d++; t.pts++; } else t.l++; }
 // x : { us, them, g, a, style, miss, pen } → bilan
 function played(C, m, x) {
-  const note = Math.round(rate(x) * 10) / 10, win = x.us > x.them || !!x.pen && x.pen > 0; x.note = note; if (x.k) C.km = x.k; C.st.m++; C.st.g += x.g; C.st.a += x.a; C.st.n += note; C.st.best = Math.max(C.st.best, note); C.tot.m++; C.tot.g += x.g; C.tot.a += x.a; const p = gagne(C, note >= 8.5 ? 2 : note >= 6.8 ? 1 : 0), rp = C.rep; renom(C, Math.round(.45 * ((note - 6.2) * 1.5 + (win ? 1 : x.us === x.them ? .2 : -.7) + (m.t !== 'L' && win ? 1 : 0)) * 10) / 10, m.t === 'N' || m.t === 'E' ? 12 : 0); C.res.push(Object.assign({ t: m.t, o: m.opp, h: m.home, us: x.us, th: x.them, pen: x.pen || 0, n: note, g: x.g, a: x.a }, m.fin && win ? { f: 1 } : {}));
+  const ec = repere(C, m) - fort(C, m), note = Math.round(rate(x) * 10) / 10, win = x.us > x.them || !!x.pen && x.pen > 0; x.note = note; if (x.k) C.km = x.k; C.st.m++; C.st.g += x.g; C.st.a += x.a; C.st.n += note; C.st.best = Math.max(C.st.best, note); C.tot.m++; C.tot.g += x.g; C.tot.a += x.a; const p = gagne(C, note >= 8.5 ? 2 : note >= 6.8 ? 1 : 0), rp = C.rep; renom(C, Math.round(.3 * ((note - attendu(str(C, C.club))) * 1.5 + (win ? .9 : x.us === x.them ? .1 : -.7) + (m.t !== 'L' && win ? .8 : 0)) * 10) / 10, m.t === 'N' || m.t === 'E' ? 12 : 0); C.res.push(Object.assign({ t: m.t, o: m.opp, h: m.home, us: x.us, th: x.them, pen: x.pen || 0, n: note, g: x.g, a: x.a }, m.fin && win ? { f: 1 } : {}));
   const r = rng(C.seed + C.season * 77 + dayKey(C) * 1931); if (m.t === 'L') { for (const [a, b] of C.fix[m.j]) { let ga, gb; if (a === C.club || b === C.club) { ga = a === C.club ? x.us : x.them; gb = a === C.club ? x.them : x.us; } else { ga = goals(r, str(C, a), str(C, b), 1); gb = goals(r, str(C, b), str(C, a), 0); } add(C.tab[a], ga, gb); add(C.tab[b], gb, ga); } for (const s of C.sc) { const q = pois(r, s.q); if (!s.r || s.c !== m.opp) s.g += q; } }
   else if (m.t === 'N') natPlayed(C, m, x, win, r); else if (m.t === 'E') koPlay(C, C.eu.ko, C.club, win, r);
   else { if (win) { if (C.cup.r === 3) { C.cup.won = true; C.cup.out = true; } else { C.cup.r++; drawCup(C); } } else C.cup.out = true; }
   let cf = 0; if (x.co !== undefined) { C.kc = x.ck; if (x.co) { C.cf = (C.cf || 0) + 1; if (C.cf > 3) { C.cf = 0; cf = 1; gagne(C, 1); renom(C, 2); } } } // consigne du coach : quatre réussies = 1 point et 2 de réputation
   const J = jalons(C, m, x), vi = T.Vie ? T.Vie.apres(C, m, x, win) : null; if (vi) { renom(C, vi.rep); J.push(...vi.l); }
-  C.day++; return { note, p, dr: Math.round((C.rep - rp) * 10) / 10, win, cf, jal: J, vi };
+  dose(C, x, win, ec); C.cz = x.them ? 0 : (C.cz || 0) + 1; C.day++; return { note, p, dr: Math.round((C.rep - rp) * 10) / 10, win, cf, jal: J, vi };
 }
 /* ---------- Vie de la carrière : consigne du coach, objectif du club, faits marquants, journal ---------- */
 // Consigne : [texte, réussie ?, possible ?]. « Un but … » compte pour toute l'équipe : c'est le joueur qui trace, quel que soit le buteur. x = bilan du match (us, them, pen, g, a, miss, n, gl = nos buts), P = plan du match, d = écart de niveau.
@@ -345,12 +379,18 @@ function finish(C, name) {
   // Parcours imposé : l'Europe à 21 ans, puis l'Amérique du Nord ou le Golfe à 33 ans.
   const a = age(C) + 1, co = L.co, ret = k => k === 'us' || k === 'mx' || k === 'sa', must = a >= MAX ? null : a >= FIN ? ret(C.lk) ? null : 'ret' : a >= EUR && co !== 'eu' ? 'eu' : null, ok = k => a >= FIN ? ret(k) : co === 'eu' || a >= EUR ? LG[k].co === 'eu' : LG[k].co === 'eu' || LG[k].co === co;
   const chez = (T.STARTS[C.nat] || '').split(' '), prox = k => chez.includes(k) ? -3 : k !== C.lk && LG[k].D[LG[k].D.length - 1].hi < 66 ? 5 : 0; // d'abord les pays proches du joueur ; les petits championnats lointains, rarement
-  const want = 41 + C.rep * .56, cur = str(C, C.club), O = []; for (const k in C.lgs) if (ok(k)) C.lgs[k].forEach(d => d.forEach(id => { if (id !== C.club && id !== 99) O.push({ id, k, s: str(C, id), d: Math.abs(str(C, id) - want) + r() * 6 + prox(k) }); }));
-  O.sort((x, y) => x.d - y.d); const L1 = a >= MAX ? [] : must ? O : O.filter(o => o.s <= want + 7 && o.s >= Math.min(cur - 4, want - 10)), off = [], seen = {}; for (const o of L1) { if (off.length >= (must ? 5 : 4) + (C.vi && C.vi.en.ag ? 1 : 0)) break; if ((seen[o.k] = (seen[o.k] || 0) + 1) > 2) continue; off.push(o.id); }
+  const avg = C.st.m ? Math.round(C.st.n / C.st.m * 10) / 10 : 0; // les offres attendent le Trait d'or : voir offres()
   const obk = pos <= ob.n; if (obk) { C.pts += 2; renom(C, 2); }
-  const f = { ob: ob.t, obk, pos, up, dn, tr, off, must, stop: a >= STOP, fini: a >= MAX, us: vieillit(C, a), avg: C.st.m ? Math.round(C.st.n / C.st.m * 10) / 10 : 0, dv, age: a }; if (T.Vie) T.Vie.bilan(C, name || 'Toi', f); return f;
+  const f = { ob: ob.t, obk, pos, up, dn, tr, off: [], must, stop: a >= STOP, fini: a >= MAX, us: vieillit(C, a), avg, dv, age: a, but: tr.includes('Meilleur buteur') }; if (T.Vie) T.Vie.trait(C, name || 'Toi', f);
+  const want = 41 + C.rep * .56, cur = str(C, C.club), O = []; for (const k in C.lgs) if (ok(k)) C.lgs[k].forEach(d => d.forEach(id => { if (id !== C.club && id !== 99) O.push({ id, k, s: str(C, id), d: Math.abs(str(C, id) - want) + r() * 6 + prox(k) }); }));
+  O.sort((x, y) => x.d - y.d); const haut = Math.min(want + 4.5, marche(C, f)); // plus haut que ça, personne n'appelle
+  if (!must && a < MAX && (C.an || 0) > 0 && !obk && avg < 6.7 && want < cur - 10) f.must = 'fin'; // deux saisons ratées dans un club trop grand : il ne te garde pas
+  const bas = f.must === 'fin' ? 0 : Math.min(cur - 4, want - 8), L1 = a >= MAX ? [] : O.filter(o => o.s <= (f.must === 'fin' ? Math.min(haut, cur - 5) : haut) && (f.must || o.s >= bas || o.s >= cur - 1 && o.s <= haut)), off = f.off, seen = {}; if (f.must && L1.length < 3) L1.push(...O.filter(o => !L1.includes(o)).sort((x, y) => Math.abs(x.s - cur) - Math.abs(y.s - cur)).slice(0, 5));
+  const mieux = f.must ? null : L1.filter(o => o.s > cur + 3).sort((x, y) => x.d - y.d)[0]; if (mieux) { L1.splice(L1.indexOf(mieux), 1); L1.unshift(mieux); } // une vraie marche au-dessus passe en premier
+  for (const o of L1) { if (off.length >= (f.must ? 5 : 4) + (C.vi && C.vi.en.ag ? 1 : 0)) break; if ((seen[o.k] = (seen[o.k] || 0) + 1) > 2) continue; off.push(o.id); }
+  off.sort((x, y) => str(C, y) - str(C, x)); if (T.Vie) T.Vie.bilan(C, name || 'Toi', f); return f;
 }
-function sign(C, id, sal) { C.club = id; C.season++; C.age = age(C) + 1; start(C); if (sal && C.vi) C.vi.sal = sal; }
+function sign(C, id, sal) { C.an = id === C.club ? (C.an || 0) + 1 : 0; /* saisons déjà faites dans ce club */ if (id !== C.club) C.dz = (C.dz || 0) * .5; /* nouveau club : ils te connaissent moins */ C.club = id; C.season++; C.age = age(C) + 1; start(C); if (sal && C.vi) C.vi.sal = sal; }
 
-Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, clash, squadOf, duo, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { PMAX, VIEUX, MAX, peno, prolonge, dans, cout, peut, pmax, renom, butsL, leurGardien, meteo, consigne, consOk, objectif, suite, une, create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
+Object.assign(T, { NATS, ESP, natOf, flagSvg, CLUBS, LG, PATTERNS, SHAPES, SYM, SYMN, crest, kitOf, kits, clash, squadOf, duo, ATTR, ovr, perks, CAL, CUPR, RN, cdist, lum, EUR, FIN, Car: { exig, palier, marque, niv, fort, place, repere, etoiles, marche, attendu, GEANT, PMAX, VIEUX, MAX, peno, prolonge, dans, cout, peut, pmax, renom, butsL, leurGardien, meteo, consigne, consOk, objectif, suite, une, create, migrate, start, next, plan, played, table, scorers, finish, sign, club, str, loc, divn, side, age, need, called, ntN, euN, lvOf, ranked, gRank, koRow, kindA, nid } });
 })(typeof window !== 'undefined' ? window : globalThis);

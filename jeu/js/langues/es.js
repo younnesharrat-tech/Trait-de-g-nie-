@@ -418,8 +418,8 @@ Terminas por delante
 Termina por delante de ti
 Empate
 Eres el mejor jugador del mundo
-Estás entre los diez mejores jugadores del mundo
-Ver la ceremonia
+¡Campeones!
+Sube el nivel: defienden mejor y marcan más.
 Trofeos
 Rumbo a Europa
 Fin de carrera
@@ -1593,4 +1593,7 @@ Delgada
 Atlética
 Fuerte
 Coleta
+@clubs
+Tu club no te renueva. Elige dónde volver a empezar.
+Se sube un escalón cada vez: los clubes de cinco estrellas solo llaman a los jugadores que ya brillan.
 ` });

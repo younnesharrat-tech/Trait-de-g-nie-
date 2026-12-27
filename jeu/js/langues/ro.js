@@ -418,8 +418,8 @@ Termini în față
 El termină în față
 Egalitate
 Ești cel mai bun jucător din lume
-Ești printre primii zece jucători din lume
-Vezi ceremonia
+Campioni!
+Nivelul crește: se apără mai bine și marchează mai mult.
 Trofee
 Spre Europa
 Final de carieră
@@ -1593,4 +1593,7 @@ Subțire
 Atletică
 Robustă
 Coadă de cal
+@clubs
+Clubul nu te păstrează. Alege de unde o iei de la capăt.
+Se urcă o treaptă pe rând: cluburile de cinci stele îi cheamă doar pe jucătorii care strălucesc deja.
 ` });

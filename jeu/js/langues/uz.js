@@ -418,8 +418,8 @@ Sen oldinda tugatding
 U sendan oldinda tugatdi
 Teng
 Sen dunyoning eng yaxshi o‘yinchisisan
-Sen dunyoning eng yaxshi o‘n o‘yinchisidan birisan
-Marosimni ko‘rish
+Chempionlar!
+Daraja oshmoqda: ular yaxshiroq himoyalanadi va ko‘proq gol uradi.
 Kuboklar
 Yevropa sari
 Faoliyat yakuni
@@ -1593,4 +1593,7 @@ Nozik
 Sportcha
 Kuchli
 Ot dumi
+@clubs
+Klubing seni olib qolmaydi. Qayerdan qayta boshlashni tanla.
+Har safar bir pog‘ona ko‘tarilasan: besh yulduzli klublar faqat allaqachon porlayotgan o‘yinchilarni chaqiradi.
 ` });

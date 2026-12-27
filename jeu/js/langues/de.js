@@ -418,8 +418,8 @@ Du liegst am Ende vorn
 Er liegt am Ende vor dir
 Gleichstand
 Du bist der beste Spieler der Welt
-Du gehörst zu den zehn besten Spielern der Welt
-Zeremonie ansehen
+Meister!
+Das Niveau steigt: Sie verteidigen besser und treffen öfter.
 Titel
 Auf nach Europa
 Karriereende
@@ -1593,4 +1593,7 @@ Schlank
 Sportlich
 Kräftig
 Pferdeschwanz
+@clubs
+Dein Verein behält dich nicht. Wähle, wo du neu anfängst.
+Es geht Stufe für Stufe nach oben: Fünf-Sterne-Vereine rufen nur Spieler an, die schon glänzen.
 ` });

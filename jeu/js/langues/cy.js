@@ -418,8 +418,8 @@ Gorffennaist o’i flaen
 Gorffennodd o dy flaen
 Cyfartal
 Ti yw chwaraewr gorau’r byd
-Rwyt ti yn neg gorau’r byd
-Gweld y seremoni
+Pencampwyr!
+Mae’r safon yn codi: maen nhw’n amddiffyn yn well ac yn sgorio mwy.
 Cwpanau
 I Ewrop
 Diwedd gyrfa
@@ -1593,4 +1593,7 @@ Main
 Athletaidd
 Cryf
 Cynffon ceffyl
+@clubs
+Dyw dy glwb ddim yn dy gadw. Dewis ble i ailddechrau.
+Un cam ar y tro: dim ond chwaraewyr sy’n disgleirio’n barod mae clybiau pum seren yn eu galw.
 ` });

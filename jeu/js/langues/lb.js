@@ -418,8 +418,8 @@ Du bass virun him
 Hien ass virun dir
 Gläich
 Du bass dee beschte Spiller vun der Welt
-Du bass ënnert den zéng Beschte vun der Welt
-D’Zeremonie kucken
+Meeschteren!
+Den Niveau klëmmt: si verdeedege besser a schéisse méi Goler.
 Coupen
 Op Europa
 Karriärenn
@@ -1593,4 +1593,7 @@ Schlank
 Sportlech
 Kräfteg
 Päerdsschwanz
+@clubs
+Däi Club behält dech net. Wiel, wou s du nei ufänks.
+Et geet Stuf fir Stuf erop: Fënnef-Stären-Clibb ruffen nëmme Spiller un, déi scho glänzen.
 ` });

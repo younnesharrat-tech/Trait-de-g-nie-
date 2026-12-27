@@ -210,7 +210,7 @@ function entree(s) {
   G.cp.copy(I.p); G.cl.copy(I.l);
 }
 let envV = -1;
-function stage(v) { const n = world.v !== v; world.venue(v); world.meteo(G.mode === 'match' && G.match ? G.match.mt : 0); if (n) world.quality(Q); const ek = v + world.mt * 10; if (Q > 0 && envV !== ek) { envV = ek; const e = world.env(); squad.env = e; squad.setEnv(e); } else if (Q > 0 && squad.env) { for (const h of squad.h) if (h.mB.envMap !== squad.env) squad.setEnv(squad.env, h); } if (n) warmUp(); }
+function stage(v) { finSacre(); const n = world.v !== v; world.venue(v); world.meteo(G.mode === 'match' && G.match ? G.match.mt : 0); if (n) world.quality(Q); const ek = v + world.mt * 10; if (Q > 0 && envV !== ek) { envV = ek; const e = world.env(); squad.env = e; squad.setEnv(e); } else if (Q > 0 && squad.env) { for (const h of squad.h) if (h.mB.envMap !== squad.env) squad.setEnv(squad.env, h); } if (n) warmUp(); }
 // Prochaine action calculée en arrière-plan ; repli sur le fil principal si besoin
 let wk = null, wid = 0; const wait = {}; try { wk = new Worker('js/worker.js'); wk.onmessage = e => { const f = wait[e.data.id]; delete wait[e.data.id]; if (f) f(e.data.L); }; wk.onerror = () => { wk = null; for (const i in wait) { const f = wait[i]; delete wait[i]; f(null); } }; } catch (e) { wk = null; }
 function make(q) { const main = () => q.n === undefined ? T.action(q.h, q.seed, q.o) : T.endless(q.n, q.seed); return new Promise(ok => { if (!wk) return setTimeout(() => ok(main()), 0); const id = ++wid; wait[id] = L => ok(L || main()); wk.postMessage(Object.assign({ id }, q)); setTimeout(() => { if (wait[id]) { delete wait[id]; ok(main()); } }, 4000); }); }
@@ -576,11 +576,31 @@ function pace(raw) {
 }
 function tick(raw) {
   G.t += raw; const dt = G.dt = Math.min(raw, .05); world.orM.visible = false;
-  if (G.rew) stepRewind(dt); else if (G.replay) stepReplay(dt); else if (G.fly) stepFly(dt); else if (G.bg || !G.sim) stepHome(dt); else stepPlay(dt); applyCam(dt); world.update(dt, cam); if ((G.sv = (G.sv || 0) - dt) < 0) { G.sv = .3; const s = G.sim, j = G.scr === 'hud' && s && !G.replay, z = j ? s.b.z : 40; snd.vie(G.bg || G.scr === 'club' ? -1 : world.v, world.mt, j && s.phase !== 'goal' ? clamp((30 - z) / 22, 0, 1) : 0, j); } { const k = 2 * Math.tan(cam.fov * Math.PI / 360) / H * Math.max(1, Math.min(W, H) / 430); for (const r of TRS) { r.m.uniforms.t.value = G.t; r.kp = k; } }
+  if (G.sac) stepSacre(dt); else if (G.rew) stepRewind(dt); else if (G.replay) stepReplay(dt); else if (G.fly) stepFly(dt); else if (G.bg || !G.sim) stepHome(dt); else stepPlay(dt); applyCam(dt); world.update(dt, cam); if ((G.sv = (G.sv || 0) - dt) < 0) { G.sv = .3; const s = G.sim, j = G.scr === 'hud' && s && !G.replay, z = j ? s.b.z : 40; snd.vie(G.bg || G.scr === 'club' ? -1 : world.v, world.mt, j && s.phase !== 'goal' ? clamp((30 - z) / 22, 0, 1) : 0, j); } { const k = 2 * Math.tan(cam.fov * Math.PI / 360) / H * Math.max(1, Math.min(W, H) / 430); for (const r of TRS) { r.m.uniforms.t.value = G.t; r.kp = k; } }
 }
 function poser(s, dt, live) { for (let i = 0; i < s.P.length; i++) { const p = s.P[i], d = disp[i] || (disp[i] = { i, v: p.v }); d.x = p.x; d.y = p.y; d.z = p.z; d.yaw = p.yaw; d.ph = p.ph; d.anim = p.anim; d.at = p.at; d.ax = p.ax; d.ay = p.ay; d.hb = p.hb; d.kx = p.kx; d.kz = p.kz; d.kd = p.kd; d.vx = p.vx; d.vz = p.vz; d.team = p.team; d.wind = p.wind; d.dm = p.dm; d.lf = p.lf; d.v += (p.v * (p.role === 'k' ? 1 : live) - d.v) * Math.min(1, dt * 9); } }
 // Entre deux occasions, le match continue : les deux équipes jouent au milieu (Sim.vie). Avant le coup d'envoi, on part d'une composition toute prête.
 function vie(v) { let s = G.sim; G.vie = null; if (G.match && G.match.so) return; if (!s || !s.L.tac) { const L = T.decor(v); s = new Sim(L); habille(s, L); } disp.length = 0; G.vie = s; }
+/* ---------- Sacre filmé (sacre.js) : un trophée gagné, ou le Trait d'or ----------
+   o : { k trophée, or cérémonie, v stade, kit, them, team, c club ou nation, haut : ligne du haut, titre, sous }. Un toucher va droit au trophée levé ; « Continuer » appelle fait(). */
+function sacre(o, fait) {
+  wipe(() => {
+    G.sim = G.vie = G.draw = G.replay = G.rew = null; G.fly = 0; G.bg = false; G.paused = false; stage(o.v); world.meteo(o.or ? 3 : 0); world.calme(); world.conf.visible = false; world.cOn = 0; cacheTrait(); sent.hide(); runL.hide(); offL.visible = false; for (const m of [world.mMate, world.mDef, world.mGhost, world.mBut]) world.putMarks(m, []);
+    const k = Object.assign({}, kits(o.v)), P = T.Sacre.joueurs(o.or), c = o.c, e = $('sac'), f = $('saF'); k.us = o.kit; if (o.them) k.them = o.them; squad.setup(P, k, 77 + (o.graine | 0), { hero: 0, av: o.nat ? save.av : tenue(), us: o.team || null }); if (squad.env) for (const h of squad.h) if (h.mB.envMap !== squad.env) squad.setEnv(squad.env, h);
+    squad.group.visible = true; squad.clair = squad.pres = 0; squad.lodD = [5, 6.5, 8.5][Q]; world.ballM.visible = world.shade.visible = false; world.tintFans(c.a, c.b, '#ffcf5a'); world.focus(0, T.Sacre.PZ); squad.saut();
+    const dit = (h, t) => { e.className = 'scr on ' + (h || ''); $('saH').textContent = t || ''; };
+    T.Sacre.monte({ k: o.k, or: o.or, a: c.a, b: c.b, crest: o.or ? null : T.crest(c), world, R, ql: Q, P, haut: innerHeight > innerWidth * 1.15, graine: 41 + (o.graine | 0), fx(n, nom) {
+      if (n === 'leve') { snd.play('goal'); snd.play('sacre'); f.className = ''; void f.offsetWidth; f.className = 'on'; if (!calm) G.shake = .5; try { navigator.vibrate && navigator.vibrate([30, 60, 90]); } catch (x) {} return; }
+      if (nom === 'grue' || nom === 'allee') snd.play('ooh'); if (nom === 'objet') { snd.play('sacre', 1); dit('nom', o.haut); } else if (nom === 'fete') { dit('fin', o.haut); $('saG').translate = !o.or; $('saG').textContent = o.titre; $('saS').textContent = o.sous || ''; } else dit('');
+    } });
+    G.sac = o; show('sac'); dit(''); e.onpointerdown = x => { snd.start(); if (!x.target.closest('button')) T.Sacre.passe(); }; on('saC', () => { e.onpointerdown = null; snd.play('tap'); fait(); });
+  });
+}
+function finSacre() { if (!G.sac) return; G.sac = null; T.Sacre.fin(); squad.lodD = [6.5, 11, 17][Q]; world.conf.visible = false; world.cOn = 0; world.ballM.visible = world.shade.visible = true; squad.saut(); }
+function stepSacre(dt) {
+  tag.visible = false; world.trail.hide(); $('fx').classList.remove('slow'); const q = T.Sacre.pas(dt); if (!q) { G.sac = null; return; } if (cam.fov !== fovVue()) { cam.fov = fovVue(); cam.updateProjectionMatrix(); }
+  G.cp.copy(q.a); G.cl.copy(q.b); if (q.cut) squad.saut(); applyCam(0); squad.update(T.Sacre.en.P, q.dt, null, cam); T.Sacre.apres(squad, q.dt); world.focus(0, T.Sacre.PZ);
+}
 // Survol du stade entre deux occasions
 function stepFly(dt) { offL.visible = false; if (G.gb) { G.gb = false; $('gb').classList.remove('on'); } const a = Math.sin(G.t * .10) * .7, s = G.vie; squad.group.visible = world.ballM.visible = world.shade.visible = !!s; if (!s) squad.sh.count = 0; tag.visible = false; world.trail.hide(); world.orM.visible = false; $('fx').classList.remove('slow'); cacheTrait(); sent.hide(); demoL.hide(); $('hand').style.display = $('hand2').style.display = 'none'; world.putMarks(world.mMate, []); world.putMarks(world.mDef, []); if (s) { s.vie(dt); poser(s, dt, 1); squad.update(disp, dt, s.b, cam); world.spin = null; world.setBall(s.b.x, s.b.y, s.b.z, dt, cam.position, false); A.set(s.b.x * .5 + Math.sin(a) * 9, 10, s.b.z + 20); B.set(s.b.x * .75, .5, s.b.z - 7); world.focus(clamp(s.b.x * .6, -8, 8), s.b.z - 5); }
   else { A.set(Math.sin(a) * 27, 8.5, 6 + Math.cos(a) * 31); B.set(0, 4.5, -4); world.focus(0, 10); } if (G.fly === 1) { G.fly = 2; G.cp.copy(A); G.cl.copy(B); } moveCam(A, B, s ? 1.1 : 2, dt); }
@@ -889,7 +909,7 @@ async function change() {
   if (!T.Partie.echange()) return; const neuf = !T.Partie.lit(KEY); charge(); G.vx = 0; quality(palier()); tint(); snd.set(save.snd);
   await T.Langue.mettre(T.Langue.depart()); home(); if (neuf) T.UI.langues(null, 1); else T.UI.suiteDebut();
 }
-T.api = { change, reste: resteE, line, tutoCard, tutoList, aide: aideCard, angles: v => { RV = v; }, suites: SUITES, G, R, VUES, setZoom, zoom, show, card, on, wipe, begin, home, homeScene, dressHome, kits, myClub, save, keep, snd, call, make, rewind, endRewind, startReplay, vie, world, squad, stage, quality, tint, hud, INKS, KITS, stars, sound, I, get Q() { return Q; }, fps: () => Math.min(120, Math.round(fps)), fin: () => { G.sim = null; G.bg = true; } };
+T.api = { change, reste: resteE, line, tutoCard, tutoList, aide: aideCard, angles: v => { RV = v; }, suites: SUITES, G, R, VUES, setZoom, zoom, show, card, on, wipe, begin, home, homeScene, dressHome, kits, myClub, save, keep, snd, call, make, rewind, endRewind, startReplay, sacre, vie, world, squad, stage, quality, tint, hud, INKS, KITS, stars, sound, I, get Q() { return Q; }, fps: () => Math.min(120, Math.round(fps)), fin: () => { G.sim = null; G.bg = true; } };
 T.initUI();
 quality(Q); tint(); snd.set(save.snd); home(); if (NEUVE) T.UI.langues(null, 1); else T.UI.suiteDebut();
 // Si la page se met à jour pendant une partie, on la reprend au début de l'action en cours.

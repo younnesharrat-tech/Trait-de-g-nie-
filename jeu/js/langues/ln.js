@@ -418,8 +418,8 @@ Olekí ye
 Alekí yo
 Bokokani
 Ozali mobɛti ya liboso na mokili
-Ozali na zómi ya liboso na mokili
-Talá feti
+Ba champions!
+Niveau ezali komata: bazali kobatela malamu mpe kotya ba buts mingi.
 Bakopo
 Tókende Mpótó
 Nsúka ya mosálá
@@ -1593,4 +1593,7 @@ Moke
 Ya masano
 Makási
 Mokila ya mpúnda
+@clubs
+Club na yo ebatelaka yo te. Pona esika ya kobanda lisusu.
+Omataka litambe moko na moko: ba clubs ya minzoto mitano ebengaka kaka bato oyo bazali kongenga.
 ` });

@@ -418,8 +418,8 @@ Ugqibe phambi kwakhe
 Ugqibe phambi kwakho
 Kuyalingana
 Ungoyena mdlali uphambili ehlabathini
-Uphakathi kwabalishumi abaphambili ehlabathini
-Jonga umsitho
+Iintshatsheli!
+Umgangatho uyenyuka: bakhusela ngcono kwaye bafaka amagoli amaninzi.
 Iindebe
 Siya eYurophu
 Isiphelo somsebenzi
@@ -1593,4 +1593,7 @@ Mncinci
 Wezemidlalo
 Womelele
 Umsila wehashe
+@clubs
+Iklabhu yakho ayikugcini. Khetha apho uqala khona kwakhona.
+Unyuka inqanaba elinye ngexesha: iiklabhu zeenkwenkwezi ezintlanu zibiza kuphela abadlali abasele beqaqamba.
 ` });

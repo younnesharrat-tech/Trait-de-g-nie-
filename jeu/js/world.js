@@ -76,7 +76,7 @@ function soft(inner, outer) { const [c, g] = canvas(128, 128), r = g.createRadia
 class World {
   constructor(renderer) {
     this.r = renderer; const s = this.scene = new THREE.Scene();
-    this.t = 0; this.hype = .25; this.v = -1; this.set = null; this.mt = 0; this.gt = { value: new THREE.Color(1, 1, 1) }; this.gr = { value: 0 }; this.wet = { value: 0 }; this.wc = { value: new THREE.Color() };
+    this.t = 0; this.hype = .25; this.v = -1; this.set = null; this.mt = 0; this.gt = { value: new THREE.Color(1, 1, 1) }; this.gr = { value: 0 }; this.wet = { value: 0 }; this.wc = { value: new THREE.Color() }; this.dim = { value: 1 };
     this.hemi = new THREE.HemisphereLight('#fff', '#456', 1.2); s.add(this.hemi);
     const d = this.sun = new THREE.DirectionalLight('#fff', 2.6); d.castShadow = true; d.shadow.mapSize.set(1024, 1024); d.shadow.bias = -.0006; d.shadow.normalBias = .03;
     const c = d.shadow.camera; c.left = -19; c.right = 19; c.top = 22; c.bottom = -22; c.near = 1; c.far = 80; s.add(d, d.target);
@@ -187,9 +187,9 @@ class World {
     this.cp = Array.from({ length: n }, () => ({ x: 0, y: -1, z: 0, vx: 0, vy: 0, vz: 0, r: 0, s: 1 })); this.co = new THREE.Object3D(); this.cOn = 0;
     this.puffs = Array.from({ length: 14 }, () => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: this.glow, transparent: true, depthWrite: false, opacity: 0 })); s.visible = false; s.renderOrder = 5; this.scene.add(s); return { s, t: 9 }; });
   }
-  confetti(x, z, cols) {
+  confetti(x, z, cols, o) { // o : { x, z, w } deux canons de part et d'autre d'un autre endroit que la cage
     this.cOn = 5; this.conf.visible = true; const c = new THREE.Color();
-    this.cp.forEach((p, i) => { const s = i % 2 ? 1 : -1; p.x = s * (GW + 2.2) + Math.random() - .5; p.y = .3; p.z = -1 + Math.random() * 2; const k = 6 + Math.random() * 9; p.vx = -s * (1.5 + Math.random() * 6); p.vy = 7 + Math.random() * 9; p.vz = k * .75; p.r = Math.random() * 6; p.s = 4 + Math.random() * 9; this.conf.setColorAt(i, c.set(cols[i % cols.length])); });
+    this.cp.forEach((p, i) => { const s = i % 2 ? 1 : -1; p.x = (o ? o.x + s * o.w : s * (GW + 2.2)) + Math.random() - .5; p.y = .3; p.z = (o ? o.z : 0) - 1 + Math.random() * 2; const k = 6 + Math.random() * 9; p.vx = -s * (1.5 + Math.random() * 6); p.vy = 7 + Math.random() * 9; p.vz = o ? (Math.random() - .85) * 4 : k * .75; p.r = Math.random() * 6; p.s = 4 + Math.random() * 9; this.conf.setColorAt(i, c.set(cols[i % cols.length])); });
     this.conf.instanceColor.needsUpdate = true;
   }
   puff(x, y, z, n, col, up) {
@@ -211,7 +211,8 @@ class World {
 
   // Temps du match : 0 normal, 1 pluie, 2 nocturne. Tout se joue dans les shaders : aucune allocation, deux dessins de plus sous la pluie.
   meteo(k) {
-    k = k || 0; if (this.mt === k) return; this.mt = k; const C = this.C, i = this.v, H = this.hemi, L = this.sun, F = this.scene.fog, q = new THREE.Color(); H.color.set(C.hemi[0]); H.groundColor.set(C.hemi[1]); H.intensity = C.hemi[2]; L.color.set(C.sun[0]); L.intensity = C.sun[1]; F.color.set(C.fog); F.near = C.fd[0]; F.far = C.fd[1]; this.gr.value = this.wet.value = 0;
+    k = k || 0; if (this.mt === k) return; this.mt = k; const C = this.C, i = this.v, H = this.hemi, L = this.sun, F = this.scene.fog, q = new THREE.Color(); H.color.set(C.hemi[0]); H.groundColor.set(C.hemi[1]); H.intensity = C.hemi[2]; L.color.set(C.sun[0]); L.intensity = C.sun[1]; F.color.set(C.fog); F.near = C.fd[0]; F.far = C.fd[1]; this.gr.value = this.wet.value = 0; this.dim.value = 1;
+    if (k === 3) { this.gt.value.setRGB(.13, .17, .42); this.gr.value = .88; H.color.set('#9db4ea'); H.groundColor.set('#141b30'); H.intensity *= .52; L.color.set('#fff0d2'); L.intensity *= .92; F.color.set('#0a1024'); this.dim.value = .30; } // la salle se tait : cérémonie du Trait d'or, une seule lumière
     if (k === 1) { const n = C.night; this.gt.value.setRGB(...(n ? [.86, .98, 1.12] : [.62, .72, .84])); this.gr.value = n ? .55 : .8; H.color.lerp(q.set('#c4d3e2'), .75); L.color.lerp(q.set('#dbe7f2'), .8); L.intensity *= n ? .8 : .55; H.intensity *= n ? 1 : 1.06; F.color.lerp(q.set(n ? '#22364a' : '#67757f'), .8); F.near *= .6; F.far *= .8; this.wet.value = 1; this.wc.value.set(i === 4 ? '#b98a7c' : n ? '#8fa6bd' : '#8d9ca8'); }
     if (k === 2) { this.gt.value.setRGB(.24, .36, .78); this.gr.value = .9; H.color.set('#b9cdf2'); H.groundColor.lerp(q.set('#1a2740'), .6); const c = i ? 1 : 1.3; H.intensity *= .46 * c; L.color.set('#f1f5ff'); L.intensity *= .66 * c; F.color.set('#101a36'); F.near = 34; F.far = 118; }
     if (k === 1 && !this.rain) this.pluie(); if (this.rain) this.rain.visible = this.spl.visible = k === 1; if (k === 2 && !this.mats) this.projos(); if (this.mats) this.mats.visible = k === 2;
@@ -288,15 +289,15 @@ class World {
   people(G, C, list, r, block) {
     const a = TX.public; if (!list.length || !a) return; if (!this.pq) { this.pq = new THREE.PlaneGeometry(.95, 2.04); this.pq.translate(0, 1.0, 0); a.generateMipmaps = true; a.anisotropy = 4; }
     const U = this.crowdU, hm = new THREE.Color(C.hemi[0]).multiplyScalar(C.night ? .52 : .62), sn = new THREE.Color(C.sun[0]).multiplyScalar(C.night ? .42 : .55);
-    const M = new THREE.ShaderMaterial({ uniforms: { at: { value: a }, ut: U.t, uh: U.h, la: { value: hm }, ls: { value: sn }, fc: { value: new THREE.Color(C.fog) }, fd: { value: new THREE.Vector2(C.fd[0], C.fd[1]) } }, side: THREE.DoubleSide,
+    const M = new THREE.ShaderMaterial({ uniforms: { at: { value: a }, ut: U.t, uh: U.h, dim: this.dim, la: { value: hm }, ls: { value: sn }, fc: { value: new THREE.Color(C.fog) }, fd: { value: new THREE.Vector2(C.fd[0], C.fd[1]) } }, side: THREE.DoubleSide,
       vertexShader: `uniform float ut,uh;varying vec2 u;varying vec3 vc;varying vec3 jn;varying float dz,hy,tn;
         float h(float n){return fract(sin(n)*43758.5453);}
         void main(){vec4 b=modelMatrix*instanceMatrix*vec4(0.0,0.0,0.0,1.0);float id=h(b.x*12.9+b.z*78.2+b.y*37.7),i2=h(id*91.7+3.1),i3=h(i2*57.3+1.7);vec3 c=cameraPosition-b.xyz;vec3 rt=normalize(vec3(c.z,0.0,-c.x));float sc=.90+.12*i2;
         float q=sin(ut*(3.2+id*2.4)+id*40.0);float up=step(1.0-uh*.86,.5+.5*sin(ut*(.7+i2)+id*60.0)+(uh-.5)*.35);float jp=max(0.0,q)*uh*.24*(.3+up);
         vec3 p=b.xyz+rt*(position.x*sc+q*.03*position.y)+vec3(0.0,position.y*sc+jp,0.0);float col=floor(id*4.999);float fx=i2>.5?1.0-uv.x:uv.x;u=vec2((col+fx)/5.0,.5+(uv.y+1.0-up)*.25);
         vc=instanceColor;jn=i3<.4?vec3(.55,.75,1.0):i3<.7?vec3(.28,.30,.34):i3<.88?vec3(1.5,1.2,.75):vec3(.7,.7,.72);tn=.86+.28*i3;hy=position.y*.5;vec4 mv=viewMatrix*vec4(p,1.0);dz=-mv.z;gl_Position=projectionMatrix*mv;float nr=projectionMatrix[3][2]/(projectionMatrix[2][2]-1.0);if(nr>1.0&&min(-(viewMatrix*b).z,-(viewMatrix*(b+vec4(0.0,2.1,0.0,0.0))).z)<nr)gl_Position=vec4(2.0,2.0,2.0,1.0);}` /* un spectateur coupé par le plan proche de la caméra n'est pas dessiné du tout */,
-      fragmentShader: `uniform sampler2D at;uniform vec3 la,ls,fc;uniform vec2 fd;varying vec2 u;varying vec3 vc,jn;varying float dz,hy,tn;
-        void main(){vec4 t=texture2D(at,u);if(t.a<.5)discard;vec2 m=texture2D(at,u-vec2(0.0,.5)).rg;float g=dot(t.rgb,vec3(.3,.6,.1));vec3 c=t.rgb*tn;c=mix(c,vc*g*4.6,m.r);c=mix(c,jn*g*2.2,m.g*.85);c*=la+ls*(.35+.75*hy);c*=.62+.38*smoothstep(.05,.45,hy);c=mix(c,fc,smoothstep(fd.x,fd.y,dz)*.8);gl_FragColor=vec4(c,1.0);
+      fragmentShader: `uniform sampler2D at;uniform float dim;uniform vec3 la,ls,fc;uniform vec2 fd;varying vec2 u;varying vec3 vc,jn;varying float dz,hy,tn;
+        void main(){vec4 t=texture2D(at,u);if(t.a<.5)discard;vec2 m=texture2D(at,u-vec2(0.0,.5)).rg;float g=dot(t.rgb,vec3(.3,.6,.1));vec3 c=t.rgb*tn;c=mix(c,vc*g*4.6,m.r);c=mix(c,jn*g*2.2,m.g*.85);c*=la+ls*(.35+.75*hy);c*=.62+.38*smoothstep(.05,.45,hy);c=mix(c,fc,smoothstep(fd.x,fd.y,dz)*.8);gl_FragColor=vec4(c*dim,1.0);
         #include <colorspace_fragment>
         }` });
     const A = new THREE.InstancedMesh(this.pq, M, list.length), c = new THREE.Color(), m = this.mx, hf = a => a[Math.floor(r() * a.length)];

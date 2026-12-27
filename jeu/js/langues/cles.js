@@ -418,8 +418,8 @@ Tu finis devant
 Il finit devant toi
 Égalité
 Tu es le meilleur joueur du monde
-Tu es parmi les dix meilleurs joueurs du monde
-Voir la cérémonie
+Champions !
+Le niveau monte : ils défendent mieux et ils marquent plus.
 Trophées
 Cap sur l’Europe
 Fin de carrière
@@ -1593,4 +1593,7 @@ Fine
 Sportive
 Solide
 Queue de cheval
+@clubs
+Ton club ne te garde pas. Choisis où repartir.
+On monte d’une marche à la fois : les clubs cinq étoiles n’appellent que les joueurs qui brillent déjà.
 ` });

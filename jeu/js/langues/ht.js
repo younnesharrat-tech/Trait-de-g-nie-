@@ -418,8 +418,8 @@ Ou fini devan l
 Li fini devan ou
 Egalite
 Ou se pi bon jwè nan mond lan
-Ou nan dis pi bon nan mond lan
-Gade seremoni an
+Chanpyon!
+Nivo a ap monte: yo defann pi byen epi yo make plis.
 Koup
 Direksyon Ewòp
 Fen karyè
@@ -1593,4 +1593,7 @@ Mens
 Espòtif
 Solid
 Ke chwal
+@clubs
+Klib ou a pa kenbe ou. Chwazi ki kote w ap rekòmanse.
+Ou monte yon mach alafwa: klib senk zetwal yo rele sèlman jwè ki deja ap briye.
 ` });

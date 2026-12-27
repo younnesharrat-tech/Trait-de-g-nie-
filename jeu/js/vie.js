@@ -139,15 +139,18 @@ function apres(C, m, x, win) {
 
 /* ---------- Fin de saison : duel, Trait d'or, historique, salaires proposés ---------- */
 const PT = t => /^Champion /.test(t) ? /Division 3/.test(t) ? 2 : /Division 2/.test(t) ? 5 : 14 : /Europe 1/.test(t) ? 22 : /Europe 2/.test(t) ? 10 : /Europe 3/.test(t) ? 7 : /^Coupe du monde/.test(t) ? 26 : /^(Coupe nationale|Meilleur|Joueur)/.test(t) ? 5 : / · /.test(t) ? 16 : 9;
+// Une grande victoire dans un grand club compte double : champion d'un des cinq grands championnats, Coupe d'Europe 1, Coupe du monde.
+const sacre = (C, f) => (f.pos === 1 && T.LG[C.lk].lv === 2 && C.div === T.LG[C.lk].D.length - 1 ? 16 : 0) + (C.eu && C.eu.lv === 1 && C.eu.co === 'eu' && C.eu.ko.won ? 14 : 0) + (C.nt && C.nt.won && C.nt.k === 'wc' ? 12 : 0);
 function traitdor(C, nom, f) {
   const r = rng(C.seed + C.season * 6173), poids = id => clamp((K.str(C, id) - 38) / 54, .12, 1) * (T.LG[(K.loc(C, id) || { k: 'fr' }).k].co === 'eu' ? 1 : .7), V = vie(C), L = [], tops = T.CLUBS.filter(c => c.id !== C.club && c.id !== V.ri.c).sort((a, b) => K.str(C, b.id) - K.str(C, a.id)).slice(0, 14);
   for (const c of tops) L.push({ n: T.squadOf(c)[2].n, c: c.id, p: 46 + r() * 50 + (K.str(C, c.id) - 82) * 1.3 }); const s = C.sc.find(q => q.r); if (s) L.push({ n: s.n, c: s.c, r: 1, p: (s.g * 3.4 + 14 + r() * 24) * poids(s.c) });
-  const p = (C.st.g * 1.5 + C.st.a + Math.max(0, f.avg - 6) * 14 + f.tr.reduce((a, t) => a + PT(t), 0)) * poids(C.club); L.push({ n: nom, c: C.club, me: 1, p }); L.sort((a, b) => b.p - a.p); const i = L.findIndex(q => q.me), top = L.slice(0, 10).map(q => ({ n: q.n, c: q.c, p: Math.max(1, Math.round(q.p * 3)), me: q.me, r: q.r }));
+  const p = (C.st.g * 1.5 + C.st.a + Math.max(0, f.avg - 6) * 14 + f.tr.reduce((a, t) => a + PT(t), 0) + sacre(C, f)) * poids(C.club) * (C.div < T.LG[C.lk].D.length - 1 ? .5 : T.LG[C.lk].lv === 2 ? 1 : T.LG[C.lk].co === 'eu' ? .75 : .8); /* il se gagne dans les cinq grands championnats */ L.push({ n: nom, c: C.club, me: 1, p }); L.sort((a, b) => b.p - a.p); const i = L.findIndex(q => q.me), top = L.slice(0, 10).map(q => ({ n: q.n, c: q.c, p: Math.max(1, Math.round(q.p * 3)), me: q.me, r: q.r }));
   return { top, pos: i < 10 ? i + 1 : Math.round(clamp(11 + (L[9].p - p) * 2.2, 11, 400)), p: Math.round(p) };
 }
+const trait = (C, nom, f) => { vie(C); f.to = traitdor(C, nom, f); }; // avant les offres : être parmi les dix ouvre la porte des géants
 function bilan(C, nom, f) {
   const V = vie(C), a = K.age(C), s = C.sc.find(q => q.r); if (s) { const b = K.butsL(C), d = b - s.g; f.du = { n: s.n, c: s.c, g: s.g, me: b }; if (d > 0) V.ri.w++; else if (d < 0) V.ri.l++; if (d > 0) K.renom(C, 1); }
-  f.to = traitdor(C, nom, f); const pal = t => { f.tr.push(t); C.pal.push({ s: C.season, t, c: C.club }); }; if (f.to.pos === 1) { pal('Trait d’or'); K.renom(C, 6, 20); } if (a <= 21 && f.to.p >= 26 && !C.pal.some(q => q.t === 'Meilleur espoir')) pal('Meilleur espoir');
+  if (!f.to) trait(C, nom, f); const pal = t => { f.tr.push(t); C.pal.push({ s: C.season, t, c: C.club }); }; if (f.to.pos === 1) { pal('Trait d’or'); K.renom(C, 6, 20); } if (a <= 21 && f.to.p >= 26 && !C.pal.some(q => q.t === 'Meilleur espoir')) pal('Meilleur espoir');
   if (V.ps) { const ok = V.ps === 'champ' ? f.pos === 1 : f.tr.includes('Meilleur buteur'); f.ps = [V.ps, ok]; V.su = clamp(V.su + (ok ? 14 : -10), 0, 100); if (ok) K.renom(C, 3); V.ps = null; } if (V.li === C.season && !f.must) { f.li = 1; f.off.length = 0; }
   V.hi.push({ s: C.season, a, c: C.club, d: f.dv, p: f.pos, m: C.st.m, g: C.st.g, k: C.st.a, n: f.avg, t: f.tr.length }); V.rc.s = Math.max(V.rc.s, C.st.g); const r = rng(C.seed + C.season * 811); f.sa = {}; for (const id of f.off.concat(C.club)) { const v = salaire(C, id) * (id === C.club ? 1.05 : .75 + r() * .85); f.sa[id] = v < 10 ? Math.round(v * 10) / 10 : Math.round(v); } f.sa[C.club] = Math.max(f.sa[C.club], V.sal);
 }
@@ -157,5 +160,5 @@ function debut(C, sal) { if (!C.vi) return; const V = C.vi; if (V.cl !== C.club)
 const GRA = [[0, 'Un honnête joueur'], [260, 'Un bon joueur'], [480, 'Un grand joueur'], [760, 'Une star'], [1150, 'Une légende'], [1700, 'Un génie du trait']];
 const note = C => C.tot.g + C.tot.a * .5 + C.pal.reduce((s, p) => s + (p.t === 'Trait d’or' ? 70 : PT(p.t) * 2), 0) + (C.caps || 0) * 1.5, grade = C => GRA.filter(g => note(C) >= g[0]).pop()[1];
 
-T.Vie = { REL, ENT, PRO, MOM, vie, eur, salaire, rival, duel, derby, qual, perks, engage, projet, effet, moment, choix, dresse, apres, bilan, debut, grade, note };
+T.Vie = { trait, REL, ENT, PRO, MOM, vie, eur, salaire, rival, duel, derby, qual, perks, engage, projet, effet, moment, choix, dresse, apres, bilan, debut, grade, note };
 })(typeof window !== 'undefined' ? window : globalThis);

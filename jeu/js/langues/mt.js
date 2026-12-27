@@ -418,8 +418,8 @@ Spiċċajt quddiemu
 Spiċċa quddiemek
 Indaqs
 Int l-aqwa plejer fid-dinja
-Qiegħed fl-aqwa għaxra tad-dinja
-Ara ċ-ċerimonja
+Champions!
+Il-livell jogħla: jiddefendu aħjar u jiskorjaw iktar.
 Tazzi
 Lejn l-Ewropa
 Tmiem il-karriera
@@ -1593,4 +1593,7 @@ Irqiqa
 Atletika
 B’saħħitha
 Denb ta’ żiemel
+@clubs
+Il-klabb tiegħek mhux se jżommok. Agħżel fejn terġa’ tibda.
+Titla’ tarġa kull darba: klabbs b’ħames stilel iċemplu biss lill-plejers li diġà qed jiddu.
 ` });

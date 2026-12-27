@@ -418,8 +418,8 @@ Anda tamat di depan
 Beliau tamat di depan anda
 Seri
 Anda pemain terbaik dunia
-Anda antara sepuluh pemain terbaik dunia
-Lihat majlis anugerah
+Juara!
+Tahap semakin tinggi: mereka bertahan lebih baik dan menjaringkan lebih banyak gol.
 Trofi
 Menuju Eropah
 Tamat kerjaya
@@ -1593,4 +1593,7 @@ Langsing
 Atletik
 Kuat
 Ekor kuda
+@clubs
+Kelab tidak mengekalkan kamu. Pilih tempat untuk bermula semula.
+Naik setingkat demi setingkat: kelab lima bintang hanya memanggil pemain yang sudah bersinar.
 ` });

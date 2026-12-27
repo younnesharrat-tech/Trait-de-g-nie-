@@ -418,8 +418,8 @@ Wamukunda
 Akukunda
 Makaenzana
 Uri mutambi akanakisisa pasi rose
-Uri mugumi rekutanga pasi rose
-Ona mhemberero
+Magamba!
+Mwero wakwira: vanodzivirira zviri nani uye vanonwisa zvakawanda.
 Makapu
 Handei kuEurope
 Kupera kwebasa
@@ -1593,4 +1593,7 @@ Mutete
 Wemitambo
 Akasimba
 Bvudzi rakasungwa
+@clubs
+Kirabhu yako haisi kukuchengeta. Sarudza kwaunotangira zvakare.
+Unokwira nhanho imwe chete panguva: makirabhu enyeredzi shanu anongodaidza vatambi vatopenya.
 ` });

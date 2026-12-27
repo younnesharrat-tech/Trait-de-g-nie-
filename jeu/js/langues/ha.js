@@ -418,8 +418,8 @@ Ka gama gabansa
 Ya gama gabanka
 Daidai
 Kai ne gwarzon duniya
-Kana cikin goma na duniya
-Duba bikin
+Zakarun gasa!
+Matakin ya ƙaru: suna tsaron gida da kyau kuma suna ƙara cin ƙwallo.
 Kofuna
 Zuwa Turai
 Ƙarshen aiki
@@ -1593,4 +1593,7 @@ Siririya
 Ta ’yan wasa
 Mai ƙarfi
 Jelar doki
+@clubs
+Kulob ɗinka ba zai riƙe ka ba. Zaɓi inda za ka sake farawa.
+Ana hawa mataki ɗaya a lokaci guda: kulob masu tauraro biyar suna kiran ’yan wasan da suka riga suka yi fice ne kawai.
 ` });

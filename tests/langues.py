@@ -46,8 +46,13 @@ async def main():
                 await ev("()=>TG.api.G.skip&&TG.api.G.skip()"); await pg.wait_for_timeout(250)
             await s('fin du match'); await bas('card'); await s('fin du match bas')
             await clic('#aC'); await pg.wait_for_timeout(900); await ev(STEP,2)
-            await ev("""()=>{const K=TG.Car,V=TG.Vie,c=TG.api.save.car;c.season=8;c.club=30;c.age=24;delete c.fin;K.start(c);let m;while(m=K.next(c)){V.moment(c,m);K.played(c,m,{us:4,them:1,g:3,a:1,style:4,miss:0,pen:0,co:1,ck:'win'})}TG.UI.hub('Match')}"""); await s('bilan',700); await bas(); await s('bilan bas')
-            if await pg.query_selector('#cGa'): await clic('#cGa'); await pg.wait_for_timeout(700); await ev(STEP,4); await clic('#tS'); await s('cérémonie',2500); await clic('#tS'); await pg.wait_for_timeout(700)
+            await ev("""()=>{const K=TG.Car,V=TG.Vie,c=TG.api.save.car;c.season=8;c.club=30;c.age=24;delete c.fin;K.start(c);let m;while(m=K.next(c)){V.moment(c,m);K.played(c,m,{us:4,them:1,g:3,a:1,style:4,miss:0,pen:0,co:1,ck:'win'})}c.fin=K.finish(c,'Génie');TG.UI.season()}""")
+            for q in ('titre','Trait d’or'): # les deux cinématiques, puis le bilan
+                for _ in range(40):
+                    if await ev("()=>TG.api.G.scr==='sac'||TG.api.G.scr==='club'&&!!document.getElementById('cbody').querySelector('.tro')"): break
+                    await ev("()=>TG.api.G.scr==='tir'&&document.getElementById('tS').click()"); await pg.wait_for_timeout(300)
+                if await ev("()=>TG.api.G.scr==='sac'"): await ev("()=>{for(let i=0;i<820;i++)TG.api.tick(1/40);TG.api.render()}"); await s(q,900); await clic('#saC'); await pg.wait_for_timeout(900)
+            await s('bilan',700); await bas(); await s('bilan bas')
             await ev("()=>{TG.api.save.car.fin.stop=true;TG.UI.season()}"); await clic('#cEnd'); await pg.wait_for_timeout(900); await s('retraite')
         print('==',L,'· erreurs',[l[:300] for l in logs if l.startswith('ERR')]); print('oubliés :',await ev(MISS)); print('débordent :',D); await b.close()
         n=9; h=-(-len(I)//n); im=Image.new('RGB',(n*(W+6),h*(H+6)))

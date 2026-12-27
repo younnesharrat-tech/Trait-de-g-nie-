@@ -418,8 +418,8 @@ Jij eindigt voor hem
 Hij eindigt voor jou
 Gelijk
 Je bent de beste speler van de wereld
-Je hoort bij de tien beste spelers van de wereld
-Uitreiking bekijken
+Kampioenen!
+Het niveau stijgt: ze verdedigen beter en scoren meer.
 Prijzen
 Naar Europa
 Einde van de carrière
@@ -1593,4 +1593,7 @@ Slank
 Atletisch
 Sterk
 Paardenstaart
+@clubs
+Je club houdt je niet. Kies waar je opnieuw begint.
+Je klimt één trede per keer: vijfsterrenclubs bellen alleen spelers die al schitteren.
 ` });

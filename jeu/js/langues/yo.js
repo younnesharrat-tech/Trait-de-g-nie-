@@ -418,8 +418,8 @@ O parí ṣáájú rẹ̀
 Ó parí ṣáájú rẹ
 Ẹ dọ́gba
 Ìwọ ni agbábọ́ọ̀lù tó dára jù lágbàáyé
-O wà nínú mẹ́wàá tó dára jù lágbàáyé
-Wo ayẹyẹ náà
+Aṣẹ́gun!
+Ìpele ń ga sí i: wọ́n ń dáàbò bo dáadáa, wọ́n sì ń gbá bọ́ọ̀lù wọlé sí i.
 Àwọn ife
 Sí Yúróòpù
 Ìparí iṣẹ́
@@ -1593,4 +1593,7 @@ Tẹ́ẹ́rẹ́
 Ti eléré
 Alágbára
 Ìrù ẹṣin
+@clubs
+Ẹgbẹ́ rẹ kò dá ọ dúró. Yan ibi tí wàá ti tún bẹ̀rẹ̀.
+Ìgbésẹ̀ kan lẹ́ẹ̀kan là ń gùn: ẹgbẹ́ oníràwọ̀ márùn-ún máa ń pe àwọn agbábọ́ọ̀lù tó ti ń tàn nìkan.
 ` });

@@ -418,8 +418,8 @@ Lõpetad eespool
 Tema lõpetab eespool
 Viik
 Oled maailma parim mängija
-Oled maailma kümne parima mängija seas
-Vaata galat
+Meistrid!
+Tase tõuseb: nad kaitsevad paremini ja löövad rohkem väravaid.
 Karikad
 Suund Euroopa
 Karjääri lõpp
@@ -1593,4 +1593,7 @@ Sale
 Sportlik
 Tugev
 Hobusesaba
+@clubs
+Klubi ei jäta sind alles. Vali, kust uuesti alustada.
+Tõustakse aste korraga: viietärniklubid helistavad ainult mängijatele, kes juba säravad.
 ` });

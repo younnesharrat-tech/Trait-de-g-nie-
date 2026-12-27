@@ -418,8 +418,8 @@ Završavaš ispred
 On završava ispred tebe
 Izjednačeno
 Ti si najbolji igrač svijeta
-Među deset si najboljih igrača svijeta
-Pogledaj svečanost
+Prvaci!
+Nivo raste: bolje se brane i više zabijaju.
 Trofeji
 Pravac Evropa
 Kraj karijere
@@ -1593,4 +1593,7 @@ Vitka
 Sportska
 Snažna
 Konjski rep
+@clubs
+Klub te ne zadržava. Izaberi gdje ćeš ponovo krenuti.
+Penješ se stepenicu po stepenicu: klubovi s pet zvjezdica zovu samo igrače koji već blistaju.
 ` });
