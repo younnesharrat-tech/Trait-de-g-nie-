@@ -1596,4 +1596,18 @@ Hästsvans
 @clubs
 Klubben behåller dig inte. Välj var du börjar om.
 Man klättrar ett steg i taget: femstjärniga klubbar ringer bara spelare som redan glänser.
+Ta med mitt spel
+Kopiera ditt spel och klistra in det i spelet på den andra enheten.
+Kopiera mitt spel
+Kopierat!
+Klistra in ett spel
+Koden fungerar inte. Kopiera hela.
+Jag har redan ett spel
+Det ersätter ditt nuvarande spel.
+Lägg spelet på hemskärmen
+Tryck på Dela. Ser du •••, tryck på dem först.
+Välj ”Hemskärmen”.
+Öppna webbläsarens meny.
+Öppna spelet från hemskärmen.
+Installera spelet
 ` });

@@ -1596,4 +1596,18 @@ Hobusesaba
 @clubs
 Klubi ei jäta sind alles. Vali, kust uuesti alustada.
 Tõustakse aste korraga: viietärniklubid helistavad ainult mängijatele, kes juba säravad.
+Võta mu mäng kaasa
+Kopeeri oma mäng ja kleebi see teise seadme mängu.
+Kopeeri minu mäng
+Kopeeritud!
+Kleebi mäng
+See kood ei tööta. Kopeeri see tervenisti.
+Mul on juba mäng
+See asendab su praeguse mängu.
+Pane mäng avaekraanile
+Puuduta nuppu Jaga. Kui näed •••, puuduta enne seda.
+Vali „Avaekraan“.
+Ava brauseri menüü.
+Ava mäng avaekraanilt.
+Paigalda mäng
 ` });

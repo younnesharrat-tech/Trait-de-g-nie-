@@ -1596,4 +1596,18 @@ Poninhäntä
 @clubs
 Seurasi ei pidä sinua. Valitse, mistä aloitat uudelleen.
 Noustaan askel kerrallaan: viiden tähden seurat soittavat vain pelaajille, jotka jo loistavat.
+Ota pelini mukaan
+Kopioi pelisi ja liitä se toisen laitteen peliin.
+Kopioi pelini
+Kopioitu!
+Liitä peli
+Koodi ei toimi. Kopioi se kokonaan.
+Minulla on jo peli
+Se korvaa nykyisen pelisi.
+Laita peli kotinäytölle
+Napauta Jaa. Jos näet •••, napauta ensin sitä.
+Valitse ”Koti-valikko”.
+Avaa selaimen valikko.
+Avaa peli kotinäytöltä.
+Asenna peli
 ` });

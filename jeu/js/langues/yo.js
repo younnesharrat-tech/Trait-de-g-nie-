@@ -1596,4 +1596,18 @@ Alágbára
 @clubs
 Ẹgbẹ́ rẹ kò dá ọ dúró. Yan ibi tí wàá ti tún bẹ̀rẹ̀.
 Ìgbésẹ̀ kan lẹ́ẹ̀kan là ń gùn: ẹgbẹ́ oníràwọ̀ márùn-ún máa ń pe àwọn agbábọ́ọ̀lù tó ti ń tàn nìkan.
+Mú eré mi lọ
+Ṣe àdàkọ eré rẹ, kí o sì lẹ̀ ẹ́ mọ́ eré tó wà lórí ẹ̀rọ kejì.
+Ṣe àdàkọ eré mi
+A ti ṣe àdàkọ!
+Lẹ eré mọ́
+Kóòdù yìí kò ṣiṣẹ́. Ṣe àdàkọ gbogbo rẹ̀.
+Mo ti ní eré tẹ́lẹ̀
+Ó rọ́pò eré rẹ ti báyìí.
+Fi eré náà sí ojú ìbẹ̀rẹ̀
+Tẹ Pín. Bí o bá rí •••, tẹ ẹ́ ná.
+Yan “Ojú ìbẹ̀rẹ̀”.
+Ṣí àtòjọ aṣàwákiri.
+Ṣí eré náà láti ojú ìbẹ̀rẹ̀.
+Fi eré náà sórí fóònù
 ` });

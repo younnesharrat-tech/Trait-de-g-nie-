@@ -1596,4 +1596,18 @@ Quyruq saç
 @clubs
 Klubun səni saxlamır. Haradan yenidən başlayacağını seç.
 Hər dəfə bir pillə qalxırsan: beşulduzlu klublar yalnız artıq parlayan oyunçuları çağırır.
+Oyunumu özümlə apar
+Oyununu kopyala, sonra o biri cihazdakı oyuna yapışdır.
+Oyunumu kopyala
+Kopyalandı!
+Oyunu yapışdır
+Bu kod işləmir. Onu bütöv kopyala.
+Artıq oyunum var
+İndiki oyununu əvəz edir.
+Oyunu ana ekranına qoy
+Paylaş düyməsinə toxun. ••• görürsənsə, əvvəl ona toxun.
+“Ana ekran” seç.
+Brauzerin menyusunu aç.
+Oyunu ana ekranından aç.
+Oyunu quraşdır
 ` });

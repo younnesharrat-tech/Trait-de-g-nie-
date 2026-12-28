@@ -1596,4 +1596,18 @@ Culík
 @clubs
 Klub si tě nenechá. Vyber si, kde začneš znovu.
 Stoupá se po jednom stupni: pětihvězdičkové kluby volají jen hráče, kteří už září.
+Vzít si hru s sebou
+Zkopíruj svou hru a vlož ji do hry na druhém zařízení.
+Zkopírovat mou hru
+Zkopírováno!
+Vložit hru
+Tenhle kód nefunguje. Zkopíruj ho celý.
+Už mám rozehranou hru
+Nahradí tvou současnou hru.
+Dej si hru na plochu
+Klepni na Sdílet. Když vidíš •••, klepni nejdřív na ně.
+Vyber „Plocha“.
+Otevři nabídku prohlížeče.
+Spouštěj hru z plochy.
+Nainstalovat hru
 ` });

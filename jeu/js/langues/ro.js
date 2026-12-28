@@ -1596,4 +1596,18 @@ Coadă de cal
 @clubs
 Clubul nu te păstrează. Alege de unde o iei de la capăt.
 Se urcă o treaptă pe rând: cluburile de cinci stele îi cheamă doar pe jucătorii care strălucesc deja.
+Ia jocul meu cu mine
+Copiază jocul tău, apoi lipește-l în jocul de pe celălalt aparat.
+Copiază jocul meu
+Copiat!
+Lipește un joc
+Codul acesta nu merge. Copiază-l întreg.
+Am deja un joc
+Îți înlocuiește jocul actual.
+Pune jocul pe ecranul principal
+Atinge Partajează. Dacă vezi •••, atinge-l întâi.
+Alege „Ecran principal”.
+Deschide meniul browserului.
+Deschide jocul de pe ecranul principal.
+Instalează jocul
 ` });

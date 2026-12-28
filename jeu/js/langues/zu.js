@@ -1596,4 +1596,18 @@ Umsila wehhashi
 @clubs
 Iqembu lakho alikugcini. Khetha lapho uqala khona kabusha.
 Ukhuphuka isinyathelo ngesikhathi: amaqembu anezinkanyezi ezinhlanu abiza kuphela abadlali asebevele bekhanya.
+Thatha umdlalo wami
+Kopisha umdlalo wakho, bese uwunamathisela emdlalweni okwenye idivayisi.
+Kopisha umdlalo wami
+Ikopishiwe!
+Namathisela umdlalo
+Le khodi ayisebenzi. Yikopishe yonke.
+Senginawo umdlalo
+Uthatha indawo yomdlalo wakho wamanje.
+Beka umdlalo esikrinini sasekhaya
+Thepha okuthi Yabelana. Uma ubona •••, thepha lapho kuqala.
+Khetha “Isikrini Sasekhaya”.
+Vula imenyu yesiphequluli.
+Vula umdlalo esikrinini sasekhaya.
+Faka umdlalo efonini
 ` });

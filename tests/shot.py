@@ -33,7 +33,7 @@ servir()
 async def boot(p,w=390,h=780,dpr=1,storage=None):
     if storage is not False: storage=dict({'lang':LANGUE},**(storage or {})); storage['av']={'f':0,**(storage.get('av') or {'name':'Samir'}),**FEMME}; storage['seen']=dict({'tuto':1,'nom':1},**storage.get('seen',{})) # pas de proposition de tutoriel pendant les tests ; storage=False : téléphone où le jeu n'a jamais été ouvert
     b=await p.chromium.launch(executable_path=os.environ.get('CHROMIUM') or None,args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
-    c=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=dpr,has_touch=True,locale='fr-FR',timezone_id='Europe/Paris')
+    c=await b.new_context(viewport={'width':w,'height':h},device_scale_factor=dpr,has_touch=True,service_workers='block',locale='fr-FR',timezone_id='Europe/Paris')
     pg=await c.new_page()
     async def r(route):
         u=route.request.url

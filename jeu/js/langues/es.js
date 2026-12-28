@@ -1596,4 +1596,18 @@ Coleta
 @clubs
 Tu club no te renueva. Elige dónde volver a empezar.
 Se sube un escalón cada vez: los clubes de cinco estrellas solo llaman a los jugadores que ya brillan.
+Llevarme mi partida
+Copia tu partida y pégala en el juego del otro dispositivo.
+Copiar mi partida
+¡Copiada!
+Pegar una partida
+Este código no funciona. Cópialo entero.
+Ya tengo una partida
+Sustituye a tu partida actual.
+Pon el juego en tu pantalla de inicio
+Toca Compartir. Si ves •••, tócalo primero.
+Elige «Pantalla de inicio».
+Abre el menú del navegador.
+Abre el juego desde tu pantalla de inicio.
+Instalar el juego
 ` });

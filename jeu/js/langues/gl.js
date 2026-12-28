@@ -1596,4 +1596,18 @@ Cola de cabalo
 @clubs
 O teu club non te renova. Elixe onde volver empezar.
 Súbese un chanzo cada vez: os clubs de cinco estrelas só chaman aos xogadores que xa brillan.
+Levar a miña partida
+Copia a túa partida e pégaa no xogo do outro dispositivo.
+Copiar a miña partida
+Copiada!
+Pegar unha partida
+Este código non funciona. Cópiao enteiro.
+Xa teño unha partida
+Substitúe a túa partida actual.
+Pon o xogo na pantalla de inicio
+Toca Compartir. Se ves •••, tócao primeiro.
+Escolle «Pantalla de inicio».
+Abre o menú do navegador.
+Abre o xogo desde a pantalla de inicio.
+Instalar o xogo
 ` });

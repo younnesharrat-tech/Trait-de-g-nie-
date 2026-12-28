@@ -1596,4 +1596,18 @@ Ponytail
 @clubs
 Your club isn’t keeping you. Choose where to start again.
 You climb one step at a time: five-star clubs only call players who already shine.
+Take my game with me
+Copy your game, then paste it into the game on the other device.
+Copy my game
+Copied!
+Paste a game
+This code doesn’t work. Copy all of it.
+I already have a game
+It replaces your current game.
+Put the game on your home screen
+Tap Share. If you see •••, tap it first.
+Choose “Home Screen”.
+Open the browser menu.
+Open the game from your home screen.
+Install the game
 ` });

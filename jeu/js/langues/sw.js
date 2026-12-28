@@ -1596,4 +1596,18 @@ Mkia wa farasi
 @clubs
 Klabu yako haikubakishi. Chagua pa kuanzia tena.
 Unapanda ngazi moja kwa wakati: klabu za nyota tano huwaita tu wachezaji wanaong’ara tayari.
+Beba mchezo wangu
+Nakili mchezo wako, kisha ubandike kwenye mchezo wa kifaa kingine.
+Nakili mchezo wangu
+Imenakiliwa!
+Bandika mchezo
+Msimbo huu haufanyi kazi. Unakili wote.
+Tayari nina mchezo
+Unachukua nafasi ya mchezo wako wa sasa.
+Weka mchezo kwenye skrini ya kwanza
+Gusa Shiriki. Ukiona •••, iguse hiyo kwanza.
+Chagua “Skrini ya Kwanza”.
+Fungua menyu ya kivinjari.
+Fungua mchezo kutoka skrini ya kwanza.
+Sakinisha mchezo
 ` });

@@ -1596,4 +1596,18 @@ Ponytail
 @clubs
 Hindi ka pananatilihin ng club mo. Pumili kung saan magsisimula muli.
 Isang baitang sa bawat pagkakataon: ang mga five-star club ay tumatawag lang sa mga manlalarong nagniningning na.
+Dalhin ang laro ko
+Kopyahin ang laro mo, tapos i-paste sa laro sa kabilang device.
+Kopyahin ang laro ko
+Nakopya na!
+Mag-paste ng laro
+Hindi gumagana ang code. Kopyahin nang buo.
+May laro na ako
+Papalitan nito ang laro mo ngayon.
+Ilagay ang laro sa home screen
+Pindutin ang Share. Kung may •••, iyon muna ang pindutin.
+Piliin ang “Home Screen”.
+Buksan ang menu ng browser.
+Buksan ang laro mula sa home screen.
+I-install ang laro
 ` });

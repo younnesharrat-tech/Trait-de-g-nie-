@@ -1596,4 +1596,18 @@ Pónaí
 @clubs
 Níl do chlub do do choinneáil. Roghnaigh cá dtosóidh tú arís.
 Céim ar chéim a théitear suas: ní ghlaonn clubanna cúig réalta ach ar imreoirí atá ag lonrú cheana.
+Tabhair mo chluiche liom
+Cóipeáil do chluiche, ansin greamaigh é sa chluiche ar an ngléas eile.
+Cóipeáil mo chluiche
+Cóipeáilte!
+Greamaigh cluiche
+Ní oibríonn an cód seo. Cóipeáil ina iomláine é.
+Tá cluiche agam cheana
+Gabhann sé áit do chluiche reatha.
+Cuir an cluiche ar do scáileán baile
+Tapáil Comhroinn. Má fheiceann tú •••, tapáil é sin ar dtús.
+Roghnaigh “Scáileán Baile”.
+Oscail roghchlár an bhrabhsálaí.
+Oscail an cluiche ó do scáileán baile.
+Suiteáil an cluiche
 ` });

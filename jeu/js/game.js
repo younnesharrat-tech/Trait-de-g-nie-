@@ -904,14 +904,14 @@ function training() {
 $('bPause').innerHTML = I.pause; $('bBack').innerHTML = I.back; on('bPause', pause); $('bCam').innerHTML = I.cam; on('bCam', nextView); $('bEx').innerHTML = I.voir; on('bEx', revoir); on('bBack', () => { if (!G.bg) homeScene(); show('home'); training(); }); on('bTr', training); on('bHelp', tutoList); on('skip', endReplay);
 document.addEventListener('visibilitychange', () => { snd.pause(document.hidden); if (document.hidden) pause(); }); addEventListener('resize', size); addEventListener('resize', () => { if (matchMedia('(orientation:landscape) and (max-height:520px) and (min-width:560px)').matches) pause(); }); new ResizeObserver(size).observe(document.body);
 
-// Passe à l'autre partie, ou à un jeu tout neuf s'il n'y en a pas (Réglages), sans recharger la page.
-async function change() {
-  if (!T.Partie.echange()) return; const neuf = !T.Partie.lit(KEY); charge(); G.vx = 0; quality(palier()); tint(); snd.set(save.snd);
+// Passe à l'autre partie, à une partie collée (j), ou à un jeu tout neuf s'il n'y en a pas (Réglages), sans recharger la page.
+async function change(j, perd) {
+  if (!(j ? T.Partie.prendre(j, perd) : T.Partie.echange())) return; const neuf = !T.Partie.lit(KEY); charge(); G.vx = 0; quality(palier()); tint(); snd.set(save.snd);
   await T.Langue.mettre(T.Langue.depart()); home(); if (neuf) T.UI.langues(null, 1); else T.UI.suiteDebut();
 }
 T.api = { change, reste: resteE, line, tutoCard, tutoList, aide: aideCard, angles: v => { RV = v; }, suites: SUITES, G, R, VUES, setZoom, zoom, show, card, on, wipe, begin, home, homeScene, dressHome, kits, myClub, save, keep, snd, call, make, rewind, endRewind, startReplay, sacre, vie, world, squad, stage, quality, tint, hud, INKS, KITS, stars, sound, I, get Q() { return Q; }, fps: () => Math.min(120, Math.round(fps)), fin: () => { G.sim = null; G.bg = true; } };
 T.initUI();
-quality(Q); tint(); snd.set(save.snd); home(); if (NEUVE) T.UI.langues(null, 1); else T.UI.suiteDebut();
+quality(Q); tint(); snd.set(save.snd); home(); { const va = () => NEUVE ? T.UI.langues(null, 1) : T.UI.suiteDebut(); if (T.Appli.propose()) T.UI.installer(va); else va(); }
 // Si la page se met à jour pendant une partie, on la reprend au début de l'action en cours.
 try { const hot = window.claude && window.claude.hot; if (hot) { hot.snapshot(() => G.sim && !G.bg && !isM() && G.mode !== 'tuto' ? { m: G.mode, lv: G.lv, n: G.n, sc: G.score, sd: G.seed, va: G.vars, dk: G.dayK } : {}); hot.ready(d => { if (!d || !d.m) return; G.bg = false; if (d.m === 'career') startLevel(d.lv | 0); else { Object.assign(G, { mode: d.m, n: d.n, score: d.sc, seed: d.sd, vars: d.va, dayK: d.dk }); show('hud'); begin(T.endless(G.n, G.seed)); } }); } } catch (e) {} T.G = G; Object.assign(T.api, { tick, startTuto, training, startLevel, startEndless, render: () => R.render(scene, cam), cam, toScreen, R });
 G.cp.copy(V3(1.2, 1.45, 21.6)); tick(.016); R.render(scene, cam); requestAnimationFrame(t => { last = t; requestAnimationFrame(loop); }); $('load').style.opacity = 0; setTimeout(() => $('load').remove(), 450);

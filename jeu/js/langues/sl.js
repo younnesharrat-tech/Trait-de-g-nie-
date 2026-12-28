@@ -1596,4 +1596,18 @@ Konjski rep
 @clubs
 Klub te ne zadrži. Izberi, kje boš začel znova.
 Vzpenjaš se po eno stopnico: klubi s petimi zvezdicami pokličejo le igralce, ki že blestijo.
+Vzemi mojo igro
+Kopiraj svojo igro in jo prilepi v igro na drugi napravi.
+Kopiraj mojo igro
+Kopirano!
+Prilepi igro
+Ta koda ne deluje. Kopiraj jo v celoti.
+Igro že imam
+Zamenja tvojo sedanjo igro.
+Daj igro na začetni zaslon
+Tapni Deli. Če vidiš •••, najprej tapni to.
+Izberi »Začetni zaslon«.
+Odpri meni brskalnika.
+Odpiraj igro z začetnega zaslona.
+Namesti igro
 ` });

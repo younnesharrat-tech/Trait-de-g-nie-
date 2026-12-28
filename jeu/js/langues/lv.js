@@ -1596,4 +1596,18 @@ Zirgaste
 @clubs
 Klubs tevi nepatur. Izvēlies, kur sākt no jauna.
 Augšup kāpj pa vienam pakāpienam: piecu zvaigžņu klubi zvana tikai spēlētājiem, kuri jau mirdz.
+Paņemt līdzi manu spēli
+Nokopē savu spēli un ielīmē to spēlē otrā ierīcē.
+Kopēt manu spēli
+Nokopēts!
+Ielīmēt spēli
+Šis kods nestrādā. Nokopē to visu.
+Man jau ir spēle
+Tā aizstāj tavu pašreizējo spēli.
+Noliec spēli sākuma ekrānā
+Pieskaries „Kopīgot“. Ja redzi •••, vispirms pieskaries tam.
+Izvēlies „Sākuma ekrāns“.
+Atver pārlūka izvēlni.
+Atver spēli no sākuma ekrāna.
+Instalēt spēli
 ` });

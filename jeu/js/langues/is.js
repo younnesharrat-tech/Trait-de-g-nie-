@@ -1596,4 +1596,18 @@ Tagl
 @clubs
 Félagið heldur þér ekki. Veldu hvar þú byrjar aftur.
 Maður klifrar eitt þrep í einu: fimm stjörnu félög hringja aðeins í leikmenn sem skína nú þegar.
+Taka leikinn minn með
+Afritaðu leikinn þinn og límdu hann inn í leikinn í hinu tækinu.
+Afrita leikinn minn
+Afritað!
+Líma inn leik
+Þessi kóði virkar ekki. Afritaðu hann allan.
+Ég á leik fyrir
+Hann kemur í stað núverandi leiks.
+Settu leikinn á heimaskjáinn
+Ýttu á Deila. Ef þú sérð •••, ýttu fyrst á það.
+Veldu „Heimaskjár“.
+Opnaðu valmynd vafrans.
+Opnaðu leikinn af heimaskjánum.
+Setja leikinn upp
 ` });

@@ -1596,4 +1596,18 @@ Ot dumi
 @clubs
 Klubing seni olib qolmaydi. Qayerdan qayta boshlashni tanla.
 Har safar bir pog‘ona ko‘tarilasan: besh yulduzli klublar faqat allaqachon porlayotgan o‘yinchilarni chaqiradi.
+O‘yinimni olib ketish
+O‘yiningni nusxala, keyin boshqa qurilmadagi o‘yinga qo‘y.
+O‘yinimni nusxalash
+Nusxalandi!
+O‘yinni qo‘yish
+Bu kod ishlamaydi. Uni to‘liq nusxala.
+Menda o‘yin bor
+U hozirgi o‘yiningning o‘rnini oladi.
+O‘yinni bosh ekranga qo‘y
+“Ulashish”ni bos. ••• ko‘rsang, avval uni bos.
+“Bosh ekran”ni tanla.
+Brauzer menyusini och.
+O‘yinni bosh ekrandan och.
+O‘yinni o‘rnatish
 ` });

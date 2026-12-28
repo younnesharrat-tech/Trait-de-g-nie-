@@ -1596,4 +1596,18 @@ Paardenstaart
 @clubs
 Je club houdt je niet. Kies waar je opnieuw begint.
 Je klimt één trede per keer: vijfsterrenclubs bellen alleen spelers die al schitteren.
+Mijn spel meenemen
+Kopieer je spel en plak het in het spel op het andere apparaat.
+Mijn spel kopiëren
+Gekopieerd!
+Een spel plakken
+Deze code werkt niet. Kopieer hem helemaal.
+Ik heb al een spel
+Het vervangt je huidige spel.
+Zet het spel op je beginscherm
+Tik op Deel. Zie je •••, tik daar dan eerst op.
+Kies ‘Beginscherm’.
+Open het menu van de browser.
+Open het spel vanaf je beginscherm.
+Spel installeren
 ` });

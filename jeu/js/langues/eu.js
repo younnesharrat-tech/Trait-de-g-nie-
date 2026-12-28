@@ -1596,4 +1596,18 @@ Zaldi-buztana
 @clubs
 Zure klubak ez zaitu mantenduko. Aukeratu non hasi berriro.
 Maila bat igotzen da aldiko: bost izarreko klubek jada distira egiten duten jokalariei bakarrik deitzen diete.
+Eraman nire partida
+Kopiatu zure partida, eta itsatsi beste gailuko jokoan.
+Kopiatu nire partida
+Kopiatuta!
+Itsatsi partida bat
+Kode honek ez du balio. Kopiatu osorik.
+Badut partida bat
+Oraingo partidaren lekua hartzen du.
+Jarri jokoa hasierako pantailan
+Ukitu Partekatu. ••• ikusten baduzu, ukitu hori lehenik.
+Aukeratu «Hasierako pantaila».
+Ireki nabigatzailearen menua.
+Ireki jokoa hasierako pantailatik.
+Instalatu jokoa
 ` });

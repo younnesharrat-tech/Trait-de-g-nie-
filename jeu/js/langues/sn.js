@@ -1596,4 +1596,18 @@ Bvudzi rakasungwa
 @clubs
 Kirabhu yako haisi kukuchengeta. Sarudza kwaunotangira zvakare.
 Unokwira nhanho imwe chete panguva: makirabhu enyeredzi shanu anongodaidza vatambi vatopenya.
+Enda nemutambo wangu
+Kopa mutambo wako, wouisa mumutambo uri pane chimwe chishandiso.
+Kopa mutambo wangu
+Wakopwa!
+Isa mutambo
+Kodhi iyi haishandi. Ikope yose.
+Ndinotova nemutambo
+Unotsiva mutambo wako wazvino.
+Isa mutambo pachidzitiro chekutanga
+Bata Govera. Kana uchiona •••, tanga nekubata ipapo.
+Sarudza “Chidzitiro chekutanga”.
+Vhura menyu yebhurawuza.
+Vhura mutambo kubva pachidzitiro chekutanga.
+Isa mutambo pafoni
 ` });

@@ -1596,4 +1596,18 @@ Timo guntan
 @clubs
 Kooxdaadu kuma haynayso. Dooro halka aad mar kale ka bilaabayso.
 Hal tallaabo markiiba waa la koraa: kooxaha shanta xiddigood waxay u yeeraan oo keliya ciyaartoyda hore u ifaya.
+Qaado ciyaartayda
+Koobi garee ciyaartaada, dabadeed ku dheji ciyaarta qalabka kale.
+Koobi garee ciyaartayda
+Waa la koobiyeeyay!
+Ku dheji ciyaar
+Koodhkani ma shaqeeyo. Koobi garee dhammaantiis.
+Hore ayaan ciyaar u haystaa
+Waxay beddeshaa ciyaartaada hadda.
+Ciyaarta saar shaashadda hore
+Taabo La wadaag. Haddii aad aragto •••, marka hore taabo.
+Dooro “Shaashadda hore”.
+Fur liiska biraawsarka.
+Ciyaarta ka fur shaashadda hore.
+Rakib ciyaarta
 ` });

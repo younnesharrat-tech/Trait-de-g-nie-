@@ -1596,4 +1596,18 @@ Rabo de cavalo
 @clubs
 O teu clube não fica contigo. Escolhe onde recomeçar.
 Sobe-se um degrau de cada vez: os clubes de cinco estrelas só chamam jogadores que já brilham.
+Levar o meu jogo
+Copia o teu jogo e cola-o no jogo do outro aparelho.
+Copiar o meu jogo
+Copiado!
+Colar um jogo
+Este código não funciona. Copia-o inteiro.
+Já tenho um jogo
+Ele substitui o teu jogo atual.
+Põe o jogo no teu ecrã inicial
+Toca em Partilhar. Se vires •••, toca aí primeiro.
+Escolhe “Ecrã principal”.
+Abre o menu do navegador.
+Abre o jogo a partir do ecrã inicial.
+Instalar o jogo
 ` });

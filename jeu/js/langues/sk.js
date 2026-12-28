@@ -1596,4 +1596,18 @@ Konský chvost
 @clubs
 Klub si ťa nenechá. Vyber si, kde začneš znova.
 Stúpa sa po jednom stupni: päťhviezdičkové kluby volajú len hráčov, ktorí už žiaria.
+Vziať si hru so sebou
+Skopíruj svoju hru a vlož ju do hry na druhom zariadení.
+Kopírovať moju hru
+Skopírované!
+Vložiť hru
+Tento kód nefunguje. Skopíruj ho celý.
+Už mám rozohranú hru
+Nahradí tvoju súčasnú hru.
+Daj si hru na plochu
+Ťukni na Zdieľať. Ak vidíš •••, ťukni najprv na ne.
+Vyber „Plocha“.
+Otvor ponuku prehliadača.
+Spúšťaj hru z plochy.
+Nainštalovať hru
 ` });

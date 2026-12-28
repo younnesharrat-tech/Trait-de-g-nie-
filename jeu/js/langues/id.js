@@ -1596,4 +1596,18 @@ Kuncir kuda
 @clubs
 Klubmu tidak mempertahankanmu. Pilih tempat untuk memulai lagi.
 Naik satu tingkat demi satu tingkat: klub bintang lima hanya memanggil pemain yang sudah bersinar.
+Bawa permainanku
+Salin permainanmu, lalu tempel di game pada perangkat lain.
+Salin permainanku
+Tersalin!
+Tempel permainan
+Kode ini tidak berfungsi. Salin semuanya.
+Aku sudah punya permainan
+Ini menggantikan permainanmu sekarang.
+Taruh game di layar utama
+Ketuk Bagikan. Kalau ada •••, ketuk itu dulu.
+Pilih “Layar Utama”.
+Buka menu browser.
+Buka game dari layar utama.
+Pasang game
 ` });

@@ -1596,4 +1596,18 @@ Mokila ya mpúnda
 @clubs
 Club na yo ebatelaka yo te. Pona esika ya kobanda lisusu.
 Omataka litambe moko na moko: ba clubs ya minzoto mitano ebengaka kaka bato oyo bazali kongenga.
+Komema lisano na ngáí
+Kopia lisano na yo, na nsima tya yangó na lisano ya aparɛyi mosusu.
+Kopia lisano na ngáí
+Ekopiami!
+Tya lisano
+Kɔdi oyo ezali kosala te. Kopia yangó mobimba.
+Nazali na lisano kala
+Ekozwa esika ya lisano na yo ya sikoyo.
+Tya lisano na ekrã ya ebandeli
+Finá Kabola. Soki omoni •••, finá yangó liboso.
+Poná « Ekrã ya ebandeli ».
+Fungolá menu ya navigatɛrɛ.
+Fungolá lisano na ekrã ya ebandeli.
+Kɔtisa lisano
 ` });

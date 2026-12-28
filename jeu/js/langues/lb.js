@@ -1596,4 +1596,18 @@ Päerdsschwanz
 @clubs
 Däi Club behält dech net. Wiel, wou s du nei ufänks.
 Et geet Stuf fir Stuf erop: Fënnef-Stären-Clibb ruffen nëmme Spiller un, déi scho glänzen.
+Mäi Spill mathuelen
+Kopéier däi Spill a setz et an d’Spill um aneren Apparat an.
+Mäi Spill kopéieren
+Kopéiert!
+E Spill asetzen
+Dëse Code geet net. Kopéier en ganz.
+Ech hu schonn e Spill
+Et ersetzt däin aktuellt Spill.
+Leeë d’Spill op den Startschierm
+Tipp op Deelen. Gesäis de •••, tipp fir d’éischt drop.
+Wiel „Startschierm“.
+Maach de Menü vum Browser op.
+Maach d’Spill vum Startschierm aus op.
+D’Spill installéieren
 ` });

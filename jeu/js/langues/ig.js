@@ -1596,4 +1596,18 @@ Ntutu ọdụ ịnyịnya
 @clubs
 Klọb gị agaghị edebe gị. Họrọ ebe ị ga-amalitegharị.
 A na-arị otu nzọụkwụ n’otu oge: klọb kpakpando ise na-akpọ naanị ndị egwuregwu na-enwuworị.
+Were egwuregwu m
+Detuo egwuregwu gị, wee mado ya n’egwuregwu dị na ngwaọrụ nke ọzọ.
+Detuo egwuregwu m
+E detuola ya!
+Mado egwuregwu
+Koodu a anaghị arụ ọrụ. Detuo ya niile.
+Enwere m egwuregwu
+Ọ na-anọchi egwuregwu gị ugbu a.
+Tinye egwuregwu n’ihuenyo mbụ gị
+Metụ Kekọrịta. Ọ bụrụ na ị hụ •••, buru ụzọ metụ ya.
+Họrọ “Ihuenyo mbụ”.
+Mepee menu nke ihe nchọgharị.
+Mepee egwuregwu site n’ihuenyo mbụ gị.
+Wụnye egwuregwu
 ` });

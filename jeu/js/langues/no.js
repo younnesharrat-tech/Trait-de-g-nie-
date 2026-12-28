@@ -1596,4 +1596,18 @@ Hestehale
 @clubs
 Klubben beholder deg ikke. Velg hvor du starter på nytt.
 Man klatrer ett trinn om gangen: femstjerners klubber ringer bare spillere som allerede stråler.
+Ta med spillet mitt
+Kopier spillet ditt, og lim det inn i spillet på den andre enheten.
+Kopier spillet mitt
+Kopiert!
+Lim inn et spill
+Koden virker ikke. Kopier hele.
+Jeg har et spill fra før
+Det erstatter spillet du har nå.
+Legg spillet på hjemskjermen
+Trykk på Del. Ser du •••, trykk på dem først.
+Velg «Hjem-skjerm».
+Åpne menyen i nettleseren.
+Åpne spillet fra hjemskjermen.
+Installer spillet
 ` });

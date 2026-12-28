@@ -1596,4 +1596,18 @@ Tóc đuôi ngựa
 @clubs
 Câu lạc bộ không giữ bạn lại. Hãy chọn nơi bắt đầu lại.
 Mỗi lần chỉ leo một bậc: các câu lạc bộ năm sao chỉ gọi những cầu thủ đã tỏa sáng.
+Mang theo ván của tôi
+Sao chép ván của bạn rồi dán vào trò chơi trên thiết bị kia.
+Sao chép ván của tôi
+Đã sao chép!
+Dán một ván
+Mã này không dùng được. Hãy sao chép đầy đủ.
+Tôi đã có ván chơi
+Ván này thay cho ván hiện tại của bạn.
+Đặt trò chơi lên màn hình chính
+Chạm Chia sẻ. Nếu thấy •••, hãy chạm vào đó trước.
+Chọn “Màn hình chính”.
+Mở menu của trình duyệt.
+Mở trò chơi từ màn hình chính.
+Cài đặt trò chơi
 ` });

@@ -1596,4 +1596,18 @@ Ke chwal
 @clubs
 Klib ou a pa kenbe ou. Chwazi ki kote w ap rekòmanse.
 Ou monte yon mach alafwa: klib senk zetwal yo rele sèlman jwè ki deja ap briye.
+Pote pati mwen ale
+Kopye pati w la, epi kole l nan jwèt la sou lòt aparèy la.
+Kopye pati mwen
+Li kopye!
+Kole yon pati
+Kòd sa a pa mache. Kopye l nèt.
+Mwen gen yon pati deja
+Li pran plas pati w ap jwe kounye a.
+Mete jwèt la sou ekran dakèy ou
+Peze Pataje. Si w wè •••, peze l anvan.
+Chwazi « Ekran dakèy ».
+Louvri meni navigatè a.
+Louvri jwèt la sou ekran dakèy ou.
+Enstale jwèt la
 ` });

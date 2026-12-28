@@ -13,6 +13,14 @@ Jeu de foot 3D pour téléphone : trace la trajectoire du ballon au doigt, marqu
 - `tests/` : parties jouées automatiquement et captures d'écran.
 - `CLAUDE.md` : consignes lues par Claude Code à chaque session.
 
+## Mettre le jeu sur l'accueil du téléphone
+
+1. Une seule fois, sur GitHub : Settings, Pages, « Deploy from a branch », choisir la branche du jeu et le dossier `/ (root)`, puis Save.
+2. Ouvrir l'adresse donnée par GitHub dans Safari (iPhone) ou Chrome (Android) et suivre la carte affichée.
+3. Pour emporter sa carrière : Réglages, « Emporter ma partie », puis « J'ai déjà une partie » dans l'appli.
+
+Avant chaque envoi d'une nouvelle version : `python3 outils/appli.py`.
+
 ## Lancer le jeu sur un ordinateur
 
 ```bash
@@ -45,6 +53,7 @@ export CHROMIUM=$(node -e "import('@sparticuz/chromium').then(async c=>console.l
 
 ## Fait
 
+- **Appli** : icône, plein écran, jeu sans réseau, mises à jour toutes seules, partie emportée par un code. Essayée dans un navigateur qui imite l'iPhone et Android, pas encore sur un vrai téléphone.
 - **Titres** : une cinématique pour chaque trophée (championnat, coupes, Europe, sélection, Coupe du monde), dix trophées en 3D ; le Trait d'or, remis au bout d'un tapis rouge.
 - **Difficulté** : l'adversaire est plus ou moins fort selon sa place au classement ; le niveau monte de la Division 2 à la Division 1, puis aux cinq grands championnats ; ils marquent, et une occasion ratée se paie.
 - **Hiérarchie des clubs** : une à cinq étoiles, on monte d'une marche à la fois, un club trop grand peut ne pas te garder.

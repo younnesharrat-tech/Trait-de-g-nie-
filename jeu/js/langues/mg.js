@@ -1596,4 +1596,18 @@ Volo rambon-tsoavaly
 @clubs
 Tsy mitazona anao ny klioba. Safidio izay hanombohanao indray.
 Miakatra tsikelikely: ny klioba kintana dimy dia tsy miantso afa-tsy ireo mpilalao efa mamirapiratra.
+Hitondra ny lalaoko
+Adikao ny lalaonao, dia apetaho ao amin’ny lalao amin’ny fitaovana hafa.
+Adikao ny lalaoko
+Voadika!
+Mametaka lalao
+Tsy mandeha ity kaody ity. Adikao manontolo.
+Efa manana lalao aho
+Misolo ny lalaonao ankehitriny izy.
+Apetraho amin’ny efijery fandraisana ny lalao
+Tsindrio Zarao. Raha mahita ••• ianao, tsindrio aloha izany.
+Safidio ny “Efijery fandraisana”.
+Sokafy ny menion’ny navigateur.
+Sokafy avy amin’ny efijery fandraisana ny lalao.
+Hametraka ny lalao
 ` });

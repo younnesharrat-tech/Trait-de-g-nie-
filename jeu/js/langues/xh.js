@@ -1596,4 +1596,18 @@ Umsila wehashe
 @clubs
 Iklabhu yakho ayikugcini. Khetha apho uqala khona kwakhona.
 Unyuka inqanaba elinye ngexesha: iiklabhu zeenkwenkwezi ezintlanu zibiza kuphela abadlali abasele beqaqamba.
+Thatha umdlalo wam
+Khuphela umdlalo wakho, uwuncamathisele kumdlalo okwesinye isixhobo.
+Khuphela umdlalo wam
+Ikhutshelwe!
+Ncamathisela umdlalo
+Le khowudi ayisebenzi. Yikhuphele yonke.
+Sele ndinomdlalo
+Uthatha indawo yomdlalo wakho wangoku.
+Beka umdlalo kwiskrini sasekhaya
+Cofa u-Yabelana. Ukuba ubona •••, cofa apho kuqala.
+Khetha “Iskrini sasekhaya”.
+Vula imenyu yebhrawuza.
+Vula umdlalo kwiskrini sasekhaya.
+Faka umdlalo
 ` });

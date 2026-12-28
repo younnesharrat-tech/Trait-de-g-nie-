@@ -1596,4 +1596,18 @@ At kuyruğu
 @clubs
 Kulübün seni tutmuyor. Nerede yeniden başlayacağını seç.
 Her seferinde bir basamak çıkılır: beş yıldızlı kulüpler yalnızca zaten parlayan oyuncuları arar.
+Oyunumu yanıma al
+Oyununu kopyala, sonra diğer cihazdaki oyuna yapıştır.
+Oyunumu kopyala
+Kopyalandı!
+Oyun yapıştır
+Bu kod çalışmıyor. Tamamını kopyala.
+Zaten bir oyunum var
+Şu anki oyununun yerini alır.
+Oyunu ana ekranına koy
+Paylaş’a dokun. ••• görürsen önce ona dokun.
+“Ana Ekran”ı seç.
+Tarayıcının menüsünü aç.
+Oyunu ana ekranından aç.
+Oyunu yükle
 ` });

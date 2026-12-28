@@ -1596,4 +1596,18 @@ Cynffon ceffyl
 @clubs
 Dyw dy glwb ddim yn dy gadw. Dewis ble i ailddechrau.
 Un cam ar y tro: dim ond chwaraewyr sy’n disgleirio’n barod mae clybiau pum seren yn eu galw.
+Mynd â’m gêm
+Copïa dy gêm, yna gluda hi yn y gêm ar y ddyfais arall.
+Copïo fy ngêm
+Wedi copïo!
+Gludo gêm
+Dydy’r cod hwn ddim yn gweithio. Copïa’r cyfan.
+Mae gen i gêm yn barod
+Mae’n cymryd lle dy gêm bresennol.
+Rho’r gêm ar dy sgrin gartref
+Cyffwrdd â Rhannu. Os gweli di •••, cyffwrdd â hwnnw’n gyntaf.
+Dewis “Sgrin gartref”.
+Agor ddewislen y porwr.
+Agor y gêm o dy sgrin gartref.
+Gosod y gêm
 ` });

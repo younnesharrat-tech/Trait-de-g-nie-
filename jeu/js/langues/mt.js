@@ -1596,4 +1596,18 @@ Denb ta’ żiemel
 @clubs
 Il-klabb tiegħek mhux se jżommok. Agħżel fejn terġa’ tibda.
 Titla’ tarġa kull darba: klabbs b’ħames stilel iċemplu biss lill-plejers li diġà qed jiddu.
+Ħu l-logħba tiegħi miegħi
+Ikkopja l-logħba tiegħek, imbagħad waħħalha fil-logħba fuq l-apparat l-ieħor.
+Ikkopja l-logħba tiegħi
+Ikkupjata!
+Waħħal logħba
+Dan il-kodiċi ma jaħdimx. Ikkopjah kollu.
+Diġà għandi logħba
+Tieħu post il-logħba tiegħek ta’ issa.
+Poġġi l-logħba fuq l-iskrin ewlieni
+Mess Aqsam. Jekk tara •••, l-ewwel mess dik.
+Agħżel “Skrin ewlieni”.
+Iftaħ il-menu tal-browser.
+Iftaħ il-logħba mill-iskrin ewlieni.
+Installa l-logħba
 ` });

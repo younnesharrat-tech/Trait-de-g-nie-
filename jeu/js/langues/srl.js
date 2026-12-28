@@ -1596,4 +1596,18 @@ Konjski rep
 @clubs
 Klub te ne zadržava. Izaberi gde ćeš krenuti iznova.
 Penješ se stepenik po stepenik: klubovi sa pet zvezdica zovu samo igrače koji već blistaju.
+Ponesi moju igru
+Kopiraj svoju igru, pa je nalepi u igru na drugom uređaju.
+Kopiraj moju igru
+Kopirano!
+Nalepi igru
+Ovaj kod ne radi. Kopiraj ga celog.
+Već imam igru
+Ona zamenjuje tvoju sadašnju igru.
+Stavi igru na početni ekran
+Dodirni Podeli. Ako vidiš •••, prvo dodirni to.
+Izaberi „Početni ekran“.
+Otvori meni pregledača.
+Otvaraj igru sa početnog ekrana.
+Instaliraj igru
 ` });

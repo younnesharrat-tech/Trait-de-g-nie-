@@ -1596,4 +1596,18 @@ Geenu fas
 @clubs
 Sa klub du la bàyyi fa. Tànnal fan ngay tàmbaliwaat.
 Benn step rekk ngay yéeg saa su nekk: klub yi am juróomi biddiiw joueur yi leer ba noppi rekk lañuy woo.
+Yóbbu sama po
+Sotti sa po, ba noppi nga taf ko ci po mi nekk ci beneen aparey bi.
+Sotti sama po
+Sotti nañu ko!
+Taf po
+Kod bii doxul. Sotti ko yépp.
+Am naa po ba noppi
+Dafay wuutu sa po mu tey.
+Def po mi ci sa ekraŋ bu njëkk
+Bësal Séddale. Boo gisee •••, bësal ko jëkk.
+Tànnal « Ekraŋ bu njëkk ».
+Ubbil meni navigatër bi.
+Ubbil po mi ci sa ekraŋ bu njëkk.
+Samp po mi
 ` });

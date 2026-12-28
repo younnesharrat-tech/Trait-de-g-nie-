@@ -1596,4 +1596,18 @@ Kucyk
 @clubs
 Klub cię nie zatrzymuje. Wybierz, gdzie zaczniesz od nowa.
 Wspinasz się po jednym stopniu: pięciogwiazdkowe kluby dzwonią tylko do graczy, którzy już błyszczą.
+Zabierz moją grę
+Skopiuj swoją grę, a potem wklej ją w grze na drugim urządzeniu.
+Skopiuj moją grę
+Skopiowano!
+Wklej grę
+Ten kod nie działa. Skopiuj go w całości.
+Mam już grę
+Zastąpi twoją obecną grę.
+Dodaj grę do ekranu głównego
+Dotknij „Udostępnij”. Jeśli widzisz •••, najpierw dotknij tego.
+Wybierz „Ekran początkowy”.
+Otwórz menu przeglądarki.
+Otwieraj grę z ekranu głównego.
+Zainstaluj grę
 ` });

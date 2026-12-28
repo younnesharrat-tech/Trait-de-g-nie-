@@ -1596,4 +1596,18 @@ Pferdeschwanz
 @clubs
 Dein Verein behält dich nicht. Wähle, wo du neu anfängst.
 Es geht Stufe für Stufe nach oben: Fünf-Sterne-Vereine rufen nur Spieler an, die schon glänzen.
+Mein Spiel mitnehmen
+Kopiere dein Spiel und füge es auf dem anderen Gerät im Spiel ein.
+Mein Spiel kopieren
+Kopiert!
+Spiel einfügen
+Dieser Code geht nicht. Kopiere ihn ganz.
+Ich habe schon ein Spiel
+Es ersetzt dein jetziges Spiel.
+Leg das Spiel auf den Startbildschirm
+Tippe auf „Teilen“. Siehst du •••, tippe zuerst darauf.
+Wähle „Home-Bildschirm“.
+Öffne das Menü des Browsers.
+Öffne das Spiel vom Startbildschirm aus.
+Spiel installieren
 ` });

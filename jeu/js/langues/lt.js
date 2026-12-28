@@ -1596,4 +1596,18 @@ Arklio uodega
 @clubs
 Klubas tavęs nepasilieka. Pasirink, kur pradėsi iš naujo.
 Kylama po vieną laiptelį: penkių žvaigždučių klubai kviečia tik jau spindinčius žaidėjus.
+Pasiimti mano žaidimą
+Nukopijuok savo žaidimą ir įklijuok jį į žaidimą kitame įrenginyje.
+Kopijuoti mano žaidimą
+Nukopijuota!
+Įklijuoti žaidimą
+Šis kodas neveikia. Nukopijuok jį visą.
+Jau turiu žaidimą
+Jis pakeis dabartinį tavo žaidimą.
+Įdėk žaidimą į pradžios ekraną
+Paliesk „Bendrinti“. Jei matai •••, pirma paliesk juos.
+Pasirink „Pradžios ekranas“.
+Atverk naršyklės meniu.
+Atverk žaidimą iš pradžios ekrano.
+Įdiegti žaidimą
 ` });

@@ -1596,4 +1596,18 @@ Bisht kali
 @clubs
 Klubi nuk të mban. Zgjidh ku do të rinisësh.
 Ngjitesh një shkallë në herë: klubet me pesë yje thërrasin vetëm lojtarët që tashmë shkëlqejnë.
+Merre lojën time me vete
+Kopjo lojën tënde, pastaj ngjite te loja në pajisjen tjetër.
+Kopjo lojën time
+U kopjua!
+Ngjit një lojë
+Ky kod nuk punon. Kopjoje të gjithë.
+Kam tashmë një lojë
+Ajo zëvendëson lojën tënde të tanishme.
+Vendose lojën në ekranin bazë
+Prek Ndaj. Nëse sheh •••, preke atë më parë.
+Zgjidh “Ekrani bazë”.
+Hap menynë e shfletuesit.
+Hape lojën nga ekrani bazë.
+Instalo lojën
 ` });

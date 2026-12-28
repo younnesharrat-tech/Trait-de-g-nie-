@@ -1596,4 +1596,18 @@ Coda di cavallo
 @clubs
 Il tuo club non ti tiene. Scegli da dove ripartire.
 Si sale un gradino alla volta: i club a cinque stelle chiamano solo i giocatori che già brillano.
+Portare con me la partita
+Copia la tua partita, poi incollala nel gioco sull’altro dispositivo.
+Copiare la mia partita
+Copiata!
+Incollare una partita
+Questo codice non funziona. Copialo tutto.
+Ho già una partita
+Sostituisce la tua partita attuale.
+Metti il gioco nella schermata Home
+Tocca Condividi. Se vedi •••, toccalo prima.
+Scegli “Schermata Home”.
+Apri il menu del browser.
+Apri il gioco dalla schermata Home.
+Installare il gioco
 ` });

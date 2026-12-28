@@ -1596,4 +1596,18 @@ Cua de cavall
 @clubs
 El teu club no et renova. Tria on tornar a començar.
 Es puja un esglaó cada vegada: els clubs de cinc estrelles només truquen als jugadors que ja brillen.
+Endur-me la partida
+Copia la teva partida i enganxa-la al joc de l’altre dispositiu.
+Copiar la partida
+Copiada!
+Enganxar una partida
+Aquest codi no funciona. Copia’l sencer.
+Ja tinc una partida
+Substitueix la teva partida actual.
+Posa el joc a la pantalla d’inici
+Toca Compartir. Si veus •••, toca-ho primer.
+Tria «Pantalla d’inici».
+Obre el menú del navegador.
+Obre el joc des de la pantalla d’inici.
+Instal·lar el joc
 ` });

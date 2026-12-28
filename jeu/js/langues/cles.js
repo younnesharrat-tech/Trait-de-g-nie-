@@ -1596,4 +1596,18 @@ Queue de cheval
 @clubs
 Ton club ne te garde pas. Choisis où repartir.
 On monte d’une marche à la fois : les clubs cinq étoiles n’appellent que les joueurs qui brillent déjà.
+Emporter ma partie
+Copie ta partie, puis colle-la dans le jeu sur l’autre appareil.
+Copier ma partie
+C’est copié !
+Coller une partie
+Ce code ne marche pas. Copie-le en entier.
+J’ai déjà une partie
+Elle remplace ta partie d’aujourd’hui.
+Mets le jeu sur ton accueil
+Touche Partager. Si tu vois •••, touche-le d’abord.
+Choisis « Écran d’accueil ».
+Ouvre le menu du navigateur.
+Ouvre le jeu depuis ton accueil.
+Installer le jeu
 ` });

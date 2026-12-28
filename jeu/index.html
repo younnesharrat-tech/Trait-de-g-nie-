@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>KickLine Soccer</title>
-<meta name="claude:search" content="Jeu de football en 3D où l’on dessine au doigt la trajectoire du ballon, des passes et des appels, puis on donne de l’effet en plein vol. On crée son avatar, on rejoint un club, on joue des saisons avec classement, coupes, sélection et transferts dans 32 championnats. En 91 langues, choisies par pays. Aussi un parcours de 25 niveaux, un mode sans fin et un défi du jour. Jeu de foot à tracer avec carrière de joueur, dans l’esprit de Score! Hero.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="img/icone-192.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="KickLine">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#16302f">
+<script src="js/appli.js"></script>
+<meta name="claude:search" content="Jeu de football en 3D où l’on dessine au doigt la trajectoire du ballon, des passes et des appels, puis on donne de l’effet en plein vol. On crée son avatar, on rejoint un club, on joue des saisons avec classement, coupes, sélection et transferts dans 116 championnats. En 91 langues. Aussi un parcours de 25 niveaux, un mode sans fin et un défi du jour. Jeu de foot à tracer avec carrière de joueur, dans l’esprit de Score! Hero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@500;600;700&family=Kanit:ital,wght@1,800&display=swap">
 <style>
@@ -33,6 +42,19 @@ svg{display:block}
 #deb i{width:44px;height:76px;border:4px solid var(--gold);border-radius:9px;animation:deb 1.8s ease-in-out infinite}
 @keyframes deb{0%,20%{transform:rotate(-90deg)}60%,100%{transform:none}}
 @media (orientation:landscape) and (max-height:520px) and (min-width:560px){#deb{display:grid}}
+/* L'appli, ouverte depuis l'accueil du téléphone : l'image va jusque sous l'encoche, les menus s'en écartent. */
+html.appli{--st:env(safe-area-inset-top);--sb:env(safe-area-inset-bottom);height:100vh}
+html.appli .scr:not(#hud,#sac){border:0 solid #0000;border-top-width:var(--st);background-origin:border-box!important}
+html.appli .scr:is(#home,#map,#tir,#mt){border-bottom-width:var(--sb)}
+html.appli #club{background:linear-gradient(var(--ca),var(--ca)) 0 0/100% calc(var(--st) + 1px) no-repeat,var(--cream)}
+html.appli #hud{padding-top:calc(12px + var(--st));padding-bottom:calc(16px + var(--sb))}
+html.appli #edf{padding-bottom:calc(16px + var(--sb))}html.appli #cbody{padding-bottom:calc(26px + var(--sb))}
+html.appli #skip{bottom:calc(20px + var(--sb))}html.appli #ral b{margin-top:var(--st)}
+@media (max-width:699px){html.appli #card{padding-bottom:calc(20px + var(--sb))}html.appli .acts.fix{bottom:calc(-20px - var(--sb));padding-bottom:calc(20px + var(--sb));margin-bottom:calc(-20px - var(--sb))}}
+html.appli body::after{content:"";position:fixed;left:0;right:0;top:0;height:var(--st);background:linear-gradient(#0b1c20a6,#0b1c2000);z-index:98;pointer-events:none}
+/* Poser le jeu sur l'accueil, emporter sa partie */
+.pas{display:grid;gap:12px;margin:0;padding:0;list-style:none}.pas li{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;font-weight:600}.pas i,.pas img{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:#f0dfb8;color:var(--ink)}
+#qc{width:100%;height:76px;resize:none;border:2px solid var(--line);border-radius:12px;background:#fffdf6;color:var(--ink);padding:9px 12px;font:600 16px/1.3 var(--ui);user-select:text;-webkit-user-select:text;-webkit-touch-callout:default;overflow-wrap:anywhere;direction:ltr}
 </style>
 <style>
 /* Langues : les polices de chaque alphabet sont dans langue.js (POL). */
@@ -312,12 +334,12 @@ table.t{width:100%;border-collapse:collapse;font:600 17px/1.15 var(--cond);font-
 <script src="js/pays.js"></script>
 <script>
 {
-  // Bibliothèque 3D, avec une seconde adresse si la première ne répond pas.
+  // Bibliothèque 3D : notre copie, avec une seconde adresse si elle ne répond pas.
   const files = ['js/sim.js', 'js/levels.js', 'js/ligues.js', 'js/club.js', 'js/vie.js', 'js/audio.js', 'js/avatar.js', 'js/filet.js', 'js/world.js', 'js/sacre.js', 'js/menus.js', 'js/game.js'];
   const add = (src, ok, ko) => { const s = document.createElement('script'); s.src = src; s.async = false; s.onload = ok; s.onerror = ko; document.head.appendChild(s); };
   const rest = () => files.forEach(f => add(f, null, fail));
   const fail = () => { document.getElementById('loadT').textContent = 'Le chargement a échoué. Vérifie ta connexion et rouvre la page.'; };
-  add('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js', rest, () => add('https://unpkg.com/three@0.160.0/build/three.min.js', rest, fail));
+  add('js/three.min.js', rest, () => add('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js', rest, fail));
 }
 </script>
 </body>

@@ -1596,4 +1596,18 @@ Poniestert
 @clubs
 Jou klub hou jou nie. Kies waar jy weer begin.
 Jy klim een trap op ’n slag: vyfsterklubs bel net spelers wat reeds skitter.
+Neem my spel saam
+Kopieer jou spel en plak dit dan in die spel op die ander toestel.
+Kopieer my spel
+Gekopieer!
+Plak ’n spel
+Hierdie kode werk nie. Kopieer dit in sy geheel.
+Ek het reeds ’n spel
+Dit vervang jou huidige spel.
+Sit die spel op jou tuisskerm
+Tik op Deel. As jy ••• sien, tik eers daarop.
+Kies “Tuisskerm”.
+Maak die blaaier se kieslys oop.
+Maak die spel oop vanaf jou tuisskerm.
+Installeer die spel
 ` });

@@ -1596,4 +1596,18 @@ Jelar doki
 @clubs
 Kulob ɗinka ba zai riƙe ka ba. Zaɓi inda za ka sake farawa.
 Ana hawa mataki ɗaya a lokaci guda: kulob masu tauraro biyar suna kiran ’yan wasan da suka riga suka yi fice ne kawai.
+Tafi da wasana
+Kwafi wasanka, sannan ka liƙa shi a wasan da ke ɗayar na’urar.
+Kwafi wasana
+An kwafi!
+Liƙa wasa
+Wannan lambar ba ta aiki. Kwafi ta gaba ɗaya.
+Ina da wasa tuni
+Zai maye gurbin wasanka na yanzu.
+Sa wasan a babban allonka
+Taɓa Raba. Idan ka ga •••, taɓa shi tukuna.
+Zaɓi “Babban allo”.
+Buɗe menu na burauza.
+Buɗe wasan daga babban allonka.
+Shigar da wasan
 ` });

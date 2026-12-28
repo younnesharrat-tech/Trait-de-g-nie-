@@ -1596,4 +1596,18 @@ Umusatsi nk’umurizo
 @clubs
 Ikipe yawe ntikugumana. Hitamo aho wongera gutangirira.
 Uzamuka intambwe imwe imwe: amakipe y’inyenyeri eshanu ahamagara gusa abakinnyi basanzwe barabagirana.
+Jyana umukino wanjye
+Kopera umukino wawe, hanyuma uwushyire mu mukino wo ku kindi gikoresho.
+Kopera umukino wanjye
+Byakoporowe!
+Shyiramo umukino
+Iyi kode ntikora. Yikopere yose.
+Nsanzwe mfite umukino
+Usimbura umukino wawe w’ubu.
+Shyira umukino ku rupapuro rw’itangiriro
+Kanda Sangiza. Nubona •••, banza ukande aho.
+Hitamo “Urupapuro rw’itangiriro”.
+Fungura ibikubiye muri mushakisha.
+Fungura umukino uvuye ku rupapuro rw’itangiriro.
+Shyiramo porogaramu
 ` });

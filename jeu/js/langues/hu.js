@@ -1596,4 +1596,18 @@ Lófarok
 @clubs
 A klubod nem tart meg. Válaszd ki, hol kezded újra.
 Lépésről lépésre lehet feljutni: az ötcsillagos klubok csak azokat hívják, akik már ragyognak.
+Viszem a játékom
+Másold ki a játékod, aztán illeszd be a másik eszközön a játékba.
+Játékom másolása
+Kimásolva!
+Játék beillesztése
+Ez a kód nem jó. Másold ki az egészet.
+Már van játékom
+A mostani játékod helyére kerül.
+Tedd a játékot a kezdőképernyőre
+Koppints a Megosztásra. Ha látod a ••• jelet, előbb arra koppints.
+Válaszd a „Főképernyő” pontot.
+Nyisd meg a böngésző menüjét.
+A játékot a kezdőképernyőről nyisd meg.
+Játék telepítése
 ` });

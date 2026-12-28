@@ -1596,4 +1596,18 @@ Ekor kuda
 @clubs
 Kelab tidak mengekalkan kamu. Pilih tempat untuk bermula semula.
 Naik setingkat demi setingkat: kelab lima bintang hanya memanggil pemain yang sudah bersinar.
+Bawa permainan saya
+Salin permainan kamu, kemudian tampal dalam permainan di peranti lain.
+Salin permainan saya
+Sudah disalin!
+Tampal permainan
+Kod ini tidak berfungsi. Salin semuanya.
+Saya sudah ada permainan
+Ia menggantikan permainan kamu sekarang.
+Letak permainan di skrin utama
+Ketik Kongsi. Jika nampak •••, ketik itu dahulu.
+Pilih “Skrin Utama”.
+Buka menu pelayar.
+Buka permainan dari skrin utama.
+Pasang permainan
 ` });
